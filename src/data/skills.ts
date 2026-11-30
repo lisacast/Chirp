@@ -29,25 +29,25 @@ export const MODULES: SkillModule[] = [
     id: "mindfulness",
     name: "Core Mindfulness",
     tagline: "Rooted in the present, responsive not reactive.",
-    color: "#0B7285",
+    color: "#2563EB",
   },
   {
     id: "distress-tolerance",
     name: "Distress Tolerance",
     tagline: "Get through tough moments without making them worse.",
-    color: "#B83D0B",
+    color: "#C81E4A",
   },
   {
     id: "emotion-regulation",
     name: "Emotion Regulation",
     tagline: "Understand your feelings and steer them.",
-    color: "#7B2CBF",
+    color: "#7B3FF2",
   },
   {
     id: "interpersonal",
     name: "Interpersonal Effectiveness",
     tagline: "Ask for what you need and keep your relationships strong.",
-    color: "#187A4A",
+    color: "#0F7A47",
   },
 ];
 

@@ -28,12 +28,11 @@ export default function ToolsPage() {
     return TOOLS.filter((t) => (mod === "all" || t.module === mod) && (!k || k.kinds.includes(t.engine.kind)) && (!s || `${t.name} ${t.blurb} ${ENGINE_LABEL[t.engine.kind]}`.toLowerCase().includes(s)));
   }, [mod, kind, q]);
 
-  const chip = (on: boolean, color?: string) =>
-    `shrink-0 rounded-full border-2 px-3.5 py-1.5 text-sm font-bold ${on ? "text-white" : "bg-white"}` + (color ? "" : on ? " border-oxford bg-oxford" : " border-oxford text-oxford");
+  const chip = (on: boolean) => `chip h-10 shrink-0 border px-4 text-sm ${on ? "border-purple bg-p-lilac text-purple" : "border-hair bg-white"}`;
 
   return (
     <Shell width="wide">
-      <PageHeader art="practice" kicker={`${TOOLS.length} hands-on tools`} title="Tools" />
+      <PageHeader art="practice" kicker={`${TOOLS.length} hands-on tools · most take under 5 minutes`} title="Tools" />
 
       <input
         type="search"
@@ -41,22 +40,23 @@ export default function ToolsPage() {
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search tools: breathe, sleep, anger…"
         aria-label="Search tools"
-        className="w-full rounded-xl border-2 border-oxford bg-white px-4 py-3 text-base outline-none focus:ring-4 focus:ring-sun"
+        className="field"
       />
 
-      <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Skill area">
+      <div data-help="filters" className="no-bar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Skill area">
         <button onClick={() => setMod("all")} className={chip(mod === "all")}>All areas</button>
         {MODULES.map((m) => {
           const th = moduleTheme(m.id);
           const on = mod === m.id;
           return (
-            <button key={m.id} onClick={() => setMod(on ? "all" : m.id)} aria-pressed={on} className={chip(on, th.solid)} style={{ borderColor: th.solid, background: on ? th.solid : "#fff", color: on ? "#fff" : th.solid }}>
+            <button key={m.id} onClick={() => setMod(on ? "all" : m.id)} aria-pressed={on} className={chip(on)}>
+              <span className="h-2.5 w-2.5 rounded-full" style={{ background: th.solid }} />
               {m.name.replace("Core ", "").replace(" Effectiveness", "")}
             </button>
           );
         })}
       </div>
-      <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Kind of tool">
+      <div className="no-bar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Kind of tool">
         <button onClick={() => setKind("all")} className={chip(kind === "all")}>Any kind</button>
         {KINDS.map((k) => (
           <button key={k.label} onClick={() => setKind(kind === k.label ? "all" : k.label)} aria-pressed={kind === k.label} className={chip(kind === k.label)}>
@@ -66,7 +66,7 @@ export default function ToolsPage() {
       </div>
 
       <p className="mt-4 text-sm font-bold text-muted">{list.length} tools</p>
-      <ul className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <ul data-help="tool-grid" className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {list.map((t) => (
           <li key={t.id}>
             <ToolCard tool={t} />

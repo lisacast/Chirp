@@ -41,7 +41,7 @@ export default function SkillView({ id }: { id: string }) {
           onNext={() => router.push(`/skills/${next.id}`)}
         />
         <div className="mt-3 grid grid-cols-[1fr_auto] gap-3">
-          <Link href="/chat" className="btn btn-navy">
+          <Link href={`/chat?q=${encodeURIComponent(`Help me practice ${skill.name}`)}`} className="btn btn-dark">
             Practice this with Chirp
           </Link>
           <button
@@ -49,21 +49,21 @@ export default function SkillView({ id }: { id: string }) {
             aria-pressed={fav}
             aria-label={fav ? "Remove from my coping kit" : "Save to my coping kit"}
             title={fav ? "In your coping kit" : "Save to your coping kit"}
-            className={`btn w-14 border-2 border-oxford ${fav ? "bg-red text-white" : "bg-white text-oxford"}`}
+            className={`btn w-14 !px-0 border border-hair ${fav ? "bg-p-blush text-coral-ink" : "bg-white text-ink"}`}
           >
             <HeartIcon filled={fav} className="h-6 w-6" />
           </button>
         </div>
-        <Link href={`/skills/print?ids=${skill.id}`} className="mt-3 block text-center text-sm font-bold text-oxford underline">
+        <Link href={`/skills/print?ids=${skill.id}`} className="mt-3 block text-center text-sm font-bold text-purple underline">
           🖨 Print this cue card
         </Link>
         {reads.length > 0 && (
           <section className="mt-8">
-            <p className="kicker">Read more</p>
-            <ul className="mt-2 divide-y divide-line border-y-4 border-oxford">
+            <h2 className="text-xl">Read more</h2>
+            <ul className="card mt-3 divide-y divide-hair overflow-hidden">
               {reads.map((a) => (
                 <li key={a.slug}>
-                  <Link href={`/learn/${a.slug}`} className="block py-3 text-lg font-bold text-oxford hover:underline">
+                  <Link href={`/learn/${a.slug}`} className="flex items-center justify-between gap-2 px-4 py-3 font-bold hover:bg-page">
                     {a.title}
                   </Link>
                 </li>

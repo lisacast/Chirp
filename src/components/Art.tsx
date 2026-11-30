@@ -1,42 +1,49 @@
-/* eslint-disable @next/next/no-img-element */
-import { gradientCss, photoSrc, pickPhoto, scrimCss, THEMES, type ThemeKey } from "@/data/art";
+import { hash, THEMES, type ThemeKey } from "@/data/art";
 
-// Theme imagery: one of the owner's photos, softly tinted in the theme colour so
-// colour coding still reads. Pass scrim to darken the bottom for overlaid white text.
-// Pass photo to force a specific photo number.
+// Section picture: a flat pastel block with a big friendly emoji (the design is flat, no photos).
+const POOL: Record<ThemeKey, string[]> = {
+  mindfulness: ["🧘", "🌿", "🍃", "👀", "🪷"],
+  distress: ["🌊", "🧊", "🫧", "⛈️", "🛶"],
+  emotion: ["🌈", "💜", "🎭", "🌤️", "🦋"],
+  relationships: ["🤝", "💬", "🫶", "🌻", "🧩"],
+  learn: ["📚", "💡", "🧠", "✏️", "🔎"],
+  meditate: ["🌙", "✨", "🕯️", "🌌", "🪐"],
+  joy: ["☀️", "🎨", "🎵", "🍓", "🎈"],
+  help: ["🛟", "📞", "💛"],
+  today: ["🐦", "☀️", "🌱"],
+  progress: ["🏆", "⭐", "🎯"],
+  practice: ["🧰", "🎯", "🪴"],
+};
+
+export const artEmoji = (theme: ThemeKey, seed = "") => {
+  const pool = POOL[theme] ?? [THEMES[theme].emoji];
+  return seed ? pool[hash(seed + theme) % pool.length] : pool[0];
+};
+
 export default function Art({
   theme,
   seed = "",
   className = "",
-  scrim = false,
-  photo,
-  priority = false,
-  sizes = "(min-width: 1024px) 50vw, 100vw",
+  emoji,
 }: {
   theme: ThemeKey;
   seed?: string;
   className?: string;
+  emoji?: string;
+  /** Unused (kept so older call sites compile). */
   scrim?: boolean;
   motif?: boolean;
   photo?: number;
   priority?: boolean;
   sizes?: string;
 }) {
-  const n = photo ?? pickPhoto(theme, seed);
-  const mid = THEMES[theme].stops[1];
   return (
-    <span aria-hidden className={`${className.includes("absolute") ? "" : "relative "}block overflow-hidden ${className}`} style={{ background: gradientCss(theme, seed) }}>
-      <img
-        src={photoSrc(n, true)}
-        srcSet={`${photoSrc(n, true)} 560w, ${photoSrc(n)} 1200w`}
-        sizes={sizes}
-        alt=""
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      <span className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${mid}59, transparent 60%)` }} />
-      {scrim && <span className="absolute inset-0" style={{ background: scrimCss(theme) }} />}
+    <span aria-hidden className={`${className.includes("absolute") ? "" : "relative "}block overflow-hidden ${className}`} style={{ background: THEMES[theme].tint }}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full">
+        <text x="50" y="54" fontSize="44" textAnchor="middle" dominantBaseline="middle">
+          {emoji ?? artEmoji(theme, seed)}
+        </text>
+      </svg>
     </span>
   );
 }

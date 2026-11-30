@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Shell from "@/components/Shell";
 import Flashcard from "@/components/Flashcard";
-import LiveBird, { type BirdMood } from "@/components/LiveBird";
+import Mascot from "@/components/Mascot";
+import RolePlayPicker from "@/components/RolePlayPicker";
 import CrisisCard from "@/components/CrisisCard";
-import { SendIcon } from "@/components/Icons";
+import { ArrowRightIcon, SendIcon } from "@/components/Icons";
 import { getSkill, getModule, SKILLS } from "@/data/skills";
 import { checkMessage, maxRisk } from "@/lib/crisis";
-import { loadProfile, todaysMood } from "@/lib/profile";
+import { loadProfile, logToday, todaysMood } from "@/lib/profile";
+import { isOn } from "@/lib/features";
 import type { ChatMessage, ChatResponse } from "@/lib/types";
 
 const STORE = "playchirp.chat.v1";
@@ -38,7 +40,9 @@ export default function ChatPage() {
     list: string[];
   } | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
-  const [bird, setBird] = useState<BirdMood>("idle");
+  const [picker, setPicker] = useState(false);
+  const [roleplay, setRoleplay] = useState(true);
+  const inputRef = useRef<HTMLInputElement>(null);
   const pendingQ = useRef<string | null>(null);
 
   useEffect(() => {
@@ -50,6 +54,11 @@ export default function ChatPage() {
         sessionStorage.removeItem("playchirp.prefill");
       }
     } catch {}
+    if (new URLSearchParams(location.search).get("mode") === "practice") {
+      setPicker(true);
+      history.replaceState(null, "", "/chat/");
+    }
+    setRoleplay(isOn(loadProfile(), "roleplay"));
     if (q) {
       pendingQ.current = q.slice(0, MAX_INPUT);
       history.replaceState(null, "", "/chat/");
@@ -87,7 +96,7 @@ export default function ChatPage() {
     setMessages(next);
     setInput("");
     setBusy(true);
-    setBird("thinking");
+    logToday("chat");
 
     try {
       const res = await fetch("/api/chat.php", {
@@ -124,8 +133,6 @@ export default function ChatPage() {
       ]);
     } finally {
       setBusy(false);
-      setBird("reply");
-      setTimeout(() => setBird("idle"), 900);
     }
   }
 
@@ -164,60 +171,155 @@ export default function ChatPage() {
 
   const last = messages[messages.length - 1];
   const card = openSkill ? getSkill(openSkill.id) : undefined;
+  const fresh = !messages.some((m) => m.role === "user");
+  const suggested = [...new Set(messages.flatMap((m) => m.skillIds ?? []))].slice(-4).reverse();
+
+  const ideas = ["Explain that more simply", "Give me an example", "Which skill fits this?", "Let's practice it together"];
+
+  const aside = (
+    <>
+      <section className="card p-5" data-help="chat-help" aria-labelledby="chat-help-h">
+        <h2 id="chat-help-h" className="flex items-center gap-2 font-extrabold">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-p-lilac text-lg" aria-hidden>
+            ✨
+          </span>
+          Help while you chat
+        </h2>
+        <p className="mt-3 text-xs font-bold text-soft">Skills Chirp suggested</p>
+        {suggested.length === 0 ? (
+          <p className="mt-1 text-sm text-soft">Skills Chirp suggests will show up here, ready to open.</p>
+        ) : (
+          <ul className="mt-2 space-y-2">
+            {suggested.map((id) => {
+              const s = getSkill(id);
+              if (!s) return null;
+              return (
+                <li key={id}>
+                  <button onClick={() => setOpenSkill({ id, list: suggested })} className="flex w-full items-center gap-2 rounded-xl bg-p-lilac px-3 py-2.5 text-left text-sm font-bold hover:ring-2 hover:ring-purple">
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: getModule(s.module).color }} />
+                    <span className="flex-1">{s.name}</span>
+                    <ArrowRightIcon className="h-4 w-4" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        <p className="mt-4 text-xs font-bold text-soft">Things you can ask</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {ideas.map((q) => (
+            <button key={q} onClick={() => send(q)} disabled={busy} className="chip h-9 border border-hair bg-white px-3 text-sm hover:bg-page">
+              {q}
+            </button>
+          ))}
+        </div>
+      </section>
+      <section className="rounded-[20px] border border-[#ffc2d1] bg-p-blush p-5">
+        <p className="font-extrabold">Need a real person?</p>
+        <p className="mt-1 text-sm text-soft">Chirp is an AI guide, not a therapist. Free help is open any time.</p>
+        <a href="tel:988" className="btn btn-dark mt-3 !min-h-10 text-sm">
+          Call or text 988
+        </a>
+        <a href="/help" className="btn btn-secondary mt-2 !min-h-10 text-sm">
+          More ways to get help
+        </a>
+      </section>
+    </>
+  );
 
   return (
-    <Shell fill>
-      <div className="flex items-center gap-3 pb-3">
-        <LiveBird mood={bird} size={52} />
+    <Shell fill aside={aside}>
+      <div className="flex items-center gap-3 border-b border-hair pb-3">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-p-yellow">
+          <Mascot size={40} />
+        </span>
         <div className="min-w-0 flex-1">
-          <h1 className="text-lg font-bold leading-tight text-oxford">Chirp</h1>
-          <p className="text-xs font-semibold text-muted">
-            {bird === "thinking" ? (
-              <>
-                thinking<span className="dot-1">.</span>
-                <span className="dot-2">.</span>
-                <span className="dot-3">.</span>
-              </>
-            ) : bird === "listening" ? "listening…" : "here for you · private, nothing saved"}
-          </p>
+          <h1 className="font-display text-xl font-extrabold leading-tight">Chirp</h1>
+          <p className="text-xs font-semibold text-soft">{busy ? "thinking…" : "Here for you · private, nothing saved"}</p>
         </div>
-        <button onClick={clearChat} className="rounded-full border border-line bg-white px-3 py-1 text-xs font-bold text-muted">
+        {roleplay && (
+          <button onClick={() => setPicker(true)} className="chip hidden h-9 border border-hair bg-white px-3.5 text-sm sm:inline-flex">
+            🎭 Practice a talk
+          </button>
+        )}
+        <button onClick={clearChat} className="chip h-9 border border-hair bg-white px-3.5 text-sm">
           Start over
         </button>
       </div>
 
-      <div className="flex-1 space-y-3 overflow-y-auto pb-3" aria-live="polite">
+      <div className="flex-1 space-y-4 overflow-y-auto py-4" aria-live="polite">
+        {fresh && (
+          <div className="pb-2 pt-2 text-center" data-help="chat-start">
+            <span className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-p-lilac">
+              <Mascot size={80} />
+            </span>
+            <h2 className="mt-3 font-display text-2xl font-extrabold">How would you like to start?</h2>
+            <p className="text-sm text-soft">Talk something through, or practice a hard conversation.</p>
+            <div className={`mt-4 grid gap-3 text-left ${roleplay ? "sm:grid-cols-2" : ""}`}>
+              <button onClick={() => inputRef.current?.focus()} className="flex flex-col rounded-[22px] bg-p-lilac p-4 text-left hover:ring-2 hover:ring-purple">
+                <span className="flex items-start justify-between">
+                  <span className="text-4xl" aria-hidden>
+                    💬
+                  </span>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white">
+                    <ArrowRightIcon className="h-5 w-5" />
+                  </span>
+                </span>
+                <span className="mt-2 font-display text-lg font-extrabold">Talk it through</span>
+                <span className="text-sm text-soft">Tell Chirp what&apos;s going on. It listens and suggests skills that fit.</span>
+                <span className="mt-2 flex flex-wrap gap-1.5">
+                  <span className="chip bg-white">Feelings</span>
+                  <span className="chip bg-white">Stress</span>
+                  <span className="chip bg-white">Ideas</span>
+                </span>
+              </button>
+              {roleplay && (
+                <button onClick={() => setPicker(true)} className="flex flex-col rounded-[22px] bg-p-yellow p-4 text-left hover:ring-2 hover:ring-yellow">
+                  <span className="flex items-start justify-between">
+                    <Mascot size={48} costume="cap" />
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white">
+                      <ArrowRightIcon className="h-5 w-5" />
+                    </span>
+                  </span>
+                  <span className="mt-2 font-display text-lg font-extrabold">Practice a conversation</span>
+                  <span className="text-sm text-soft">Chirp plays the other person so you can rehearse with DBT skills.</span>
+                  <span className="mt-2 flex flex-wrap gap-1.5">
+                    <span className="chip bg-white">Role-play</span>
+                    <span className="chip bg-white">DEAR MAN</span>
+                    <span className="chip bg-white">Boundaries</span>
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
         {messages.map((m, i) => (
           <div key={i} className="space-y-2">
             {m.role === "assistant" ? (
-              <div className="flex items-start gap-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/chirp-bird.png" alt="" width={34} height={34} className={`mt-1 h-[34px] w-[34px] shrink-0 rounded-full bg-white p-0.5 ring-1 ring-line ${i === messages.length - 1 ? "bird-ruffle" : ""}`} />
-                <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-tl-sm border border-line bg-white px-4 py-3">
-                  {m.content}
-                </div>
+              <div className="flex items-end gap-2">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-p-yellow">
+                  <Mascot size={28} />
+                </span>
+                <div className="max-w-[85%] whitespace-pre-wrap rounded-[20px] rounded-bl-md bg-[#F2F1ED] px-4 py-3">{m.content}</div>
               </div>
             ) : (
               <div className="flex justify-end">
-                <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-oxford px-4 py-3 text-white">
-                  {m.content}
-                </div>
+                <div className="max-w-[85%] whitespace-pre-wrap rounded-[20px] rounded-br-md bg-[#FFF1B3] px-4 py-3">{m.content}</div>
               </div>
             )}
 
             {m.skillIds && m.skillIds.length > 0 && (
-              <div className="flex flex-wrap gap-2 pl-12">
+              <div className="flex flex-wrap gap-2 pl-11">
                 {m.skillIds.map((id) => {
                   const s = getSkill(id);
                   if (!s) return null;
                   return (
-                    <button
-                      key={id}
-                      onClick={() => setOpenSkill({ id, list: m.skillIds! })}
-                      className="rounded-lg px-3 py-2 text-sm font-bold text-white"
-                      style={{ background: getModule(s.module).color }}
-                    >
-                      🃏 {s.name}
+                    <button key={id} onClick={() => setOpenSkill({ id, list: m.skillIds! })} className="flex items-center gap-2 rounded-full border border-hair bg-white py-1.5 pl-2 pr-3.5 text-sm font-bold hover:border-purple">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs text-white" style={{ background: getModule(s.module).color }} aria-hidden>
+                        🃏
+                      </span>
+                      {s.name}
                     </button>
                   );
                 })}
@@ -225,7 +327,7 @@ export default function ChatPage() {
             )}
 
             {m.risk && m.risk !== "none" && m.role === "assistant" && (
-              <div className="pl-12">
+              <div className="pl-11">
                 <CrisisCard risk={m.risk} compact />
               </div>
             )}
@@ -233,29 +335,23 @@ export default function ChatPage() {
         ))}
 
         {busy && (
-          <div className="flex items-center gap-2 pl-11" aria-label="Chirp is typing">
-            <span className="rounded-2xl rounded-tl-sm border border-line bg-white px-4 py-3 text-xl font-bold leading-none text-oxford">
-              <span className="dot-1">•</span> <span className="dot-2">•</span> <span className="dot-3">•</span>
+          <div className="flex items-end gap-2" aria-label="Chirp is typing">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-p-yellow">
+              <Mascot size={28} />
             </span>
+            <span className="rounded-[20px] rounded-bl-md bg-[#F2F1ED] px-4 py-3 font-bold tracking-widest text-soft">• • •</span>
           </div>
         )}
 
-        {!busy &&
-          last?.role === "assistant" &&
-          last.quickReplies &&
-          last.quickReplies.length > 0 && (
-            <div className="flex flex-wrap justify-end gap-2">
-              {last.quickReplies.map((q) => (
-                <button
-                  key={q}
-                  onClick={() => send(q)}
-                  className="rounded-full border-2 border-oxford bg-white px-4 py-2 text-sm font-bold text-oxford hover:bg-sun"
-                >
-                  {q}
-                </button>
-              ))}
-            </div>
-          )}
+        {!busy && last?.role === "assistant" && last.quickReplies && last.quickReplies.length > 0 && (
+          <div className="flex flex-wrap justify-end gap-2">
+            {last.quickReplies.map((q) => (
+              <button key={q} onClick={() => send(q)} className="chip h-10 border border-purple bg-white px-4 text-sm text-purple hover:bg-p-lilac">
+                {q}
+              </button>
+            ))}
+          </div>
+        )}
         <div ref={endRef} />
       </div>
 
@@ -264,43 +360,40 @@ export default function ChatPage() {
           e.preventDefault();
           send(input);
         }}
-        className="mb-[max(env(safe-area-inset-bottom),0.75rem)] flex items-center gap-2 rounded-xl border-2 border-oxford bg-white px-3 py-1.5"
+        data-help="chat-input"
+        className="flex items-center gap-2 rounded-[20px] border border-hair bg-field py-1.5 pl-4 pr-1.5"
       >
         <label htmlFor="chat-input" className="sr-only">
           Message Chirp
         </label>
         <input
+          ref={inputRef}
           id="chat-input"
           value={input}
-          onChange={(e) => {
-            setInput(e.target.value);
-            if (!busy) setBird(e.target.value ? "listening" : "idle");
-          }}
+          onChange={(e) => setInput(e.target.value)}
           maxLength={MAX_INPUT}
           placeholder="Tell Chirp anything…"
           autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent py-2 outline-none placeholder:text-muted"
+          className="min-w-0 flex-1 bg-transparent py-2.5 outline-none placeholder:text-soft"
         />
-        <button
-          type="submit"
-          disabled={busy || !input.trim()}
-          aria-label="Send"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-sun text-oxford disabled:opacity-40"
-        >
+        <button type="submit" disabled={busy || !input.trim()} aria-label="Send" className="flex h-11 w-11 items-center justify-center rounded-full bg-yellow disabled:opacity-40">
           <SendIcon className="h-5 w-5" />
         </button>
       </form>
-      <p className="pb-2 text-center text-xs text-muted">
-        Chirp is an AI guide, not a therapist. In crisis, call or text 988.
-      </p>
+      <p className="pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 text-center text-xs text-soft">Chirp is an AI guide, not a therapist. In crisis, call or text 988.</p>
+
+      {picker && (
+        <RolePlayPicker
+          onClose={() => setPicker(false)}
+          onStart={(prompt) => {
+            setPicker(false);
+            send(prompt);
+          }}
+        />
+      )}
 
       {card && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={card.name}
-        >
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/50 p-4" role="dialog" aria-modal="true" aria-label={card.name}>
           <div className="w-full max-w-md">
             <Flashcard skill={card} onBack={closeCard} onNext={nextCard} />
           </div>

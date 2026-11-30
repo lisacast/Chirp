@@ -1,6 +1,8 @@
 "use client";
 
-import { gradientCss, MODULE_THEME, THEMES } from "@/data/art";
+import { artEmoji } from "./Art";
+
+import { MODULE_THEME, THEMES } from "@/data/art";
 import { useEffect, useState } from "react";
 import { getModule, type Skill } from "@/data/skills";
 import { markPracticed } from "@/lib/profile";
@@ -36,39 +38,36 @@ export default function Flashcard({
           <button
             type="button"
             onClick={() => setFlipped(true)}
-            className="flip-face flex flex-col items-center justify-center rounded-2xl p-6 text-center text-white shadow-lg"
-            style={{ background: `linear-gradient(${THEMES[MODULE_THEME[mod.id]].stops[0]}66, ${THEMES[MODULE_THEME[mod.id]].stops[0]}66), ${gradientCss(MODULE_THEME[mod.id], skill.id)}` }}
+            className="flip-face flip-front flex flex-col items-center justify-center rounded-[26px] p-6 text-center"
+            style={{ background: THEMES[MODULE_THEME[mod.id]].tint }}
             aria-label={`${skill.name}. Tap to flip.`}
             aria-hidden={flipped}
             tabIndex={flipped ? -1 : 0}
           >
-            <span className="text-sm font-semibold uppercase tracking-wider opacity-85">
+            <span className="chip bg-white" style={{ color: mod.color }}>
               {mod.name}
             </span>
-            <span className="mt-3 text-3xl font-bold leading-tight">
-              {skill.name}
+            <span className="mt-4 flex h-24 w-24 items-center justify-center rounded-[26px] bg-white text-6xl" aria-hidden>
+              {artEmoji(MODULE_THEME[mod.id], skill.id)}
             </span>
-            <span className="mt-4 text-lg opacity-95">
-              &ldquo;{skill.tagline}&rdquo;
-            </span>
-            <span className="mt-8 rounded-full bg-white/25 px-4 py-1 text-sm">
-              Tap to flip
-            </span>
+            <span className="mt-4 font-display text-3xl font-extrabold leading-tight">{skill.name}</span>
+            <span className="mt-2 text-lg text-soft">&ldquo;{skill.tagline}&rdquo;</span>
+            <span className="chip mt-6 h-9 bg-white px-4 text-sm text-ink">Tap to flip ↻</span>
           </button>
 
           <div
-            className="flip-face flip-back flex flex-col overflow-y-auto rounded-2xl border border-line bg-card p-5 shadow-lg"
+            className="flip-face flip-back flex flex-col overflow-y-auto rounded-[26px] border-2 p-5" style={{ borderColor: mod.color, background: "#fff" }}
             aria-hidden={!flipped}
           >
             <button
               type="button"
               onClick={() => setFlipped(false)}
-              className="self-end text-sm font-semibold text-red"
+              className="chip self-end h-8 border border-hair px-3 text-sm"
               tabIndex={flipped ? 0 : -1}
             >
               Flip back
             </button>
-            <h3 className="text-xl font-bold" style={{ color: mod.color }}>
+            <h3 className="font-display text-2xl font-extrabold" style={{ color: mod.color }}>
               {skill.name}
             </h3>
             <p className="mt-2">{skill.what}</p>
@@ -84,10 +83,10 @@ export default function Flashcard({
                 markPracticed(skill.id);
                 setDone(true);
               }}
-              className={`mt-auto pt-4 text-sm font-semibold ${done ? "text-green-700" : "text-oxford underline"}`}
+              className={`btn mt-auto !min-h-11 text-sm ${done ? "bg-p-mint text-green-ink" : "btn-primary"}`}
             >
               {done
-                ? "✓ Nice work! Saved to your practice list."
+                ? "✓ Nice work! Added to your bingo card."
                 : "I practiced this"}
             </button>
           </div>
@@ -102,7 +101,7 @@ export default function Flashcard({
             </button>
           )}
           {onNext && (
-            <button type="button" onClick={onNext} className="btn btn-coral">
+            <button type="button" onClick={onNext} className="btn btn-primary">
               Next →
             </button>
           )}

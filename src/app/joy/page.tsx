@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Shell from "@/components/Shell";
-import Art from "@/components/Art";
+import PageHeader from "@/components/PageHeader";
 import { ART } from "@/data/art";
 import activities from "@/data/joyous-activities.json";
 
@@ -23,13 +23,9 @@ export default function JoyPage() {
 
   return (
     <Shell>
-      <Art theme={ART.joy} seed="joy" className="mb-4 h-16 w-full rounded-2xl sm:h-20" />
-      <h1 className="display text-2xl sm:text-3xl">Joy finder</h1>
-      <p className="mt-1 text-muted">
-        Small pleasant moments add up. Here&apos;s an idea for today:
-      </p>
+      <PageHeader art={ART.joy} title="Joy finder" kicker="Small pleasant moments add up. Here's an idea for today." />
       <div
-        className="mt-6 flex min-h-56 items-center justify-center rounded-2xl border-2 border-oxford bg-sun p-8 text-oxford text-center text-2xl sm:text-3xl font-extrabold"
+        className="flex min-h-56 items-center justify-center rounded-[28px] bg-yellow p-8 text-center font-display text-2xl font-extrabold leading-tight sm:text-3xl"
         aria-live="polite"
       >
         {idx !== null ? LIST[idx] : ""}

@@ -1,8 +1,8 @@
 import type { Engine } from "@/data/tools";
 
-// A small white glyph that shows what kind of interaction a tool is.
+// A small line glyph that shows what kind of interaction a tool is.
 export default function ToolGlyph({ kind, className = "h-10 w-10" }: { kind: Engine["kind"]; className?: string }) {
-  const s = { fill: "none", stroke: "currentColor", strokeWidth: 2.5, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+  const s = { fill: "none", stroke: "currentColor", strokeWidth: 2.4, strokeLinecap: "round", strokeLinejoin: "round" } as const;
   const g: Record<Engine["kind"], React.ReactNode> = {
     pace: <><circle cx="24" cy="24" r="8" fill="currentColor" /><circle cx="24" cy="24" r="15" {...s} opacity={0.6} /><circle cx="24" cy="24" r="21" {...s} opacity={0.3} /></>,
     sequence: <><circle cx="24" cy="24" r="18" {...s} opacity={0.35} /><path d="M24 6 A18 18 0 0 1 42 24" {...s} /><path d="M20 18 L30 24 L20 30 Z" fill="currentColor" /></>,

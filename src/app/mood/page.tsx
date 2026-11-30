@@ -3,7 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Shell from "@/components/Shell";
-import { dayKey, loadProfile, markActive, updateProfile } from "@/lib/profile";
+import PageHeader from "@/components/PageHeader";
+import Mascot from "@/components/Mascot";
+import { dayKey, loadProfile, logToday, markActive, updateProfile } from "@/lib/profile";
 import { track } from "@/lib/track";
 
 // Mood check-in, from the "Icon selection" mockup.
@@ -37,6 +39,7 @@ export default function MoodPage() {
     });
     if (selected) {
       markActive();
+      logToday("mood");
       track("mood", selected);
     } else track("mood_skip");
     router.push("/lobby");
@@ -44,12 +47,7 @@ export default function MoodPage() {
 
   return (
     <Shell>
-      <h1 className="display text-2xl sm:text-3xl">
-        What&apos;s your mood today?
-      </h1>
-      <p className="mt-2 text-muted">
-        Pick the one that feels most like you right now.
-      </p>
+      <PageHeader art="emotion" icon={<Mascot size={44} />} title="What's your mood today?" kicker="Pick the one that feels most like you right now." />
 
       <div
         className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-4"
@@ -62,16 +60,16 @@ export default function MoodPage() {
             role="radio"
             aria-checked={mood === m.label}
             onClick={() => setMood(m.label)}
-            className={`flex flex-col items-center rounded-xl border-2 bg-white py-3 transition ${
+            className={`flex flex-col items-center rounded-[18px] border-2 py-3 ${
               mood === m.label
-                ? "border-oxford bg-sun"
-                : "border-line hover:border-oxford"
+                ? "border-purple bg-p-lilac text-purple"
+                : "border-hair bg-white hover:border-[#d9d6ce]"
             }`}
           >
             <span className="text-4xl" aria-hidden>
               {m.emoji}
             </span>
-            <span className="mt-1 text-sm font-medium capitalize">
+            <span className="mt-1 text-sm font-bold capitalize">
               {m.label}
             </span>
           </button>
@@ -80,7 +78,7 @@ export default function MoodPage() {
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <button
-          className="btn btn-coral"
+          className="btn btn-primary"
           disabled={!mood}
           onClick={() => go(mood)}
         >

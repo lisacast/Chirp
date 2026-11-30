@@ -9,7 +9,7 @@ export const metadata = { title: "Get help now · Chirp" };
 export default function HelpPage() {
   return (
     <Shell gated={false} width="medium">
-      <PageHeader art={ART.help} kicker="Help" title="Get help now" dek="Real people are ready to help, any time, for free." />
+      <PageHeader art={ART.help} title="Get help now" kicker="Real people are ready to help, any time, for free." />
       <CrisisCard risk="urgent" />
       <div className="mt-8">
         <SosFinder />

@@ -1,0 +1,94 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Shell from "@/components/Shell";
+import PageHeader from "@/components/PageHeader";
+import { FEATURES, isOn, setFeature } from "@/lib/features";
+import { clearProfile, loadProfile, updateProfile, type Profile } from "@/lib/profile";
+
+function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
+  return (
+    <button role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} className={`flex h-8 w-14 shrink-0 items-center rounded-full p-1 ${on ? "justify-end bg-purple" : "justify-start bg-[#d9d6ce]"}`}>
+      <span className="h-6 w-6 rounded-full bg-white" />
+    </button>
+  );
+}
+
+export default function SettingsPage() {
+  const [p, setP] = useState<Profile | null>(null);
+  const [name, setName] = useState("");
+  const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    const pr = loadProfile();
+    setP(pr);
+    setName(pr.nickname ?? "");
+  }, []);
+
+  return (
+    <Shell width="medium">
+      <PageHeader art="practice" icon="⚙️" title="All features" kicker="Turn things on or off. Turning one off hides it; nothing is deleted." />
+
+      <ul className="card divide-y divide-hair overflow-hidden">
+        {FEATURES.map((f) => {
+          const on = isOn(p, f.id);
+          return (
+            <li key={f.id} className="flex items-center gap-3 p-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] text-2xl" style={{ background: f.tint }} aria-hidden>
+                {f.emoji}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-extrabold">{f.name}</span>
+                <span className="block text-sm text-soft">{f.desc}</span>
+              </span>
+              <Switch on={on} label={f.name} onChange={(v) => setP(setFeature(f.id, v))} />
+            </li>
+          );
+        })}
+      </ul>
+
+      <h2 className="mt-8 font-display text-xl font-extrabold">You</h2>
+      <div className="card mt-3 p-5">
+        <label htmlFor="nick" className="label">
+          What should Chirp call you?
+        </label>
+        <div className="flex gap-2">
+          <input id="nick" className="field" value={name} maxLength={30} onChange={(e) => { setName(e.target.value); setSaved(false); }} placeholder="A nickname is perfect" />
+          <button
+            className="btn btn-primary !w-auto"
+            onClick={() => {
+              setP(updateProfile({ nickname: name.trim().slice(0, 30) || undefined }));
+              setSaved(true);
+            }}
+          >
+            Save
+          </button>
+        </div>
+        <p className="mt-1.5 text-xs text-soft">{saved ? "Saved." : "Please don't use your full name."}</p>
+
+        <div className="mt-5 flex items-center gap-3 border-t border-hair pt-5">
+          <span className="min-w-0 flex-1">
+            <span className="block font-extrabold">Helper tips</span>
+            <span className="block text-sm text-soft">Short tips that explain each screen, one at a time.</span>
+          </span>
+          <Switch on={!!p?.helper} label="Helper tips" onChange={(v) => { setP(updateProfile({ helper: v })); location.reload(); }} />
+        </div>
+      </div>
+
+      <div className="card mt-4 p-5">
+        <p className="font-extrabold">Your data</p>
+        <p className="mt-1 text-sm text-soft">Everything Chirp remembers (streaks, bingo, favorites) lives only on this device. Clearing it can&apos;t be undone.</p>
+        <button
+          className="btn btn-danger mt-4 sm:!w-auto"
+          onClick={() => {
+            if (window.confirm("Clear everything Chirp saved on this device?")) {
+              clearProfile();
+              location.href = "/";
+            }
+          }}
+        >
+          Clear my data
+        </button>
+      </div>
+    </Shell>
+  );
+}

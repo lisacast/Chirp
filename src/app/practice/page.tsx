@@ -20,11 +20,11 @@ const PATTERNS = [
 export default function PracticePage() {
   return (
     <Shell width="wide">
-      <PageHeader art={ART.practice} kicker="Tools" title="Tips & practices" />
+      <PageHeader art={ART.practice} kicker="Small habits that make hard days easier" title="Tips & practices" />
       <Breathe />
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        <Link href="/mindful" className="card flex items-center gap-4 p-5 hover:border-oxford">
+        <Link href="/mindful" className="card flex items-center gap-4 p-5 hover:border-[#d9d6ce]">
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-oxford text-white">
             <LeafIcon />
           </span>
@@ -34,7 +34,7 @@ export default function PracticePage() {
           </span>
           <ChevronIcon />
         </Link>
-        <Link href="/joy" className="card flex items-center gap-4 p-5 hover:border-oxford">
+        <Link href="/joy" className="card flex items-center gap-4 p-5 hover:border-[#d9d6ce]">
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-sun text-oxford">
             <SunIcon />
           </span>
@@ -48,7 +48,7 @@ export default function PracticePage() {
 
       {TIP_GROUPS.map((g) => (
         <section key={g.name} className="mt-12">
-          <h2 className="display border-t-4 border-oxford pt-3 text-3xl sm:text-4xl">{g.name}</h2>
+          <h2 className="display border-t border-hair pt-3 text-3xl sm:text-4xl">{g.name}</h2>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {g.tips.map((t, i) => {
               const s = t.skillId ? getSkill(t.skillId) : undefined;

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
-import Art from "@/components/Art";
+import PageHeader from "@/components/PageHeader";
 import { ART } from "@/data/art";
 
 export const metadata = { title: "FAQ · Chirp" };
@@ -59,11 +59,7 @@ const FAQ = [
 export default function FaqPage() {
   return (
     <Shell gated={false}>
-      <Art theme={ART.faq} seed="faq" className="mb-4 h-16 w-full rounded-2xl sm:h-20" />
-      <h1 className="display text-2xl sm:text-3xl">FAQ</h1>
-      <p className="mt-1 text-muted">
-        The most frequently asked questions about Chirp.
-      </p>
+      <PageHeader art={ART.faq} title="Questions" kicker="The things people ask most about Chirp." />
       <div className="mt-5 space-y-2">
         {FAQ.map((f) => (
           <details

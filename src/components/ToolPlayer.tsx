@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gradientCss, MODULE_THEME, THEMES, type Theme } from "@/data/art";
+import { MODULE_THEME, THEMES, type Theme } from "@/data/art";
 import type { Engine, Tool } from "@/data/tools";
 import { getSkill } from "@/data/skills";
-import { markActive, markPracticed } from "@/lib/profile";
+import { logToday, markActive, markPracticed } from "@/lib/profile";
 import { track } from "@/lib/track";
 import ChainAnalysis from "./ChainAnalysis";
 
@@ -29,14 +29,15 @@ export default function ToolPlayer({ tool }: { tool: Tool }) {
     if (!finished) {
       setFinished(true);
       markActive();
+      logToday("tool");
       track("tool_done", tool.id);
     }
   };
 
   return (
     <section
-      className="overflow-hidden rounded-2xl text-white shadow-lg"
-      style={{ background: `linear-gradient(${th.stops[0]}d9, ${th.stops[0]}f2), ${gradientCss(key, tool.id)}` }}
+      className="overflow-hidden rounded-[26px] text-white"
+      style={{ background: th.stops[0] }}
       onPointerDown={begin}
       onKeyDown={begin}
     >

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Shell from "@/components/Shell";
-import Art from "@/components/Art";
+import PageHeader from "@/components/PageHeader";
 import { ART } from "@/data/art";
 
 // The three exercises from the "Mindful Exercises" mockup. The mockup shows
@@ -116,14 +116,7 @@ export default function MindfulPage() {
 
   return (
     <Shell width="wide">
-      <Art theme={ART.mindful} seed="mindful" className="mb-4 h-16 w-full rounded-2xl sm:h-20" />
-      <h1 className="display text-2xl sm:text-3xl">
-        Mindful exercises
-      </h1>
-      <p className="mt-1 text-muted">
-        Short guided exercises for grounding and centering. Pick one and follow
-        along.
-      </p>
+      <PageHeader art={ART.mindful} title="Mindful exercises" kicker="Short guided exercises for grounding. Pick one and follow along." />
       <div className="mt-5 grid gap-3 md:grid-cols-3">
         {EXERCISES.map((e) => (
           <section

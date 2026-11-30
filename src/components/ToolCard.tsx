@@ -1,26 +1,28 @@
 import Link from "next/link";
 import ToolGlyph from "./ToolGlyph";
-import Art from "./Art";
-import { MODULE_THEME } from "@/data/art";
+import { MODULE_THEME, THEMES } from "@/data/art";
 import { ENGINE_LABEL, type Tool } from "@/data/tools";
 
-// Colour-coded tile for a tool. "wide" is used for horizontal scrollers.
+// Tool tile: pastel block in the tool's module colour, a white icon tile, kind and time chips.
 export default function ToolCard({ tool, wide = false }: { tool: Tool; wide?: boolean }) {
-  const key = MODULE_THEME[tool.module];
+  const th = THEMES[MODULE_THEME[tool.module]];
   return (
     <Link
       href={`/tools/${tool.id}`}
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl p-4 text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg ${wide ? "h-44 w-40 shrink-0 snap-start sm:w-48" : "aspect-square"}`}
+      className={`flex flex-col gap-3 rounded-[20px] p-4 hover:ring-2 hover:ring-inset ${wide ? "w-44 shrink-0 snap-start sm:w-52" : "h-full"}`}
+      style={{ background: th.tint, ["--tw-ring-color" as string]: th.solid }}
     >
-      <Art theme={key} seed={tool.id} scrim sizes="200px" className="absolute inset-0 h-full w-full transition duration-500 group-hover:scale-105" />
-      <span className="absolute inset-0 bg-black/15" />
-      <span className="relative flex items-start justify-between">
-        <ToolGlyph kind={tool.engine.kind} className="h-9 w-9 drop-shadow" />
-        <span className="rounded-full bg-black/25 px-2 py-0.5 text-[0.7rem] font-extrabold">{tool.minutes} min</span>
+      <span className="flex items-start justify-between gap-2">
+        <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-white" style={{ color: th.solid }}>
+          <ToolGlyph kind={tool.engine.kind} className="h-7 w-7" />
+        </span>
+        <span className="chip bg-white text-ink">{tool.minutes} min</span>
       </span>
-      <span className="relative">
-        <span className="block text-[0.7rem] font-extrabold uppercase tracking-[0.12em] text-white/85">{ENGINE_LABEL[tool.engine.kind]}</span>
-        <span className="block text-lg font-bold leading-tight">{tool.name}</span>
+      <span className="mt-auto">
+        <span className="block text-xs font-extrabold" style={{ color: th.solid }}>
+          {ENGINE_LABEL[tool.engine.kind]}
+        </span>
+        <span className="block font-display text-lg font-extrabold leading-tight">{tool.name}</span>
       </span>
     </Link>
   );

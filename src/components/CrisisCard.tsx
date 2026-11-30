@@ -25,7 +25,7 @@ export default function CrisisCard({
   return (
     <div
       role="alert"
-      className={`rounded-2xl border-2 bg-white p-4 ${urgent ? "border-red" : "border-oxford"}`}
+      className={`rounded-2xl border-2 bg-white p-4 ${urgent ? "border-coral" : "border-[#ffc2d1]"}`}
     >
       <p className="font-bold text-brick">
         {urgent
@@ -42,13 +42,13 @@ export default function CrisisCard({
           <li key={r.name}>
             <a
               href={r.href}
-              className="flex items-center justify-between gap-3 rounded-xl border border-line bg-paper px-3 py-2 hover:border-oxford"
+              className="flex items-center justify-between gap-3 rounded-xl border border-hair bg-page px-3 py-2 hover:border-coral"
             >
               <span className="text-sm">
                 <span className="block font-semibold">{r.name}</span>
                 <span className="block text-muted">{r.detail}</span>
               </span>
-              <span className="shrink-0 rounded-full bg-red px-3 py-1 text-sm font-bold text-white">
+              <span className="shrink-0 rounded-full bg-coral-ink px-3 py-1 text-sm font-bold text-white">
                 {r.action}
               </span>
             </a>

@@ -21,25 +21,28 @@ export interface Theme {
   name: string;
   /** deep, mid, bright, light. The deep stop sits behind text (white text passes AA on it). */
   stops: [string, string, string, string];
-  /** solid colour for pills, bars, squares and badges (white text passes AA). */
+  /** accent for text, pills, bars and badges (white text passes AA, and it passes AA on white). */
   solid: string;
-  /** light tint for soft backgrounds. */
+  /** pastel block colour (dark text on it). */
   tint: string;
+  /** big friendly emoji used as the section's picture. */
+  emoji: string;
   motif: Motif;
 }
 
+// Brief palette: pastel set (yellow, lilac, blush, sky, mint) with one saturated accent per section.
 export const THEMES: Record<ThemeKey, Theme> = {
-  mindfulness: { name: "Mindfulness", stops: ["#03303D", "#0B7285", "#15AABF", "#99E9F2"], solid: "#0B7285", tint: "#E3FAFC", motif: "ripples" },
-  distress: { name: "Distress Tolerance", stops: ["#4A1002", "#B83D0B", "#F76707", "#FFC078"], solid: "#B83D0B", tint: "#FFF4E6", motif: "waves" },
-  emotion: { name: "Emotion Regulation", stops: ["#2B0A4D", "#7B2CBF", "#E64980", "#FCC2D7"], solid: "#7B2CBF", tint: "#F8F0FC", motif: "blobs" },
-  relationships: { name: "Relationships", stops: ["#062E1E", "#187A4A", "#37B24D", "#C0EB75"], solid: "#187A4A", tint: "#EBFBEE", motif: "rings" },
-  learn: { name: "Learn", stops: ["#001C38", "#1A56C4", "#4DABF7", "#FED35D"], solid: "#1A56C4", tint: "#E7F0FF", motif: "lines" },
-  meditate: { name: "Meditate", stops: ["#0E0B33", "#3D3A9E", "#7950F2", "#D0BFFF"], solid: "#4C3FB0", tint: "#F3F0FF", motif: "stars" },
-  joy: { name: "Joy", stops: ["#6B2300", "#D9480F", "#FD7E14", "#FFE066"], solid: "#C2410C", tint: "#FFF9DB", motif: "rays" },
-  help: { name: "Help", stops: ["#3D0008", "#A3200D", "#E03131", "#FFA8A8"], solid: "#A3200D", tint: "#FFF5F5", motif: "rings" },
-  today: { name: "Today", stops: ["#001C38", "#00264D", "#1A56C4", "#FED35D"], solid: "#001C38", tint: "#E7F0FF", motif: "sun" },
-  progress: { name: "Progress", stops: ["#3B2A00", "#7A5C12", "#F59F00", "#FFE066"], solid: "#7A5C12", tint: "#FFF9DB", motif: "grid" },
-  practice: { name: "Practice", stops: ["#002B36", "#0B5F73", "#20C997", "#FED35D"], solid: "#0B5F73", tint: "#E6FCF5", motif: "waves" },
+  mindfulness: { name: "Mindfulness", stops: ["#1B2F7A", "#2563EB", "#6EA0FF", "#E8F1FF"], solid: "#2563EB", tint: "#E8F1FF", emoji: "🧘", motif: "ripples" },
+  distress: { name: "Distress Tolerance", stops: ["#5C0F2B", "#C81E4A", "#FF527B", "#FFD3DF"], solid: "#C81E4A", tint: "#FFEAF1", emoji: "🌊", motif: "waves" },
+  emotion: { name: "Emotion Regulation", stops: ["#2D1470", "#7B3FF2", "#A97BFF", "#F1EAFF"], solid: "#7B3FF2", tint: "#F1EAFF", emoji: "🌈", motif: "blobs" },
+  relationships: { name: "Relationships", stops: ["#0B3D27", "#0F7A47", "#1FB26B", "#C9F2DC"], solid: "#0F7A47", tint: "#E6F7EE", emoji: "🤝", motif: "rings" },
+  learn: { name: "Learn", stops: ["#3D2E00", "#8A6A00", "#FFCD05", "#FFF1B8"], solid: "#8A6A00", tint: "#FFF8DC", emoji: "📚", motif: "lines" },
+  meditate: { name: "Meditate", stops: ["#1E1650", "#5B3FD9", "#8F7BFF", "#E4DEFF"], solid: "#5B3FD9", tint: "#F1EAFF", emoji: "🌙", motif: "stars" },
+  joy: { name: "Joy", stops: ["#4A2600", "#B35C00", "#FFB020", "#FFE9B8"], solid: "#B35C00", tint: "#FFF8DC", emoji: "☀️", motif: "rays" },
+  help: { name: "Help", stops: ["#5C0F2B", "#C81E4A", "#FF527B", "#FFD3DF"], solid: "#C81E4A", tint: "#FFEAF1", emoji: "🛟", motif: "rings" },
+  today: { name: "Today", stops: ["#14121F", "#2A2638", "#7B3FF2", "#FFCD05"], solid: "#14121F", tint: "#FFF8DC", emoji: "🐦", motif: "sun" },
+  progress: { name: "Progress", stops: ["#0B3D27", "#0F7A47", "#1FB26B", "#E6F7EE"], solid: "#0F7A47", tint: "#E6F7EE", emoji: "🏆", motif: "grid" },
+  practice: { name: "Practice", stops: ["#0F2E5C", "#2563EB", "#6EA0FF", "#E8F1FF"], solid: "#2563EB", tint: "#E8F1FF", emoji: "🧰", motif: "waves" },
 };
 
 /** Page -> theme. */
@@ -85,18 +88,11 @@ export function hash(s: string): number {
   return h >>> 0;
 }
 
-/** A layered "mesh" gradient: three soft colour pools over an angled base. */
+/** Flat colour block (the design is flat: no decorative gradients). */
 export function gradientCss(key: ThemeKey, seed = ""): string {
-  const [deep, mid, bright, light] = THEMES[key].stops;
-  const h = hash(key + seed);
-  const r = (shift: number, span: number, min = 0) => min + ((h >>> shift) % span);
-  const angle = r(0, 360);
-  return [
-    `radial-gradient(ellipse at ${r(3, 60, 40)}% ${r(7, 40)}%, ${light}d9 0%, transparent 42%)`,
-    `radial-gradient(ellipse at ${r(11, 50)}% ${r(15, 50, 10)}%, ${bright} 0%, transparent 55%)`,
-    `radial-gradient(circle at ${r(19, 40, 60)}% ${r(23, 40, 60)}%, ${mid} 0%, transparent 60%)`,
-    `linear-gradient(${angle}deg, ${deep} 0%, ${mid} 55%, ${bright} 100%)`,
-  ].join(", ");
+  void seed;
+  const mid = THEMES[key].stops[1];
+  return `linear-gradient(${mid}, ${mid})`;
 }
 
 /** Gradient from the theme's deep colour up to clear, to sit behind white text. */

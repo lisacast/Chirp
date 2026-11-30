@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
-import Art from "@/components/Art";
-import PageHeader from "@/components/PageHeader";
+import { artEmoji } from "@/components/Art";
+import Mascot from "@/components/Mascot";
+import PageHeader, { SectionHeader } from "@/components/PageHeader";
 import { ART, articleTheme, sectionTheme, THEMES } from "@/data/art";
 import { ARTICLES, readMinutes, SECTIONS } from "@/data/articles";
 
@@ -17,24 +18,27 @@ export default function LearnPage() {
   const picks = [ARTICLES[9], ARTICLES[17], ARTICLES[13]];
   return (
     <Shell gated={false} width="wide">
-      <PageHeader art={ART.learn} kicker={`${ARTICLES.length} guides to DBT skills`} title="Learn" />
+      <PageHeader art={ART.learn} kicker={`${ARTICLES.length} short guides to DBT skills`} title="Learn" />
 
-      <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-        <Link href={`/learn/${lead.slug}`} className="group relative block overflow-hidden rounded-2xl text-white">
-          <Art theme={th(lead)} seed={lead.slug} scrim className="h-64 w-full transition group-hover:scale-105 sm:h-96" />
-          <span className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-            <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-sun">Start here · {readMinutes(lead)} min</span>
-            <span className="mt-2 block text-2xl font-bold leading-tight sm:text-4xl">{lead.title}</span>
+      <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+        <Link href={`/learn/${lead.slug}`} className="flex flex-col justify-between gap-6 rounded-[28px] bg-p-yellow p-6 hover:ring-2 hover:ring-yellow sm:flex-row sm:items-center sm:p-8">
+          <span className="min-w-0">
+            <span className="chip bg-white text-ink">⭐ Start here · {readMinutes(lead)} min</span>
+            <span className="mt-3 block font-display text-[1.9rem] font-extrabold leading-[1.1] sm:text-[2.4rem]">{lead.title}</span>
+            <span className="btn btn-primary mt-5 !w-auto self-start sm:inline-flex">Read it</span>
           </span>
+          <Mascot size={140} costume="grad" className="self-center" />
         </Link>
         <ul className="grid gap-3">
           {picks.map((a) => (
             <li key={a.slug}>
-              <Link href={`/learn/${a.slug}`} className="card flex h-full items-center gap-3 overflow-hidden hover:border-oxford">
-                <Art theme={th(a)} seed={a.slug} motif={false} className="h-full min-h-24 w-24 shrink-0 self-stretch" />
-                <span className="py-3 pr-3">
-                  <span className="text-xs font-extrabold uppercase tracking-[0.14em]" style={{ color: THEMES[articleTheme(a)].solid }}>{a.section}</span>
-                  <span className="block font-bold leading-snug text-oxford">{a.title}</span>
+              <Link href={`/learn/${a.slug}`} className="card flex h-full items-center gap-3 p-3 hover:border-[#d9d6ce]">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px] text-3xl" style={{ background: THEMES[th(a)].tint }} aria-hidden>
+                  {artEmoji(th(a), a.slug)}
+                </span>
+                <span className="min-w-0">
+                  <span className="text-xs font-extrabold" style={{ color: THEMES[th(a)].solid }}>{a.section}</span>
+                  <span className="block font-bold leading-snug">{a.title}</span>
                 </span>
               </Link>
             </li>
@@ -42,27 +46,31 @@ export default function LearnPage() {
         </ul>
       </div>
 
-      {SECTIONS.map((s) => (
-        <section key={s.name} className="mt-10">
-          <div className="flex items-center gap-3">
-            <span className="h-8 w-2 rounded-full" style={{ background: sectionTheme(s.name).solid }} />
-            <h2 className="text-2xl font-bold text-oxford sm:text-3xl">{s.name}</h2>
-          </div>
-          <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {ARTICLES.filter((a) => a.section === s.name).map((a) => (
-              <li key={a.slug}>
-                <Link href={`/learn/${a.slug}`} className="card group block h-full overflow-hidden hover:border-oxford hover:shadow-md">
-                  <Art theme={th(a)} seed={a.slug} className="aspect-[4/3] w-full transition group-hover:scale-105" />
-                  <span className="block p-3">
-                    <span className="block font-bold leading-snug text-oxford">{a.title}</span>
-                    <span className="mt-1 block text-xs font-extrabold uppercase tracking-wider" style={{ color: THEMES[articleTheme(a)].solid }}>{readMinutes(a)} min</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      {SECTIONS.map((s) => {
+        const t = sectionTheme(s.name);
+        return (
+          <section key={s.name} className="mt-9">
+            <SectionHeader icon={t.emoji} tint={t.tint} title={s.name} sub={s.blurb} />
+            <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {ARTICLES.filter((a) => a.section === s.name).map((a) => {
+                return (
+                  <li key={a.slug}>
+                    <Link href={`/learn/${a.slug}`} className="flex h-full flex-col gap-3 rounded-[20px] p-4 hover:ring-2 hover:ring-inset" style={{ background: THEMES[th(a)].tint, ["--tw-ring-color" as string]: THEMES[th(a)].solid }}>
+                      <span className="flex items-start justify-between">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-white text-2xl" aria-hidden>
+                          {artEmoji(th(a), a.slug)}
+                        </span>
+                        <span className="chip bg-white">{readMinutes(a)} min</span>
+                      </span>
+                      <span className="mt-auto font-bold leading-snug">{a.title}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
     </Shell>
   );
 }

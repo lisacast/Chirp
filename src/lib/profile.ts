@@ -18,7 +18,26 @@ export interface Profile {
   listened?: string[]; // meditation ids finished
   read?: string[]; // article slugs read
   bingoLines?: number; // lines already celebrated
+  off?: string[]; // optional features turned off on the "All features" screen
+  helper?: boolean; // Helper tips switch
+  log?: Record<string, string[]>; // YYYY-MM-DD -> kinds of things done that day (mood, tool, skill, meditate, read, chat)
 }
+
+/** Note what kind of thing the person did today (drives Today's plan). Keeps 60 days. */
+export function logToday(kind: string): Profile {
+  const p = loadProfile();
+  const k = dayKey();
+  const log = { ...(p.log ?? {}) };
+  const today = log[k] ?? [];
+  if (!today.includes(kind)) log[k] = [...today, kind];
+  const keys = Object.keys(log).sort();
+  for (const old of keys.slice(0, Math.max(0, keys.length - 60))) delete log[old];
+  p.log = log;
+  saveProfile(p);
+  return p;
+}
+
+export const doneToday = (p: Profile | null, kind: string) => !!p?.log?.[dayKey()]?.includes(kind);
 
 export function dayKey(d = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -63,6 +82,7 @@ export function toggleFavorite(id: string): Profile {
 export function markListened(id: string, skillId?: string): Profile {
   const p = loadProfile();
   p.listened = addTo(p.listened, id);
+  p.log = { ...(p.log ?? {}), [dayKey()]: [...new Set([...(p.log?.[dayKey()] ?? []), "meditate"])] };
   if (skillId && !p.practiced.includes(skillId)) p.practiced = [...p.practiced, skillId];
   saveProfile(p);
   return markActive();
@@ -71,6 +91,7 @@ export function markListened(id: string, skillId?: string): Profile {
 export function markRead(slug: string): Profile {
   const p = loadProfile();
   p.read = addTo(p.read, slug);
+  p.log = { ...(p.log ?? {}), [dayKey()]: [...new Set([...(p.log?.[dayKey()] ?? []), "read"])] };
   saveProfile(p);
   return p;
 }
@@ -108,6 +129,7 @@ export function markPracticed(skillId: string): Profile {
     p.practiced = [...p.practiced, skillId];
     track("practiced", skillId);
   }
+  p.log = { ...(p.log ?? {}), [dayKey()]: [...new Set([...(p.log?.[dayKey()] ?? []), "skill"])] };
   saveProfile(p);
   return markActive();
 }
