@@ -6,7 +6,7 @@ import { faqGraph, ldJson, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/faq",
-  "Chirp FAQ: the DBT skills app, explained",
+  "DBT skills app FAQ: how Chirp works",
   "Answers about Chirp, the DBT skills app for ages 13+: which skills you can practice, chain analysis, privacy, price ($4.99 a month after a 14-day free trial) and crisis help.",
 );
 
