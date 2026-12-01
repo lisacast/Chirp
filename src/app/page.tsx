@@ -49,7 +49,7 @@ export default function Welcome() {
             <span className="chip bg-white">A typical chat</span>
             <h2 className="mt-3 text-[2rem] leading-tight sm:text-[2.6rem]">Like texting a wise friend.</h2>
             <p className="mt-3 text-soft">
-              Chirp listens first, helps you separate facts from worries, then suggests one skill that fits the moment. It&apos;s warm, quick and never preachy.
+              Chirp listens first, then walks you through a skill that fits, one small step at a time. Here, a friend&apos;s silence turns into a quick round of Check the Facts.
             </p>
             <ul className="mx-auto mt-5 max-w-sm space-y-2 text-left md:mx-0">
               {["Every chat starts fresh. Nothing you say is saved.", "Sticks to feelings, stress and relationships.", "Points you to real people right away if you're in crisis."].map((t) => (

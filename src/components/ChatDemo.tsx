@@ -5,14 +5,19 @@ import Mascot from "./Mascot";
 
 // A short, looping sample conversation for the welcome page. It shows how a
 // chat with Chirp feels without showing the app's real screens or tools.
-const SCRIPT: { who: "you" | "chirp"; text: string; skill?: string }[] = [
+const SCRIPT: { who: "you" | "chirp"; text: string; skill?: string; step?: [number, number, string] }[] = [
   { who: "you", text: "my best friend left me on read all day and now I'm spiraling" },
   { who: "chirp", text: "Oof, being left on read by someone you care about really stings. What story is your mind telling you right now?" },
   { who: "you", text: "that she's mad at me and doesn't want to be friends anymore" },
-  { who: "chirp", text: "That's a painful thought. Let's sort it out together. What do you know for sure, and what's a guess?" },
-  { who: "you", text: "ok... I know she had a game today. the rest is a guess" },
-  { who: "chirp", text: "Nice catch! That's a skill called Check the Facts. Want to calm your body for a minute first, then plan a chill text to her?", skill: "Check the Facts" },
-  { who: "you", text: "yeah, that actually helps 🙂" },
+  { who: "chirp", text: "That's a painful thought. There's a skill made for this moment. Want to practice it together? It takes about a minute.", skill: "Check the Facts" },
+  { who: "you", text: "ok let's try" },
+  { who: "chirp", step: [1, 3, "Name it"], text: "What are you feeling, and how strong is it from 0 to 10?" },
+  { who: "you", text: "worried. like a 7" },
+  { who: "chirp", step: [2, 3, "Just the facts"], text: "What actually happened? Only what a camera would see, no guesses." },
+  { who: "you", text: "I texted at 3. no reply yet. she had a game today" },
+  { who: "chirp", step: [3, 3, "Does it fit?"], text: "Could there be another reason she hasn't answered? And how strong is the worry now?" },
+  { who: "you", text: "she's probably just tired from the game... maybe a 3 now" },
+  { who: "chirp", text: "From a 7 to a 3. That's Check the Facts, and you just did it! 🎉 Want to plan a chill text to her next?" },
 ];
 
 export default function ChatDemo() {
@@ -81,7 +86,7 @@ export default function ChatDemo() {
           <span className="block text-xs text-soft">{typing && next?.who === "chirp" ? "thinking…" : "Here for you"}</span>
         </span>
       </div>
-      <div data-scroll className="no-bar h-[380px] space-y-2.5 overflow-y-auto px-1 py-3 text-[0.95rem]">
+      <div data-scroll className="no-bar h-[420px] space-y-2.5 overflow-y-auto px-1 py-3 text-[0.95rem]">
         {SCRIPT.slice(0, shown).map((m, i) =>
           m.who === "you" ? (
             <div key={i} className="demo-in ml-auto w-fit max-w-[82%] rounded-[18px] rounded-br-md bg-[#FFF1B3] px-3.5 py-2">
@@ -93,7 +98,21 @@ export default function ChatDemo() {
                 <Mascot size={22} />
               </span>
               <div className="max-w-[82%]">
-                <div className="rounded-[18px] rounded-bl-md bg-[#F2F1ED] px-3.5 py-2">{m.text}</div>
+                {m.step ? (
+                  <div className="rounded-[18px] rounded-bl-md border-2 border-purple bg-p-lilac px-3.5 py-2.5">
+                    <span className="flex items-center gap-2 text-xs font-extrabold text-purple">
+                      Step {m.step[0]} of {m.step[1]} · {m.step[2]}
+                      <span className="ml-auto flex gap-1" aria-hidden>
+                        {Array.from({ length: m.step[1] }, (_, k) => (
+                          <i key={k} className={`h-1.5 w-4 rounded-full ${k < m.step![0] ? "bg-purple" : "bg-white"}`} />
+                        ))}
+                      </span>
+                    </span>
+                    <span className="mt-1 block">{m.text}</span>
+                  </div>
+                ) : (
+                  <div className="rounded-[18px] rounded-bl-md bg-[#F2F1ED] px-3.5 py-2">{m.text}</div>
+                )}
                 {m.skill && <span className="chip mt-1.5 bg-p-lilac text-purple">🃏 {m.skill}</span>}
               </div>
             </div>
