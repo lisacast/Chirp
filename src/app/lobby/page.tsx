@@ -1,5 +1,6 @@
 "use client";
 
+import AddToHomeScreen from "@/components/AddToHomeScreen";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Shell from "@/components/Shell";
@@ -143,6 +144,8 @@ export default function Today() {
           ))}
         </div>
       </section>
+
+      <AddToHomeScreen dismissible className="mt-4" />
 
       {/* Shortcut cards */}
       <section className="mt-5 grid gap-3 sm:grid-cols-3" data-help="shortcuts" aria-label="Quick starts">

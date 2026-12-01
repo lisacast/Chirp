@@ -1,3 +1,4 @@
+import ResourceMark from "@/components/ResourceMark";
 import Shell from "@/components/Shell";
 import CrisisCard from "@/components/CrisisCard";
 import PageHeader from "@/components/PageHeader";
@@ -21,15 +22,15 @@ export default function HelpPage() {
         <ul className="mt-3 space-y-2">
           {moreResources().map((r) => (
             <li key={r.name}>
-              <a href={r.href} className="card flex items-center justify-between gap-3 px-3 py-2 hover:border-coral">
-                <span className="flex min-w-0 flex-col items-start gap-1.5 text-sm sm:flex-row sm:items-center sm:gap-3">
-                  {r.logo && <img src={r.logo} alt="" className="h-8 w-auto max-w-[96px] shrink-0 object-contain sm:h-10" />}
+              <a href={r.href} className="card flex flex-col gap-2 px-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 hover:border-coral">
+                <span className="flex min-w-0 items-center gap-3 text-sm">
+                  <ResourceMark logo={r.logo} badge={r.badge} />
                   <span>
                     <span className="block font-semibold">{r.name}</span>
                     <span className="block text-muted">{r.detail}</span>
                   </span>
                 </span>
-                <span className="shrink-0 rounded-full bg-coral-ink px-3 py-1 text-sm font-bold text-white">{r.action}</span>
+                <span className="ml-[76px] shrink-0 self-start rounded-full bg-coral-ink px-3 py-1 text-sm font-bold text-white sm:ml-0 sm:self-auto">{r.action}</span>
               </a>
             </li>
           ))}
@@ -43,8 +44,8 @@ export default function HelpPage() {
           {RECOMMENDED_ORGS.map((o) => (
             <li key={o.name}>
               <a href={o.href} target="_blank" rel="noreferrer" className="card flex h-full flex-col gap-3 p-4 hover:border-[#d9d6ce]">
-                <span className="flex h-10 items-center">
-                  {o.logo ? <img src={o.logo} alt={o.name} className="max-h-10 w-auto max-w-full object-contain" /> : <span className="font-display text-lg font-extrabold">{o.name}</span>}
+                <span className="flex h-8 items-center">
+                  {o.logo ? <img src={o.logo} alt={o.name} className="max-h-8 w-auto max-w-[180px] object-contain" /> : <span className="font-display text-lg font-extrabold">{o.name}</span>}
                 </span>
                 <span className="text-sm">
                   <span className="block font-semibold">{o.name}</span>

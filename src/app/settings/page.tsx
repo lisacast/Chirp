@@ -1,5 +1,6 @@
 "use client";
 
+import AddToHomeScreen from "@/components/AddToHomeScreen";
 import { useEffect, useState } from "react";
 import Shell from "@/components/Shell";
 import PageHeader from "@/components/PageHeader";
@@ -51,6 +52,9 @@ export default function SettingsPage() {
           );
         })}
       </ul>
+
+      <h2 className="mt-8 font-display text-xl font-extrabold">Get the app</h2>
+      <AddToHomeScreen className="mt-3" />
 
       <h2 className="mt-8 font-display text-xl font-extrabold">Membership</h2>
       <div className="card mt-3 p-5">

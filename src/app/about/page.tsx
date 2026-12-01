@@ -21,9 +21,9 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="pb-12 pt-6 text-center sm:pt-10">
         <span className="chip border border-hair bg-white">About Chirp</span>
-        <h1 className="mx-auto mt-4 max-w-3xl text-[2.4rem] leading-[1.05] sm:text-[3.6rem]">Built with care since 2016.</h1>
+        <h1 className="mx-auto mt-4 max-w-3xl text-[2.4rem] leading-[1.05] sm:text-[3.6rem]">The right skill, right when you need it.</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-soft">
-          Chirp helps you learn and use DBT skills in the moments you need them. Use it alongside therapy, or on your own to learn, practice and get through tough moments.
+          Chirp turns DBT, one of the most researched approaches to big emotions, into a friendly guide in your pocket. Use it alongside therapy, on your own, or in the moment things get hard.
         </p>
       </section>
 

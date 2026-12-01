@@ -68,7 +68,7 @@ export default function Welcome() {
 
       {/* What you get */}
       <section className="pb-14">
-        <h2 className="text-center text-[2rem] leading-tight sm:text-[2.6rem]">Help that fits real life</h2>
+        <h2 className="text-center text-[2rem] leading-tight sm:text-[2.6rem]">Real skills for real-life moments</h2>
         <p className="mx-auto mt-2 max-w-lg text-center text-soft">For school stress, friend drama, family stuff and the feelings that come with them.</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {perks.map((c) => (
@@ -128,6 +128,7 @@ export default function Welcome() {
             ["Is Chirp therapy?", "No. Chirp is an educational skills app, not a medical service, therapy or an emergency service. It can sit alongside the support you already have."],
             ["Who is Chirp for?", "People 13 and older who want practical ways to handle stress, big emotions and tricky relationships."],
             ["Is what I type private?", "Every chat starts fresh and isn't saved, because we don't keep personal data. Your streaks and progress stay on your own device. Your account only holds your email and membership."],
+            ["Is there a Chirp app?", "Chirp works in your phone's browser, and you can add it to your home screen so it opens in one tap, just like an app. On iPhone, tap Share, then Add to Home Screen. On Android, tap the menu, then Install app."],
             ["Can Chirp answer any question?", "Chirp sticks to what it does best: feelings, stress, relationships and coping skills. It isn't a search engine or homework helper."],
             ["What if I'm in crisis?", "Call or text 988, text HOME to 741741, or call 911 in an emergency. Help now is always one tap away, and Chirp shows these lines right away if you're in trouble."],
           ].map(([q, a]) => (
@@ -150,8 +151,8 @@ export default function Welcome() {
         <Link href="/about" className="card mx-auto flex max-w-3xl flex-col items-center gap-4 p-5 text-center hover:border-[#d9d6ce] sm:flex-row sm:text-left">
           <img src="/photos/lisa-davis-sm.webp" alt="" width={80} height={80} className="h-20 w-20 shrink-0 rounded-full object-cover" />
           <span className="flex-1">
-            <span className="block font-display text-xl font-extrabold">Built with care since 2016</span>
-            <span className="block text-soft">Why we made Chirp, the team behind it, and what DBT is.</span>
+            <span className="block font-display text-xl font-extrabold">Why Chirp exists, in our founder&apos;s words</span>
+            <span className="block text-soft">A personal letter from Lisa Davis, plus a quick, friendly guide to what DBT is.</span>
           </span>
           <span className="chip bg-p-lilac text-purple">Our story →</span>
         </Link>
@@ -160,7 +161,7 @@ export default function Welcome() {
       {/* Closing */}
       <section className="rounded-[32px] bg-p-lilac p-6 text-center sm:p-12">
         <Mascot size={110} className="mx-auto" />
-        <h2 className="mt-3 text-[2rem] leading-tight sm:text-[2.6rem]">Ready when you are.</h2>
+        <h2 className="mt-3 text-[2rem] leading-tight sm:text-[2.6rem]">Feel more in control, starting today.</h2>
         <p className="mx-auto mt-2 max-w-md text-soft">Start your 14-day free trial today. Cancel anytime.</p>
         <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <Link href="/join" className="btn btn-primary sm:!w-auto sm:px-8">

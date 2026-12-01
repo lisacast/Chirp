@@ -442,3 +442,10 @@ h2 {
     animation: none;
   }
 }
+
+/* No lonely words on the last line (owner's rule). */
+/* Short text (up to ~6 lines) is balanced so lines come out even; longer
+   paragraphs fall back to "pretty" so the last line is never a lone word. */
+p, li, summary, dd, figcaption, blockquote, label { text-wrap: pretty; }
+h1, h2, h3, h4, h5, summary, label, li, span, a, button, .balance,
+main p:not(.long), footer p { text-wrap: balance; }

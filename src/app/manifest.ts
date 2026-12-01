@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Practice skills for emotions, stress and relationships with Chirp.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f7f6f2",
+    background_color: "#E4D8FF",
     theme_color: "#f7f6f2",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
