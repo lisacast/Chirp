@@ -16,7 +16,7 @@ export interface CrisisResource {
   core?: boolean;
   /** Also shown when the message is about one of these topics. */
   topics?: CrisisTopic[];
-  /** Logo in /public/logos, when we have one. */
+  /** Logo in /public/logos, or /partner-logos (uploaded straight to the server, not in this repo). */
   logo?: string;
   /** Short name shown in a neutral badge when there's no logo. */
   badge: string;
@@ -29,14 +29,14 @@ export const CRISIS_RESOURCES: CrisisResource[] = [
   { name: "988 by text", badge: "988", detail: "Text 988 to reach a trained counselor.", href: "sms:988", action: "Text 988", core: true, logo: "/logos/988.webp" },
   { name: "Crisis Text Line", badge: "Text", detail: "Text HOME to 741741, any time.", href: "sms:741741?&body=HOME", action: "Text 741741", core: true, logo: "/logos/crisis-text-line.svg" },
   { name: "Teen Line (teens helping teens)", badge: "Teen Line", detail: "Text TEEN to 839863, or call 1-800-852-8336.", href: "sms:839863?&body=TEEN", action: "Text TEEN", logo: "/logos/teen-line.webp" },
-  { name: "Childhelp National Child Abuse Hotline", badge: "Childhelp", detail: "Call or text 1-800-422-4453, 24/7.", href: "tel:18004224453", action: "Call Childhelp", topics: ["abuse", "violence"] },
-  { name: "National Domestic Violence Hotline", badge: "DV Hotline", detail: "Call 1-800-799-7233 or text START to 88788.", href: "tel:18007997233", action: "Call", topics: ["abuse", "violence"] },
+  { name: "Childhelp National Child Abuse Hotline", badge: "Childhelp", detail: "Call or text 1-800-422-4453, 24/7.", href: "tel:18004224453", action: "Call Childhelp", topics: ["abuse", "violence"], logo: "/partner-logos/childhelp.webp" },
+  { name: "National Domestic Violence Hotline", badge: "DV Hotline", detail: "Call 1-800-799-7233 or text START to 88788.", href: "tel:18007997233", action: "Call", topics: ["abuse", "violence"], logo: "/logos/dv-hotline.svg" },
   { name: "RAINN Sexual Assault Hotline", badge: "RAINN", detail: "Call 1-800-656-4673, 24/7.", href: "tel:18006564673", action: "Call RAINN", topics: ["assault", "abuse"], logo: "/logos/rainn.webp" },
-  { name: "Poison Control", badge: "Poison Control", detail: "If someone took too much of something, call 1-800-222-1222.", href: "tel:18002221222", action: "Call", topics: ["overdose", "substance"] },
-  { name: "The Trevor Project (LGBTQ+ young people)", badge: "Trevor", detail: "Call 1-866-488-7386 or text START to 678-678.", href: "tel:18664887386", action: "Call Trevor", topics: ["lgbtq"] },
-  { name: "Trans Lifeline", badge: "Trans Lifeline", detail: "Call 1-877-565-8860, peer support by trans people.", href: "tel:18775658860", action: "Call", topics: ["lgbtq"] },
-  { name: "ANAD Eating Disorders Helpline", badge: "ANAD", detail: "Call 1-888-375-7767 for support and referrals.", href: "tel:18883757767", action: "Call ANAD", topics: ["eating"] },
-  { name: "SAMHSA National Helpline (substance use)", badge: "SAMHSA", detail: "Call 1-800-662-4357, free, 24/7.", href: "tel:18006624357", action: "Call SAMHSA", topics: ["substance", "overdose"] },
+  { name: "Poison Control", badge: "Poison Control", detail: "If someone took too much of something, call 1-800-222-1222.", href: "tel:18002221222", action: "Call", topics: ["overdose", "substance"], logo: "/partner-logos/poison-control.svg" },
+  { name: "The Trevor Project (LGBTQ+ young people)", badge: "Trevor", detail: "Call 1-866-488-7386 or text START to 678-678.", href: "tel:18664887386", action: "Call Trevor", topics: ["lgbtq"], logo: "/logos/trevor.svg" },
+  { name: "Trans Lifeline", badge: "Trans Lifeline", detail: "Call 1-877-565-8860, peer support by trans people.", href: "tel:18775658860", action: "Call", topics: ["lgbtq"], logo: "/partner-logos/trans-lifeline.png" },
+  { name: "ANAD Eating Disorders Helpline", badge: "ANAD", detail: "Call 1-888-375-7767 for support and referrals.", href: "tel:18883757767", action: "Call ANAD", topics: ["eating"], logo: "/partner-logos/anad.png" },
+  { name: "SAMHSA National Helpline (substance use)", badge: "SAMHSA", detail: "Call 1-800-662-4357, free, 24/7.", href: "tel:18006624357", action: "Call SAMHSA", topics: ["substance", "overdose"], logo: "/logos/samhsa.svg" },
 ];
 
 const TOPIC_PATTERNS: [CrisisTopic, RegExp][] = [
