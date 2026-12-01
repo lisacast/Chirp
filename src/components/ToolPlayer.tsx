@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MODULE_THEME, THEMES, type Theme } from "@/data/art";
+import { hash, MODULE_THEME, THEMES, type Theme } from "@/data/art";
 import type { Engine, Tool } from "@/data/tools";
 import { getSkill } from "@/data/skills";
 import { logToday, markActive, markPracticed } from "@/lib/profile";
 import { track } from "@/lib/track";
 import ChainAnalysis from "./ChainAnalysis";
+import BreathScene, { type BreathStyle } from "./BreathScene";
 
 type Done = () => void;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;
@@ -33,6 +34,31 @@ export default function ToolPlayer({ tool }: { tool: Tool }) {
       track("tool_done", tool.id);
     }
   };
+
+  if (tool.engine.kind === "pace") {
+    const e = tool.engine;
+    const style: BreathStyle = e.shape === "circle" ? "dial" : e.shape === "square" || e.shape === "triangle" ? "shape" : e.shape === "wave" ? "wave" : hash(tool.id) % 2 ? "dial" : "wave";
+    return (
+      <section>
+        <BreathScene phases={e.phases} mins={e.mins ?? 1} style={style} seed={tool.id} onStart={begin} onDone={done} />
+        {finished && skill && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-p-mint p-4">
+            <p className="font-bold">Nice work. 🐦</p>
+            <button
+              onClick={() => {
+                markPracticed(skill.id);
+                setCounted(true);
+              }}
+              disabled={counted}
+              className="chip h-10 bg-white px-4 text-sm text-green-ink"
+            >
+              {counted ? "✓ Added to your bingo card" : `Count it as practicing ${skill.name}`}
+            </button>
+          </div>
+        )}
+      </section>
+    );
+  }
 
   return (
     <section

@@ -101,38 +101,29 @@ export const scrimCss = (key: ThemeKey) => {
   return `linear-gradient(to top, ${deep} 0%, ${deep}cc 30%, ${deep}00 75%)`;
 };
 
-/** The owner's photos (lakes, mountains, sky reflections, rain ripples), grouped by theme. */
-export const PHOTOS: Record<ThemeKey, number[]> = {
-  mindfulness: [36, 37, 38, 39, 40, 2, 4],
-  distress: [33, 34, 35, 29, 41, 1],
-  emotion: [6, 8, 24, 11, 13, 1],
-  relationships: [30, 31, 32, 22, 23, 16],
-  learn: [7, 14, 15, 21, 25, 12, 9, 10],
-  meditate: [3, 5, 17, 18, 2, 4],
-  joy: [42, 28, 26, 27],
-  help: [1, 41],
-  today: [42, 15, 3, 7, 12, 26, 30, 5, 19, 24, 28],
-  progress: [19, 20, 27],
-  practice: [37, 31, 16, 10],
+/** The owner's nature photos (lakes, mountains, water, stones, leaves), with look-alikes removed. */
+export const NATURE: string[] = [
+  "p1", "p3", "p6", "p7", "p8", "p11", "p15", "p17", "p18", "p23", "p24", "p25", "p29", "p30", "p31", "p33", "p34", "p36", "p41", "p42",
+  "n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n11", "n12", "n13", "n14", "n15",
+];
+
+/** Calm, open scenes that sit well behind the breathing pacer. */
+export const BREATH_SCENES: string[] = ["p1", "p3", "p6", "p7", "p8", "p11", "p15", "p17", "p18", "p23", "p24", "p25", "p30", "p33", "p36", "p41", "p42", "n2", "n6", "n11", "n12", "n13", "n15"];
+
+export const MEDITATION_PHOTO: Record<string, string> = {
+  arrive: "p42",
+  "breathing-space": "p24",
+  "wise-mind-lake": "p15",
+  "leaves-on-a-stream": "p31",
+  "body-scan": "p18",
+  "urge-surfing": "n11",
+  "kindness-for-you": "p33",
+  "safe-place": "p23",
+  "sleep-wind-down": "p3",
 };
 
-export const MEDITATION_PHOTO: Record<string, number> = {
-  arrive: 42,
-  "breathing-space": 5,
-  "wise-mind-lake": 15,
-  "leaves-on-a-stream": 31,
-  "body-scan": 18,
-  "urge-surfing": 1,
-  "kindness-for-you": 33,
-  "safe-place": 32,
-  "sleep-wind-down": 3,
-};
-
-export const photoSrc = (n: number, small = false) => `/photos/p${n}${small ? "-sm" : ""}.webp`;
-export const pickPhoto = (key: ThemeKey, seed = "") => {
-  const pool = PHOTOS[key];
-  return pool[hash(seed + key) % pool.length];
-};
+export const photoSrc = (id: number | string, small = false) => `/photos/${typeof id === "number" ? `p${id}` : id}${small ? "-sm" : ""}.webp`;
+export const pickPhoto = (seed = "", pool: string[] = NATURE) => pool[hash(seed) % pool.length];
 
 /** Theme for an article: skill guides take their skill's module colour, others their section's. */
 export const articleTheme = (a: { section: string; module?: string }): ThemeKey =>
