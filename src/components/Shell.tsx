@@ -320,7 +320,7 @@ function Footer({ app = false }: { app?: boolean }) {
   return (
     <footer className={`print:hidden ${app ? "px-4 pt-4 md:px-1" : "border-t border-hair bg-white"}`}>
       <div className={`mx-auto w-full ${app ? "" : "max-w-[1100px] px-4 py-6"}`}>
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#ffc2d1] bg-p-blush px-4 py-3">
+        <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-[#ffc2d1] bg-p-blush px-4 py-3 text-center">
           <p className="text-sm font-bold">
             In crisis? Call or text <a href="tel:988" className="text-coral-ink underline">988</a>
             <span className="hidden sm:inline">, or call 911 in an emergency</span>.
@@ -329,8 +329,9 @@ function Footer({ app = false }: { app?: boolean }) {
             Get help
           </Link>
         </div>
-        <nav aria-label="Footer" className="mt-3 flex flex-wrap gap-x-5 gap-y-2 px-1 text-sm font-semibold text-soft">
+        <nav aria-label="Footer" className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2 px-1 text-center text-sm font-semibold text-soft">
           {[
+            ["/about", "About"],
             ["/faq", "FAQ"],
             ["/practice", "Tips"],
             ["/terms", "Terms of Use"],
@@ -340,7 +341,7 @@ function Footer({ app = false }: { app?: boolean }) {
               {label}
             </Link>
           ))}
-          <span className="ml-auto text-xs">
+          <span className="w-full text-xs">
             <span className="font-bold text-ink">Chirp</span> · Ages 13+ · An educational skills app, not a medical service. © {new Date().getFullYear()} NewPath.
           </span>
         </nav>

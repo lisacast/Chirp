@@ -145,6 +145,18 @@ export default function Welcome() {
         </div>
       </section>
 
+      {/* Our story */}
+      <section className="pb-14">
+        <Link href="/about" className="card mx-auto flex max-w-3xl flex-col items-center gap-4 p-5 text-center hover:border-[#d9d6ce] sm:flex-row sm:text-left">
+          <img src="/photos/lisa-davis-sm.webp" alt="" width={80} height={80} className="h-20 w-20 shrink-0 rounded-full object-cover" />
+          <span className="flex-1">
+            <span className="block font-display text-xl font-extrabold">Built with care since 2016</span>
+            <span className="block text-soft">Why we made Chirp, the team behind it, and what DBT is.</span>
+          </span>
+          <span className="chip bg-p-lilac text-purple">Our story →</span>
+        </Link>
+      </section>
+
       {/* Closing */}
       <section className="rounded-[32px] bg-p-lilac p-6 text-center sm:p-12">
         <Mascot size={110} className="mx-auto" />
