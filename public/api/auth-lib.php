@@ -21,14 +21,37 @@ function chirpSettings(): array
 {
     static $s = null;
     if ($s !== null) return $s;
+    $s = [];
     foreach ([dirname(__DIR__, 2), dirname(__DIR__, 3)] as $dir) {
         $file = $dir . '/playchirp-config.php';
         if (is_file($file)) {
             $v = require $file;
-            return $s = is_array($v) ? $v : [];
+            $s = is_array($v) ? $v : [];
+            break;
         }
     }
-    return $s = [];
+    // Settings saved from the /admin page win over playchirp-config.php.
+    $local = chirpLocalSettings();
+    if (!empty($local['stripe_secret_key'])) $s['stripe_secret_key'] = $local['stripe_secret_key'];
+    if (isset($local['comp_emails'])) $s['comp_emails'] = array_merge((array) ($s['comp_emails'] ?? []), (array) $local['comp_emails']);
+    return $s;
+}
+
+/** Settings saved from the admin page, in chirp-data/settings.php (above public_html, not web-readable). */
+function chirpLocalSettings(): array
+{
+    $f = chirpDataDir() . '/settings.php';
+    if (!is_file($f)) return [];
+    $v = include $f;
+    return is_array($v) ? $v : [];
+}
+
+function chirpSaveLocalSettings(array $v): void
+{
+    $f = chirpDataDir() . '/settings.php';
+    file_put_contents($f, "<?php\n// Saved from playchirp.com/admin. Do not share.\nreturn " . var_export($v, true) . ";\n", LOCK_EX);
+    @chmod($f, 0600);
+    if (function_exists('opcache_invalidate')) @opcache_invalidate($f, true);
 }
 
 function chirpDb(): PDO

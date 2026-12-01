@@ -3,7 +3,8 @@
 // First visit: choose an admin password (stored only as a hash in chirp-data/admin.json,
 // above public_html). To reset it, delete chirp-data/admin.json in SiteGround File Manager.
 declare(strict_types=1);
-require __DIR__ . '/metrics-lib.php';
+require_once __DIR__ . '/metrics-lib.php';
+require_once __DIR__ . '/auth-lib.php';
 
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex, nofollow');
@@ -23,7 +24,31 @@ $csrfOk = fn() => hash_equals($_SESSION['csrf'], (string) ($_POST['csrf'] ?? '')
 
 if (($_GET['logout'] ?? '') === '1') { $_SESSION = []; session_destroy(); header('Location: /admin'); exit; }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+$notice = '';
+// Membership settings (signed-in admin only): Stripe key and free tester emails.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_SESSION['admin']) && ($_POST['do'] ?? '') === 'settings') {
+    if (!$csrfOk()) {
+        $notice = 'Your session expired. Please try again.';
+    } else {
+        $new = chirpLocalSettings();
+        $key = trim((string) ($_POST['stripe_key'] ?? ''));
+        if ($key !== '') {
+            if (!preg_match('/^(sk|rk)_(live|test)_[A-Za-z0-9]{10,}$/', $key)) $notice = 'That doesn\'t look like a Stripe secret key. It should start with sk_live_ or rk_live_.';
+            else $new['stripe_secret_key'] = $key;
+        }
+        if (isset($_POST['comp_emails'])) {
+            $emails = preg_split('/[\s,;]+/', strtolower((string) $_POST['comp_emails']), -1, PREG_SPLIT_NO_EMPTY);
+            $new['comp_emails'] = array_values(array_unique(array_filter($emails, fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL))));
+        }
+        if ($notice === '') {
+            chirpSaveLocalSettings($new);
+            header('Location: /admin?saved=1', true, 303);
+            exit;
+        }
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_SESSION['admin'])) {
     if (chirpThrottle('adm', 8)) { $error = 'Too many tries. Wait a minute and try again.'; }
     elseif (!$csrfOk()) { $error = 'Your session expired. Please try again.'; }
     elseif (empty($auth['hash'])) {
@@ -194,7 +219,30 @@ foreach ([7 => '7 days', 30 => '30 days', 90 => '90 days', 365 => '1 year'] as $
 $nav .= '<a href="?days=' . $range . '&csv=1">Download CSV</a><a href="?logout=1">Sign out</a>';
 
 $body = '<header><b>Chirp</b><span>Admin dashboard</span><nav>' . $nav . '</nav></header><main>';
-$body .= '<div class="k">' . $h($from) . ' to ' . $h($to) . ' · Pacific time</div><h1>How Chirp is doing</h1><p class="sub">Counts are anonymous totals. Chirp stores no accounts, names, IP addresses or chat messages, so no number here can be traced to a person.</p>';
+$body .= '<div class="k">' . $h($from) . ' to ' . $h($to) . ' · Pacific time</div><h1>How Chirp is doing</h1><p class="sub">Counts are anonymous totals. They never include names, emails, IP addresses or chat messages.</p>';
+// Membership settings card
+$ls = chirpLocalSettings();
+$stripeState = 'Not connected yet';
+$stripeOk = false;
+try {
+    chirpStripe('GET', 'products/' . CHIRP_PRODUCT);
+    $stripeState = 'Connected';
+    $stripeOk = true;
+} catch (\Throwable $e) {
+    if ($e->getMessage() === 'stripe_error') $stripeState = 'Key saved, but Stripe rejected it. Paste a new key.';
+}
+$members = ['trialing' => 0, 'active' => 0, 'pending' => 0];
+try {
+    foreach (chirpDb()->query('SELECT status, COUNT(*) n FROM users GROUP BY status') as $r) $members[$r['status']] = (int) $r['n'];
+} catch (\Throwable $e) {}
+$body .= '<div class="card" style="margin:16px 0;border:2px solid ' . ($stripeOk ? '#1fb26b' : '#c8321e') . '"><h2>Memberships</h2>';
+if (($_GET['saved'] ?? '') === '1') $body .= '<p style="background:#e6f7ee;padding:10px;border-radius:10px;font-weight:700">Saved.</p>';
+if ($notice) $body .= '<div class="err">' . $h($notice) . '</div>';
+$body .= '<p><b>Stripe:</b> ' . ($stripeOk ? '<span style="color:#0f7a47;font-weight:800">✓ ' : '<span style="color:#c8321e;font-weight:800">') . $h($stripeState) . '</span> &nbsp; <span class="sub">Trialing: ' . $members['trialing'] . ' · Paying: ' . $members['active'] . ' · Started sign-up: ' . $members['pending'] . '</span></p>';
+$body .= '<form method="post"><input type="hidden" name="csrf" value="' . $h($_SESSION['csrf']) . '"><input type="hidden" name="do" value="settings">';
+$body .= '<label><b>Paste your Stripe secret key</b> <span class="sub">(starts with sk_live_ or rk_live_' . ($stripeOk ? '; leave empty to keep the current one' : '') . ')</span><input type="password" name="stripe_key" autocomplete="off" placeholder="rk_live_…"></label>';
+$body .= '<label><b>Free access for these emails</b> <span class="sub">(testers; one per line)</span><textarea name="comp_emails" rows="4" style="width:100%;padding:10px;border:2px solid #001c38;border-radius:10px;font-size:15px;margin:6px 0 12px">' . $h(implode("\n", (array) ($ls['comp_emails'] ?? []))) . '</textarea></label>';
+$body .= '<button style="max-width:220px">Save</button></form></div>';
 $body .= '<div class="grid">';
 foreach ($kpis as [$l, $v, $s]) $body .= '<div class="card"><div class="k">' . $h($l) . '</div><div class="big">' . $h($v) . '</div><div class="sub">' . $h($s) . '</div></div>';
 $body .= '</div>';
