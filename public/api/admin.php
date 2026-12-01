@@ -5,12 +5,14 @@
 declare(strict_types=1);
 require_once __DIR__ . '/metrics-lib.php';
 require_once __DIR__ . '/auth-lib.php';
+require_once __DIR__ . '/hub-lib.php';
 
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex, nofollow');
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
-header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'self'; base-uri 'none'");
+$cspNonce = base64_encode(random_bytes(12));
+header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'nonce-$cspNonce'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 
 session_name('chirp_admin');
 session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https', 'httponly' => true, 'samesite' => 'Strict']);
@@ -78,39 +80,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_SESSION['admin'])) {
 $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 
 function page(string $title, string $body): never {
-    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . $title . '</title><style>
-:root{--ox:#001c38;--red:#c8321e;--sun:#fed35d;--blue:#1a56c4;--paper:#f3f5f8;--line:#d5dce5;--muted:#3d4a5c}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--paper);color:#0b1726}
-header{background:var(--ox);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header b{font:800 20px Georgia,serif}header a{color:#fff}header nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-header nav a{padding:6px 10px;border:1px solid #ffffff55;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}header nav a.on{background:var(--sun);color:var(--ox);border-color:var(--sun)}
-main{max-width:1200px;margin:0 auto;padding:20px}
-h1{font:800 30px/1.1 Georgia,serif;color:var(--ox);margin:8px 0 4px}h2{font:800 18px Georgia,serif;color:var(--ox);margin:0 0 10px;padding-top:8px;border-top:4px solid var(--ox)}
-.k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin-top:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
-.big{font:800 30px Georgia,serif;color:var(--ox)}.sub{color:var(--muted);font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700}
-.bar{height:8px;background:var(--blue);border-radius:4px}
-form.login{max-width:380px;margin:60px auto}input{width:100%;padding:12px;border:2px solid var(--ox);border-radius:10px;font-size:16px;margin:6px 0 12px}
-button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;font-size:16px;width:100%;cursor:pointer}
-.err{background:#fde8e4;border:2px solid var(--red);padding:10px;border-radius:10px;margin-bottom:12px}
-.note{font-size:13px;color:var(--muted);margin-top:24px}
-svg text{font:11px system-ui;fill:var(--muted)}
-</style></head><body>' . $body . '</body></html>';
+    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/icon-192.png"><title>' . $title . '</title><style>' . hubCss() . '</style></head><body>' . $body . '</body></html>';
     exit;
 }
 
 if (empty($_SESSION['admin'])) {
     $setup = empty($auth['hash']);
-    $f = '<form class="login card" method="post"><div class="k">Chirp admin</div><h1>' . ($setup ? 'Create your admin password' : 'Sign in') . '</h1>';
+    $f = '<form class="login card" method="post"><img src="/mascot-128.png" alt="" width="56" height="56"><div class="k">Chirp owner hub</div><h1>' . ($setup ? 'Create your admin password' : 'Sign in') . '</h1>';
     if ($setup) $f .= '<p class="sub">This is the first visit. Choose a password only you know (10+ characters). It is saved as a secure hash on your server.</p>';
     if ($error) $f .= '<div class="err">' . $h($error) . '</div>';
-    $f .= '<input type="hidden" name="csrf" value="' . $h($_SESSION['csrf']) . '"><label>Password<input type="password" name="password" autocomplete="' . ($setup ? 'new-password' : 'current-password') . '" required autofocus></label>';
-    if ($setup) $f .= '<label>Type it again<input type="password" name="confirm" autocomplete="new-password" required></label>';
-    $f .= '<button>' . ($setup ? 'Save and open dashboard' : 'Sign in') . '</button></form>';
+    $f .= '<input type="hidden" name="csrf" value="' . $h($_SESSION['csrf']) . '"><label>Password<input class="field" type="password" name="password" autocomplete="' . ($setup ? 'new-password' : 'current-password') . '" required autofocus></label>';
+    if ($setup) $f .= '<label>Type it again<input class="field" type="password" name="confirm" autocomplete="new-password" required></label>';
+    $f .= '<button class="btn">' . ($setup ? 'Save and open dashboard' : 'Sign in') . '</button></form>';
     page('Chirp admin', $f);
 }
+
+// ---------- Owner hub: files, zips and content pages ----------
+if (isset($_GET['file'])) hubServeFile((string) $_GET['file'], ($_GET['dl'] ?? '') === '1');
+if (isset($_GET['zip'])) hubServeZip((string) $_GET['zip']);
+$view = (string) ($_GET['view'] ?? 'numbers');
+if (!isset(HUB_VIEWS[$view])) $view = 'numbers';
+if ($view !== 'numbers') page(HUB_VIEWS[$view][1] . ' · Chirp owner hub', hubShell($view, hubView($view), $cspNonce));
 
 // ---------- Dashboard ----------
 $range = (int) ($_GET['days'] ?? 30);
@@ -192,8 +182,8 @@ $i = 0;
 foreach ($series as $day => [$a, $c]) {
     $x = $i * $bw;
     $ha = $H * $a / $mx; $hc = $H * $c / $mx;
-    $svg .= '<rect x="' . round($x + 1, 1) . '" y="' . round($H - $ha, 1) . '" width="' . round(max(1, $bw / 2 - 1), 1) . '" height="' . round($ha, 1) . '" fill="#001c38"><title>' . $day . ': ' . $a . ' active</title></rect>';
-    $svg .= '<rect x="' . round($x + $bw / 2, 1) . '" y="' . round($H - $hc, 1) . '" width="' . round(max(1, $bw / 2 - 1), 1) . '" height="' . round($hc, 1) . '" fill="#c8321e"><title>' . $day . ': ' . $c . ' chats</title></rect>';
+    $svg .= '<rect x="' . round($x + 1, 1) . '" y="' . round($H - $ha, 1) . '" width="' . round(max(1, $bw / 2 - 1), 1) . '" height="' . round($ha, 1) . '" fill="#14121f"><title>' . $day . ': ' . $a . ' active</title></rect>';
+    $svg .= '<rect x="' . round($x + $bw / 2, 1) . '" y="' . round($H - $hc, 1) . '" width="' . round(max(1, $bw / 2 - 1), 1) . '" height="' . round($hc, 1) . '" fill="#7b3ff2"><title>' . $day . ': ' . $c . ' chats</title></rect>';
     if ($n <= 31 ? $i % max(1, intdiv($n, 7)) === 0 : $i % 30 === 0) $svg .= '<text x="' . round($x, 1) . '" y="' . ($H + 16) . '">' . substr($day, 5) . '</text>';
     $i++;
 }
@@ -216,10 +206,9 @@ $tips = $prefix('practice');
 
 $nav = '';
 foreach ([7 => '7 days', 30 => '30 days', 90 => '90 days', 365 => '1 year'] as $d => $l) $nav .= '<a class="' . ($d === $range ? 'on' : '') . '" href="?days=' . $d . '">' . $l . '</a>';
-$nav .= '<a href="?days=' . $range . '&csv=1">Download CSV</a><a href="?logout=1">Sign out</a>';
+$nav .= '<a href="?days=' . $range . '&csv=1">⬇ CSV</a>';
 
-$body = '<header><b>Chirp</b><span>Admin dashboard</span><nav>' . $nav . '</nav></header><main>';
-$body .= '<div class="k">' . $h($from) . ' to ' . $h($to) . ' · Pacific time</div><h1>How Chirp is doing</h1><p class="sub">Counts are anonymous totals. They never include names, emails, IP addresses or chat messages.</p>';
+$body = '<div class="intro"><div><div class="k">' . $h($from) . ' to ' . $h($to) . ' · Pacific time</div><h1>How Chirp is doing</h1><p class="sub">Counts are anonymous totals. They never include names, emails, IP addresses or chat messages.</p></div><nav class="ranges">' . $nav . '</nav></div>';
 // Membership settings card
 $ls = chirpLocalSettings();
 $stripeState = 'Not connected yet';
@@ -240,13 +229,13 @@ if (($_GET['saved'] ?? '') === '1') $body .= '<p style="background:#e6f7ee;paddi
 if ($notice) $body .= '<div class="err">' . $h($notice) . '</div>';
 $body .= '<p><b>Stripe:</b> ' . ($stripeOk ? '<span style="color:#0f7a47;font-weight:800">✓ ' : '<span style="color:#c8321e;font-weight:800">') . $h($stripeState) . '</span> &nbsp; <span class="sub">Trialing: ' . $members['trialing'] . ' · Paying: ' . $members['active'] . ' · Started sign-up: ' . $members['pending'] . '</span></p>';
 $body .= '<form method="post"><input type="hidden" name="csrf" value="' . $h($_SESSION['csrf']) . '"><input type="hidden" name="do" value="settings">';
-$body .= '<label><b>Paste your Stripe secret key</b> <span class="sub">(starts with sk_live_ or rk_live_' . ($stripeOk ? '; leave empty to keep the current one' : '') . ')</span><input type="password" name="stripe_key" autocomplete="off" placeholder="rk_live_…"></label>';
-$body .= '<label><b>Free access for these emails</b> <span class="sub">(testers; one per line)</span><textarea name="comp_emails" rows="4" style="width:100%;padding:10px;border:2px solid #001c38;border-radius:10px;font-size:15px;margin:6px 0 12px">' . $h(implode("\n", (array) ($ls['comp_emails'] ?? []))) . '</textarea></label>';
-$body .= '<button style="max-width:220px">Save</button></form></div>';
+$body .= '<label><b>Paste your Stripe secret key</b> <span class="sub">(starts with sk_live_ or rk_live_' . ($stripeOk ? '; leave empty to keep the current one' : '') . ')</span><input class="field" type="password" name="stripe_key" autocomplete="off" placeholder="rk_live_…"></label>';
+$body .= '<label><b>Free access for these emails</b> <span class="sub">(testers; one per line)</span><textarea class="field" name="comp_emails" rows="4">' . $h(implode("\n", (array) ($ls['comp_emails'] ?? []))) . '</textarea></label>';
+$body .= '<button class="btn">Save</button></form></div>';
 $body .= '<div class="grid">';
 foreach ($kpis as [$l, $v, $s]) $body .= '<div class="card"><div class="k">' . $h($l) . '</div><div class="big">' . $h($v) . '</div><div class="sub">' . $h($s) . '</div></div>';
 $body .= '</div>';
-$body .= '<div class="card" style="margin-top:20px"><h2>Daily trend</h2><p class="sub"><span style="color:#001c38">■</span> active devices &nbsp; <span style="color:#c8321e">■</span> chats started</p>' . $svg . '</div>';
+$body .= '<div class="card" style="margin-top:20px"><h2>Daily trend</h2><p class="sub"><span style="color:#14121f">■</span> active devices &nbsp; <span style="color:#7b3ff2">■</span> chats started</p>' . $svg . '</div>';
 $body .= '<div class="cols">';
 $body .= $table('Moods people picked', $moods);
 $body .= $table('Most-visited pages', $pages, 15);
@@ -260,4 +249,4 @@ $body .= $table('Devices (first visit)', $prefix('device'));
 $body .= $table('Where new visitors came from', $prefix('ref'));
 $body .= $table('Time of day (visitor local time)', $hours, 24);
 $body .= '</div><p class="note">Metrics are counted on your own SiteGround server with no third-party tools and no added cost. Visitors whose browser sends Global Privacy Control are not counted. To reset the admin password, delete <code>chirp-data/admin.json</code> (in the folder above public_html) and visit this page again.</p></main>';
-page('Chirp admin', $body);
+page('Numbers · Chirp owner hub', hubShell('numbers', $body, $cspNonce));
