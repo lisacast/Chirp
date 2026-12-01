@@ -16,18 +16,20 @@ export interface CrisisResource {
   core?: boolean;
   /** Also shown when the message is about one of these topics. */
   topics?: CrisisTopic[];
+  /** Logo in /public/logos, when we have one. */
+  logo?: string;
 }
 
 // US resources, checked December 2026. 988 replaced 1-800-273-8255 in 2022.
 export const CRISIS_RESOURCES: CrisisResource[] = [
   { name: "Emergency", detail: "If you or someone else is in danger right now, call 911.", href: "tel:911", action: "Call 911", core: true },
-  { name: "988 Suicide & Crisis Lifeline", detail: "Call 988, any time. Free and confidential.", href: "tel:988", action: "Call 988", core: true },
-  { name: "988 by text", detail: "Text 988 to reach a trained counselor.", href: "sms:988", action: "Text 988", core: true },
+  { name: "988 Suicide & Crisis Lifeline", detail: "Call 988, any time. Free and confidential.", href: "tel:988", action: "Call 988", core: true, logo: "/logos/988.webp" },
+  { name: "988 by text", detail: "Text 988 to reach a trained counselor.", href: "sms:988", action: "Text 988", core: true, logo: "/logos/988.webp" },
   { name: "Crisis Text Line", detail: "Text HOME to 741741, any time.", href: "sms:741741?&body=HOME", action: "Text 741741", core: true },
-  { name: "Teen Line (teens helping teens)", detail: "Text TEEN to 839863, or call 1-800-852-8336.", href: "sms:839863?&body=TEEN", action: "Text TEEN" },
+  { name: "Teen Line (teens helping teens)", detail: "Text TEEN to 839863, or call 1-800-852-8336.", href: "sms:839863?&body=TEEN", action: "Text TEEN", logo: "/logos/teen-line.webp" },
   { name: "Childhelp National Child Abuse Hotline", detail: "Call or text 1-800-422-4453, 24/7.", href: "tel:18004224453", action: "Call Childhelp", topics: ["abuse", "violence"] },
   { name: "National Domestic Violence Hotline", detail: "Call 1-800-799-7233 or text START to 88788.", href: "tel:18007997233", action: "Call", topics: ["abuse", "violence"] },
-  { name: "RAINN Sexual Assault Hotline", detail: "Call 1-800-656-4673, 24/7.", href: "tel:18006564673", action: "Call RAINN", topics: ["assault", "abuse"] },
+  { name: "RAINN Sexual Assault Hotline", detail: "Call 1-800-656-4673, 24/7.", href: "tel:18006564673", action: "Call RAINN", topics: ["assault", "abuse"], logo: "/logos/rainn.webp" },
   { name: "Poison Control", detail: "If someone took too much of something, call 1-800-222-1222.", href: "tel:18002221222", action: "Call", topics: ["overdose", "substance"] },
   { name: "The Trevor Project (LGBTQ+ young people)", detail: "Call 1-866-488-7386 or text START to 678-678.", href: "tel:18664887386", action: "Call Trevor", topics: ["lgbtq"] },
   { name: "Trans Lifeline", detail: "Call 1-877-565-8860, peer support by trans people.", href: "tel:18775658860", action: "Call", topics: ["lgbtq"] },
@@ -132,3 +134,24 @@ export function maxRisk(a: RiskLevel, b: RiskLevel): RiskLevel {
 // unavailable, so a person in crisis never gets an error message.
 export const URGENT_FALLBACK_REPLY =
   "I'm really glad you told me. What you're feeling matters, and you deserve support from a real person right now. Please reach out to one of the people below. They're kind, free, and there any time. If you're in danger right now, call 911. Can you also tell a trusted adult or friend nearby?";
+
+/** Every help line that isn't already in the urgent list (shown on the Help page). */
+export function moreResources(): CrisisResource[] {
+  const shown = new Set(resourcesFor("urgent").map((r) => r.name));
+  return CRISIS_RESOURCES.filter((r) => !shown.has(r.name));
+}
+
+export interface RecommendedOrg {
+  name: string;
+  detail: string;
+  href: string;
+  logo?: string;
+}
+
+/** Organizations Chirp recommends. Chirp is not affiliated with them. */
+export const RECOMMENDED_ORGS: RecommendedOrg[] = [
+  { name: "Psychology Today", detail: "Find a therapist near you, including DBT therapists.", href: "https://www.psychologytoday.com/us/therapists/dialectical-dbt", logo: "/logos/psychology-today.webp" },
+  { name: "Mental Health America", detail: "Free mental health screenings, tools and information.", href: "https://mhanational.org", logo: "/logos/mha.webp" },
+  { name: "Anxiety & Depression Association of America", detail: "Learn about anxiety and depression and find support.", href: "https://adaa.org", logo: "/logos/adaa.webp" },
+  { name: "NAMI Frontline Wellness", detail: "Mental health support for health care workers and first responders.", href: "https://www.nami.org/frontline-wellness/", logo: "/logos/nami-frontline.webp" },
+];

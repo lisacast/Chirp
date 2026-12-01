@@ -35,9 +35,12 @@ export default function CrisisCard({
               href={r.href}
               className="flex items-center justify-between gap-3 rounded-xl border border-hair bg-page px-3 py-2 hover:border-coral"
             >
-              <span className="text-sm">
+              <span className="flex min-w-0 flex-col items-start gap-1.5 text-sm sm:flex-row sm:items-center sm:gap-3">
+                {r.logo && <img src={r.logo} alt="" className="h-8 w-auto max-w-[96px] shrink-0 rounded-md bg-white object-contain p-0.5 sm:h-10" />}
+                <span>
                 <span className="block font-semibold">{r.name}</span>
                 <span className="block text-muted">{r.detail}</span>
+                </span>
               </span>
               <span className="shrink-0 rounded-full bg-coral-ink px-3 py-1 text-sm font-bold text-white">
                 {r.action}
