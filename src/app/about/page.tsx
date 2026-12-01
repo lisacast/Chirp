@@ -1,10 +1,21 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import Mascot from "@/components/Mascot";
+import { ldJson, pageMeta, PERSON } from "@/lib/seo";
 
-export const metadata = {
-  title: "About · Chirp",
-  description: "Why Chirp was created, who builds it, and the DBT skills at its heart.",
+export const metadata = pageMeta(
+  "/about",
+  "About Chirp and founder Lisa Davis",
+  "Why Lisa Davis and NewPath Innovations built Chirp, a DBT skills app, and the four DBT skill areas at its heart: mindfulness, distress tolerance, emotion regulation and relationships.",
+);
+
+const ABOUT_GRAPH = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  url: "https://playchirp.com/about/",
+  name: "About Chirp",
+  about: { "@id": "https://playchirp.com/#app" },
+  mainEntity: PERSON,
 };
 
 const MODULES = [
@@ -18,6 +29,7 @@ const MODULES = [
 export default function AboutPage() {
   return (
     <Shell gated={false} hideNav width="wide">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(ABOUT_GRAPH)} />
       {/* Hero */}
       <section className="pb-12 pt-6 text-center sm:pt-10">
         <span className="chip border border-hair bg-white">About Chirp</span>

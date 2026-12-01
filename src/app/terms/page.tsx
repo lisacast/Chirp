@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import LegalPage, {
   COMPANY,
@@ -6,7 +7,11 @@ import LegalPage, {
   type LegalSection,
 } from "@/components/LegalPage";
 
-export const metadata = { title: "Terms of Use · Chirp" };
+export const metadata = pageMeta(
+  "/terms",
+  "Terms of Use",
+  "The Terms of Use for Chirp, the DBT skills app from NewPath Innovations: membership, free trial, billing, safety and your rights, written in plain language.",
+);
 
 const P = ({ children }: { children: React.ReactNode }) => <p>{children}</p>;
 const UL = ({ items }: { items: React.ReactNode[] }) => (

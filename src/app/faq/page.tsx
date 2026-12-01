@@ -2,10 +2,31 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import PageHeader from "@/components/PageHeader";
 import { ART } from "@/data/art";
+import { faqGraph, ldJson, pageMeta } from "@/lib/seo";
 
-export const metadata = { title: "FAQ · Chirp" };
+export const metadata = pageMeta(
+  "/faq",
+  "Chirp FAQ: the DBT skills app, explained",
+  "Answers about Chirp, the DBT skills app for ages 13+: which skills you can practice, chain analysis, privacy, price ($4.99 a month after a 14-day free trial) and crisis help.",
+);
 
 const FAQ = [
+  {
+    q: "What is a DBT skills app?",
+    a: "A DBT skills app helps you learn and practice the skills from Dialectical Behavior Therapy: mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness. Chirp is a DBT skills app with a friendly coach you can talk to, so you get a skill that fits what is happening right now, plus tools to practice it.",
+  },
+  {
+    q: "Which DBT skills can I practice in Chirp?",
+    a: "All four DBT skill areas. That includes 26 skills such as Wise Mind, TIPP, STOP-style pausing, Self-Soothe, Radical Acceptance, Check the Facts, Opposite Action, PLEASE and DEAR MAN, along with more than 100 short interactive tools, guided meditations and printable cue cards.",
+  },
+  {
+    q: "Can Chirp help me with a chain analysis?",
+    a: "Yes. Chirp walks you through a behavior chain analysis one step at a time: what made you vulnerable, what set things off, each thought, feeling, body sensation and urge along the way, and what happened after. Then it suggests skills that could break the chain next time. Nothing you type in the chain analysis is saved.",
+  },
+  {
+    q: "Does Chirp work on iPhone and Android?",
+    a: "Yes. Chirp runs in the web browser on any phone, tablet or computer, so there is nothing to download from an app store. You can add it to your home screen and open it just like an app.",
+  },
   {
     q: "What is Chirp?",
     a: "Chirp is a friendly AI guide that helps you practice skills for handling emotions, stress and relationships. The skills come from Dialectical Behavior Therapy (DBT), a well-researched approach developed by Dr. Marsha Linehan.",
@@ -71,6 +92,7 @@ const FAQ = [
 export default function FaqPage() {
   return (
     <Shell gated={false}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqGraph(FAQ))} />
       <PageHeader art={ART.faq} title="Questions" kicker="The things people ask most about Chirp." />
       <div className="mt-5 space-y-2">
         {FAQ.map((f) => (

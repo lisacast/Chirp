@@ -12,13 +12,19 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteRule ^admin/?$ api/admin.php [L,QSA]
 
 # Members-only pages: without a sign-in cookie, go to the log in page.
+# /learn is public on purpose: the articles are what Google and AI assistants read.
 RewriteCond %{HTTP_COOKIE} !(^|;\s*)chirp_s= [NC]
-RewriteRule ^(lobby|chat|tools|skills|learn|meditate|mood|practice|progress|settings|mindful|joy|listen)(/.*)?$ /login/ [R=302,L]
+RewriteRule ^(lobby|chat|tools|skills|meditate|mood|practice|progress|settings|mindful|joy|listen)(/.*)?$ /login/ [R=302,L]
 
 # Block the vendor folder entirely
 RewriteRule ^api/vendor(/|$) - [F,L]
 
 ErrorDocument 404 /404.html
+
+# Compress text files (faster pages, better Core Web Vitals)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript application/json application/ld+json application/manifest+json image/svg+xml
+</IfModule>
 
 # Cache the hashed build files for a long time, pages briefly
 <IfModule mod_headers.c>
@@ -27,5 +33,11 @@ ErrorDocument 404 /404.html
   </FilesMatch>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.webp$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(xml|txt|webmanifest)$">
+    Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
 </IfModule>

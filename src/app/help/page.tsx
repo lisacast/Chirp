@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import ResourceMark from "@/components/ResourceMark";
 import Shell from "@/components/Shell";
 import CrisisCard from "@/components/CrisisCard";
@@ -6,7 +7,11 @@ import { ART } from "@/data/art";
 import SosFinder from "@/components/SosFinder";
 import { moreResources, RECOMMENDED_ORGS } from "@/lib/crisis";
 
-export const metadata = { title: "Get help now · Chirp" };
+export const metadata = pageMeta(
+  "/help",
+  "Get help now: crisis lines and support",
+  "Free, 24/7 crisis lines and trusted support: call or text 988, text HOME to 741741, or call 911 in an emergency. Plus help lines for teens, LGBTQ+ youth and more.",
+);
 
 export default function HelpPage() {
   return (

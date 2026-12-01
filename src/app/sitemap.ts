@@ -1,0 +1,28 @@
+import type { MetadataRoute } from "next";
+import { ARTICLES } from "@/data/articles";
+import { SITE_URL } from "@/lib/seo";
+
+export const dynamic = "force-static";
+
+// Updated by hand when public pages change, so Google sees honest dates.
+const UPDATED = new Date("2026-12-01");
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const page = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "monthly") => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: UPDATED,
+    changeFrequency,
+    priority,
+  });
+  return [
+    page("/", 1, "weekly"),
+    page("/learn/", 0.9, "weekly"),
+    page("/about/", 0.8),
+    page("/faq/", 0.8),
+    page("/join/", 0.7),
+    page("/help/", 0.6),
+    ...ARTICLES.map((a) => page(`/learn/${a.slug}/`, a.section === "Skill Guides" ? 0.7 : 0.8)),
+    page("/terms/", 0.2, "yearly"),
+    page("/privacy/", 0.2, "yearly"),
+  ];
+}
