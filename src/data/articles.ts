@@ -611,7 +611,7 @@ const BASE: Article[] = [
       "- Age-appropriate: is it designed for your age group, with an age policy?",
       "- Easy to use in a hard moment: can you reach a skill in one or two taps?",
       "## Where Chirp stands",
-      "Chirp offers flashcards for 26 skills, a friendly AI guide, guided meditations, breathing tools, a skills bingo card and articles like this one. It needs no account, has no ads or trackers, keeps your chats and progress on your device, and puts crisis lines on every page.",
+      "Chirp offers flashcards for 26 skills, a friendly AI guide, guided meditations, breathing tools, a skills bingo card and articles like this one. It has no ads or trackers, never saves your chats, keeps your progress on your device, and puts crisis lines on every page.",
       "> Apps work best alongside people. If you have a therapist, counselor or trusted adult, share what you are learning with them.",
     ],
   },

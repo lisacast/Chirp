@@ -1,4 +1,4 @@
-import type { RiskLevel } from "./crisis";
+import type { CrisisTopic, RiskLevel } from "./crisis";
 
 export interface ChatMessage {
   role: "user" | "assistant";
@@ -6,6 +6,7 @@ export interface ChatMessage {
   skillIds?: string[];
   quickReplies?: string[];
   risk?: RiskLevel;
+  topics?: CrisisTopic[];
 }
 
 export interface ChatRequest {

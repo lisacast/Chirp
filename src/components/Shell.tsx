@@ -19,7 +19,8 @@ import {
 } from "./Icons";
 import Mascot from "./Mascot";
 import Helper from "./Helper";
-import { hasAgreed, loadProfile, streak, type Profile } from "@/lib/profile";
+import { hasAgreed, loadProfile, streak, TERMS_VERSION, updateProfile, type Profile } from "@/lib/profile";
+import { getAccount } from "@/lib/account";
 import { isOn } from "@/lib/features";
 import { bingoState } from "@/data/bingo";
 import { trackPage } from "@/lib/track";
@@ -78,13 +79,25 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
   const [profile, setProfile] = useState<Profile | null>(null);
   const [menu, setMenu] = useState(false);
 
+  const [member, setMember] = useState(false);
+
   useEffect(() => {
     const p = loadProfile();
     setProfile(p);
-    const ok = hasAgreed(p);
-    if (!gated) return;
-    if (!ok) router.replace("/");
-    else setReady(true);
+    let live = true;
+    getAccount().then((a) => {
+      if (!live) return;
+      setMember(a.access);
+      if (!gated) return;
+      if (!a.access) router.replace(a.signedIn ? "/login/?renew=1" : "/login/");
+      else {
+        if (!hasAgreed(p)) updateProfile({ agreedAt: new Date().toISOString(), termsVersion: TERMS_VERSION });
+        setReady(true);
+      }
+    });
+    return () => {
+      live = false;
+    };
   }, [gated, router]);
 
   useEffect(() => {
@@ -92,7 +105,7 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
     setMenu(false);
   }, [path]);
 
-  const signedIn = !!profile && hasAgreed(profile);
+  const signedIn = member;
   const showNav = !hideNav && signedIn;
   const nav = NAV.filter((n) => !n.feature || isOn(profile, n.feature));
   const active = (href: string) => path === href || path === `${href}/` || (href !== "/lobby" && path.startsWith(`${href}/`));
@@ -112,6 +125,9 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
               <Wordmark />
             </Link>
             <div className="ml-auto flex items-center gap-2">
+              <Link href={member ? "/lobby/" : "/login/"} className="flex h-10 items-center rounded-full border border-hair bg-white px-4 text-sm font-extrabold">
+                {member ? "Open Chirp" : "Log in"}
+              </Link>
               <Link href="/help" className="flex h-10 items-center gap-1.5 rounded-full border border-[#ffc2d1] bg-white px-3.5 text-sm font-extrabold text-coral-ink">
                 <LifebuoyIcon className="h-5 w-5" /> Help now
               </Link>

@@ -67,8 +67,8 @@ const SECTIONS: LegalSection[] = [
         </P>
         <UL
           items={[
-            "require an account, or ask for your full name, email address, phone number, home address, school or photo;",
-            "use advertising, ad trackers or third-party analytics, or use cookies to track you;",
+            "ask for your full name, phone number, home address, school or photo (your account needs only an email address and a password);",
+            "use advertising, ad trackers or third-party analytics, or use cookies to track you (we use one sign-in cookie only to keep you logged in);",
             "sell or rent your personal information, or share it for targeted advertising; or",
             "keep a copy of your chat conversations on our servers.",
           ]}
@@ -196,11 +196,25 @@ const SECTIONS: LegalSection[] = [
     ),
   },
   {
+    heading: "Your account",
+    body: (
+      <P>
+        To use Chirp you create an account with an email address and a
+        password. We store your email, a scrambled (hashed) version of your
+        password that we can&apos;t read, which plan you chose, and your
+        subscription status from our payment processor. We use your email only
+        to run your account, such as password reset emails and important
+        notices about your membership. We do not link your account to your
+        chats: conversations are never saved, and each chat starts fresh. You
+        can ask us to delete your account at any time by emailing us.
+      </P>
+    ),
+  },
+  {
     heading: "Subscriptions and payments",
     body: (
       <P>
-        If you buy a subscription, a parent or guardian must make the purchase
-        if you are under 18. Payments are handled by our payment processor,
+        Chirp is a paid subscription with a free trial. Payments are handled by our payment processor,
         which collects the billing details needed to charge you (such as name,
         email, billing address and card details) under its own privacy policy.
         We receive only what we need to manage the subscription, such as its

@@ -130,16 +130,17 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <P>
-          Chirp currently works without an account. Your nickname, mood
-          check-ins and practice progress are saved in your own browser on your
-          device, and your chat is kept only for your current browser session.
+          You need an account to use Chirp. Your account holds only your email,
+          your password (stored scrambled), your plan and your subscription
+          status. Your nickname, mood check-ins and practice progress are saved
+          in your own browser on your device, and each chat starts fresh and is
+          kept only for your current browser session.
           Anyone who uses your device may be able to see this information, so
           keep your device secure. Clearing your browser data, or using the
           quick-exit button, removes it.
         </P>
         <P>
-          If we offer accounts in the future, you agree to give accurate
-          information, keep your login details private, and tell us right away
+          You agree to give accurate information, keep your login details private, and tell us right away
           at <Mail to={SUPPORT_EMAIL} /> if you think someone else has used your
           account.
         </P>
@@ -151,15 +152,16 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <P>
-          Some features of Chirp may require a paid subscription. If you buy
-          one, the price, billing period and what is included will be shown to
-          you before you pay. By subscribing you authorize us, or our payment
+          Chirp is a paid subscription: $4.99 per month or $49.99 per year (plus
+          any applicable tax), after a 14-day free trial. A payment method is
+          required to start the trial. You will not be charged until the trial
+          ends, and if you cancel before then you will not be charged at all. By subscribing you authorize us, or our payment
           provider, to charge the payment method you give us.
         </P>
         <UL
           items={[
             "Automatic renewal: subscriptions renew automatically at the end of each billing period at the then-current price until you cancel. We will tell you in advance about any price change, and you may cancel before it takes effect.",
-            "Cancellation: you can cancel at any time. Cancellation takes effect at the end of the current billing period, and you keep access until then.",
+            "Cancellation: you can cancel at any time from Settings, under Membership. Cancellation takes effect at the end of the current billing period, and you keep access until then.",
             "Free trials and promotional codes: if we offer a free trial or a code, its terms will be shown when you redeem it. Unless you cancel before a trial ends, the paid subscription starts automatically.",
             "Refunds: except where required by law, payments are non-refundable and we do not give refunds or credits for partial billing periods. If you believe you were charged in error, contact us at " +
               SUPPORT_EMAIL +

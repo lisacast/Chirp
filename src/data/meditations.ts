@@ -23,7 +23,7 @@ export const MEDITATIONS: Meditation[] = [
     color: "#1A56C4",
     steps: [
       ["Welcome. Find a comfortable way to sit or stand. You don't need to do anything special.", 4],
-      ["Let your eyes close, or soften your gaze toward the floor.", 4],
+      ["Keep your eyes open and let them relax. Let your gaze go soft, and let the muscles around your eyes loosen.", 4],
       ["Notice where your body is touching the chair, the floor, or the bed. Feel the support underneath you.", 8],
       ["Now notice your breath. You don't need to change it. Just feel the air coming in, and going out.", 10],
       ["Breathe in, and silently say: here.", 5],
@@ -33,7 +33,7 @@ export const MEDITATIONS: Meditation[] = [
       ["If your mind wanders, that's okay. That's what minds do. Gently come back to the breath.", 15],
       ["Notice three sounds around you, near or far. Just listen.", 15],
       ["Take one deeper breath in, and a long, slow breath out.", 8],
-      ["When you're ready, open your eyes. You've arrived.", 3],
+      ["Let your eyes brighten and look around the room. You've arrived.", 3],
     ],
   },
   {
@@ -68,7 +68,7 @@ export const MEDITATIONS: Meditation[] = [
     skillId: "wise-mind",
     color: "#1A56C4",
     steps: [
-      ["Settle into a comfortable position, and let your eyes close.", 5],
+      ["Settle into a comfortable position. Relax your eyes and let your gaze go soft.", 5],
       ["Take a few slow breaths. Let each out-breath be a little longer than the last.", 15],
       ["Imagine you are standing beside a clear, calm lake on a sunny day.", 8],
       ["Now imagine that you are a small, flat stone, skipping lightly across the surface of the water.", 8],
@@ -86,7 +86,7 @@ export const MEDITATIONS: Meditation[] = [
       ["Don't search for an answer. Just listen, and see what comes.", 30],
       ["Whatever came, or didn't, is okay. You can return here any time.", 6],
       ["Slowly, begin to float back up toward the light. Notice your body, the room, the sounds around you.", 10],
-      ["Take a deep breath, and open your eyes.", 3],
+      ["Take a deep breath, and let your eyes take in the room around you.", 3],
     ],
   },
   {
@@ -98,7 +98,7 @@ export const MEDITATIONS: Meditation[] = [
     skillId: "observe",
     color: "#7A5C12",
     steps: [
-      ["Get comfortable, and let your eyes close or rest on one spot.", 5],
+      ["Get comfortable, and let your eyes rest softly on one spot.", 5],
       ["Take a few easy breaths.", 10],
       ["Imagine you're sitting beside a gentle stream. Leaves are floating by on the water.", 8],
       ["Each time a thought comes into your mind, imagine placing it on a leaf, and watching it float away.", 8],
@@ -108,7 +108,7 @@ export const MEDITATIONS: Meditation[] = [
       ["If you notice you've been swept away by a thought, that's okay. Just come back to the bank, and keep watching.", 25],
       ["You are not your thoughts. You are the one watching them go by.", 25],
       ["Let the last few leaves float downstream.", 10],
-      ["Take a breath. Notice your body. And when you're ready, open your eyes.", 3],
+      ["Take a breath. Notice your body. And when you're ready, let your eyes wander around the room.", 3],
     ],
   },
   {
@@ -120,7 +120,7 @@ export const MEDITATIONS: Meditation[] = [
     skillId: "participate",
     color: "#001C38",
     steps: [
-      ["Lie down or sit comfortably. Let your hands rest, and let your eyes close.", 6],
+      ["Sit or lie comfortably. Let your hands rest, and let your eyes relax and go soft.", 6],
       ["Take three slow breaths, feeling your belly rise and fall.", 15],
       ["Bring your attention to your feet. Notice your toes, the soles of your feet, your heels. Just notice whatever is there.", 15],
       ["On your next out-breath, let your feet soften.", 10],
@@ -135,7 +135,7 @@ export const MEDITATIONS: Meditation[] = [
       ["Your cheeks, your eyes, your forehead. Let your whole face soften.", 15],
       ["Now feel your whole body at once, breathing, resting, here.", 25],
       ["Thank your body for carrying you through your day.", 8],
-      ["When you're ready, wiggle your fingers and toes, and slowly open your eyes.", 3],
+      ["When you're ready, wiggle your fingers and toes, and let your eyes slowly come back into focus.", 3],
     ],
   },
   {
@@ -183,7 +183,7 @@ export const MEDITATIONS: Meditation[] = [
       ["You are not alone in this. Many people feel this way too.", 10],
       ["Ask yourself: what would I say to a friend who felt like this? Say it to yourself now.", 20],
       ["Once more: May I be safe. May I be kind to myself. May I be at peace.", 15],
-      ["Take one more breath, and when you're ready, open your eyes.", 3],
+      ["Take one more breath, and when you're ready, let your eyes come back into focus.", 3],
     ],
   },
   {
@@ -195,7 +195,7 @@ export const MEDITATIONS: Meditation[] = [
     skillId: "improve",
     color: "#1A56C4",
     steps: [
-      ["Get comfortable, and let your eyes close.", 5],
+      ["Get comfortable. Relax your eyes, your jaw and your shoulders.", 5],
       ["Take a few slow breaths, letting each out-breath carry away a little tension.", 12],
       ["Imagine a place where you feel completely safe and calm. It can be real, or made up.", 8],
       ["Maybe a beach, a forest, a cozy room, or somewhere only you know.", 10],
@@ -206,8 +206,8 @@ export const MEDITATIONS: Meditation[] = [
       ["In this place, nothing can hurt you. You can rest here as long as you like.", 20],
       ["Give your safe place a name, a word you can use to come back here quickly.", 10],
       ["Say the word to yourself, and feel the calm of this place.", 15],
-      ["Whenever you need it, you can close your eyes, say your word, and return.", 8],
-      ["Now slowly bring your attention back to the room. Take a breath, and open your eyes.", 3],
+      ["Whenever you need it, you can soften your gaze, say your word, and return.", 8],
+      ["Now slowly bring your attention back to the room. Take a breath, and let your eyes come back into focus.", 3],
     ],
   },
   {
@@ -220,7 +220,7 @@ export const MEDITATIONS: Meditation[] = [
     color: "#001C38",
     steps: [
       ["Get comfortable in bed. Let the day be finished. There's nothing else you need to do right now.", 8],
-      ["Let your eyes close. Let your breathing slow down on its own.", 15],
+      ["Let your eyes relax and your gaze go soft. Let your breathing slow down on its own.", 15],
       ["Breathe in through your nose, and let a long breath out through your mouth, like a sigh.", 10],
       ["Again. In, and a long sigh out.", 12],
       ["Feel the weight of your body sinking into the bed. The bed is holding all of you.", 20],

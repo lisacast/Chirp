@@ -1,26 +1,19 @@
-import { CRISIS_RESOURCES, type RiskLevel } from "@/lib/crisis";
+import { resourcesFor, type CrisisTopic, type RiskLevel } from "@/lib/crisis";
 
+// Shown under Chirp's reply whenever a message is flagged. Urgent shows every
+// round-the-clock line plus the ones that fit what the person wrote.
 export default function CrisisCard({
   risk,
+  topics = [],
   compact = false,
 }: {
   risk: RiskLevel;
+  topics?: CrisisTopic[];
   compact?: boolean;
 }) {
   if (risk === "none") return null;
   const urgent = risk === "urgent";
-  const core = [
-    "988 Suicide & Crisis Lifeline",
-    "988 by text",
-    "Crisis Text Line",
-    "Emergency",
-  ];
-  const list =
-    urgent && !compact
-      ? CRISIS_RESOURCES
-      : CRISIS_RESOURCES.filter((r) =>
-          (urgent ? core : core.slice(0, 3)).includes(r.name),
-        );
+  const list = resourcesFor(risk, topics);
 
   return (
     <div
@@ -28,13 +21,11 @@ export default function CrisisCard({
       className={`rounded-2xl border-2 bg-white p-4 ${urgent ? "border-coral" : "border-[#ffc2d1]"}`}
     >
       <p className="font-bold text-brick">
-        {urgent
-          ? "You don't have to go through this alone."
-          : "Want to talk to a real person?"}
+        {urgent ? "Please reach out to a real person right now." : "Want to talk to a real person?"}
       </p>
       <p className="mt-1 text-sm">
         {urgent
-          ? "Trained counselors are free and available 24/7. Reach out now, or tell a trusted adult."
+          ? "You don't have to go through this alone. These lines are free, confidential and open 24/7. If you're in danger, call 911. Tell a trusted adult or friend nearby too."
           : "These free, confidential lines are always open if things feel like too much."}
       </p>
       <ul className="mt-3 space-y-2">
@@ -55,11 +46,8 @@ export default function CrisisCard({
           </li>
         ))}
       </ul>
-      {compact && (
-        <a
-          href="/help"
-          className="mt-3 block text-sm font-semibold text-oxford underline"
-        >
+      {(compact || urgent) && (
+        <a href="/help" className="mt-3 block text-sm font-semibold text-oxford underline">
           More places to get help
         </a>
       )}

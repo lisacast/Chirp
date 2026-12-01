@@ -30,7 +30,7 @@ export default function ArticleView({ slug }: { slug: string }) {
 
 
   return (
-    <Shell gated={false} width="medium">
+    <Shell width="medium">
       <article className="mx-auto w-full max-w-[42rem]">
         <nav className="text-sm font-bold">
           <Link href="/learn" className="text-purple hover:underline">

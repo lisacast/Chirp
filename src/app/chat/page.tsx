@@ -8,7 +8,7 @@ import RolePlayPicker from "@/components/RolePlayPicker";
 import CrisisCard from "@/components/CrisisCard";
 import { ArrowRightIcon, SendIcon } from "@/components/Icons";
 import { getSkill, getModule, SKILLS } from "@/data/skills";
-import { checkMessage, maxRisk } from "@/lib/crisis";
+import { checkMessage, crisisTopics, maxRisk, type CrisisTopic } from "@/lib/crisis";
 import { loadProfile, logToday, todaysMood } from "@/lib/profile";
 import { isOn } from "@/lib/features";
 import type { ChatMessage, ChatResponse } from "@/lib/types";
@@ -91,6 +91,8 @@ export default function ChatPage() {
     const content = text.trim().slice(0, MAX_INPUT);
     if (!content || busy) return;
     const localRisk = checkMessage(content);
+    // Topics from everything the person has said in this chat, so the right help lines show.
+    const topics = [...new Set([...messages.filter((m) => m.role === "user").map((m) => m.content), content].flatMap(crisisTopics))] as CrisisTopic[];
     const userMsg: ChatMessage = { role: "user", content, risk: localRisk };
     const next = [...messages, userMsg];
     setMessages(next);
@@ -107,6 +109,10 @@ export default function ChatPage() {
           mood: todaysMood(loadProfile()),
         }),
       });
+      if (res.status === 401 && localRisk !== "urgent") {
+        location.href = "/login/?renew=1";
+        return;
+      }
       const data = (await res.json()) as ChatResponse;
       if (!res.ok || !data.reply) throw new Error("bad response");
       setMessages((m) => [
@@ -117,6 +123,7 @@ export default function ChatPage() {
           skillIds: data.skillIds,
           quickReplies: data.quickReplies,
           risk: maxRisk(localRisk, data.risk),
+          topics,
         },
       ]);
     } catch {
@@ -129,6 +136,7 @@ export default function ChatPage() {
               ? "I'm really glad you told me. You deserve support from a real person right now. Please reach out to one of the people below."
               : "Oops, I couldn't connect just now. Please try again in a moment.",
           risk: localRisk,
+          topics,
         },
       ]);
     } finally {
@@ -172,6 +180,7 @@ export default function ChatPage() {
   const last = messages[messages.length - 1];
   const card = openSkill ? getSkill(openSkill.id) : undefined;
   const fresh = !messages.some((m) => m.role === "user");
+  const urgentSeen = messages.some((m) => m.risk === "urgent");
   const suggested = [...new Set(messages.flatMap((m) => m.skillIds ?? []))].slice(-4).reverse();
 
   const ideas = ["Explain that more simply", "Give me an example", "Which skill fits this?", "Let's practice it together"];
@@ -235,7 +244,7 @@ export default function ChatPage() {
         </span>
         <div className="min-w-0 flex-1">
           <h1 className="font-display text-xl font-extrabold leading-tight">Chirp</h1>
-          <p className="text-xs font-semibold text-soft">{busy ? "thinking…" : "Here for you · private, nothing saved"}</p>
+          <p className="text-xs font-semibold text-soft">{busy ? "thinking…" : "New chat every visit · nothing is saved"}</p>
         </div>
         {roleplay && (
           <button onClick={() => setPicker(true)} className="chip hidden h-9 border border-hair bg-white px-3.5 text-sm sm:inline-flex">
@@ -247,6 +256,15 @@ export default function ChatPage() {
         </button>
       </div>
 
+      {urgentSeen && (
+        <div role="alert" className="mt-3 flex flex-wrap items-center gap-2 rounded-[18px] bg-coral-ink px-4 py-3 text-white">
+          <p className="flex-1 text-sm font-bold">Help from a real person is open right now, free and 24/7.</p>
+          <a href="tel:988" className="chip h-9 bg-white px-3.5 text-sm text-coral-ink">Call 988</a>
+          <a href="sms:988" className="chip h-9 bg-white px-3.5 text-sm text-coral-ink">Text 988</a>
+          <a href="tel:911" className="chip h-9 bg-white px-3.5 text-sm text-coral-ink">911</a>
+        </div>
+      )}
+
       <div className="flex-1 space-y-4 overflow-y-auto py-4" aria-live="polite">
         {fresh && (
           <div className="pb-2 pt-2 text-center" data-help="chat-start">
@@ -255,6 +273,12 @@ export default function ChatPage() {
             </span>
             <h2 className="mt-3 font-display text-2xl font-extrabold">How would you like to start?</h2>
             <p className="text-sm text-soft">Talk something through, or practice a hard conversation.</p>
+            <p className="mx-auto mt-3 flex max-w-md items-start gap-2 rounded-[16px] bg-p-mint px-3.5 py-2.5 text-left text-sm">
+              <span aria-hidden>🔒</span>
+              <span>
+                <b>Every chat starts fresh.</b> We don&apos;t save personal data, so Chirp won&apos;t remember this talk next time. It disappears when you close Chirp or tap Start over.
+              </span>
+            </p>
             <div className={`mt-4 grid gap-3 text-left ${roleplay ? "sm:grid-cols-2" : ""}`}>
               <button onClick={() => inputRef.current?.focus()} className="flex flex-col rounded-[22px] bg-p-lilac p-4 text-left hover:ring-2 hover:ring-purple">
                 <span className="flex items-start justify-between">
@@ -328,7 +352,7 @@ export default function ChatPage() {
 
             {m.risk && m.risk !== "none" && m.role === "assistant" && (
               <div className="pl-11">
-                <CrisisCard risk={m.risk} compact />
+                <CrisisCard risk={m.risk} topics={m.topics} compact={m.risk !== "urgent"} />
               </div>
             )}
           </div>

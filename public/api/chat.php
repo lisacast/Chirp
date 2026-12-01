@@ -10,6 +10,7 @@
 
 declare(strict_types=1);
 require_once __DIR__ . '/metrics-lib.php';
+require_once __DIR__ . '/auth-lib.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -22,6 +23,18 @@ const RATE_LIMIT_PER_MINUTE = 20;
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     http_response_code(405);
     echo json_encode(['error' => 'POST only']);
+    exit;
+}
+
+// Members only: a signed-in account with an active trial or subscription.
+try {
+    $member = chirpCurrentUser();
+} catch (\Throwable $e) {
+    $member = null;
+}
+if (!$member || !chirpHasAccess($member)) {
+    http_response_code(401);
+    echo json_encode(['error' => 'signin']);
     exit;
 }
 

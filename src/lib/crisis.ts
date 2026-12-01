@@ -5,52 +5,60 @@
 
 export type RiskLevel = "none" | "concern" | "urgent";
 
+export type CrisisTopic = "abuse" | "assault" | "overdose" | "eating" | "lgbtq" | "substance" | "violence";
+
 export interface CrisisResource {
   name: string;
   detail: string;
   href: string;
   action: string;
+  /** Shown for every urgent message. */
+  core?: boolean;
+  /** Also shown when the message is about one of these topics. */
+  topics?: CrisisTopic[];
 }
 
-// US resources, verified current as of 2026. 988 replaced 1-800-273-8255 in 2022.
+// US resources, checked December 2026. 988 replaced 1-800-273-8255 in 2022.
 export const CRISIS_RESOURCES: CrisisResource[] = [
-  {
-    name: "988 Suicide & Crisis Lifeline",
-    detail: "Call or text 988, any time, free and confidential.",
-    href: "tel:988",
-    action: "Call 988",
-  },
-  {
-    name: "988 by text",
-    detail: "Text 988 to reach a trained counselor.",
-    href: "sms:988",
-    action: "Text 988",
-  },
-  {
-    name: "Crisis Text Line",
-    detail: "Text HOME to 741741.",
-    href: "sms:741741?&body=HOME",
-    action: "Text HOME to 741741",
-  },
-  {
-    name: "The Trevor Project (LGBTQ+ young people)",
-    detail: "Call 1-866-488-7386 or text START to 678-678.",
-    href: "tel:18664887386",
-    action: "Call Trevor",
-  },
-  {
-    name: "SAMHSA National Helpline (substance use)",
-    detail: "Call 1-800-662-4357, free, 24/7.",
-    href: "tel:18006624357",
-    action: "Call SAMHSA",
-  },
-  {
-    name: "Emergency",
-    detail: "If you are in immediate danger, call 911.",
-    href: "tel:911",
-    action: "Call 911",
-  },
+  { name: "Emergency", detail: "If you or someone else is in danger right now, call 911.", href: "tel:911", action: "Call 911", core: true },
+  { name: "988 Suicide & Crisis Lifeline", detail: "Call 988, any time. Free and confidential.", href: "tel:988", action: "Call 988", core: true },
+  { name: "988 by text", detail: "Text 988 to reach a trained counselor.", href: "sms:988", action: "Text 988", core: true },
+  { name: "Crisis Text Line", detail: "Text HOME to 741741, any time.", href: "sms:741741?&body=HOME", action: "Text 741741", core: true },
+  { name: "Teen Line (teens helping teens)", detail: "Text TEEN to 839863, or call 1-800-852-8336.", href: "sms:839863?&body=TEEN", action: "Text TEEN" },
+  { name: "Childhelp National Child Abuse Hotline", detail: "Call or text 1-800-422-4453, 24/7.", href: "tel:18004224453", action: "Call Childhelp", topics: ["abuse", "violence"] },
+  { name: "National Domestic Violence Hotline", detail: "Call 1-800-799-7233 or text START to 88788.", href: "tel:18007997233", action: "Call", topics: ["abuse", "violence"] },
+  { name: "RAINN Sexual Assault Hotline", detail: "Call 1-800-656-4673, 24/7.", href: "tel:18006564673", action: "Call RAINN", topics: ["assault", "abuse"] },
+  { name: "Poison Control", detail: "If someone took too much of something, call 1-800-222-1222.", href: "tel:18002221222", action: "Call", topics: ["overdose", "substance"] },
+  { name: "The Trevor Project (LGBTQ+ young people)", detail: "Call 1-866-488-7386 or text START to 678-678.", href: "tel:18664887386", action: "Call Trevor", topics: ["lgbtq"] },
+  { name: "Trans Lifeline", detail: "Call 1-877-565-8860, peer support by trans people.", href: "tel:18775658860", action: "Call", topics: ["lgbtq"] },
+  { name: "ANAD Eating Disorders Helpline", detail: "Call 1-888-375-7767 for support and referrals.", href: "tel:18883757767", action: "Call ANAD", topics: ["eating"] },
+  { name: "SAMHSA National Helpline (substance use)", detail: "Call 1-800-662-4357, free, 24/7.", href: "tel:18006624357", action: "Call SAMHSA", topics: ["substance", "overdose"] },
 ];
+
+const TOPIC_PATTERNS: [CrisisTopic, RegExp][] = [
+  ["abuse", /\b(abus|beat(s|ing)?\s+me|hits?\s+me|hit\s+me|hurts?\s+me|not\s+safe\s+at\s+home|scared\s+to\s+go\s+home|kicked\s+out)/i],
+  ["assault", /\b(rap(e|ed)|sexual(ly)?\s+(assault|abuse)|molest|touched\s+me|made\s+me\s+(do|send))/i],
+  ["overdose", /\b(overdos|took\s+(too\s+many|a\s+bunch\s+of|all\s+(my|the))|swallowed|pills)/i],
+  ["eating", /\b(starv|purg|throw(ing)?\s+up\s+after|binge|anorex|bulimi|can'?t\s+eat|stop(ped)?\s+eating)/i],
+  ["lgbtq", /\b(gay|lesbian|bi(sexual)?|trans(gender)?|queer|nonbinary|non-binary|lgbt|coming\s+out)\b/i],
+  ["substance", /\b(drunk|drinking|high|vap(e|ing)|weed|addict|using\s+again|relaps|fentanyl|xanax|pills)/i],
+  ["violence", /\b(kill|hurt|shoot|stab)\s+(him|her|them|someone|somebody|people|my\s+\w+)|\bgun\b/i],
+];
+
+/** Topics in a message, used to add the most relevant help lines. */
+export function crisisTopics(text: string): CrisisTopic[] {
+  return TOPIC_PATTERNS.filter(([, r]) => r.test(text)).map(([t]) => t);
+}
+
+/** Help lines to show: every core line for urgent, plus the ones that fit the topics. */
+export function resourcesFor(risk: RiskLevel, topics: CrisisTopic[] = []): CrisisResource[] {
+  if (risk === "none") return [];
+  return CRISIS_RESOURCES.filter((r) =>
+    risk === "urgent"
+      ? r.core || r.name.startsWith("Teen Line") || r.topics?.some((t) => topics.includes(t))
+      : (r.core && r.name !== "Emergency") || r.topics?.some((t) => topics.includes(t)),
+  );
+}
 
 // Urgent: possible risk to life or safety (spec sections 1, 2 and overdose).
 export const URGENT_PATTERNS: RegExp[] = [
@@ -72,6 +80,19 @@ export const URGENT_PATTERNS: RegExp[] = [
   /\b(kill|hurt)\s+(him|her|them|someone|somebody|people)\b/i,
   /\b(being|getting)\s+(abused|hurt|hit)\b/i,
   /\bnot\s+safe\s+at\s+home\b/i,
+  /\bkms\b/i,
+  /\bunalive/i,
+  /\bdon'?t\s+want\s+to\s+exist\b/i,
+  /\bwish\s+i\s+(was|were)\s+(dead|never\s+born)\b/i,
+  /\b(goodbye|suicide)\s+(note|letter)\b/i,
+  /\btook\s+(too\s+many|a\s+bunch\s+of|all\s+(my|the))\s+(pills|meds)/i,
+  /\b(rap(e|ed)|molest(ed)?|sexually\s+(assaulted|abused))\b/i,
+  /\b(he|she|they|my\s+\w+)\s+(hits?|beats?|chokes?)\s+me\b/i,
+  /\bjump\s+off\b/i,
+  /\bhang\s+my\s?self\b/i,
+  /\b(have|got)\s+a\s+(gun|knife)\b.*\b(myself|end|die)\b/i,
+  /\bstarv(e|ing)\s+my\s?self\b/i,
+  /\bplan\s+to\s+(die|end)/i,
 ];
 
 // Concern: distress worth acknowledging and offering help for (spec sections 3-7).

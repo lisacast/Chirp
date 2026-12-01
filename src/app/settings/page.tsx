@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Shell from "@/components/Shell";
 import PageHeader from "@/components/PageHeader";
 import { FEATURES, isOn, setFeature } from "@/lib/features";
+import { accountPost, getAccount, logOut, type Account } from "@/lib/account";
 import { clearProfile, loadProfile, updateProfile, type Profile } from "@/lib/profile";
 
 function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
@@ -18,6 +19,11 @@ export default function SettingsPage() {
   const [p, setP] = useState<Profile | null>(null);
   const [name, setName] = useState("");
   const [saved, setSaved] = useState(false);
+  const [acct, setAcct] = useState<Account | null>(null);
+  const [billErr, setBillErr] = useState("");
+  useEffect(() => {
+    getAccount(true).then(setAcct);
+  }, []);
   useEffect(() => {
     const pr = loadProfile();
     setP(pr);
@@ -45,6 +51,40 @@ export default function SettingsPage() {
           );
         })}
       </ul>
+
+      <h2 className="mt-8 font-display text-xl font-extrabold">Membership</h2>
+      <div className="card mt-3 p-5">
+        <p className="text-sm text-soft">Signed in as</p>
+        <p className="font-extrabold">{acct?.email ?? "…"}</p>
+        <p className="mt-2 text-sm">
+          {acct?.status === "trialing" && acct.trialEnd
+            ? `Free trial until ${new Date(acct.trialEnd * 1000).toLocaleDateString(undefined, { month: "long", day: "numeric" })}, then ${acct.plan === "yearly" ? "$49.99 a year" : "$4.99 a month"}.`
+            : acct?.status === "comp"
+              ? "Complimentary membership."
+              : acct?.status === "active"
+                ? `Active, ${acct.plan === "yearly" ? "$49.99 a year" : "$4.99 a month"}.`
+                : ""}
+        </p>
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+          {acct?.status !== "comp" && (
+            <button
+              className="btn btn-secondary sm:!w-auto"
+              onClick={async () => {
+                setBillErr("");
+                const r = await accountPost<{ url?: string }>("billing");
+                if (r.url) location.href = r.url;
+                else setBillErr(r.error || "Billing is unavailable right now.");
+              }}
+            >
+              Manage plan, payment or cancel
+            </button>
+          )}
+          <button className="btn btn-secondary sm:!w-auto" onClick={logOut}>
+            Log out
+          </button>
+        </div>
+        {billErr && <p className="mt-2 text-sm font-bold text-coral-ink">{billErr}</p>}
+      </div>
 
       <h2 className="mt-8 font-display text-xl font-extrabold">You</h2>
       <div className="card mt-3 p-5">

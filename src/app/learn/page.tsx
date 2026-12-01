@@ -17,7 +17,7 @@ export default function LearnPage() {
   const lead = ARTICLES[0];
   const picks = [ARTICLES[9], ARTICLES[17], ARTICLES[13]];
   return (
-    <Shell gated={false} width="wide">
+    <Shell width="wide">
       <PageHeader art={ART.learn} kicker={`${ARTICLES.length} short guides to DBT skills`} title="Learn" />
 
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">

@@ -15,12 +15,24 @@ const FAQ = [
     a: "No. Chirp is not a medical app. Chirp is a practice buddy, not a therapist, doctor or emergency service. It can't diagnose anything or give medical advice. If you're working with a counselor, Chirp can help you practice between sessions.",
   },
   {
+    q: "How much does Chirp cost?",
+    a: "Chirp is $4.99 a month or $49.99 a year. Every new member starts with a 14-day free trial. You add a payment method to start, and you won't be charged if you cancel before the trial ends.",
+  },
+  {
+    q: "How do I cancel?",
+    a: "Open Settings, then Membership, and tap \"Manage plan, payment or cancel\". You keep access until the end of the period you've paid for.",
+  },
+  {
+    q: "Can Chirp answer anything I ask?",
+    a: "Chirp sticks to what it does best: feelings, stress, relationships and DBT skills. It isn't a search engine or homework helper, so it will kindly steer back to how you're doing.",
+  },
+  {
     q: "Who is Chirp for?",
     a: "Chirp is for anyone 13 or older who wants to get better at handling big feelings, tough moments and tricky conversations. It isn't available to children under 13. If you're under 18, please use it with a parent or guardian's permission.",
   },
   {
     q: "Is my chat private?",
-    a: "There's no account, no ads and no third-party trackers. Your chat stays in this browser tab and is cleared when you close it or tap Start over. Messages are sent securely to our AI service provider only to create Chirp's reply, and we don't keep them. We don't ask for your name, school or contact details, and you shouldn't share them. See our Privacy Policy for details.",
+    a: "There are no ads and no third-party trackers, and your account holds only your email and membership. Every chat starts fresh: it stays in this browser tab and is cleared when you close it or tap Start over. Messages are sent securely to our AI service provider only to create Chirp's reply, and we don't keep them. We don't ask for your name, school or contact details, and you shouldn't share them. See our Privacy Policy for details.",
   },
   {
     q: "What if I'm in crisis?",
