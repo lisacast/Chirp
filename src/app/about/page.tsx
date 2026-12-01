@@ -14,12 +14,6 @@ const MODULES = [
   { tint: "#E6F7EE", ink: "#1C7A4A", art: "🤝", name: "Interpersonal effectiveness", text: "Asking for what you need and saying no while keeping your relationships and self-respect." },
 ];
 
-const TIMELINE = [
-  { year: "2016", text: "Chirp begins as an idea: a pocket companion for practicing DBT skills between sessions and in hard moments." },
-  { year: "Early prototypes", text: "Dr. Marsha Linehan, who developed DBT, saw early prototypes of Chirp and encouraged us to keep going." },
-  { year: "Every year since", text: "Designers, developers and mental health specialists kept refining it, one round of feedback at a time." },
-  { year: "Today", text: "Chirp uses modern AI to listen first, then guide you through the skill that fits what you're facing right now." },
-];
 
 export default function AboutPage() {
   return (
@@ -52,54 +46,60 @@ export default function AboutPage() {
         </p>
       </section>
 
-      {/* Founder */}
+      {/* A letter from Lisa */}
       <section className="pb-14">
-        <div className="grid items-center gap-8 rounded-[32px] bg-p-sky p-5 sm:p-10 md:grid-cols-[320px_1fr]">
-          <picture>
-            <source srcSet="/photos/lisa-davis-sm.webp 400w, /photos/lisa-davis.webp 800w" sizes="(min-width: 768px) 320px, 80vw" type="image/webp" />
+        <article className="mx-auto max-w-3xl rounded-[32px] bg-p-sky p-6 sm:p-12">
+          <header className="flex items-center gap-4 sm:gap-5">
             <img
-              src="/photos/lisa-davis.webp"
+              src="/photos/lisa-davis-sm.webp"
               alt="Lisa Davis, smiling, in a bright room with plants and books"
-              width={800}
-              height={800}
-              className="mx-auto aspect-square w-full max-w-[320px] rounded-[28px] object-cover shadow-sm"
+              width={400}
+              height={400}
+              className="h-20 w-20 shrink-0 rounded-full object-cover shadow-sm ring-4 ring-white sm:h-28 sm:w-28"
             />
-          </picture>
-          <div>
-            <span className="chip bg-white">Our story</span>
-            <h2 className="mt-3 text-[2rem] leading-tight sm:text-[2.4rem]">Hi, I&apos;m Lisa Davis.</h2>
-            <div className="mt-3 space-y-3 text-[1.05rem]">
-              <p>
-                I run NewPath Innovations, a digital therapeutics company that builds apps to improve mental and behavioral health. Chirp is the app closest to my heart.
-              </p>
-              <p>
-                We started building Chirp in 2016 because DBT skills change lives, but they&apos;re hardest to reach in the exact moment you need them. We wanted something that could be there at 2 a.m., after a fight, or right before a hard conversation.
-              </p>
-              <p>
-                Since then, a large team of designers, developers and mental health specialists has built and refined Chirp with love and passion. Early on, Dr. Marsha Linehan, who created DBT, saw our first prototypes and encouraged us to keep going. That meant the world to us.
-              </p>
-              <p>
-                We understand and value DBT deeply. We honor it, and we&apos;ve built on it to meet the needs of today.
-              </p>
+            <div>
+              <span className="chip bg-white">A letter from Lisa</span>
+              <h2 className="mt-2 text-[1.8rem] leading-tight sm:text-[2.3rem]">Why I made Chirp</h2>
             </div>
-          </div>
-        </div>
-      </section>
+          </header>
 
-      {/* Timeline */}
-      <section className="mx-auto w-full max-w-3xl pb-14">
-        <h2 className="text-center text-[2rem] leading-tight sm:text-[2.6rem]">How we got here</h2>
-        <ol className="mt-8 space-y-3">
-          {TIMELINE.map((s, i) => (
-            <li key={s.year} className="card flex items-start gap-4 p-5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-p-lilac font-display font-extrabold text-purple">{i + 1}</span>
-              <div>
-                <h3 className="font-display text-lg font-extrabold">{s.year}</h3>
-                <p className="text-soft">{s.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+          <div className="mt-6 space-y-4 text-[1.08rem] leading-relaxed">
+            <p>Hi, I&apos;m Lisa Davis.</p>
+            <p>
+              I&apos;ve spent my career building technology for one reason: to help people feel better and live fuller lives. I run NewPath Innovations, a digital therapeutics company that creates apps for mental and behavioral health. Of everything we&apos;ve made, Chirp is the one closest to my heart.
+            </p>
+            <p>
+              Here&apos;s what I kept seeing. The hardest moments in life rarely happen in a therapist&apos;s office. They happen at 2 a.m. when your thoughts won&apos;t stop. They happen in the hallway after a friend says something that cuts deep, or in the car right after a fight with someone you love. Those are the moments when the skills that could help feel furthest away.
+            </p>
+            <p>
+              DBT gives people real, practical skills for those moments. I&apos;ve watched those skills change lives. But knowing a skill and reaching for it when your heart is pounding are two very different things. I wanted to close that gap. I wanted something that shows up for you right when you need it, listens without judging, and gently walks you through what to do next.
+            </p>
+            <p className="font-display text-[1.35rem] font-extrabold leading-snug text-ink">
+              So in 2016, we started building Chirp. We&apos;ve never stopped.
+            </p>
+            <p>
+              Early on, Dr. Marsha Linehan, who created DBT, saw our first prototypes and encouraged us to keep going. I&apos;ll never forget that. It reminded me why the work mattered and how much care it deserved.
+            </p>
+            <p>
+              Since then, a large team of designers, developers and mental health specialists has poured love and passion into Chirp, testing, listening, rebuilding and refining it again and again. We understand DBT deeply and we honor it. Our job has been to carry it into today&apos;s world, so it fits the way people actually live, talk and ask for help now.
+            </p>
+            <p>
+              Chirp is here for you in whatever way you need. If you&apos;re in therapy, it helps you practice between sessions so the skills really stick. If you&apos;re on your own, it&apos;s a patient guide that lets you learn at your own pace. And in the tough moments, it meets you where you are with the skill you need right then.
+            </p>
+            <p>
+              If you take one thing from me, let it be this: struggling doesn&apos;t mean you&apos;re broken. It means you&apos;re human. Skills can be learned. Feelings can be survived. Small steps, taken again and again, can change a life. I&apos;ve believed that my whole career, and I believe it about you.
+            </p>
+            <p>Thank you for letting Chirp be part of your journey.</p>
+          </div>
+
+          <footer className="mt-8 flex items-center gap-3 border-t border-white/70 pt-6">
+            <img src="/photos/lisa-davis-sm.webp" alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
+            <div>
+              <p className="font-display text-2xl font-extrabold italic leading-none">Lisa Davis</p>
+              <p className="mt-1 text-sm text-soft">NewPath Innovations, the team behind Chirp</p>
+            </div>
+          </footer>
+        </article>
       </section>
 
       {/* What is DBT */}
