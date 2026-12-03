@@ -459,3 +459,45 @@ legend { padding: 0; }
 .talkopt small { display: block; color: var(--soft); font-size: 0.85rem; line-height: 1.35; margin-top: 0.1rem; }
 .talkopt em { display: block; font-size: 0.85rem; line-height: 1.35; margin-top: 0.15rem; }
 .ps-skill .dbtname { font-size: 0.8rem; color: #444; margin: -0.1rem 0 0.2rem; }
+/* ---------- My clients (clients) */
+.cl-auth { padding: 1.25rem; display: grid; gap: 0.9rem; }
+.seg { display: flex; gap: 0.3rem; background: var(--page); border-radius: 999px; padding: 0.25rem; }
+.seg button { flex: 1; border: 0; background: none; border-radius: 999px; min-height: 2.5rem; font-weight: 800; font-size: 0.9rem; padding: 0.3rem 0.6rem; }
+.seg button[aria-selected="true"] { background: #fff; color: var(--accent-deep); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.cl-steps { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.5rem; }
+.cl-steps b { font-weight: 800; }
+.cl-me { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; padding: 0.9rem 1rem; }
+.cl-me .tile { width: 2.75rem; height: 2.75rem; border-radius: 14px; font-size: 1.3rem; }
+.cl-me > div { flex: 1; min-width: 10rem; }
+.cl-me b { display: block; font-weight: 800; }
+.cl-me .xs { display: block; }
+.cl-add { padding: 1.1rem; display: grid; gap: 0.9rem; }
+@media (min-width: 640px) { .cl-add { grid-template-columns: 1fr 1.4fr; align-items: start; } .cl-add .btn, .cl-add .phi-warn { grid-column: 1 / -1; } }
+.field.code { text-transform: uppercase; letter-spacing: 0.2em; font-weight: 800; font-size: 1.2rem; }
+.cl-list { display: grid; gap: 0.75rem; }
+.cl-card { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.cl-top { display: flex; gap: 0.75rem; align-items: center; }
+.cl-top .tile { width: 2.75rem; height: 2.75rem; border-radius: 14px; font-family: var(--display); font-weight: 800; font-size: 1.05rem; color: var(--accent-deep); }
+.cl-who h3 { font-family: var(--display); font-weight: 800; font-size: 1.2rem; line-height: 1.15; }
+.cl-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.cl-stats > div { background: var(--page); border-radius: 14px; padding: 0.55rem 0.7rem; }
+.cl-stats b { display: block; font-family: var(--display); font-weight: 800; font-size: 1.15rem; line-height: 1.1; }
+.cl-stats span { font-size: 0.75rem; color: var(--soft); font-weight: 700; }
+.bars { display: flex; align-items: flex-end; gap: 0.3rem; height: 5.5rem; padding-top: 0.25rem; }
+.bars .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.2rem; }
+.bars .bar i { display: block; width: 100%; border-radius: 6px 6px 3px 3px; background: var(--accent); min-height: 3px; }
+.bars .bar b { font-size: 0.68rem; font-weight: 800; color: var(--soft); }
+.bars.week .bar { justify-content: flex-end; }
+.bars.week { height: 6.5rem; }
+.bars.month { gap: 0.15rem; height: 4rem; }
+.bars.month .bar i { border-radius: 3px; }
+.spill .cnt { font-size: 0.75rem; font-weight: 800; color: var(--soft); padding-right: 0.35rem; }
+.cl-more { display: grid; gap: 0.6rem; border-top: 1px solid var(--hair); padding-top: 0.75rem; }
+.cl-edit { display: grid; gap: 0.5rem; margin-top: 0.25rem; }
+.row-in { display: flex; gap: 0.5rem; align-items: center; }
+.row-in .field { flex: 1; }
+.danger-btn { color: var(--coral-ink); border-color: #ffc2d1; justify-self: start; }
+.linkish { border: 0; background: none; padding: 0; color: var(--accent-deep); font-weight: 800; text-decoration: underline; justify-self: start; text-align: left; }
+.linkish { align-self: flex-start; }
+@media (max-width: 480px) { .cl-stats b { font-size: 1rem; } .cl-stats span { font-size: 0.7rem; } .cl-stats > div { padding: 0.5rem; } }
+.spill[data-mod=""] .dot { background: var(--soft); }
