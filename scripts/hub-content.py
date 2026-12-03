@@ -129,7 +129,7 @@ Questions? Just reply to this email or write to support@playchirp.com, and a rea
 
 Happy practicing,
 Lisa Davis
-Founder, Chirp
+Creator of Chirp
 playchirp.com
 
 If you're ever in crisis, call or text 988 (US), or text HOME to 741741. Chirp is an educational skills app, not a medical service."""
@@ -157,7 +157,7 @@ Try it now: open Chirp, go to Tools, and choose Chain analysis.
 
 You've got this,
 Lisa Davis
-Founder, Chirp
+Creator of Chirp
 playchirp.com
 
 If you're ever in crisis, call or text 988 (US), or text HOME to 741741. Chirp is an educational skills app, not a medical service."""
@@ -185,7 +185,7 @@ Each of these lives in Chirp as a skill card or a quick tool, ready whenever you
 
 Take good care,
 Lisa Davis
-Founder, Chirp
+Creator of Chirp
 playchirp.com
 
 If you're struggling, you're not alone. Call or text 988 (US), or text HOME to 741741. Chirp is an educational skills app, not a medical service."""
@@ -212,7 +212,7 @@ Questions? Reply here or write to support@playchirp.com.
 
 Thanks for practicing with us,
 Lisa Davis
-Founder, Chirp
+Creator of Chirp
 playchirp.com"""
     },
 ]
@@ -276,7 +276,7 @@ Chirp is an educational skills app, not a medical service. If you're in crisis, 
         "title": "Why skills need to show up in the hard moment",
         "body": """Why skills need to show up in the hard moment
 
-By Lisa Davis, Founder of Chirp
+By Lisa Davis, creator of Chirp
 
 DBT skills are some of the most practical tools I know for handling big emotions. But there's a catch that anyone who has learned them will recognize: the moment you need a skill most is the moment it's hardest to remember.
 
@@ -304,14 +304,14 @@ If you work with teens or adults who are learning DBT, or you're learning it you
 
 playchirp.com
 
-#DBT #MentalHealthTech #DigitalHealth #EmotionRegulation #Founder"""
+#DBT #MentalHealthTech #DigitalHealth #EmotionRegulation #WomenInTech"""
     },
     {
         "platform": "LinkedIn",
         "title": "What people say they want from a DBT app",
         "body": """What people say they want from a DBT app
 
-By Lisa Davis, Founder of Chirp
+By Lisa Davis, creator of Chirp
 
 I spend a lot of time reading what people say publicly about DBT apps: in app store reviews, in online communities, and in threads where therapists ask what to recommend to clients. A few themes came up again and again.
 
