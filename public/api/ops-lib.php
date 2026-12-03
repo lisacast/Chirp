@@ -564,6 +564,11 @@ function opsHome(): string
     $todo = [];
     if ($ai === 'rejected') $todo[] = ['urgent', 'Chat is down: Claude is rejecting the key.', 'Get a new key at console.anthropic.com and paste it in Settings and keys.', 'settings'];
     elseif ($keyDays <= 14) $todo[] = [$keyDays <= 3 ? 'urgent' : 'warn', 'The Claude key expires in ' . max(0, $keyDays) . ' day' . ($keyDays === 1 ? '' : 's') . ' (' . (new DateTime(opsKeyExpires()))->format('M j') . ').', 'Make a new key now and paste it in Settings and keys, so chat never stops.', 'settings'];
+    if (function_exists('supportCounts')) {
+        $sc = supportCounts();
+        if ($sc['urgent']) $todo[] = ['urgent', $sc['urgent'] . ' support ' . ($sc['urgent'] === 1 ? 'request mentions' : 'requests mention') . ' safety.', 'Reply first with the crisis answer: 988, HOME to 741741, or 911.', 'inbox'];
+        elseif ($sc['new']) $todo[] = ['warn', $sc['new'] . ' new support ' . ($sc['new'] === 1 ? 'request' : 'requests') . ' to answer.', 'Open each one, pick a ready answer or write your own, and send.', 'inbox'];
+    }
     if (!$st['ok']) $todo[] = ['urgent', 'Stripe isn’t connected.', 'Sign-ups and payments need it. Paste your Stripe key in Settings and keys.', 'settings'];
     $failed = opsCount($m, 'Payment failed');
     if ($failed) $todo[] = ['warn', $failed . ' member' . ($failed === 1 ? '’s' : 's’') . ' payment failed.', 'Stripe retries for you. If someone writes in, send the “update your card” answer from Support answers.', 'members'];
@@ -616,13 +621,16 @@ function opsMembersView(): string
 {
     $st = opsStripe();
     $m = opsMembers($st);
+    $q = strtolower(trim((string) ($_GET['q'] ?? '')));
+    if ($q !== '') $m = array_values(array_filter($m, fn($x) => str_contains(strtolower((string) $x['email']), $q)));
     $labels = ['Paying', 'Free trial', 'Payment failed', 'Gift', 'Group code', 'Free tester', 'Cancelled', 'Didn’t finish sign-up'];
     $o = hubIntro('Members', 'Everyone with a Chirp account. Search by email, then open a person to cancel, refund, give free access or delete their account. Chirp never stores chats, so there is nothing else to see.', hubSearch('Search by email or status'));
     $o .= opsNotice();
     $o .= '<div class="chips">';
     foreach ($labels as $l) $o .= '<span class="chip">' . opsH($l) . ' <b>' . opsCount($m, $l) . '</b></span>';
     $o .= '</div>';
-    if (!$m) return $o . '<div class="card" style="margin-top:16px"><p>No member accounts yet.</p></div>';
+    if ($q !== '') $o .= '<p class="sub">Showing accounts matching “' . opsH($q) . '”. <a href="/admin?view=members">Show everyone</a></p>';
+    if (!$m) return $o . '<div class="card" style="margin-top:16px"><p>' . ($q !== '' ? 'No account with that email.' : 'No member accounts yet.') . '</p></div>';
     $o .= '<div class="mlist">';
     foreach ($m as $x) {
         $tone = ['Paying' => 'ok', 'Free trial' => 'info', 'Payment failed' => 'urgent', 'Cancelled' => 'muted', 'Didn’t finish sign-up' => 'muted'][$x['label']] ?? 'warn';

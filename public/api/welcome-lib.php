@@ -19,161 +19,238 @@ function welcomeBase(): string { return 'https://' . ($_SERVER['HTTP_HOST'] ?? '
 
 /**
  * Build one email. $v holds the details for that kind (see WELCOME_KINDS).
- * Returns [subject, html, text].
+ * Returns [subject, html, text]. Warm Chirp palette: cream page, yellow, coral, mint and sky accents, ink text.
  */
 function welcomeBuild(string $kind, array $v = []): array
 {
     $b = welcomeBase();
-    $hi = !empty($v['name']) ? 'Hi ' . $v['name'] . ',' : 'Hi there,';
-    $intro = [];
-    $box = [];      // [title, lines] confirmation details
-    $res = [];      // [label, url, what]
-    $subject = 'Welcome to Chirp';
-    $memberRes = [
-        ['Talk to Chirp', $b . '/chat/', 'Say what’s going on in your own words and Chirp walks you through a skill that fits.'],
-        ['Skill cards', $b . '/skills/', '26 DBT skills, each with simple steps you can try right now.'],
-        ['Quick calm-down tools', $b . '/tools/', 'One-minute tools for when feelings run high.'],
-        ['How to use Chirp', $b . '/guide/', 'A short guide to every part of the app.'],
-        ['Help right now', $b . '/help/', 'Crisis lines and trusted organizations, any time.'],
+    $first = trim((string) ($v['name'] ?? ''));
+    $hi = $first !== '' ? "Hi {$first}," : 'Hi there,';
+    $T = [ // tile tones: [background, ink]
+        'coral' => ['#FFEDE8', '#9A1F0A'], 'sun' => ['#FFF4C2', '#6B4A00'], 'mint' => ['#E3F6EC', '#0B5E37'],
+        'sky' => ['#E6F0FF', '#163F94'], 'lilac' => ['#F1EAFF', '#4B22A8'],
     ];
+    $memberTiles = [
+        ['coral', '🌊', 'Calm down fast', 'Paced breathing and cold water (TIPP) can bring a big feeling down in about a minute.', $b . '/tools/tipp-pace', 'Try it now'],
+        ['sun', '💬', 'Talk it through', 'Tell Chirp what happened in your own words. It picks a skill that fits and walks you through it.', $b . '/chat/', 'Start a chat'],
+        ['mint', '🔗', 'Understand what happened', 'Chain analysis goes link by link and shows where a skill could change things next time.', $b . '/tools/chain-analysis', 'Open the tool'],
+    ];
+    $memberSteps = [
+        ['Put Chirp on your home screen', 'iPhone: tap Share, then Add to Home Screen. Android: tap the menu, then Install app. It opens in one tap after that.'],
+        ['Choose how Chirp talks', 'Pick everyday words or DBT terms when you start a chat. You don’t need to know DBT to begin.'],
+        ['Try one skill today', 'Even one minute counts. Small, regular practice is what makes skills show up when you need them.'],
+    ];
+    $memberTrust = ['🔒 Chats are never saved', '🚫 No ads or trackers', '🧭 Built on DBT skills'];
+    $cta = ['Open Chirp', $b . '/lobby/'];
+    $tiles = []; $steps = []; $stepsTitle = 'Your first five minutes'; $box = []; $trust = $memberTrust;
+    $links = [['How to use Chirp', $b . '/guide/'], ['Questions and answers', $b . '/faq/'], ['Contact us', $b . '/contact/'], ['Help right now', $b . '/help/']];
+
     switch ($kind) {
         case 'member':
             $plan = ($v['plan'] ?? '') === 'yearly' ? 'yearly' : 'monthly';
             $price = $plan === 'yearly' ? '$49.99 a year' : '$4.99 a month';
-            $when = $v['trial_end_text'] ?? '';
+            $when = (string) ($v['trial_end_text'] ?? '');
             $subject = $when ? 'Welcome to Chirp: your free trial has started' : 'Welcome to Chirp: your membership is active';
-            $intro[] = 'I’m Lisa, and I started Chirp. I’m so glad you’re here. Chirp is the friend in your pocket for practicing DBT skills right when you need them, whether that’s calming down, getting through a hard moment, or getting ready for a tough conversation.';
-            $box = ['Your membership', array_filter([
-                'Plan: Chirp ' . ucfirst($plan) . " ({$price}, renews automatically until you cancel)",
-                $when ? "Free trial: you won’t be charged today. Your first payment of {$price} is on {$when}, unless you cancel before then." : "Your membership is active at {$price}.",
-                'Your login: ' . ($v['email'] ?? ''),
-                'To cancel or change your plan anytime: open Chirp, go to Settings and tap “Manage plan, payment or cancel” (' . $b . '/settings/). ' . ($when ? "Cancel before {$when} and you won’t pay anything." : 'You keep Chirp until the end of the time you paid for.'),
-            ])];
-            $res = array_merge($memberRes, [['Add Chirp to your home screen', $b . '/guide/', 'On iPhone tap Share, then Add to Home Screen. On Android tap the menu, then Install app.']]);
+            $pre = 'Three ways to start today, and everything about your plan.';
+            $head = 'You’re in. Let’s make hard moments a little easier.';
+            $intro = 'I’m Lisa, and I started Chirp. I’m so glad you’re here. Chirp is a skills coach in your pocket, for calming down, getting through a hard moment, or understanding why something keeps happening.';
+            $tiles = $memberTiles; $steps = $memberSteps;
+            $box = ['Your plan, in plain words', array_values(array_filter([
+                ['Plan', 'Chirp ' . ucfirst($plan) . ", {$price}. It renews on its own until you cancel."],
+                $when ? ['Free trial', "You won’t be charged today. Your first payment of {$price} is on {$when}. Cancel before then and you pay nothing."] : ['Status', "Your membership is active at {$price}."],
+                ['Your login', (string) ($v['email'] ?? '')],
+                ['Cancel or change', 'Anytime in Chirp › Settings › Manage plan, payment or cancel: ' . $b . '/settings/'],
+            ]))];
+            $trust[] = '✋ Cancel anytime';
             break;
         case 'gift_member':
-            $from = $v['from'] ?? '';
+            $from = (string) ($v['from'] ?? '');
             $subject = 'Welcome to Chirp';
-            $intro[] = 'I’m Lisa, and I started Chirp. Welcome! ' . ($from !== '' ? "Your membership comes from {$from}, so it’s all taken care of and there’s nothing for you to pay." : 'Your membership is taken care of, so there’s nothing for you to pay.');
-            $intro[] = 'Chirp is a friendly guide for practicing DBT skills for stress, big feelings and relationships. Your chats are never saved, and nobody else sees what you write or practice.';
-            $box = ['Your account', ['Your login: ' . ($v['email'] ?? ''), 'Your membership: covered by ' . ($from !== '' ? $from : 'your code') . '.']];
-            $res = $memberRes;
+            $pre = 'Your membership is covered. Here’s how to get the most from it.';
+            $head = 'Welcome! Your Chirp is all set.';
+            $intro = 'I’m Lisa, and I started Chirp. ' . ($from !== '' ? "Your membership comes from {$from}, so there’s nothing for you to pay." : 'Your membership is covered, so there’s nothing for you to pay.') . ' Chirp is a skills coach for stress, big feelings and relationships, there whenever you need it.';
+            $tiles = $memberTiles; $steps = $memberSteps;
+            $box = ['Your account', [['Your login', (string) ($v['email'] ?? '')], ['Covered by', $from !== '' ? $from : 'your code'], ['Your privacy', 'Nobody else sees what you write or practice. If you choose to share with a group, they see only minutes and skills, never chats.']]];
             break;
         case 'gift_payer':
             $subject = 'Thank you for giving Chirp';
-            $intro[] = 'I’m Lisa, and I started Chirp. Thank you for giving it to someone you care about. That means a lot to me, and I hope it helps.';
-            $box = ['Your gift', array_filter([
-                !empty($v['code']) ? 'Gift code: ' . $v['code'] : '',
-                !empty($v['redeem']) ? 'Redeem link: ' . $v['redeem'] : '',
-                'Billing: you’re the billing contact, so receipts come to you. Your card is charged when the gift is opened, then ' . ($v['price'] ?? '$4.99 a month') . ' until you cancel.',
-                !empty($v['manage']) ? 'Your private gift page (keep it to yourself): ' . $v['manage'] : '',
-            ])];
-            $res = [
-                ['How Chirp works', $b . '/guide/', 'Share this with them if they’d like a tour before they start.'],
-                ['Gift questions', $b . '/faq/', 'Billing, redeeming and privacy, answered.'],
+            $pre = 'Your gift is ready to send. Here’s everything you need.';
+            $head = 'Thank you. Your gift is ready.';
+            $intro = 'I’m Lisa, and I started Chirp. Giving someone skills for hard moments is a lovely thing to do, and I hope it helps them. Here’s how it works from here.';
+            $stepsTitle = 'Three easy steps';
+            $steps = [
+                ['Send or print the gift', 'Use your private gift page to email it or print a card with the code.'],
+                ['They open it in a minute', 'They go to playchirp.com/redeem, enter the code and make their own login.'],
+                ['Billing starts only when it’s opened', 'Your card is charged from that day, and you can cancel anytime from your gift page.'],
             ];
+            $box = ['Your gift', array_values(array_filter([
+                !empty($v['code']) ? ['Gift code', (string) $v['code']] : null,
+                !empty($v['redeem']) ? ['Redeem link', (string) $v['redeem']] : null,
+                ['Price', ($v['price'] ?? '$4.99 a month') . ' once opened, until you cancel'],
+                !empty($v['manage']) ? ['Your private page', (string) $v['manage'] . ' (keep this link to yourself)'] : null,
+                ['Their privacy', 'You’re the billing contact only. You never see their chats, moods or progress.'],
+            ]))];
+            $trust = ['🔒 Their chats are never saved', '🧾 Receipts come to you', '✋ Cancel anytime'];
+            $cta = ['Open your gift page', (string) ($v['manage'] ?? $b . '/sponsor/')];
+            $links = [['How Chirp works', $b . '/guide/'], ['Gift questions', $b . '/faq/'], ['Help right now', $b . '/help/']];
             break;
         case 'group_payer':
             $subject = 'Your Chirp group is ready';
-            $intro[] = 'I’m Lisa, and I started Chirp. Thank you for bringing Chirp to the people you work with. Here’s everything you need to get them started.';
-            $box = ['Your group', array_filter([
-                !empty($v['group']) ? 'Group: ' . $v['group'] : '',
-                !empty($v['codes']) ? 'Codes: ' . $v['codes'] : '',
-                'Billing: you’re the billing contact. You pay ' . ($v['price'] ?? '$4.99 a month') . ' for each person who joins, and nothing for unused codes. Your members never get a bill.',
-                !empty($v['manage']) ? 'Your private group page (keep it to yourself): ' . $v['manage'] : '',
-                'Your dashboard: that private page shows each code as Not used yet or Joined. For members who choose to share, it also shows their minutes and the skills they’ve completed. It never shows chats or moods.',
-            ])];
-            $res = [
-                ['How Chirp works', $b . '/guide/', 'A short tour you can share with your members.'],
-                ['Group codes', $b . '/groups/', 'How codes, seats and billing work.'],
-                ['Help right now', $b . '/help/', 'Crisis lines and trusted organizations to share.'],
+            $pre = 'Your codes are ready. Here’s how to bring people on.';
+            $head = 'Your Chirp group is all set.';
+            $intro = 'I’m Lisa, and I started Chirp. Thank you for bringing Chirp to the people you support. Getting them started takes a couple of minutes.';
+            $stepsTitle = 'How to bring people on';
+            $steps = [
+                ['Hand out the codes', 'Print them or copy them from your private group page. Each code is for one person.'],
+                ['They join in a minute', 'They go to playchirp.com/redeem, enter a code and make their own login. They never get a bill.'],
+                ['Watch progress on your dashboard', 'Each code shows Not used yet or Joined. People who choose to share show minutes and skills, never chats.'],
             ];
+            $box = ['Your group', array_values(array_filter([
+                !empty($v['group']) ? ['Group', (string) $v['group']] : null,
+                !empty($v['codes']) ? ['Codes', (string) $v['codes'] . ' ready to hand out'] : null,
+                ['Billing', 'You pay ' . ($v['price'] ?? '$4.99 a month') . ' for each person who joins, and nothing for unused codes.'],
+                !empty($v['manage']) ? ['Your dashboard', (string) $v['manage'] . ' (keep this link to yourself)'] : null,
+            ]))];
+            $trust = ['🔒 Chats are never shared', '📊 Minutes and skills only', '🧾 Pay only for people who join'];
+            $cta = ['Open your group dashboard', (string) ($v['manage'] ?? $b . '/sponsor/')];
+            $links = [['How Chirp works (to share)', $b . '/guide/'], ['How group codes work', $b . '/groups/'], ['Help right now', $b . '/help/']];
             break;
         case 'pro':
             $subject = 'Welcome to Chirp Pro';
-            $intro[] = 'I’m Lisa, and I started Chirp. Welcome to Chirp Pro. It’s built to help you help others: describe the person you’re supporting, without names, and Chirp suggests skills to practice, walks through a chain, role-plays and builds a practice plan with a printable handout.';
-            $box = ['Your account', array_filter([
-                'Your login: ' . ($v['email'] ?? ''),
-                !empty($v['org']) ? 'Organization: ' . $v['org'] : '',
-                'Nothing about your clients is saved. Each consult clears when you sign out, start again, close the tab or step away for 30 minutes.',
-                'Linked clients share only time spent and skills practiced, never chats, moods or notes. They make a sharing code in Chirp › Settings › Share my progress.',
-            ])];
-            $res = [
-                ['Open Chirp Pro', $b . '/pro', 'Your consult space, practice plans and My clients.'],
-                ['Chirp Pro user guide', $b . '/pro', 'Inside Chirp Pro, open User guide in the menu.'],
-                ['Cover Chirp for your clients', $b . '/groups/', 'Buy codes so your clients practice between sessions with no bill of their own.'],
-                ['Help right now', $b . '/help/', 'Crisis lines and trusted organizations to share.'],
+            $pre = 'Your consult space is ready. Here’s how to get started.';
+            $head = 'Welcome to Chirp Pro.';
+            $intro = 'I’m Lisa, and I started Chirp. Chirp Pro is built to help you help others: describe the person you support, without names, and get skill ideas, a chain walk-through, role-plays and a practice plan with a printable handout.';
+            $tiles = [
+                ['sun', '🧠', 'Consult', 'Describe the situation in plain words and get DBT skill suggestions that fit.', $b . '/pro', 'Open Chirp Pro'],
+                ['mint', '📝', 'Practice plan', 'Turn the session into a clear plan and a handout your client can take home.', $b . '/pro', 'Make a plan'],
+                ['sky', '👥', 'My clients', 'See linked clients’ minutes and skills practiced between sessions. Never their chats.', $b . '/pro', 'See clients'],
             ];
+            $stepsTitle = 'Getting started';
+            $steps = [
+                ['Try one consult', 'Leave out names and details that identify anyone. Nothing about clients is saved.'],
+                ['Link a client', 'They make a sharing code in Chirp › Settings › Share my progress and give it to you.'],
+                ['Cover Chirp for clients', 'Group codes let clients practice between sessions with no bill of their own.'],
+            ];
+            $box = ['Your account', array_values(array_filter([
+                ['Your login', (string) ($v['email'] ?? '')],
+                !empty($v['org']) ? ['Organization', (string) $v['org']] : null,
+                ['Privacy', 'Each consult clears when you sign out, start again, close the tab or step away for 30 minutes.'],
+            ]))];
+            $trust = ['🔒 Consults are never saved', '📊 Clients share minutes and skills only', '🧭 Built on DBT skills'];
+            $cta = ['Open Chirp Pro', $b . '/pro'];
+            $links = [['Group codes for clients', $b . '/groups/'], ['Help right now', $b . '/help/']];
             break;
         case 'partner':
-            $subject = 'Welcome to Chirp, ' . ($v['group'] ?? 'partner');
-            $intro[] = 'I’m Lisa, and I started Chirp. Welcome aboard. I’m grateful to be working with ' . ($v['group'] ?? 'you') . ', and I’m here to make getting started easy for your team and the people you serve.';
-            $box = ['Your partnership', array_filter([
-                !empty($v['group']) ? 'Partner: ' . $v['group'] : '',
-                !empty($v['codes']) ? 'Codes ready: ' . $v['codes'] : '',
-                !empty($v['manage']) ? 'Your private partner page (keep it to yourself): ' . $v['manage'] : '',
-                'Billing: by invoice under your signed partner agreement.',
-                'Your dashboard: that private page shows each code as Not used yet or Joined. For people who choose to share, it also shows their minutes over the last 14 days and the skills they’ve completed. It never shows chats.',
-            ])];
-            $res = [
-                ['How codes work', $b . '/groups/', 'Handing out codes, adding seats and what participants see.'],
-                ['How Chirp works', $b . '/guide/', 'A short tour to share with your participants.'],
-                ['Help right now', $b . '/help/', 'Crisis lines and trusted organizations.'],
-                ['Contact us', 'mailto:partners@playchirp.com', 'partners@playchirp.com reaches me and the Chirp team.'],
+        default:
+            $g = (string) ($v['group'] ?? 'your organization');
+            $subject = 'Welcome to Chirp, ' . $g;
+            $pre = 'Your codes and dashboard are ready. Here’s how to roll out Chirp.';
+            $head = 'Welcome aboard. Let’s get your people started.';
+            $intro = "I’m Lisa, and I started Chirp. I’m grateful to be working with {$g}. Here’s a simple way to roll Chirp out to your team and the people you serve.";
+            $stepsTitle = 'Your rollout in three steps';
+            $steps = [
+                ['Share the codes', 'Print or copy them from your private partner page. Each code is for one person.'],
+                ['People join in a minute', 'They go to playchirp.com/redeem, enter a code and make their own login. Sharing minutes and skills with you is pre-ticked, and they can change it.'],
+                ['Check your dashboard weekly', 'See who has joined, minutes over the last 14 days and skills completed. Never chats.'],
             ];
+            $box = ['Your partnership', array_values(array_filter([
+                ['Partner', $g],
+                !empty($v['codes']) ? ['Codes', (string) $v['codes'] . ' ready to hand out'] : null,
+                !empty($v['manage']) ? ['Your dashboard', (string) $v['manage'] . ' (keep this link to yourself)'] : null,
+                ['Billing', 'By invoice, under your signed partner agreement.'],
+            ]))];
+            $trust = ['🔒 Chats are never shared', '📊 Minutes and skills only', '🛡️ COPPA-minded, 13+'];
+            $cta = ['Open your partner dashboard', (string) ($v['manage'] ?? $b . '/sponsor/')];
+            $links = [['How Chirp works (to share)', $b . '/guide/'], ['How codes work', $b . '/groups/'], ['Write to us', 'mailto:partners@playchirp.com']];
             break;
     }
-    $close = in_array($kind, ['pro', 'partner', 'group_payer'], true)
-        ? 'If you have questions, just reply to this email. I read every one.'
-        : 'If you have questions or ideas, just reply to this email. I read every one.';
     $ps = $kind === 'gift_payer'
-        ? 'P.S. Know someone else who could use a little support with big feelings? You can give Chirp again anytime at playchirp.com/gift.'
-        : 'P.S. Know someone who could use a little support with big feelings? Give them Chirp. You pay, they just use the app, and their chats stay private. playchirp.com/gift';
+        ? 'Know someone else who could use a little support with big feelings? You can give Chirp again anytime.'
+        : 'Know someone who could use a little support with big feelings? Give them Chirp. You pay, they just use the app, and their chats stay private.';
+    $crisis = 'Chirp is an educational skills app, not therapy or an emergency service. In a crisis, call or text 988, text HOME to 741741, or call 911.';
 
     // ----- plain text
-    $t = [$hi, ''];
-    foreach ($intro as $p) { $t[] = $p; $t[] = ''; }
-    if ($box) { $t[] = strtoupper($box[0]); foreach ($box[1] as $l) $t[] = '- ' . $l; $t[] = ''; }
-    if ($res) { $t[] = 'EVERYTHING YOU NEED'; foreach ($res as [$l, $u, $w]) $t[] = "- {$l}: {$w} {$u}"; $t[] = ''; }
-    $t[] = 'Chirp is an educational skills app, not therapy or an emergency service. In a crisis, call or text 988, text HOME to 741741, or call 911.';
-    $t[] = '';
-    $t[] = $close;
-    $t[] = '';
-    $t[] = 'Warmly,';
-    $t[] = 'Lisa';
-    $t[] = 'Founder, Chirp';
-    $t[] = '';
-    $t[] = $ps;
-    $t[] = '';
+    $t = [$hi, '', $intro, ''];
+    if ($tiles) { $t[] = 'THREE WAYS TO START'; foreach ($tiles as [, , $h, $d, $u]) $t[] = "- {$h}: {$d} {$u}"; $t[] = ''; }
+    if ($steps) { $t[] = strtoupper($stepsTitle); foreach ($steps as $i => [$h, $d]) $t[] = ($i + 1) . ". {$h}. {$d}"; $t[] = ''; }
+    if ($box) { $t[] = strtoupper($box[0]); foreach ($box[1] as [$k, $val]) $t[] = "- {$k}: {$val}"; $t[] = ''; }
+    $t[] = 'USEFUL LINKS'; foreach ($links as [$l, $u]) $t[] = "- {$l}: {$u}"; $t[] = '';
+    $t[] = $crisis; $t[] = '';
+    $t[] = 'If you have a question, just reply to this email. I read every one.'; $t[] = '';
+    $t[] = 'Warmly,'; $t[] = 'Lisa'; $t[] = 'Founder, Chirp'; $t[] = '';
+    $t[] = "P.S. {$ps} https://playchirp.com/gift"; $t[] = '';
     $t[] = 'Chirp · NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828 · ' . $b;
     $text = implode("\n", $t);
 
-    // ----- HTML (simple tables, inline styles, works in Gmail, Outlook and Apple Mail)
+    // ----- HTML (tables and inline styles so it looks right in Gmail, Outlook and Apple Mail)
     $e = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-    $link = fn($s) => preg_replace_callback('~https://[^\s<()]+[^\s<().,;:]|playchirp\.com/gift~', fn($m) => '<a href="' . (str_starts_with($m[0], 'https://') ? $m[0] : 'https://' . $m[0]) . '" style="color:#6A2FE0">' . $m[0] . '</a>', $e($s));
-    $h = '<!doctype html><html><body style="margin:0;background:#F7F6F2;font-family:Figtree,Helvetica,Arial,sans-serif;color:#14121F">'
-        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F6F2"><tr><td align="center" style="padding:24px 12px">'
-        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #EBE9E3">'
-        . '<tr><td style="background:#6A2FE0;padding:18px 24px;color:#ffffff;font-size:22px;font-weight:800">Chirp</td></tr>'
-        . '<tr><td style="padding:24px">'
-        . '<table role="presentation" cellpadding="0" cellspacing="0" style="width:auto"><tr><td style="padding-right:14px;vertical-align:middle"><img src="' . WELCOME_PHOTO . '" width="64" height="64" alt="Lisa" style="border-radius:50%;display:block;border:3px solid #FFCD05"></td>'
-        . '<td style="vertical-align:middle;font-size:15px"><b>A note from Lisa</b><br><span style="color:#625F6E">Founder of Chirp</span></td></tr></table>'
-        . '<p style="font-size:16px;line-height:1.55;margin:20px 0 12px">' . $e($hi) . '</p>';
-    foreach ($intro as $p) $h .= '<p style="font-size:16px;line-height:1.55;margin:0 0 12px">' . $e($p) . '</p>';
+    $link = fn($s) => preg_replace_callback('~https://[^\s<()]+[^\s<().,;:]~', fn($m) => '<a href="' . $m[0] . '" style="color:#0B5E8A;word-break:break-all">' . $m[0] . '</a>', $e($s));
+    $font = "font-family:Figtree,'Segoe UI',Helvetica,Arial,sans-serif";
+    $btn = fn($label, $url, $bg = '#FFCD05', $fg = '#14121F') => '<a href="' . $e($url) . '" style="display:inline-block;background:' . $bg . ';color:' . $fg . ';text-decoration:none;font-weight:800;font-size:16px;border-radius:999px;padding:13px 26px">' . $e($label) . ' →</a>';
+    $h = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>'
+        . '<body style="margin:0;padding:0;background:#FBF6EC;' . $font . ';color:#14121F">'
+        . '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' . $e($pre) . '</div>'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF6EC"><tr><td align="center" style="padding:24px 12px">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">'
+        // brand row
+        . '<tr><td style="padding:0 4px 14px"><table role="presentation" cellpadding="0" cellspacing="0" style="width:auto"><tr><td style="vertical-align:middle;padding-right:8px"><img src="https://playchirp.com/mascot-128.png" width="36" height="36" alt="" style="display:block"></td><td style="vertical-align:middle;font-size:24px;font-weight:800;letter-spacing:-.02em">Chirp</td></tr></table></td></tr>'
+        // card
+        . '<tr><td style="background:#ffffff;border-radius:22px;border:1px solid #EFE6D4;overflow:hidden">'
+        . '<div style="height:8px;background:#FFCD05;font-size:0;line-height:0">&nbsp;</div>'
+        . '<div style="padding:28px 28px 8px">'
+        . '<table role="presentation" cellpadding="0" cellspacing="0" style="width:auto"><tr><td style="vertical-align:middle;padding-right:14px"><img src="' . WELCOME_PHOTO . '" width="72" height="72" alt="Lisa" style="display:block;border-radius:50%;border:3px solid #FFCD05"></td>'
+        . '<td style="vertical-align:middle;font-size:14px;line-height:1.4;color:#4A4657"><b style="color:#14121F;font-size:15px">A welcome note from Lisa</b><br>Founder of Chirp</td></tr></table>'
+        . '<h1 style="font-size:27px;line-height:1.2;margin:22px 0 12px;font-weight:800;letter-spacing:-.01em">' . $e($head) . '</h1>'
+        . '<p style="font-size:16px;line-height:1.6;margin:0 0 6px">' . $e($hi) . '</p>'
+        . '<p style="font-size:16px;line-height:1.6;margin:0 0 20px">' . $e($intro) . '</p>'
+        . '<div style="margin:0 0 24px">' . $btn($cta[0], $cta[1]) . '</div>';
+    // trust row
+    $h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;background:#F6F3EC;border-radius:14px"><tr><td style="padding:10px 10px 4px;font-size:13.5px;color:#2B2838;font-weight:700">' . implode('', array_map(fn($x) => '<span style="display:inline-block;white-space:nowrap;background:#ffffff;border-radius:999px;padding:5px 12px;margin:0 6px 6px 0">' . $e($x) . '</span>', $trust)) . '</td></tr></table>';
+    if ($tiles) {
+        $h .= '<h2 style="font-size:19px;margin:0 0 12px;font-weight:800">' . ($kind === 'pro' ? 'What you can do' : 'Three ways to start today') . '</h2>';
+        foreach ($tiles as [$tone, $ic, $th, $td, $tu, $tl]) {
+            [$bg, $ink] = $T[$tone];
+            $h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 10px;background:' . $bg . ';border-radius:16px"><tr>'
+                . '<td style="width:48px;vertical-align:top;padding:16px 0 16px 16px;font-size:26px;line-height:1">' . $ic . '</td>'
+                . '<td style="padding:14px 16px 14px 10px;vertical-align:top"><div style="font-weight:800;font-size:16.5px;color:' . $ink . '">' . $e($th) . '</div>'
+                . '<div style="font-size:14.5px;line-height:1.5;margin:3px 0 6px;color:#2B2838">' . $e($td) . '</div>'
+                . '<a href="' . $e($tu) . '" style="font-weight:800;font-size:14.5px;color:' . $ink . '">' . $e($tl) . ' →</a></td></tr></table>';
+        }
+        $h .= '<div style="height:14px"></div>';
+    }
+    if ($steps) {
+        $h .= '<h2 style="font-size:19px;margin:0 0 12px;font-weight:800">' . $e($stepsTitle) . '</h2>';
+        $cols = ['#FFCD05', '#FF8A6B', '#3CC98A'];
+        foreach ($steps as $i => [$sh, $sd]) {
+            $h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px"><tr>'
+                . '<td style="width:40px;vertical-align:top"><div style="width:30px;height:30px;border-radius:50%;background:' . $cols[$i % 3] . ';color:#14121F;font-weight:800;font-size:15px;line-height:30px;text-align:center">' . ($i + 1) . '</div></td>'
+                . '<td style="vertical-align:top;font-size:15px;line-height:1.5"><b>' . $e($sh) . '</b><br><span style="color:#3D3A48">' . $e($sd) . '</span></td></tr></table>';
+        }
+        $h .= '<div style="height:12px"></div>';
+    }
     if ($box) {
-        $h .= '<div style="background:#F1EAFF;border-left:5px solid #6A2FE0;border-radius:12px;padding:14px 16px;margin:16px 0"><div style="font-weight:800;font-size:15px;margin-bottom:6px">' . $e($box[0]) . '</div>';
-        foreach ($box[1] as $l) $h .= '<div style="font-size:14.5px;line-height:1.5;margin:4px 0">' . $link($l) . '</div>';
-        $h .= '</div>';
+        $h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;border:2px solid #14121F;border-radius:16px"><tr><td style="padding:16px 18px">'
+            . '<div style="font-weight:800;font-size:16.5px;margin:0 0 8px">' . $e($box[0]) . '</div>';
+        foreach ($box[1] as [$k, $val]) $h .= '<div style="font-size:14.5px;line-height:1.5;margin:0 0 6px"><b style="color:#4A4657">' . $e($k) . ':</b> ' . $link($val) . '</div>';
+        $h .= '</td></tr></table>';
     }
-    if ($res) {
-        $h .= '<div style="font-weight:800;font-size:17px;margin:20px 0 8px">Everything you need</div>';
-        foreach ($res as [$l, $u, $w]) $h .= '<div style="margin:0 0 10px;font-size:15px;line-height:1.45"><a href="' . $e($u) . '" style="color:#6A2FE0;font-weight:700">' . $e($l) . ' →</a><br><span style="color:#3D3A48">' . $e($w) . '</span></div>';
-    }
-    $h .= '<div style="background:#FFF8DC;border-radius:12px;padding:12px 14px;margin:18px 0;font-size:13.5px;line-height:1.5">Chirp is an educational skills app, not therapy or an emergency service. In a crisis, call or text <b>988</b>, text <b>HOME</b> to <b>741741</b>, or call <b>911</b>.</div>'
-        . '<p style="font-size:16px;line-height:1.55;margin:0 0 12px">' . $e($close) . '</p>'
-        . '<p style="font-size:16px;line-height:1.4;margin:0 0 18px">Warmly,<br><b>Lisa</b><br><span style="color:#625F6E">Founder, Chirp</span></p>'
-        . '<div style="border-top:1px solid #EBE9E3;padding-top:14px;font-size:14.5px;line-height:1.5"><b>P.S.</b> ' . $link(substr($ps, 5)) . '<br><a href="' . $b . '/gift/" style="display:inline-block;margin-top:10px;background:#FFCD05;color:#14121F;text-decoration:none;font-weight:800;border-radius:999px;padding:9px 18px">🎁 Give Chirp</a></div>'
-        . '</td></tr><tr><td style="background:#F7F6F2;padding:14px 24px;font-size:12px;color:#625F6E;line-height:1.5">Chirp · NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828 · <a href="' . $b . '" style="color:#625F6E">playchirp.com</a></td></tr>'
+    // useful links + help
+    $h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;background:#E6F0FF;border-radius:16px"><tr><td style="padding:16px 18px">'
+        . '<div style="font-weight:800;font-size:16.5px;color:#163F94;margin:0 0 8px">Help is always close</div>'
+        . '<div style="font-size:14.5px;line-height:1.5;margin:0 0 10px;color:#2B2838">Questions about the app or your account? Just reply to this email. I read every one, and you’ll hear back from a real person.</div>'
+        . '<div style="font-size:14.5px;line-height:1.9">' . implode(' &nbsp;·&nbsp; ', array_map(fn($l) => '<a href="' . $e($l[1]) . '" style="color:#163F94;font-weight:700">' . $e($l[0]) . '</a>', $links)) . '</div>'
+        . '<div style="font-size:13px;line-height:1.5;margin:10px 0 0;color:#3D3A48">' . str_replace(['988', 'HOME', '741741', '911'], ['<b>988</b>', '<b>HOME</b>', '<b>741741</b>', '<b>911</b>'], $e($crisis)) . '</div>'
+        . '</td></tr></table>';
+    // signature
+    $h .= '<table role="presentation" cellpadding="0" cellspacing="0" style="width:auto;margin:0 0 24px"><tr><td style="vertical-align:middle;padding-right:12px"><img src="' . WELCOME_PHOTO . '" width="48" height="48" alt="" style="display:block;border-radius:50%"></td>'
+        . '<td style="vertical-align:middle;font-size:15.5px;line-height:1.4">Warmly,<br><b style="font-size:17px">Lisa</b><br><span style="color:#625F6E;font-size:13.5px">Founder, Chirp</span></td></tr></table>'
+        . '</div>'
+        // P.S. gift
+        . '<div style="background:#FFF4C2;padding:20px 28px">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="width:46px;vertical-align:top;font-size:30px;line-height:1">🎁</td>'
+        . '<td style="vertical-align:top;font-size:15px;line-height:1.5"><b>P.S.</b> ' . $e($ps) . '<div style="margin-top:12px">' . $btn('Give Chirp', 'https://playchirp.com/gift/', '#14121F', '#ffffff') . '</div></td></tr></table></div>'
+        . '</td></tr>'
+        . '<tr><td style="padding:16px 8px;font-size:12px;line-height:1.6;color:#6E6A7A;text-align:center">Chirp · NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828<br><a href="' . $b . '" style="color:#6E6A7A">playchirp.com</a> · You’re getting this because you joined Chirp or bought it for others.</td></tr>'
         . '</table></td></tr></table></body></html>';
     return [$subject, $h, $text];
 }

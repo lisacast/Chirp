@@ -10,6 +10,7 @@ require_once __DIR__ . '/hub-press.php';
 require_once __DIR__ . '/gift-lib.php';
 require_once __DIR__ . '/outreach-lib.php';
 require_once __DIR__ . '/ops-lib.php';
+require_once __DIR__ . '/support-lib.php';
 
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex, nofollow');
@@ -131,6 +132,9 @@ if (isset($_GET['sheetzip']) && class_exists('ZipArchive')) opsSheetZip();
 if (isset($_GET['manual'])) opsServeManual((string) $_GET['manual']);
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['do'] ?? '') === 'manual_upload') {
     $GLOBALS['hubNotice'] = $csrfOk() ? opsManualUpload() : 'Your session expired. Please try again.';
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'support_')) {
+    $GLOBALS['hubNotice'] = $csrfOk() ? supportAdminPost() : 'Your session expired. Please try again.';
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['do'] ?? '') === 'welcome_test') {
     require_once __DIR__ . '/welcome-lib.php';

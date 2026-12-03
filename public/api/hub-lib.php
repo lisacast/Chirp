@@ -14,6 +14,7 @@ const HUB_VIEWS = [
     'pro'      => ['🩺', 'Chirp Pro clinicians', 'Therapist accounts'],
     'numbers'  => ['📊', 'Numbers', 'Visits, chats and skills'],
     'sheet'    => ['📗', 'Business spreadsheet', 'Your auto-updating sheet'],
+    'inbox'    => ['📥', 'Support inbox', 'Requests to answer'],
     'support'  => ['🛟', 'Support answers', 'Replies and fixes'],
     'press'    => ['🗞️', 'Press kit', 'For journalists and clinicians'],
     'social'   => ['💬', 'Social posts', 'Ready-to-post captions'],
@@ -31,7 +32,7 @@ const HUB_VIEWS = [
     'links'    => ['🧭', 'Where things live', 'Every login and link'],
 ];
 // Headings shown above these menu items.
-const HUB_SECTIONS = ['home' => 'Run the business', 'support' => 'Help people', 'social' => 'Marketing', 'settings' => 'Setup'];
+const HUB_SECTIONS = ['home' => 'Run the business', 'inbox' => 'Help people', 'social' => 'Marketing', 'settings' => 'Setup'];
 
 
 function hubDir(): string { return __DIR__ . '/hub-files'; }
@@ -141,6 +142,7 @@ function hubImageFor(string $pair): string {
 function hubView(string $view): string {
     $c = hubContent();
     if (function_exists('opsView') && in_array($view, ['home', 'members', 'money', 'partners', 'pro', 'sheet', 'settings', 'links', 'manual'], true)) return opsView($view);
+    if ($view === 'inbox') { require_once __DIR__ . '/support-lib.php'; return supportAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     if ($view === 'welcome') { require_once __DIR__ . '/welcome-lib.php'; return welcomeAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     switch ($view) {
         case 'social':
