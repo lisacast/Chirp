@@ -1,0 +1,343 @@
+<?php
+// Gift Chirp and sponsored seats.
+//
+// A "sponsor" pays for someone else's Chirp:
+//   kind 'gift'    one person gives Chirp to one person (one code)
+//   kind 'group'   a clinician, program or partner pays for the people they hand codes to
+//   kind 'invoice' a partner billed outside Stripe (by invoice), set up in Chirp Internal
+//
+// The sponsor is the billing contact. Their email is the Stripe customer, so every
+// receipt, failed-payment notice and renewal reminder goes to them. The member who
+// uses Chirp never has a Stripe customer of their own, so they only ever hear from
+// Chirp about the app itself.
+//
+// Money flow: at checkout the sponsor only saves a card (no charge). Billing starts
+// when a code is redeemed: a gift gets the usual 14-day free trial from that day,
+// a group pays per person who has joined (quantity = joined seats), with no trial.
+//
+// Sponsors manage everything from a private link (/sponsor/#k=TOKEN). We store only
+// a hash of that token. Sponsors see each seat's own label and join date, never the
+// member's email, chats, moods or progress.
+
+declare(strict_types=1);
+require_once __DIR__ . '/auth-lib.php';
+
+const GIFT_MAX_SEATS = 500;
+const GIFT_LIVE_STATUSES = ['trialing', 'active', 'past_due'];
+
+function giftDb(): PDO
+{
+    static $ready = false;
+    $db = chirpDb();
+    if ($ready) return $db;
+    $db->exec('CREATE TABLE IF NOT EXISTS sponsors (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        kind TEXT NOT NULL,
+        plan TEXT NOT NULL DEFAULT "monthly",
+        name TEXT NOT NULL,
+        email TEXT NOT NULL,
+        group_name TEXT,
+        recipient_email TEXT,
+        recipient_name TEXT,
+        message TEXT,
+        seats_max INTEGER NOT NULL DEFAULT 1,
+        customer TEXT,
+        payment_method TEXT,
+        subscription TEXT,
+        sub_item TEXT,
+        sub_status TEXT,
+        status TEXT NOT NULL DEFAULT "pending",
+        manage_hash TEXT NOT NULL,
+        checked_at INTEGER NOT NULL DEFAULT 0,
+        created_at INTEGER NOT NULL
+    )');
+    $db->exec('CREATE TABLE IF NOT EXISTS seats (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        sponsor_id INTEGER NOT NULL,
+        code TEXT UNIQUE NOT NULL,
+        label TEXT,
+        user_id INTEGER,
+        redeemed_at INTEGER,
+        created_at INTEGER NOT NULL
+    )');
+    $cols = array_column($db->query('PRAGMA table_info(users)')->fetchAll(), 'name');
+    if (!in_array('seat_id', $cols, true)) $db->exec('ALTER TABLE users ADD COLUMN seat_id INTEGER');
+    $ready = true;
+    return $db;
+}
+
+function giftNewCode(): string
+{
+    $abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O, 1/I/L
+    for ($try = 0; $try < 20; $try++) {
+        $c = 'CHIRP-';
+        for ($i = 0; $i < 8; $i++) {
+            if ($i === 4) $c .= '-';
+            $c .= $abc[random_int(0, strlen($abc) - 1)];
+        }
+        $st = giftDb()->prepare('SELECT 1 FROM seats WHERE code = ?');
+        $st->execute([$c]);
+        if (!$st->fetch()) return $c;
+    }
+    throw new RuntimeException('code_space');
+}
+
+function giftNormCode(string $c): string
+{
+    $c = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $c) ?? '');
+    if (str_starts_with($c, 'CHIRP')) $c = substr($c, 5);
+    if (strlen($c) !== 8) return '';
+    return 'CHIRP-' . substr($c, 0, 4) . '-' . substr($c, 4, 4);
+}
+
+function giftAddSeats(int $sponsorId, int $n): void
+{
+    $ins = giftDb()->prepare('INSERT INTO seats (sponsor_id, code, created_at) VALUES (?, ?, ?)');
+    for ($i = 0; $i < $n; $i++) $ins->execute([$sponsorId, giftNewCode(), time()]);
+}
+
+function giftSponsor(int $id): ?array
+{
+    $st = giftDb()->prepare('SELECT * FROM sponsors WHERE id = ?');
+    $st->execute([$id]);
+    return $st->fetch() ?: null;
+}
+
+function giftSponsorByToken(string $token): ?array
+{
+    if (!preg_match('/^[a-f0-9]{48}$/', $token)) return null;
+    $st = giftDb()->prepare('SELECT * FROM sponsors WHERE manage_hash = ?');
+    $st->execute([hash('sha256', $token)]);
+    return $st->fetch() ?: null;
+}
+
+function giftSeats(int $sponsorId): array
+{
+    $st = giftDb()->prepare('SELECT * FROM seats WHERE sponsor_id = ? ORDER BY id');
+    $st->execute([$sponsorId]);
+    return $st->fetchAll();
+}
+
+function giftJoinedCount(int $sponsorId): int
+{
+    $st = giftDb()->prepare('SELECT COUNT(*) FROM seats WHERE sponsor_id = ? AND user_id IS NOT NULL');
+    $st->execute([$sponsorId]);
+    return (int) $st->fetchColumn();
+}
+
+function giftBase(): string
+{
+    return 'https://' . ($_SERVER['HTTP_HOST'] ?? 'playchirp.com');
+}
+
+function giftManageUrl(string $token): string
+{
+    return giftBase() . '/sponsor/#k=' . $token;
+}
+
+function giftRedeemUrl(string $code): string
+{
+    return giftBase() . '/redeem/?code=' . rawurlencode($code);
+}
+
+// ----- Stripe: subscriptions billed to the sponsor -----
+
+function giftPriceData(string $plan): array
+{
+    $p = CHIRP_PLANS[$plan] ?? CHIRP_PLANS['monthly'];
+    return [
+        'currency' => 'usd',
+        'product' => CHIRP_PRODUCT,
+        'unit_amount' => $p['amount'],
+        'recurring' => ['interval' => $p['interval']],
+    ];
+}
+
+function giftSaveSub(int $sponsorId, array $sub): array
+{
+    $item = $sub['items']['data'][0]['id'] ?? null;
+    giftDb()->prepare('UPDATE sponsors SET subscription = ?, sub_item = COALESCE(?, sub_item), sub_status = ?, checked_at = ? WHERE id = ?')
+        ->execute([$sub['id'], $item, $sub['status'], time(), $sponsorId]);
+    return giftSponsor($sponsorId) ?? [];
+}
+
+/** Start or grow the sponsor's subscription after a code is redeemed. */
+function giftBillOneMore(array $s): array
+{
+    if ($s['kind'] === 'invoice') return $s;
+    $live = $s['subscription'] && in_array($s['sub_status'], GIFT_LIVE_STATUSES, true);
+    if ($live && $s['kind'] === 'gift') return $s; // the gift is already running
+    if ($live) return giftSetQuantity($s, giftJoinedCount((int) $s['id']));
+    $params = [
+        'customer' => $s['customer'],
+        'items' => [['price_data' => giftPriceData($s['plan']), 'quantity' => $s['kind'] === 'group' ? max(1, giftJoinedCount((int) $s['id'])) : 1]],
+        'metadata' => ['app' => 'chirp', 'kind' => $s['kind'], 'sponsor_id' => (string) $s['id'], 'plan' => $s['plan']],
+        'payment_behavior' => 'allow_incomplete',
+    ];
+    if ($s['payment_method']) $params['default_payment_method'] = $s['payment_method'];
+    if ($s['kind'] === 'gift') $params['trial_period_days'] = CHIRP_TRIAL_DAYS;
+    return giftSaveSub((int) $s['id'], chirpStripe('POST', 'subscriptions', $params));
+}
+
+/** Keep a group's subscription quantity equal to the people who have joined. */
+function giftSetQuantity(array $s, int $qty): array
+{
+    if ($s['kind'] !== 'group' || !$s['subscription']) return $s;
+    if ($qty <= 0) {
+        try {
+            chirpStripe('DELETE', 'subscriptions/' . $s['subscription'], ['prorate' => 'true']);
+        } catch (Throwable $e) {
+            error_log('Chirp gift: could not cancel empty group subscription ' . $s['subscription']);
+        }
+        giftDb()->prepare('UPDATE sponsors SET subscription = NULL, sub_item = NULL, sub_status = NULL WHERE id = ?')->execute([$s['id']]);
+        return giftSponsor((int) $s['id']) ?? $s;
+    }
+    if (!$s['sub_item']) $s = giftRefresh($s, true);
+    $sub = chirpStripe('POST', 'subscriptions/' . $s['subscription'], [
+        'items' => [['id' => $s['sub_item'], 'quantity' => $qty]],
+        'proration_behavior' => 'create_prorations',
+    ]);
+    return giftSaveSub((int) $s['id'], $sub);
+}
+
+function giftRefresh(array $s, bool $force = false): array
+{
+    if (!$s['subscription'] || (!$force && time() - (int) $s['checked_at'] < CHIRP_RECHECK_SECONDS)) return $s;
+    try {
+        return giftSaveSub((int) $s['id'], chirpStripe('GET', 'subscriptions/' . $s['subscription']));
+    } catch (Throwable $e) {
+        return $s; // Stripe unreachable: keep the last known status
+    }
+}
+
+/** Does this sponsor currently cover the people it gave codes to? */
+function giftSponsorCovers(array $s): bool
+{
+    if ($s['status'] !== 'ready') return false;
+    if ($s['kind'] === 'invoice') return true;
+    return $s['subscription'] && in_array($s['sub_status'], GIFT_LIVE_STATUSES, true);
+}
+
+/** The sponsor behind a member's seat, refreshed when stale; null if none. */
+function giftSponsorForUser(array $u): ?array
+{
+    if (empty($u['seat_id'])) return null;
+    $st = giftDb()->prepare('SELECT sponsor_id FROM seats WHERE id = ? AND user_id = ?');
+    $st->execute([$u['seat_id'], $u['id']]);
+    $sid = $st->fetchColumn();
+    if (!$sid) return null;
+    $s = giftSponsor((int) $sid);
+    return $s ? giftRefresh($s) : null;
+}
+
+/** What a member may see about who covers them. Never billing details. */
+function giftPublicSponsor(array $s): array
+{
+    return [
+        'kind' => $s['kind'] === 'gift' ? 'gift' : 'group',
+        'from' => $s['kind'] === 'gift' ? $s['name'] : ($s['group_name'] ?: $s['name']),
+        'active' => giftSponsorCovers($s),
+    ];
+}
+
+// ----- Email (plain text, from support@) -----
+
+function giftMail(string $to, string $subject, string $body): void
+{
+    $headers = "From: Chirp <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nContent-Type: text/plain; charset=utf-8";
+    @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+}
+
+/** To the sponsor: the billing contact. */
+function giftMailSponsor(array $s, string $token): void
+{
+    $plan = $s['plan'] === 'yearly' ? '$49.99 a year' : '$4.99 a month';
+    $seats = giftSeats((int) $s['id']);
+    if ($s['kind'] === 'gift') {
+        $code = $seats[0]['code'] ?? '';
+        $who = $s['recipient_name'] ? $s['recipient_name'] : 'the person you\'re giving it to';
+        $body = "Hi {$s['name']},\n\nThank you for giving Chirp. Your gift is ready.\n\nGift code: {$code}\nRedeem link: " . giftRedeemUrl($code) . "\n\n"
+            . "How billing works\nYou're the billing contact, so receipts and any billing emails come to you, not to {$who}. Your card isn't charged until the gift is redeemed. From that day they get 14 days free, then it's {$plan} until you cancel.\n\n"
+            . "Your private gift page\nSend or print the gift, change your card, or cancel anytime here. Please keep this link to yourself:\n" . giftManageUrl($token) . "\n\n"
+            . "You'll never see their chats, moods or progress. Chirp keeps that private.\n\nQuestions? Just reply to this email.\n\nChirp\nhttps://playchirp.com";
+        giftMail($s['email'], 'Your Chirp gift is ready', $body);
+    } else {
+        $n = count($seats);
+        $body = "Hi {$s['name']},\n\nYour Chirp group" . ($s['group_name'] ? " for {$s['group_name']}" : '') . " is ready with {$n} codes.\n\n"
+            . "How billing works\nYou're the billing contact, so receipts and billing emails come to you. Your members never get a bill. You pay {$plan} for each person who has joined with a code, and nothing for codes nobody has used.\n\n"
+            . "Your private group page\nSee and print your codes, label them, add more, free up a seat or update billing here. Please keep this link to yourself:\n" . giftManageUrl($token) . "\n\n"
+            . "Chirp never shows you anyone's chats, moods, progress or email address.\n\nQuestions? Just reply to this email.\n\nChirp\nhttps://playchirp.com";
+        giftMail($s['email'], 'Your Chirp group is ready', $body);
+    }
+}
+
+/** To the gift recipient: app-only, nothing about money. */
+function giftMailRecipient(array $s, string $to, string $code): void
+{
+    $name = $s['recipient_name'] ? "Hi {$s['recipient_name']},\n\n" : "Hi,\n\n";
+    $msg = trim((string) $s['message']);
+    $body = $name . "{$s['name']} gave you Chirp, a friendly guide for practicing DBT skills for stress, big feelings and relationships.\n\n"
+        . ($msg !== '' ? "A note from {$s['name']}:\n\"{$msg}\"\n\n" : '')
+        . "Your gift code: {$code}\nOpen your gift: " . giftRedeemUrl($code) . "\n\n"
+        . "It's all taken care of, so there's nothing to pay. Chirp is for people 13 and older, and your chats are never saved. {$s['name']} won't see what you write or practice.\n\n"
+        . "Chirp\nhttps://playchirp.com";
+    giftMail($to, "{$s['name']} gave you Chirp 🎁", $body);
+}
+
+// ----- Chirp Internal (admin): gifts, groups and invoiced partners -----
+
+function giftAdminPost(): string
+{
+    $do = (string) ($_POST['do'] ?? '');
+    if ($do !== 'gift_invoice') return '';
+    $name = trim(strip_tags((string) ($_POST['name'] ?? '')));
+    $group = trim(strip_tags((string) ($_POST['group'] ?? '')));
+    $email = chirpNormEmail((string) ($_POST['email'] ?? ''));
+    $n = (int) ($_POST['seats'] ?? 0);
+    if ($group === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $n < 1 || $n > GIFT_MAX_SEATS) {
+        return 'Please fill in the partner name, a billing email and between 1 and ' . GIFT_MAX_SEATS . ' codes.';
+    }
+    $token = bin2hex(random_bytes(24));
+    giftDb()->prepare('INSERT INTO sponsors (kind, plan, name, email, group_name, seats_max, status, manage_hash, created_at) VALUES ("invoice", "monthly", ?, ?, ?, ?, "ready", ?, ?)')
+        ->execute([mb_substr($name !== '' ? $name : $group, 0, 60), $email, mb_substr($group, 0, 60), $n, hash('sha256', $token), time()]);
+    giftAddSeats((int) giftDb()->lastInsertId(), $n);
+    $GLOBALS['giftNewLink'] = giftManageUrl($token);
+    return '';
+}
+
+function giftAdminView(string $notice): string
+{
+    $o = hubIntro('Gifts and groups', 'Everyone who pays for someone else’s Chirp. The person who pays is the billing contact and gets every receipt. The people using Chirp never get a bill.');
+    if ($notice !== '') $o .= '<div class="err">' . hubH($notice) . '</div>';
+    if (!empty($GLOBALS['giftNewLink'])) {
+        $o .= '<div class="card tone-mint"><h3>Partner group made</h3><p>Send this private link to the partner’s contact. It shows their codes and who has joined, and it only appears once here, so copy it now.</p>' . hubCopy((string) $GLOBALS['giftNewLink'], 'Copy private link') . '</div>';
+    }
+    try {
+        $rows = giftDb()->query('SELECT s.*, (SELECT COUNT(*) FROM seats WHERE sponsor_id = s.id) AS codes, (SELECT COUNT(*) FROM seats WHERE sponsor_id = s.id AND user_id IS NOT NULL) AS joined FROM sponsors s WHERE s.status = "ready" ORDER BY s.id DESC LIMIT 300')->fetchAll();
+    } catch (Throwable $e) {
+        $rows = [];
+    }
+    $t = ['gift' => [0, 0], 'group' => [0, 0], 'invoice' => [0, 0]];
+    foreach ($rows as $r) { $t[$r['kind']][0]++; $t[$r['kind']][1] += (int) $r['joined']; }
+    $o .= '<div class="grid">';
+    foreach ([['Gifts given', $t['gift'][0], $t['gift'][1] . ' opened so far'], ['Paid groups', $t['group'][0], $t['group'][1] . ' people covered'], ['Invoiced partners', $t['invoice'][0], $t['invoice'][1] . ' people covered']] as [$l, $v, $s]) {
+        $o .= '<div class="card"><div class="k">' . hubH($l) . '</div><div class="big">' . (int) $v . '</div><div class="sub">' . hubH($s) . '</div></div>';
+    }
+    $o .= '</div>';
+    $o .= '<h2>Everyone paying for someone</h2><div class="tablewrap"><table><thead><tr><th>Started</th><th>Type</th><th>Billing contact</th><th>For</th><th>Plan</th><th>Joined</th><th>Billing</th></tr></thead><tbody>';
+    if (!$rows) $o .= '<tr><td colspan="7">No gifts or groups yet.</td></tr>';
+    $kinds = ['gift' => 'Gift', 'group' => 'Group (card)', 'invoice' => 'Partner (invoice)'];
+    foreach ($rows as $r) {
+        $for = $r['kind'] === 'gift' ? ($r['recipient_name'] ?: ($r['recipient_email'] ? 'by email' : 'code to hand over')) : $r['group_name'];
+        $o .= '<tr><td>' . date('M j', (int) $r['created_at']) . '</td><td>' . $kinds[$r['kind']] . '</td><td>' . hubH($r['name']) . '<br><span class="sub">' . hubH($r['email']) . '</span></td><td>' . hubH((string) $for) . '</td><td>' . ($r['kind'] === 'invoice' ? '—' : ($r['plan'] === 'yearly' ? '$49.99/yr' : '$4.99/mo')) . '</td><td>' . (int) $r['joined'] . ' of ' . (int) $r['codes'] . '</td><td>' . hubH($r['kind'] === 'invoice' ? 'Invoice' : ($r['sub_status'] ?: 'Not started')) . '</td></tr>';
+    }
+    $o .= '</tbody></table></div>';
+    $o .= '<h2>Set up a partner you invoice yourself</h2><div class="card"><p class="sub">For a partner that pays you by invoice under a signed partner agreement, not by card. Chirp makes their codes and a private page, and their people use Chirp for as long as the group exists. Card-paying groups sign up themselves at playchirp.com/gift.</p>'
+        . '<form method="post"><input type="hidden" name="csrf" value="' . hubH($_SESSION['csrf'] ?? '') . '"><input type="hidden" name="do" value="gift_invoice">'
+        . '<label>Partner name members will see<input class="field" name="group" required maxlength="60" placeholder="The Way Out"></label>'
+        . '<label>Contact person<input class="field" name="name" maxlength="60" placeholder="Program manager"></label>'
+        . '<label>Billing contact email<input class="field" type="email" name="email" required></label>'
+        . '<label>How many codes<input class="field" type="number" name="seats" min="1" max="' . GIFT_MAX_SEATS . '" value="25" required></label>'
+        . '<button class="btn">Make codes and a private link</button></form></div>';
+    return $o;
+}

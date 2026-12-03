@@ -13,6 +13,7 @@ const HUB_VIEWS = [
     'articles' => ['📰', 'Articles', 'Facebook and LinkedIn'],
     'press'    => ['🗞️', 'Press kit', 'For journalists and clinicians'],
     'support'  => ['🛟', 'Support answers', 'Replies and fixes'],
+    'gifts'    => ['🎁', 'Gifts and groups', 'Who pays for whom'],
     'leads'    => ['🔎', 'Leads', 'People asking for a DBT app'],
     'facebook' => ['📣', 'Facebook Page', 'Set it up and post weekly'],
 ];
@@ -204,6 +205,9 @@ function hubView(string $view): string {
                 $o .= '</div>';
             }
             return $o;
+
+        case 'gifts':
+            return giftAdminView((string) ($GLOBALS['hubNotice'] ?? ''));
 
         case 'leads':
             $md = (string) @file_get_contents(hubDir() . '/leads.md');

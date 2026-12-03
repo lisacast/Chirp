@@ -7,6 +7,8 @@ import ChatDemo from "@/components/ChatDemo";
 import JoinDemo from "@/components/JoinDemo";
 import { PLANS } from "@/components/PlanPicker";
 import { CheckIcon } from "@/components/Icons";
+import { useEffect, useState } from "react";
+import { giftCampaignOn } from "@/lib/gift";
 
 export default function Welcome() {
   const perks = [
@@ -16,8 +18,25 @@ export default function Welcome() {
     { tint: "#E6F7EE", art: "🌱", title: "Grow a little every day", text: "Short daily steps and small wins that add up over time." },
   ];
 
+  const [gift, setGift] = useState(false);
+  useEffect(() => setGift(giftCampaignOn()), []);
+
   return (
     <Shell gated={false} hideNav width="wide">
+      {gift && (
+        <Link
+          href="/gift"
+          className="mt-3 flex items-center gap-3 rounded-[20px] bg-p-yellow px-4 py-3 text-left hover:brightness-[0.98] sm:justify-center"
+        >
+          <span className="text-3xl" aria-hidden>
+            🎁
+          </span>
+          <span className="text-sm sm:text-base">
+            <b>Gift Chirp this December.</b> You pay, they practice, and every bill comes to you. Counselors and programs can buy codes for a group.
+          </span>
+          <span className="chip hidden shrink-0 bg-white sm:inline-flex">Give Chirp</span>
+        </Link>
+      )}
       {/* Hero */}
       <section className="pb-12 pt-6 text-center sm:pt-10">
         <Mascot size={150} className="mx-auto" />

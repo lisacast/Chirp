@@ -340,6 +340,7 @@ function Footer({ app = false }: { app?: boolean }) {
             ["/about", "About"],
             ["/guide", "User guide"],
             ["/faq", "FAQ"],
+            ["/gift", "Gift Chirp"],
             ["/practice", "Tips"],
             ["/terms", "Terms of Use"],
             ["/privacy", "Privacy Policy"],
