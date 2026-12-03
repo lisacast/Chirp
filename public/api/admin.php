@@ -6,6 +6,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/metrics-lib.php';
 require_once __DIR__ . '/auth-lib.php';
 require_once __DIR__ . '/hub-lib.php';
+require_once __DIR__ . '/hub-press.php';
 
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex, nofollow');
@@ -98,6 +99,11 @@ if (empty($_SESSION['admin'])) {
 // ---------- Owner hub: files, zips and content pages ----------
 if (isset($_GET['file'])) hubServeFile((string) $_GET['file'], ($_GET['dl'] ?? '') === '1');
 if (isset($_GET['zip'])) hubServeZip((string) $_GET['zip']);
+if (isset($_GET['pressdl'])) hubPressDownload((string) $_GET['pressdl']);
+if (isset($_GET['pressart'])) hubPressArticleDownload((string) $_GET['pressart']);
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'press_')) {
+    $GLOBALS['hubNotice'] = $csrfOk() ? hubPressPost() : 'Your session expired. Please try again.';
+}
 $view = (string) ($_GET['view'] ?? 'numbers');
 if (!isset(HUB_VIEWS[$view])) $view = 'numbers';
 if ($view !== 'numbers') page(HUB_VIEWS[$view][1] . ' · Chirp owner hub', hubShell($view, hubView($view), $cspNonce));

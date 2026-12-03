@@ -11,6 +11,9 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # Admin dashboard at /admin
 RewriteRule ^admin/?$ api/admin.php [L,QSA]
 
+# Press page and request form at /press
+RewriteRule ^press/?$ api/press.php [L,QSA]
+
 # Members-only pages: without a sign-in cookie, go to the log in page.
 # /learn is public on purpose: the articles are what Google and AI assistants read.
 RewriteCond %{HTTP_COOKIE} !(^|;\s*)chirp_s= [NC]

@@ -722,6 +722,10 @@ facebook = [
     ]),
 ]
 
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import press_content  # noqa: E402
+
 data = {
     "social": [{"group": g, "title": t, "where": w, "pair": p, "text": x} for g, t, w, p, x in social],
     "images": [{"file": f, "title": t, "caption": c} for f, t, c in images],
@@ -731,6 +735,7 @@ data = {
     "articles": articles,
     "support": [{"group": g, "items": items} for g, items in support],
     "facebook": [{"title": t, "steps": s} for t, s in facebook],
+    "press": press_content.press(),
 }
 
 out = pathlib.Path(__file__).resolve().parent.parent / "public/api/hub-content.json"

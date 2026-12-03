@@ -11,6 +11,7 @@ const HUB_VIEWS = [
     'media'    => ['🖼️', 'Images and videos', 'Squares and Reels to download'],
     'email'    => ['✉️', 'Newsletters', 'Emails for members'],
     'articles' => ['📰', 'Articles', 'Facebook and LinkedIn'],
+    'press'    => ['🗞️', 'Press kit', 'For journalists and clinicians'],
     'support'  => ['🛟', 'Support answers', 'Replies and fixes'],
     'leads'    => ['🔎', 'Leads', 'People asking for a DBT app'],
     'facebook' => ['📣', 'Facebook Page', 'Set it up and post weekly'],
@@ -67,8 +68,8 @@ function hubServeFile(string $name, bool $download): never {
 
 /** Zips every square image or every video into one download. */
 function hubServeZip(string $kind): never {
-    $pattern = $kind === 'videos' ? '/chirp-video-*.mp4' : '/chirp-square-*.png';
-    $files = glob(hubDir() . $pattern) ?: [];
+    $pattern = ['videos' => '/chirp-video-*.mp4', 'press' => '/press-*.{png,jpg}'][$kind] ?? '/chirp-square-*.png';
+    $files = glob(hubDir() . $pattern, GLOB_BRACE) ?: [];
     if (!$files || !class_exists('ZipArchive')) { http_response_code(404); exit('Not available'); }
     $tmp = tempnam(sys_get_temp_dir(), 'chirp');
     $zip = new ZipArchive();
@@ -77,7 +78,7 @@ function hubServeZip(string $kind): never {
     $zip->close();
     header_remove('Content-Security-Policy');
     header('Content-Type: application/zip');
-    header('Content-Disposition: attachment; filename="chirp-' . ($kind === 'videos' ? 'videos' : 'images') . '.zip"');
+    header('Content-Disposition: attachment; filename="chirp-' . (['videos' => 'videos', 'press' => 'press-logos-and-photo'][$kind] ?? 'images') . '.zip"');
     header('Content-Length: ' . filesize($tmp));
     readfile($tmp);
     @unlink($tmp);
@@ -180,6 +181,9 @@ function hubView(string $view): string {
                 }
             }
             return $o;
+
+        case 'press':
+            return hubPressView((string) ($GLOBALS['hubNotice'] ?? ''));
 
         case 'support':
             $o = hubIntro('Support answers', 'Replies you can send from support@playchirp.com, plus the checks to do first. Search for a word like “cancel” or “password”.', hubSearch('Search answers'));
@@ -309,7 +313,7 @@ function hubScript(string $nonce): string {
 }
 
 function hubCss(): string {
-    return '@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/admin?file=baloo.woff2) format("woff2")}
+    return (function_exists('hubPressCss') ? hubPressCss() : '') . '@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/admin?file=baloo.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:400 800;font-display:swap;src:url(/admin?file=figtree.woff2) format("woff2")}
 :root{--ink:#14121f;--soft:#625f6e;--page:#f7f6f2;--hair:#ebe9e3;--purple:#7b3ff2;--purple-deep:#6a2fe0;--yellow:#ffcd05;--green:#1fb26b;--green-ink:#0f7a47;--coral-ink:#c81e4a;--p-yellow:#fff8dc;--p-lilac:#f1eaff;--p-blush:#ffeaf1;--p-sky:#e8f1ff;--p-mint:#e6f7ee;--field:#faf9f6}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:16px}

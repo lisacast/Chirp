@@ -521,5 +521,256 @@
     "Claude can't post on its own with no one signed in. Facebook only allows automatic posting through an approved app, and that isn't worth the cost or setup right now."
    ]
   }
- ]
+ ],
+ "press": {
+  "oneliner": "Chirp is a friendly DBT skills app that helps people find the right skill right when they need it, and walks them through it in about a minute.",
+  "boilerplate": "About Chirp\nChirp is a mobile-friendly app for practicing Dialectical Behavior Therapy (DBT) skills, made by NewPath Innovations, a digital therapeutics company in Sacramento, California. People tell Chirp what's going on in their own words, and it guides them to a skill that fits, from calming down in a hard moment to working through what led up to it. Chirp includes 26 skill cards, more than 100 quick tools, guided chain analysis and a daily plan shaped by how you feel. It's for ages 13 and up, costs $4.99 a month or $49.99 a year with a 14-day free trial, and every chat starts fresh and is never saved. Chirp is an educational skills app, not a medical service. Learn more at playchirp.com.",
+  "boilerplate_short": "Chirp is a DBT skills app from NewPath Innovations that helps people ages 13 and up find and practice the right skill in the moment they need it. $4.99 a month or $49.99 a year, with a 14-day free trial, at playchirp.com.",
+  "bio_short": "Lisa Davis is the founder of Chirp and leads NewPath Innovations, a digital therapeutics company in Sacramento, California. She began building Chirp in 2016, inspired by her own years of learning DBT skills and the moments she most needed them.",
+  "bio_long": "Lisa Davis is the founder of Chirp and leads NewPath Innovations, a digital therapeutics company based in Sacramento, California.\n\nLisa was six when she first went to therapy, and she spent years working with psychologists before one suggested Dialectical Behavior Therapy (DBT). She completed a yearlong DBT skills program and calls it some of the most valuable work she has ever done. Back in everyday life, she found the hardest part was remembering the right skill in the heat of the moment.\n\nIn 2016 she started building Chirp with her team at NewPath Innovations: a pocket guide that meets people in the moment, helps them choose a skill and walks them through it. Chirp is designed to work alongside therapy, workbooks and the other tools people already use. Lisa speaks about emotional skills, designing mental health technology people actually use, and building products for teens and adults with privacy and safety at the center.",
+  "facts": [
+   {
+    "k": "What it is",
+    "v": "A DBT skills app that guides people to the right skill in the moment and walks them through it"
+   },
+   {
+    "k": "Website",
+    "v": "playchirp.com (works in any phone or computer browser and can be added to the home screen)"
+   },
+   {
+    "k": "Made by",
+    "v": "NewPath Innovations, Sacramento, California"
+   },
+   {
+    "k": "Founder",
+    "v": "Lisa Davis"
+   },
+   {
+    "k": "In development since",
+    "v": "2016"
+   },
+   {
+    "k": "Who it's for",
+    "v": "Ages 13 and up: people learning DBT on their own, people in therapy who want to practice between sessions, and anyone who wants better tools for big emotions"
+   },
+   {
+    "k": "Core skill areas",
+    "v": "Emotion regulation, distress tolerance, mindfulness, interpersonal effectiveness, plus guided chain analysis"
+   },
+   {
+    "k": "Inside the app",
+    "v": "Chat-guided skill coaching, 26 skill cards, 100+ quick tools, guided chain analysis, a daily plan shaped by mood check-ins, guided meditations, streaks and small rewards"
+   },
+   {
+    "k": "Price",
+    "v": "$4.99 a month or $49.99 a year; every feature included"
+   },
+   {
+    "k": "Free trial",
+    "v": "14 days, cancel anytime from the account page"
+   },
+   {
+    "k": "Privacy",
+    "v": "Every chat starts fresh and is never saved; no ads; anonymous usage counts only"
+   },
+   {
+    "k": "Safety",
+    "v": "A Get help now button on every page with 988 (call or text) and Crisis Text Line (text HOME to 741741), plus built-in checks that point people to crisis support"
+   },
+   {
+    "k": "What it isn't",
+    "v": "Chirp is an educational skills app, not a medical service, therapy or an emergency service"
+   },
+   {
+    "k": "Independence",
+    "v": "Chirp is independent and is not affiliated with or endorsed by Dr. Marsha Linehan or any DBT training organization"
+   },
+   {
+    "k": "Press contact",
+    "v": "support@playchirp.com"
+   },
+   {
+    "k": "Partnerships",
+    "v": "partners@playchirp.com"
+   }
+  ],
+  "messages": [
+   {
+    "title": "The gap Chirp closes",
+    "text": "DBT skills work, and the hardest part is remembering the right one when a feeling spikes. Chirp is built for that exact moment."
+   },
+   {
+    "title": "Starts with you, not a menu",
+    "text": "You say what's going on in your own words. Chirp brings the skill to you and walks you through it in about a minute."
+   },
+   {
+    "title": "Alongside, not instead",
+    "text": "Chirp is designed to work with therapy, DBT skills groups, workbooks and other apps. It's the practice partner in your pocket between all of them."
+   },
+   {
+    "title": "Affordable on purpose",
+    "text": "Many people look for DBT help because other support is hard to reach. Chirp is $4.99 a month with every feature included."
+   },
+   {
+    "title": "Private by design",
+    "text": "Chats start fresh and are never saved. No ads. Built for ages 13 and up with safety one tap away on every page."
+   },
+   {
+    "title": "Honest about what it is",
+    "text": "Chirp is an educational skills app, not treatment. It points people to crisis lines and to professional care whenever that's what they need."
+   }
+  ],
+  "quotes": [
+   "\"The skills I learned in DBT changed my life. The hard part was never learning them. It was remembering them at 2 a.m., or right after a hard conversation. Chirp is the help I wanted in that moment.\" — Lisa Davis, founder of Chirp",
+   "\"We built Chirp to work alongside therapy, workbooks and everything else people use. Think of it as the practice partner that lives in your pocket.\" — Lisa Davis, founder of Chirp",
+   "\"In DBT training they tell you to practice, practice, practice. Then one day a skill kicks in on its own. Chirp makes that everyday practice a little easier to keep up.\" — Lisa Davis, founder of Chirp",
+   "\"Skills practice shouldn't be a luxury. That's why Chirp costs less than a coffee a month, with every feature included.\" — Lisa Davis, founder of Chirp",
+   "\"Privacy matters, especially for teens. Every chat in Chirp starts fresh and is never saved, and help is one tap away on every page.\" — Lisa Davis, founder of Chirp"
+  ],
+  "angles": [
+   {
+    "title": "Founder story",
+    "for": "Journalists, podcasts",
+    "text": "Sent to therapy at six, she spent years learning to handle big feelings. Now she's built the pocket DBT coach she wished she'd had."
+   },
+   {
+    "title": "The in-the-moment gap",
+    "for": "Health and science writers",
+    "text": "Why the hardest part of a proven skills approach is remembering it when emotions run high, and how technology can help bridge it."
+   },
+   {
+    "title": "Between sessions",
+    "for": "Clinicians, trade press",
+    "text": "What therapists and school counselors can suggest to clients for everyday DBT skills practice between appointments."
+   },
+   {
+    "title": "Teens and privacy",
+    "for": "Education and parenting press",
+    "text": "What a teen-friendly mental health skills app looks like when chats aren't saved, there are no ads and crisis help is one tap away."
+   },
+   {
+    "title": "Affordable mental health tools",
+    "for": "Consumer and money writers",
+    "text": "A full-featured skills app for $4.99 a month, built for people priced out of other support."
+   },
+   {
+    "title": "Thoughtful AI in mental health",
+    "for": "Tech reporters",
+    "text": "An AI guide that stays on DBT skills, keeps no chat history and steps aside for crisis lines when safety is at stake."
+   },
+   {
+    "title": "Practical skills for the holidays and hard seasons",
+    "for": "Lifestyle bloggers, newsletters",
+    "text": "Five DBT skills anyone can try in under five minutes, with a free 14-day trial for readers."
+   },
+   {
+    "title": "Women-led digital health",
+    "for": "Business and startup press",
+    "text": "A founder building in digital therapeutics since 2016, and what she's learned about making tools people actually use."
+   }
+  ],
+  "pitches": [
+   {
+    "to": "Journalist or editor",
+    "subject": "Story idea: the DBT coach that lives in your pocket",
+    "body": "Hi [Name],\n\nI loved your piece on [their recent story], and I think your readers might like this one too.\n\nI'm Lisa Davis, founder of Chirp. I was sent to therapy at six, and years later DBT skills changed my life. The hard part was never learning the skills. It was remembering them in the heat of the moment. So my team built Chirp: you tell it what's going on in your own words, and it walks you through a DBT skill that fits, in about a minute.\n\nA few things that might make it a fit for [outlet]:\n• It's built to work alongside therapy, not replace it.\n• It's $4.99 a month, because skills practice shouldn't be a luxury.\n• Every chat starts fresh and is never saved, and crisis lines are one tap away.\n\nI'm happy to talk, share images, or write an exclusive piece just for [outlet]. Our press kit and a free account for you to try are ready whenever you are.\n\nWarmly,\nLisa Davis\nFounder, Chirp · playchirp.com\nsupport@playchirp.com"
+   },
+   {
+    "to": "Therapist, counselor or clinic",
+    "subject": "A between-sessions tool for DBT skills practice",
+    "body": "Hi [Name],\n\nI'm Lisa Davis, founder of Chirp. I'm reaching out because of your work with [teens / adults / DBT skills groups], and I'd love your honest take on something we built.\n\nChirp is a DBT skills app made to support the practice that happens between sessions. Clients tell it what's going on in their own words, and it guides them to a skill that fits and walks them through it. It covers emotion regulation, distress tolerance, mindfulness, interpersonal effectiveness and guided chain analysis.\n\nIt's designed to work alongside your care, never instead of it. Chats aren't saved, there are no ads, and crisis lines are on every page. It's for ages 13 and up and costs $4.99 a month after a 14-day free trial.\n\nIf you'd like to explore it, I'll gladly set you up with a free account. And if you think of something that would make it more useful for your clients, I'd really like to hear it.\n\nWith gratitude,\nLisa Davis\nFounder, Chirp · playchirp.com"
+   },
+   {
+    "to": "Blogger, newsletter or podcast",
+    "subject": "Something for your readers: 5 DBT skills in 5 minutes",
+    "body": "Hi [Name],\n\nI've been enjoying [their blog / newsletter / show], especially [a specific post or episode].\n\nI'm Lisa Davis, founder of Chirp, a DBT skills app. I'd love to offer your audience something useful: a ready-to-share piece on five DBT skills anyone can try in under five minutes, or a unique article written just for you. I'm also happy to join you for a conversation about what DBT taught me and why I built Chirp.\n\nYour readers can try every part of Chirp free for 14 days at playchirp.com. I can send images, a short video, and a free account for you to explore.\n\nThanks so much for considering it,\nLisa Davis\nFounder, Chirp · playchirp.com"
+   },
+   {
+    "to": "Friendly follow-up",
+    "subject": "Re: Chirp",
+    "body": "Hi [Name],\n\nJust floating this back to the top of your inbox in case it's helpful. I'm glad to send a ready-to-run article, an exclusive piece for [outlet], images or a free account, whatever is easiest for you.\n\nNo worries at all if the timing isn't right. Thanks for all the good work you do.\n\nWarmly,\nLisa"
+   }
+  ],
+  "rules": [
+   "Warm, friendly, plain language. Confident and kind, never salesy or hyped.",
+   "Always speak well of therapists, DBT training, DBT skills groups, workbooks and other apps. Chirp works alongside them and never replaces them.",
+   "Chirp is an educational skills app, not a medical service, therapy or an emergency service. Never claim it treats, cures, diagnoses or prevents anything.",
+   "No made-up statistics, studies, users, testimonials or quotes. Only quote Lisa Davis, using the approved quotes or close paraphrases of them.",
+   "No partner or endorsement claims. Chirp is independent and is not affiliated with or endorsed by Dr. Marsha Linehan or any DBT organization.",
+   "Mention safety: 988 (call or text) and Crisis Text Line (text HOME to 741741) in the US.",
+   "Use only the facts in the fact sheet for prices, features, ages and privacy.",
+   "The product is called Chirp (not PlayChirp). The website is playchirp.com.",
+   "Avoid ending a paragraph with a line of only one to three words; fold short lines into the sentence before.",
+   "End with the About Chirp paragraph and the press contact."
+  ],
+  "usage": "Free to republish in full or in part with credit to Chirp and a link to playchirp.com. Please keep the crisis line sentence.",
+  "contact": "Press: support@playchirp.com · Partnerships: partners@playchirp.com · playchirp.com",
+  "articles": [
+   {
+    "slug": "founder-story",
+    "title": "She was sent to therapy at six. Now she's built the DBT coach she wished she'd had in her pocket",
+    "dek": "Lisa Davis spent years learning to handle big feelings. Her app, Chirp, is built for the moment a skill is hardest to remember.",
+    "audience": "News, features and podcasts",
+    "body": "Lisa Davis remembers how often her feelings were called \"too much.\"\n\nShe was six when she was first sent to therapy. She grew up around people she loved who were struggling with their own mental health, and she got used to her feelings taking a back seat. That first appointment became years of work with psychologists, some of it to help her and some of it to help her parents understand how to help her.\n\n\"Somewhere along the way, I decided I wanted to skill up emotionally for my own sake,\" Davis says. \"I wanted better relationships with the people I loved. I wanted a little peace in my own head, too.\"\n\nThat search led her to Dialectical Behavior Therapy, or DBT. Psychologist Dr. Marsha Linehan developed DBT in the 1980s and 1990s for people whose emotions feel intense, fast and hard to control, and today it's one of the most widely researched skill-based approaches in mental health. One of Davis's psychologists suggested it and completed the yearlong training. Together they worked through the skills one at a time.\n\n\"It was some of the most valuable work I've ever done,\" she says.\n\nThe gap between learning and using\n\nDBT teaches skills in four areas: mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness. There are skills for getting through a crisis without making it worse, for turning down the volume on a feeling, and for asking for what you need without damaging a relationship.\n\nDavis found that the hard part came later, back in ordinary life. When a feeling spikes, the thinking part of the brain goes quiet. The handout is at home. The workbook is in a drawer.\n\n\"The skills I learned in DBT changed my life,\" she says. \"The hard part was never learning them. It was remembering them at 2 a.m., or right after a hard conversation.\"\n\nShe leaned on everything that helped: her therapists, DBT workbooks, skill apps, diary apps and flashcard decks. Each one, she says, had real value. What she still wanted was something that could meet her inside the moment itself.\n\n\"I wanted something I could open and say, 'I'm furious and I'm about to send a text I'll regret,'\" she says. \"Something that would help me choose a skill and walk me through it while the text was still in drafts.\"\n\nBuilding Chirp\n\nIn 2016, Davis started building that tool with her team at NewPath Innovations, the digital therapeutics company she leads in Sacramento, California. The result is Chirp, a DBT skills app that starts with what you're feeling instead of a menu.\n\nYou tell Chirp what's going on in your own words. It suggests a skill that fits and walks you through it, usually in about a minute. If you're spiraling about an unanswered text, that might be Check the Facts. If a feeling is at a 9 out of 10, it might be TIPP, a set of body-based skills that starts with cold water. If you want to understand why a night went sideways, Chirp can guide you through a chain analysis, link by link.\n\nInside the app are 26 skill cards, more than 100 quick tools, guided meditations and a daily plan shaped by how you feel that day.\n\nDavis is clear about what Chirp is and isn't. It's an educational skills app, not therapy or a medical service, and it's designed to work alongside the support people already have.\n\n\"We built Chirp to work alongside therapy, workbooks and everything else people use,\" she says. \"Think of it as the practice partner that lives in your pocket.\"\n\nChoices that matter\n\nSeveral decisions shaped the app. Chirp is for ages 13 and up. Every chat starts fresh and is never saved. There are no ads. A Get help now button on every page connects people to 988 and to Crisis Text Line.\n\nPrice mattered too. Chirp costs $4.99 a month or $49.99 a year, with every feature included and a 14-day free trial.\n\n\"Skills practice shouldn't be a luxury,\" Davis says.\n\nPractice, practice, practice\n\nIn DBT training, Davis says, the advice is to practice constantly: when you're only a little irritated, on an ordinary Tuesday when there's time to fumble and try again. Then one day, a skill kicks in on its own.\n\n\"In my experience, that's exactly what happens,\" she says. \"I've caught myself using a skill before I even realized I'd reached for it.\"\n\nShe still thinks about the six-year-old whose feelings were too much for the room.\n\n\"I wish I could tell her that she'd feel things deeply her whole life, and that she'd learn what to do when those feelings showed up,\" Davis says. \"I built Chirp because I wanted more people to have that chance.\"\n\nIf you or someone you know is struggling, call or text 988 in the US, or text HOME to 741741 to reach Crisis Text Line.",
+    "full": "She was sent to therapy at six. Now she's built the DBT coach she wished she'd had in her pocket\n\nLisa Davis spent years learning to handle big feelings. Her app, Chirp, is built for the moment a skill is hardest to remember.\n\nBy Chirp · Free to republish in full or in part with credit to Chirp and a link to playchirp.com. Please keep the crisis line sentence.\n\nLisa Davis remembers how often her feelings were called \"too much.\"\n\nShe was six when she was first sent to therapy. She grew up around people she loved who were struggling with their own mental health, and she got used to her feelings taking a back seat. That first appointment became years of work with psychologists, some of it to help her and some of it to help her parents understand how to help her.\n\n\"Somewhere along the way, I decided I wanted to skill up emotionally for my own sake,\" Davis says. \"I wanted better relationships with the people I loved. I wanted a little peace in my own head, too.\"\n\nThat search led her to Dialectical Behavior Therapy, or DBT. Psychologist Dr. Marsha Linehan developed DBT in the 1980s and 1990s for people whose emotions feel intense, fast and hard to control, and today it's one of the most widely researched skill-based approaches in mental health. One of Davis's psychologists suggested it and completed the yearlong training. Together they worked through the skills one at a time.\n\n\"It was some of the most valuable work I've ever done,\" she says.\n\nThe gap between learning and using\n\nDBT teaches skills in four areas: mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness. There are skills for getting through a crisis without making it worse, for turning down the volume on a feeling, and for asking for what you need without damaging a relationship.\n\nDavis found that the hard part came later, back in ordinary life. When a feeling spikes, the thinking part of the brain goes quiet. The handout is at home. The workbook is in a drawer.\n\n\"The skills I learned in DBT changed my life,\" she says. \"The hard part was never learning them. It was remembering them at 2 a.m., or right after a hard conversation.\"\n\nShe leaned on everything that helped: her therapists, DBT workbooks, skill apps, diary apps and flashcard decks. Each one, she says, had real value. What she still wanted was something that could meet her inside the moment itself.\n\n\"I wanted something I could open and say, 'I'm furious and I'm about to send a text I'll regret,'\" she says. \"Something that would help me choose a skill and walk me through it while the text was still in drafts.\"\n\nBuilding Chirp\n\nIn 2016, Davis started building that tool with her team at NewPath Innovations, the digital therapeutics company she leads in Sacramento, California. The result is Chirp, a DBT skills app that starts with what you're feeling instead of a menu.\n\nYou tell Chirp what's going on in your own words. It suggests a skill that fits and walks you through it, usually in about a minute. If you're spiraling about an unanswered text, that might be Check the Facts. If a feeling is at a 9 out of 10, it might be TIPP, a set of body-based skills that starts with cold water. If you want to understand why a night went sideways, Chirp can guide you through a chain analysis, link by link.\n\nInside the app are 26 skill cards, more than 100 quick tools, guided meditations and a daily plan shaped by how you feel that day.\n\nDavis is clear about what Chirp is and isn't. It's an educational skills app, not therapy or a medical service, and it's designed to work alongside the support people already have.\n\n\"We built Chirp to work alongside therapy, workbooks and everything else people use,\" she says. \"Think of it as the practice partner that lives in your pocket.\"\n\nChoices that matter\n\nSeveral decisions shaped the app. Chirp is for ages 13 and up. Every chat starts fresh and is never saved. There are no ads. A Get help now button on every page connects people to 988 and to Crisis Text Line.\n\nPrice mattered too. Chirp costs $4.99 a month or $49.99 a year, with every feature included and a 14-day free trial.\n\n\"Skills practice shouldn't be a luxury,\" Davis says.\n\nPractice, practice, practice\n\nIn DBT training, Davis says, the advice is to practice constantly: when you're only a little irritated, on an ordinary Tuesday when there's time to fumble and try again. Then one day, a skill kicks in on its own.\n\n\"In my experience, that's exactly what happens,\" she says. \"I've caught myself using a skill before I even realized I'd reached for it.\"\n\nShe still thinks about the six-year-old whose feelings were too much for the room.\n\n\"I wish I could tell her that she'd feel things deeply her whole life, and that she'd learn what to do when those feelings showed up,\" Davis says. \"I built Chirp because I wanted more people to have that chance.\"\n\nIf you or someone you know is struggling, call or text 988 in the US, or text HOME to 741741 to reach Crisis Text Line.\n\nAbout Chirp\nChirp is a mobile-friendly app for practicing Dialectical Behavior Therapy (DBT) skills, made by NewPath Innovations, a digital therapeutics company in Sacramento, California. People tell Chirp what's going on in their own words, and it guides them to a skill that fits, from calming down in a hard moment to working through what led up to it. Chirp includes 26 skill cards, more than 100 quick tools, guided chain analysis and a daily plan shaped by how you feel. It's for ages 13 and up, costs $4.99 a month or $49.99 a year with a 14-day free trial, and every chat starts fresh and is never saved. Chirp is an educational skills app, not a medical service. Learn more at playchirp.com.\n\nPress: support@playchirp.com · Partnerships: partners@playchirp.com · playchirp.com"
+   },
+   {
+    "slug": "between-sessions",
+    "title": "Between sessions: a pocket guide for everyday DBT skills practice",
+    "dek": "For therapists, school counselors and skills group leaders: what Chirp does, what it doesn't, and how clients can use it alongside your care.",
+    "audience": "Clinicians, counselors and trade press",
+    "body": "Anyone who teaches DBT skills knows the pattern. A client understands a skill in session, practices it on a worksheet, and leaves with real momentum. Then the week happens. A fight with a parent, a quiet lunch table, an unanswered text at midnight, and the skill that made sense on Tuesday is suddenly hard to reach.\n\nPractice between sessions is where skills become habits. It's also where support is thinnest.\n\nChirp is a DBT skills app built for that in-between time. It was created by Lisa Davis, founder of NewPath Innovations in Sacramento, California, who learned DBT herself and found the hardest part was using skills in the moment.\n\n\"The skills I learned in DBT changed my life,\" Davis says. \"The hard part was never learning them. It was remembering them at 2 a.m., or right after a hard conversation.\"\n\nHow it works\n\nClients open Chirp and say what's happening in their own words. Chirp suggests a skill that fits and walks them through it step by step, usually in about a minute. The guidance stays focused on DBT skills across the four modules (mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness) along with guided chain analysis.\n\nAlongside the guided chat, Chirp includes:\n\n• 26 skill cards with plain-language steps and examples\n• More than 100 quick tools for high-distress moments\n• Guided chain analysis that walks through vulnerabilities, prompting events, links and consequences\n• Mood check-ins and a daily plan shaped by how someone feels\n• Guided meditations, streaks and small rewards that make practice feel doable\n\nDesigned to work alongside your care\n\nChirp is an educational skills app, not therapy or a medical service, and it isn't meant to replace a clinician, a skills group, a workbook or a diary card. It's a practice partner that's available between all of them.\n\n\"We built Chirp to work alongside therapy, workbooks and everything else people use,\" Davis says.\n\nFor clinicians, that can look like:\n\n• Suggesting a specific skill card as practice for the week\n• Encouraging clients to use a quick tool when distress is high, then bring what happened to session\n• Using Chirp's guided chain analysis as a warm-up before working through a chain together\n• Pointing clients who are on a waitlist, or between programs, toward everyday skills practice\n\nSafety and privacy\n\nChirp is for ages 13 and up. Every chat starts fresh and is never saved, so there's no transcript stored on a server. There are no ads. A Get help now button on every page connects people to 988 (call or text) and Crisis Text Line (text HOME to 741741), and Chirp's built-in checks point people to crisis support when they need more than a skill.\n\n\"Privacy matters, especially for teens,\" Davis says. \"Every chat in Chirp starts fresh and is never saved, and help is one tap away on every page.\"\n\nAffordable for clients\n\nMany people look for DBT tools because other support is hard to reach. Chirp costs $4.99 a month or $49.99 a year with every feature included, after a 14-day free trial.\n\n\"Skills practice shouldn't be a luxury,\" Davis says.\n\nAn invitation\n\nChirp's team welcomes feedback from therapists, school counselors and DBT skills group leaders. Clinicians who would like to explore the app can request a complimentary account at support@playchirp.com.\n\nIf you or someone you know is struggling, call or text 988 in the US, or text HOME to 741741 to reach Crisis Text Line.",
+    "full": "Between sessions: a pocket guide for everyday DBT skills practice\n\nFor therapists, school counselors and skills group leaders: what Chirp does, what it doesn't, and how clients can use it alongside your care.\n\nBy Chirp · Free to republish in full or in part with credit to Chirp and a link to playchirp.com. Please keep the crisis line sentence.\n\nAnyone who teaches DBT skills knows the pattern. A client understands a skill in session, practices it on a worksheet, and leaves with real momentum. Then the week happens. A fight with a parent, a quiet lunch table, an unanswered text at midnight, and the skill that made sense on Tuesday is suddenly hard to reach.\n\nPractice between sessions is where skills become habits. It's also where support is thinnest.\n\nChirp is a DBT skills app built for that in-between time. It was created by Lisa Davis, founder of NewPath Innovations in Sacramento, California, who learned DBT herself and found the hardest part was using skills in the moment.\n\n\"The skills I learned in DBT changed my life,\" Davis says. \"The hard part was never learning them. It was remembering them at 2 a.m., or right after a hard conversation.\"\n\nHow it works\n\nClients open Chirp and say what's happening in their own words. Chirp suggests a skill that fits and walks them through it step by step, usually in about a minute. The guidance stays focused on DBT skills across the four modules (mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness) along with guided chain analysis.\n\nAlongside the guided chat, Chirp includes:\n\n• 26 skill cards with plain-language steps and examples\n• More than 100 quick tools for high-distress moments\n• Guided chain analysis that walks through vulnerabilities, prompting events, links and consequences\n• Mood check-ins and a daily plan shaped by how someone feels\n• Guided meditations, streaks and small rewards that make practice feel doable\n\nDesigned to work alongside your care\n\nChirp is an educational skills app, not therapy or a medical service, and it isn't meant to replace a clinician, a skills group, a workbook or a diary card. It's a practice partner that's available between all of them.\n\n\"We built Chirp to work alongside therapy, workbooks and everything else people use,\" Davis says.\n\nFor clinicians, that can look like:\n\n• Suggesting a specific skill card as practice for the week\n• Encouraging clients to use a quick tool when distress is high, then bring what happened to session\n• Using Chirp's guided chain analysis as a warm-up before working through a chain together\n• Pointing clients who are on a waitlist, or between programs, toward everyday skills practice\n\nSafety and privacy\n\nChirp is for ages 13 and up. Every chat starts fresh and is never saved, so there's no transcript stored on a server. There are no ads. A Get help now button on every page connects people to 988 (call or text) and Crisis Text Line (text HOME to 741741), and Chirp's built-in checks point people to crisis support when they need more than a skill.\n\n\"Privacy matters, especially for teens,\" Davis says. \"Every chat in Chirp starts fresh and is never saved, and help is one tap away on every page.\"\n\nAffordable for clients\n\nMany people look for DBT tools because other support is hard to reach. Chirp costs $4.99 a month or $49.99 a year with every feature included, after a 14-day free trial.\n\n\"Skills practice shouldn't be a luxury,\" Davis says.\n\nAn invitation\n\nChirp's team welcomes feedback from therapists, school counselors and DBT skills group leaders. Clinicians who would like to explore the app can request a complimentary account at support@playchirp.com.\n\nIf you or someone you know is struggling, call or text 988 in the US, or text HOME to 741741 to reach Crisis Text Line.\n\nAbout Chirp\nChirp is a mobile-friendly app for practicing Dialectical Behavior Therapy (DBT) skills, made by NewPath Innovations, a digital therapeutics company in Sacramento, California. People tell Chirp what's going on in their own words, and it guides them to a skill that fits, from calming down in a hard moment to working through what led up to it. Chirp includes 26 skill cards, more than 100 quick tools, guided chain analysis and a daily plan shaped by how you feel. It's for ages 13 and up, costs $4.99 a month or $49.99 a year with a 14-day free trial, and every chat starts fresh and is never saved. Chirp is an educational skills app, not a medical service. Learn more at playchirp.com.\n\nPress: support@playchirp.com · Partnerships: partners@playchirp.com · playchirp.com"
+   },
+   {
+    "slug": "in-the-moment",
+    "title": "The hardest part of DBT isn't learning the skills. It's remembering them.",
+    "dek": "Five skills you can try in under five minutes, and why the moment you need a skill most is when it's hardest to reach.",
+    "audience": "Health, lifestyle and wellness readers",
+    "body": "When a feeling hits a 9 out of 10, your brain is not in a learning mood.\n\nThat's the challenge at the heart of Dialectical Behavior Therapy, or DBT, one of the most widely researched skill-based approaches for handling intense emotions. DBT's skills are practical and memorable once you know them. But the moment you need one most is often the moment it's hardest to remember.\n\n\"The skills I learned in DBT changed my life,\" says Lisa Davis, founder of the DBT skills app Chirp. \"The hard part was never learning them. It was remembering them at 2 a.m., or right after a hard conversation.\"\n\nHere are five DBT skills anyone can try in under five minutes, and a few ideas for making them easier to reach when it counts.\n\n1. TIPP, for big spikes\n\nWhen emotions surge, start with your body. Splash cold water on your face or hold something cold for 30 seconds. Then slow your breathing so the out-breath is longer than the in-breath. TIPP stands for Temperature, Intense exercise, Paced breathing and Paired muscle relaxation, and it's designed to bring the body down fast enough for the mind to follow.\n\n2. Check the Facts, for spirals\n\nAsk three questions. What actually happened? What story am I telling myself about it? Does my feeling fit the facts, or the story? An unanswered text can feel like rejection. Checking the facts can turn \"they hate me\" back into \"they haven't replied yet.\"\n\n3. Opposite Action, for urges that won't help\n\nFeel like hiding? Reach out to one person. Feel like yelling? Lower your voice and step back. Acting opposite to an unhelpful urge can gradually shift the feeling itself.\n\n4. 5-4-3-2-1 grounding, for overwhelm\n\nName five things you can see, four you can touch, three you can hear, two you can smell and one you can taste. It's a simple way to come back to right now.\n\n5. DEAR MAN, for asking for what you need\n\nDescribe the situation, Express how you feel, Assert what you need, and Reinforce why it matters to the other person. Along the way, stay Mindful, Appear confident and be willing to Negotiate. It's a script for hard conversations that protects both the relationship and your self-respect.\n\nMaking skills easier to reach\n\nDBT teachers often say the secret is practice: use skills when you're only a little upset, so they're ready when you're very upset. A few things can help.\n\n• Keep a short list of go-to skills on your phone's lock screen or in your notes.\n• Practice one skill a day on purpose, even when nothing is wrong.\n• Notice which skills work best for you, and when.\n• Lean on your support: a therapist, a skills group, a workbook, or a friend who knows what you're working on.\n\nThat's the idea behind Chirp. Instead of searching a library in the middle of a hard moment, you tell Chirp what's going on in your own words, and it walks you through a skill that fits, usually in about a minute. It includes 26 skill cards, more than 100 quick tools and a guided chain analysis for understanding what led up to a hard moment.\n\nDavis built Chirp to work alongside therapy, workbooks and other tools, not instead of them.\n\n\"In DBT training they tell you to practice, practice, practice,\" she says. \"Then one day a skill kicks in on its own. Chirp makes that everyday practice a little easier to keep up.\"\n\nChirp is an educational skills app, not a medical service. If you or someone you know is struggling, call or text 988 in the US, or text HOME to 741741 to reach Crisis Text Line.",
+    "full": "The hardest part of DBT isn't learning the skills. It's remembering them.\n\nFive skills you can try in under five minutes, and why the moment you need a skill most is when it's hardest to reach.\n\nBy Chirp · Free to republish in full or in part with credit to Chirp and a link to playchirp.com. Please keep the crisis line sentence.\n\nWhen a feeling hits a 9 out of 10, your brain is not in a learning mood.\n\nThat's the challenge at the heart of Dialectical Behavior Therapy, or DBT, one of the most widely researched skill-based approaches for handling intense emotions. DBT's skills are practical and memorable once you know them. But the moment you need one most is often the moment it's hardest to remember.\n\n\"The skills I learned in DBT changed my life,\" says Lisa Davis, founder of the DBT skills app Chirp. \"The hard part was never learning them. It was remembering them at 2 a.m., or right after a hard conversation.\"\n\nHere are five DBT skills anyone can try in under five minutes, and a few ideas for making them easier to reach when it counts.\n\n1. TIPP, for big spikes\n\nWhen emotions surge, start with your body. Splash cold water on your face or hold something cold for 30 seconds. Then slow your breathing so the out-breath is longer than the in-breath. TIPP stands for Temperature, Intense exercise, Paced breathing and Paired muscle relaxation, and it's designed to bring the body down fast enough for the mind to follow.\n\n2. Check the Facts, for spirals\n\nAsk three questions. What actually happened? What story am I telling myself about it? Does my feeling fit the facts, or the story? An unanswered text can feel like rejection. Checking the facts can turn \"they hate me\" back into \"they haven't replied yet.\"\n\n3. Opposite Action, for urges that won't help\n\nFeel like hiding? Reach out to one person. Feel like yelling? Lower your voice and step back. Acting opposite to an unhelpful urge can gradually shift the feeling itself.\n\n4. 5-4-3-2-1 grounding, for overwhelm\n\nName five things you can see, four you can touch, three you can hear, two you can smell and one you can taste. It's a simple way to come back to right now.\n\n5. DEAR MAN, for asking for what you need\n\nDescribe the situation, Express how you feel, Assert what you need, and Reinforce why it matters to the other person. Along the way, stay Mindful, Appear confident and be willing to Negotiate. It's a script for hard conversations that protects both the relationship and your self-respect.\n\nMaking skills easier to reach\n\nDBT teachers often say the secret is practice: use skills when you're only a little upset, so they're ready when you're very upset. A few things can help.\n\n• Keep a short list of go-to skills on your phone's lock screen or in your notes.\n• Practice one skill a day on purpose, even when nothing is wrong.\n• Notice which skills work best for you, and when.\n• Lean on your support: a therapist, a skills group, a workbook, or a friend who knows what you're working on.\n\nThat's the idea behind Chirp. Instead of searching a library in the middle of a hard moment, you tell Chirp what's going on in your own words, and it walks you through a skill that fits, usually in about a minute. It includes 26 skill cards, more than 100 quick tools and a guided chain analysis for understanding what led up to a hard moment.\n\nDavis built Chirp to work alongside therapy, workbooks and other tools, not instead of them.\n\n\"In DBT training they tell you to practice, practice, practice,\" she says. \"Then one day a skill kicks in on its own. Chirp makes that everyday practice a little easier to keep up.\"\n\nChirp is an educational skills app, not a medical service. If you or someone you know is struggling, call or text 988 in the US, or text HOME to 741741 to reach Crisis Text Line.\n\nAbout Chirp\nChirp is a mobile-friendly app for practicing Dialectical Behavior Therapy (DBT) skills, made by NewPath Innovations, a digital therapeutics company in Sacramento, California. People tell Chirp what's going on in their own words, and it guides them to a skill that fits, from calming down in a hard moment to working through what led up to it. Chirp includes 26 skill cards, more than 100 quick tools, guided chain analysis and a daily plan shaped by how you feel. It's for ages 13 and up, costs $4.99 a month or $49.99 a year with a 14-day free trial, and every chat starts fresh and is never saved. Chirp is an educational skills app, not a medical service. Learn more at playchirp.com.\n\nPress: support@playchirp.com · Partnerships: partners@playchirp.com · playchirp.com"
+   },
+   {
+    "slug": "teens-privacy",
+    "title": "What a teen-friendly mental health skills app looks like",
+    "dek": "No saved chats, no ads, crisis help one tap away: the choices behind Chirp, a DBT skills app for ages 13 and up.",
+    "audience": "Parents, educators and education press",
+    "body": "Teenagers feel things intensely, and many of them turn to their phones first when something goes wrong. For parents, school counselors and teens themselves, that raises a fair question: what should a good mental health skills app actually look like?\n\nLisa Davis has been thinking about that question since 2016, when she started building Chirp, a DBT skills app for ages 13 and up, with her team at NewPath Innovations in Sacramento, California. Davis first went to therapy at age six and later learned Dialectical Behavior Therapy (DBT) skills herself.\n\n\"Privacy matters, especially for teens,\" she says. \"Every chat in Chirp starts fresh and is never saved, and help is one tap away on every page.\"\n\nHere are the choices the Chirp team made, and why they matter.\n\nSkills, not scrolling\n\nChirp is built around DBT, one of the most widely researched skill-based approaches for handling intense emotions. Its skills fall into four areas: mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness. A teen can tell Chirp what's happening in their own words, like \"my friends left me out again\" or \"I'm so angry at my mom right now,\" and Chirp suggests a skill that fits and walks them through it in about a minute. There's no feed to scroll and no endless content to get lost in.\n\nChats that aren't saved\n\nEvery conversation in Chirp starts fresh and is never stored. That means no transcript sitting on a server and nothing for anyone to read later. Chirp counts only anonymous totals, like how many chats happened in a day, to understand how the app is used.\n\nNo ads\n\nChirp has no advertising. It's paid for by a simple membership of $4.99 a month or $49.99 a year, with a 14-day free trial and every feature included.\n\nSafety first, every time\n\nEvery page in Chirp has a Get help now button with 988 (call or text) and Crisis Text Line (text HOME to 741741), along with other trusted hotlines. Chirp also has built-in checks that point people straight to crisis support when what they're sharing calls for more than a skill.\n\nChirp is an educational skills app, not a medical service, therapy or an emergency service, and it says so plainly.\n\nWorking alongside the adults who help\n\nChirp is designed to support, not replace, the people and tools teens already have: therapists, school counselors, DBT skills groups, workbooks and family. A counselor might suggest a skill card for the week. A teen in a DBT program might use Chirp to practice between sessions.\n\n\"We built Chirp to work alongside therapy, workbooks and everything else people use,\" Davis says. \"Think of it as the practice partner that lives in your pocket.\"\n\nPractice that feels doable\n\nChirp includes 26 skill cards, more than 100 quick tools, guided meditations, mood check-ins and a daily plan shaped by how someone feels. Streaks and small rewards help practice feel like progress rather than homework.\n\n\"In DBT training they tell you to practice, practice, practice,\" Davis says. \"Then one day a skill kicks in on its own.\"\n\nQuestions parents can ask about any app\n\nWhether or not a family chooses Chirp, Davis suggests a few questions for any mental health app a teen uses:\n\n• Are conversations saved, and who can see them?\n• Does it show ads or sell data?\n• Is crisis help easy to find on every screen?\n• Is it clear about what it is and isn't?\n• Does it encourage connection with trusted adults and professionals?\n\nIf you or someone you know is struggling, call or text 988 in the US, or text HOME to 741741 to reach Crisis Text Line.",
+    "full": "What a teen-friendly mental health skills app looks like\n\nNo saved chats, no ads, crisis help one tap away: the choices behind Chirp, a DBT skills app for ages 13 and up.\n\nBy Chirp · Free to republish in full or in part with credit to Chirp and a link to playchirp.com. Please keep the crisis line sentence.\n\nTeenagers feel things intensely, and many of them turn to their phones first when something goes wrong. For parents, school counselors and teens themselves, that raises a fair question: what should a good mental health skills app actually look like?\n\nLisa Davis has been thinking about that question since 2016, when she started building Chirp, a DBT skills app for ages 13 and up, with her team at NewPath Innovations in Sacramento, California. Davis first went to therapy at age six and later learned Dialectical Behavior Therapy (DBT) skills herself.\n\n\"Privacy matters, especially for teens,\" she says. \"Every chat in Chirp starts fresh and is never saved, and help is one tap away on every page.\"\n\nHere are the choices the Chirp team made, and why they matter.\n\nSkills, not scrolling\n\nChirp is built around DBT, one of the most widely researched skill-based approaches for handling intense emotions. Its skills fall into four areas: mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness. A teen can tell Chirp what's happening in their own words, like \"my friends left me out again\" or \"I'm so angry at my mom right now,\" and Chirp suggests a skill that fits and walks them through it in about a minute. There's no feed to scroll and no endless content to get lost in.\n\nChats that aren't saved\n\nEvery conversation in Chirp starts fresh and is never stored. That means no transcript sitting on a server and nothing for anyone to read later. Chirp counts only anonymous totals, like how many chats happened in a day, to understand how the app is used.\n\nNo ads\n\nChirp has no advertising. It's paid for by a simple membership of $4.99 a month or $49.99 a year, with a 14-day free trial and every feature included.\n\nSafety first, every time\n\nEvery page in Chirp has a Get help now button with 988 (call or text) and Crisis Text Line (text HOME to 741741), along with other trusted hotlines. Chirp also has built-in checks that point people straight to crisis support when what they're sharing calls for more than a skill.\n\nChirp is an educational skills app, not a medical service, therapy or an emergency service, and it says so plainly.\n\nWorking alongside the adults who help\n\nChirp is designed to support, not replace, the people and tools teens already have: therapists, school counselors, DBT skills groups, workbooks and family. A counselor might suggest a skill card for the week. A teen in a DBT program might use Chirp to practice between sessions.\n\n\"We built Chirp to work alongside therapy, workbooks and everything else people use,\" Davis says. \"Think of it as the practice partner that lives in your pocket.\"\n\nPractice that feels doable\n\nChirp includes 26 skill cards, more than 100 quick tools, guided meditations, mood check-ins and a daily plan shaped by how someone feels. Streaks and small rewards help practice feel like progress rather than homework.\n\n\"In DBT training they tell you to practice, practice, practice,\" Davis says. \"Then one day a skill kicks in on its own.\"\n\nQuestions parents can ask about any app\n\nWhether or not a family chooses Chirp, Davis suggests a few questions for any mental health app a teen uses:\n\n• Are conversations saved, and who can see them?\n• Does it show ads or sell data?\n• Is crisis help easy to find on every screen?\n• Is it clear about what it is and isn't?\n• Does it encourage connection with trusted adults and professionals?\n\nIf you or someone you know is struggling, call or text 988 in the US, or text HOME to 741741 to reach Crisis Text Line.\n\nAbout Chirp\nChirp is a mobile-friendly app for practicing Dialectical Behavior Therapy (DBT) skills, made by NewPath Innovations, a digital therapeutics company in Sacramento, California. People tell Chirp what's going on in their own words, and it guides them to a skill that fits, from calming down in a hard moment to working through what led up to it. Chirp includes 26 skill cards, more than 100 quick tools, guided chain analysis and a daily plan shaped by how you feel. It's for ages 13 and up, costs $4.99 a month or $49.99 a year with a 14-day free trial, and every chat starts fresh and is never saved. Chirp is an educational skills app, not a medical service. Learn more at playchirp.com.\n\nPress: support@playchirp.com · Partnerships: partners@playchirp.com · playchirp.com"
+   }
+  ],
+  "assets": [
+   {
+    "file": "press-chirp-logo.png",
+    "title": "Chirp logo",
+    "note": "For light backgrounds · 960 × 325 PNG"
+   },
+   {
+    "file": "press-chirp-logo-white.png",
+    "title": "Chirp logo, white",
+    "note": "For dark backgrounds · 960 × 325 PNG"
+   },
+   {
+    "file": "press-chirp-bird.png",
+    "title": "Chirp bird",
+    "note": "The mascot on its own · 512 × 512 PNG"
+   },
+   {
+    "file": "press-chirp-banner.png",
+    "title": "Social banner",
+    "note": "Link preview image · 1200 × 630 PNG"
+   },
+   {
+    "file": "press-chirp-cover.png",
+    "title": "Cover image",
+    "note": "Wide header · 1640 × 624 PNG"
+   },
+   {
+    "file": "press-lisa-davis-headshot.jpg",
+    "title": "Lisa Davis headshot",
+    "note": "Founder photo · 800 × 800 JPG"
+   }
+  ],
+  "deck": "https://claude.ai/artifact/PHTwGoXTbJ7YfpWpU3Gtmi"
+ }
 }
