@@ -368,6 +368,13 @@ ASSETS = [
 DECK_URL = "https://claude.ai/artifact/PHTwGoXTbJ7YfpWpU3Gtmi"
 
 
+from press_public import RELEASES, FEATURES, MEDIA, LOGOS
+
+
+def _plain(text):
+    return text.replace("**", "").replace("*Chirp is", "Chirp is").replace("741741.*", "741741.")
+
+
 def press():
     usage = "Free to republish in full or in part with credit to Chirp and a link to playchirp.com. Please keep the crisis line sentence."
     return {
@@ -390,4 +397,17 @@ def press():
         ],
         "assets": [{"file": f, "title": t, "note": n} for f, t, n in ASSETS],
         "deck": DECK_URL,
+        "releases": [
+            dict(r, full="FOR IMMEDIATE RELEASE\n\n" + r["title"] + "\n\n" + r["dek"] + "\n\n" + r["body"]
+                 + "\n\n" + BOILERPLATE + "\n\nMedia contact: support@playchirp.com\n\n###")
+            for r in RELEASES
+        ],
+        "features": [
+            dict(a, full=a["title"] + "\n\n" + a["dek"] + "\n\n" + _plain(a["body"]) + "\n\nSources\n"
+                 + "\n".join(f"[{i}] {x}" for i, x in enumerate(a["sources"], 1))
+                 + "\n\n" + BOILERPLATE + "\n\n" + CONTACT)
+            for a in FEATURES
+        ],
+        "media": [{"file": f, "title": t, "note": n} for f, t, n in MEDIA],
+        "logos": [{"file": f, "title": t} for f, t in LOGOS],
     }

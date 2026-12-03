@@ -8,6 +8,7 @@ require_once __DIR__ . '/auth-lib.php';
 require_once __DIR__ . '/hub-lib.php';
 require_once __DIR__ . '/hub-press.php';
 require_once __DIR__ . '/gift-lib.php';
+require_once __DIR__ . '/outreach-lib.php';
 
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex, nofollow');
@@ -113,6 +114,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['d
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'gift_')) {
     $GLOBALS['hubNotice'] = $csrfOk() ? giftAdminPost() : 'Your session expired. Please try again.';
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array((string) ($_POST['do'] ?? ''), ['audio_upload', 'audio_remove'], true)) {
+    $GLOBALS['hubNotice'] = $csrfOk() ? outreachAudioPost() : 'Your session expired. Please try again.';
 }
 $view = (string) ($_GET['view'] ?? 'numbers');
 if (!isset(HUB_VIEWS[$view])) $view = 'numbers';
