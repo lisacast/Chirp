@@ -307,7 +307,7 @@ function giftAdminPost(): string
 
 function giftAdminView(string $notice): string
 {
-    $o = hubIntro('Gifts and groups', 'Everyone who pays for someone else’s Chirp. The person who pays is the billing contact and gets every receipt. The people using Chirp never get a bill.');
+    $o = hubIntro('Gifts and group codes', 'Two separate ways someone else pays: a gift for one person, and group codes for counselors, programs and partners. The person who pays is the billing contact and gets every receipt. The people using Chirp never get a bill.');
     if ($notice !== '') $o .= '<div class="err">' . hubH($notice) . '</div>';
     if (!empty($GLOBALS['giftNewLink'])) {
         $o .= '<div class="card tone-mint"><h3>Partner group made</h3><p>Send this private link to the partner’s contact. It shows their codes and who has joined, and it only appears once here, so copy it now.</p>' . hubCopy((string) $GLOBALS['giftNewLink'], 'Copy private link') . '</div>';
@@ -324,15 +324,29 @@ function giftAdminView(string $notice): string
         $o .= '<div class="card"><div class="k">' . hubH($l) . '</div><div class="big">' . (int) $v . '</div><div class="sub">' . hubH($s) . '</div></div>';
     }
     $o .= '</div>';
-    $o .= '<h2>Everyone paying for someone</h2><div class="tablewrap"><table><thead><tr><th>Started</th><th>Type</th><th>Billing contact</th><th>For</th><th>Plan</th><th>Joined</th><th>Billing</th></tr></thead><tbody>';
-    if (!$rows) $o .= '<tr><td colspan="7">No gifts or groups yet.</td></tr>';
-    $kinds = ['gift' => 'Gift', 'group' => 'Group (card)', 'invoice' => 'Partner (invoice)'];
-    foreach ($rows as $r) {
-        $for = $r['kind'] === 'gift' ? ($r['recipient_name'] ?: ($r['recipient_email'] ? 'by email' : 'code to hand over')) : $r['group_name'];
-        $o .= '<tr><td>' . date('M j', (int) $r['created_at']) . '</td><td>' . $kinds[$r['kind']] . '</td><td>' . hubH($r['name']) . '<br><span class="sub">' . hubH($r['email']) . '</span></td><td>' . hubH((string) $for) . '</td><td>' . ($r['kind'] === 'invoice' ? '—' : ($r['plan'] === 'yearly' ? '$49.99/yr' : '$4.99/mo')) . '</td><td>' . (int) $r['joined'] . ' of ' . (int) $r['codes'] . '</td><td>' . hubH($r['kind'] === 'invoice' ? 'Invoice' : ($r['sub_status'] ?: 'Not started')) . '</td></tr>';
+    $kinds = ['gift' => 'Gift', 'group' => 'Card', 'invoice' => 'Invoice'];
+    foreach ([['Gifts (one person each)', ['gift']], ['Group codes (counselors, programs and partners)', ['group', 'invoice']]] as [$title, $want]) {
+        $o .= '<h2>' . hubH($title) . '</h2><div class="tablewrap"><table><thead><tr><th>Started</th><th>Pays by</th><th>Billing contact</th><th>For</th><th>Plan</th><th>Joined</th><th>Billing</th></tr></thead><tbody>';
+        $n = 0;
+        foreach ($rows as $r) {
+            if (!in_array($r['kind'], $want, true)) continue;
+            $n++;
+            $for = $r['kind'] === 'gift' ? ($r['recipient_name'] ?: ($r['recipient_email'] ? 'by email' : 'code to hand over')) : $r['group_name'];
+            $o .= '<tr><td>' . date('M j', (int) $r['created_at']) . '</td><td>' . $kinds[$r['kind']] . '</td><td>' . hubH($r['name']) . '<br><span class="sub">' . hubH($r['email']) . '</span></td><td>' . hubH((string) $for) . '</td><td>' . ($r['kind'] === 'invoice' ? '—' : ($r['plan'] === 'yearly' ? '$49.99/yr' : '$4.99/mo')) . '</td><td>' . (int) $r['joined'] . ' of ' . (int) $r['codes'] . '</td><td>' . hubH($r['kind'] === 'invoice' ? 'Invoice' : ($r['sub_status'] ?: 'Not started')) . '</td></tr>';
+        }
+        if (!$n) $o .= '<tr><td colspan="7">None yet.</td></tr>';
+        $o .= '</tbody></table></div>';
     }
-    $o .= '</tbody></table></div>';
-    $o .= '<h2>Set up a partner you invoice yourself</h2><div class="card"><p class="sub">For a partner that pays you by invoice under a signed partner agreement, not by card. Chirp makes their codes and a private page, and their people use Chirp for as long as the group exists. Card-paying groups sign up themselves at playchirp.com/gift.</p>'
+    $o .= '<h2>Posts about group codes</h2><p class="sub">For counselors, DBT programs and community groups. These point to playchirp.com/groups, kept separate from the Gift Chirp campaign.</p><div class="cards">';
+    foreach ([
+        ['LinkedIn', 'chirp-groups-linkedin.png', "Clinicians and program leaders: you can now cover Chirp for the people you serve.\n\nBuy codes and hand one to each client or group member as they sign up. You handle billing, and they practice DBT skills between sessions with no bills of their own. You pay only for people who join, and you can free up a seat anytime.\n\nPrivacy stays intact: you see whether a code has been used and when, never anyone's chats, moods or progress.\n\nChirp is an educational skills app for ages 13 and up, not therapy or a crisis service.\n\nplaychirp.com/groups\n\n#DBT #MentalHealth #Counseling #BehavioralHealth #DigitalHealth"],
+        ['Facebook', 'chirp-groups-square.png', "Counselors, DBT programs and community groups: cover Chirp for the people you serve. Hand one code to each person, pay only for people who join, and never see anyone's chats. playchirp.com/groups"],
+    ] as $i => [$where, $img, $text]) {
+        $o .= '<article class="card item tone-' . ['sky', 'mint'][$i] . '"><div class="top"><h3>' . hubH($where) . '</h3><span class="tag">Group codes</span></div>' . hubCopy($text, 'Copy post')
+            . '<a class="pair" href="' . hubFileUrl($img, true) . '" title="Download the matching image"><img src="' . hubFileUrl(preg_replace('/\.png$/', '.jpg', $img)) . '" alt="" loading="lazy" style="object-fit:cover"><span>Matching image ⬇</span></a></article>';
+    }
+    $o .= '</div>';
+    $o .= '<h2>Set up a partner you invoice yourself</h2><div class="card"><p class="sub">For a partner that pays you by invoice under a signed partner agreement, not by card. Chirp makes their codes and a private page, and their people use Chirp for as long as the group exists. Card-paying groups sign up themselves at playchirp.com/groups.</p>'
         . '<form method="post"><input type="hidden" name="csrf" value="' . hubH($_SESSION['csrf'] ?? '') . '"><input type="hidden" name="do" value="gift_invoice">'
         . '<label>Partner name members will see<input class="field" name="group" required maxlength="60" placeholder="The Way Out"></label>'
         . '<label>Contact person<input class="field" name="name" maxlength="60" placeholder="Program manager"></label>'
@@ -354,7 +368,7 @@ const GIFT_CAMPAIGN_POSTS = [
         ['Dec 22 to 24', 'chirp-gift-story.png', 'Story (also works on Instagram Stories)', "Last-minute gift idea: Chirp, a friendly guide for DBT skills. Nothing is charged until they open it. Add a link sticker to playchirp.com/gift."],
     ],
     'LinkedIn' => [
-        ['Dec 9', 'chirp-gift-linkedin.png', 'Post for counselors, clinics and programs', "Clinicians and program leaders: you can now cover Chirp for the people you serve.\n\nBuy codes and hand one to each person who signs up. You handle billing, and they practice DBT skills between sessions with no bills of their own. You pay only for people who join, and you can free up a seat anytime.\n\nPrivacy stays intact: you see whether a code has been used and when, never anyone's chats, moods or progress.\n\nChirp is an educational skills app for ages 13 and up, not therapy or a crisis service.\n\nplaychirp.com/gift\n\n#DBT #MentalHealth #Counseling #BehavioralHealth #DigitalHealth"],
+        ['Dec 9', 'chirp-gift-linkedin.png', 'Post for your network', "Looking for a meaningful gift this December? Gift Chirp lets you pay for one person's Chirp, a friendly guide for practicing DBT skills for stress, big feelings and relationships.\n\nThey simply use it. Nothing is charged until they open it, every bill comes to you, and you never see their chats or progress.\n\nFor anyone 13 and up: playchirp.com/gift\n\n#MentalHealth #DBT #GiftIdeas"],
         ['Dec 16', 'chirp-gift-square-04.png', 'Post for your own network', "This December we added Gift Chirp: someone can pay for another person's Chirp, and the person using it never sees a bill.\n\nWe built it around one rule. Paying for Chirp never buys a view into someone's practice. The giver is the billing contact, the member gets app messages only, and chats are never saved.\n\nIf there's someone in your life who could use a few more skills for big feelings this season: playchirp.com/gift\n\n#DigitalHealth #MentalHealth #DBT"],
     ],
     'Instagram' => [
@@ -364,8 +378,8 @@ const GIFT_CAMPAIGN_POSTS = [
 
 function giftCampaignView(): string
 {
-    $o = hubIntro('Gift Chirp campaign', 'December 2026 posts for Facebook, LinkedIn and Instagram, each with its image. Tap Copy, paste into your post, and download the matching image. Everything points to playchirp.com/gift.');
-    $o .= '<div class="card tone-yellow"><h3>The rules every post keeps</h3><ul><li>Gifts are billed from the day they are opened. There is no free trial on gifts.</li><li>Bills and receipts go only to the person who pays. The person using Chirp never sees a bill.</li><li>Payers never see chats, moods or progress. Chirp is for ages 13 and up and is not therapy or a crisis service.</li><li>The homepage banner switches itself off on January 1, 2027. The /gift page stays up all year.</li></ul></div>';
+    $o = hubIntro('Gift Chirp campaign', 'December 2026 posts for Facebook, LinkedIn and Instagram about giving Chirp to one person, each with its image. Tap Copy, paste into your post, and download the matching image. Everything points to playchirp.com/gift.');
+    $o .= '<div class="card tone-yellow"><h3>The rules every post keeps</h3><ul><li>Gifts are billed from the day they are opened. There is no free trial on gifts.</li><li>Bills and receipts go only to the person who pays. The person using Chirp never sees a bill.</li><li>Payers never see chats, moods or progress. Chirp is for ages 13 and up and is not therapy or a crisis service.</li><li>Gift Chirp is for one person at a time. Counselors and programs covering several people use group codes at playchirp.com/groups, which has its own posts under Gifts and group codes.</li><li>The homepage banner switches itself off on January 1, 2027. The /gift page stays up all year.</li></ul></div>';
     $o .= '<div class="chips">';
     foreach (array_keys(GIFT_CAMPAIGN_POSTS) as $g) $o .= '<a class="chip" href="#' . strtolower($g) . '">' . hubH($g) . ' <b>' . count(GIFT_CAMPAIGN_POSTS[$g]) . '</b></a>';
     $o .= '<a class="chip" href="#all-images">All images</a></div>';
@@ -389,7 +403,6 @@ function giftCampaignView(): string
         'chirp-gift-square-02.png' => 'Square 2, how a gift works',
         'chirp-gift-square-03.png' => 'Square 3, printable gift card',
         'chirp-gift-square-04.png' => 'Square 4, privacy promise',
-        'chirp-gift-square-05.png' => 'Square 5, for counselors and programs',
     ];
     $o .= '<h2 id="all-images">All images</h2><div class="media imgs">';
     foreach ($sizes as $img => $title) {

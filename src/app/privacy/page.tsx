@@ -251,7 +251,7 @@ const SECTIONS: LegalSection[] = [
     ),
   },
   {
-    heading: "Gift and sponsored memberships",
+    heading: "Gifts and group codes",
     body: (
       <P>
         When someone pays for another person&apos;s Chirp, we keep the billing contact&apos;s name and email,

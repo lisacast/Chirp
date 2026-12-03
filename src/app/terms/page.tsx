@@ -182,13 +182,13 @@ const SECTIONS: LegalSection[] = [
     ),
   },
   {
-    heading: "Gift and sponsored memberships",
+    heading: "Gifts and group codes",
     body: (
       <>
         <P>
-          Someone can pay for another person&apos;s Chirp. This includes a Gift Chirp from one person to
-          another, and codes that a counselor, clinic, program or other partner (a &ldquo;sponsor&rdquo;)
-          buys for the people it works with. The person or organization who pays is the
+          Someone else can pay for your Chirp in two separate ways: a Gift Chirp, where one person pays for
+          one other person, and group codes, where a counselor, clinic, program or other partner (a
+          &ldquo;sponsor&rdquo;) pays for the clients or group members it invites. The person or organization who pays is the
           &ldquo;billing contact.&rdquo; The person who uses Chirp is the &ldquo;member.&rdquo;
         </P>
         <UL

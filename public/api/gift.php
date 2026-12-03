@@ -149,7 +149,7 @@ switch ($action) {
                 'metadata' => ['app' => 'chirp', 'kind' => $kind, 'sponsor_id' => (string) $sid],
                 'setup_intent_data' => ['metadata' => ['app' => 'chirp', 'kind' => $kind, 'sponsor_id' => (string) $sid]],
                 'success_url' => giftBase() . '/api/gift.php?action=return&session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url' => giftBase() . '/gift/?canceled=1' . ($kind === 'group' ? '#group' : ''),
+                'cancel_url' => giftBase() . ($kind === 'group' ? '/groups/' : '/gift/') . '?canceled=1',
             ]);
             chirpCount(['gift_start' => 1, 'gift_kind:' . $kind => 1]);
             chirpJson(['url' => (string) $co['url']]);
