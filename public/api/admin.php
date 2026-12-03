@@ -108,6 +108,7 @@ if (isset($_GET['file'])) hubServeFile((string) $_GET['file'], ($_GET['dl'] ?? '
 if (isset($_GET['zip'])) hubServeZip((string) $_GET['zip']);
 if (isset($_GET['pressdl'])) hubPressDownload((string) $_GET['pressdl']);
 if (isset($_GET['pressart'])) hubPressArticleDownload((string) $_GET['pressart']);
+if (isset($_GET['mediaart'])) outreachMediaDownload((string) $_GET['mediaart']);
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'press_')) {
     $GLOBALS['hubNotice'] = $csrfOk() ? hubPressPost() : 'Your session expired. Please try again.';
 }

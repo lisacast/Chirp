@@ -91,10 +91,44 @@ function outreachAmbassadorView(): string {
     return $o;
 }
 
+/** Media library: 24 articles from the owner's title list, grouped, each collapsed with Copy and Download. */
+function outreachMediaLibrary(): string {
+    $groups = [];
+    foreach (hubContent()['media_library'] ?? [] as $a) $groups[$a['group']][] = $a;
+    if (!$groups) return '';
+    $o = '<h2 id="library">Media library</h2><p class="sub">Articles about Chirp’s features, the research behind its skills and the people it helps, with sources. Open one to read it, then copy it or download it. Each ends with the About Chirp paragraph and your press contact.</p>';
+    $tones = ['ready' => 'lilac', 'launch' => 'yellow', 'partner' => 'blush'];
+    foreach ($groups as $g => $items) {
+        $o .= '<h3 class="libhead">' . hubH($g) . ' <span class="tag">' . count($items) . '</span></h3><div class="lib">';
+        foreach ($items as $a) {
+            $o .= '<details class="card item libitem tone-' . $tones[$a['status']] . '"><summary><span class="lt">' . hubH($a['title']) . '</span><span class="ld">' . hubH($a['dek']) . '</span></summary>'
+                . ($a['note'] !== '' ? '<p class="warn">' . hubH($a['note']) . '</p>' : '')
+                . hubCopy($a['full'], 'Copy article', 'tall') . '<div class="row"><a class="btn sm ghost" href="/admin?mediaart=' . hubH($a['slug']) . '">⬇ Download .txt</a><span class="sub">About ' . (int) round($a['words'] / 10) * 10 . ' words</span></div></details>';
+        }
+        $o .= '</div>';
+    }
+    return $o;
+}
+
+function outreachMediaDownload(string $slug): never {
+    foreach (hubContent()['media_library'] ?? [] as $a) {
+        if ($a['slug'] === $slug) {
+            header_remove('Content-Security-Policy');
+            header('Content-Type: text/plain; charset=utf-8');
+            header('Content-Disposition: attachment; filename="chirp-' . $slug . '.txt"');
+            echo $a['full'];
+            exit;
+        }
+    }
+    http_response_code(404);
+    exit('Not found');
+}
+
 function outreachCss(): string {
     return '.notice{background:var(--p-mint);border:1px solid #bfe8d2;border-radius:14px;padding:10px 14px;margin:12px 0;font-weight:700;color:var(--green-ink)}'
         . '.clips{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}.clip .use{margin:0;font-size:14.5px;color:var(--soft);text-wrap:pretty}'
         . '.rec{display:flex;flex-direction:column;gap:8px}.rec audio{width:100%}.rec.empty{flex-direction:row;align-items:center;gap:10px;background:var(--field);border:2px dashed var(--hair);border-radius:14px;padding:12px 14px;font-size:14.5px}.rec .mic{font-size:24px}'
         . '.up{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}.up label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:200px;font-size:13.5px}.up input[type=file]{font:14px Figtree,system-ui,sans-serif}'
+        . '.libhead{display:flex;align-items:center;gap:8px;font-size:18px;margin:18px 0 8px}.lib{display:grid;gap:10px}.libitem{gap:10px}.libitem summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px}.libitem summary::-webkit-details-marker{display:none}.libitem summary .lt{font-weight:800;font-size:16.5px;text-wrap:balance}.libitem summary .lt:before{content:"▸ ";color:var(--purple)}.libitem[open] summary .lt:before{content:"▾ "}.libitem summary .ld{font-size:14.5px;color:var(--soft);text-wrap:pretty}.libitem[open] summary{margin-bottom:10px}.warn{margin:0;background:#fff3c4;border:1px solid #f2d36b;border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px;color:#6b4e00}.libitem .row{align-items:center}'
         . '.clip details summary{cursor:pointer;font-weight:800;color:var(--purple-deep)}.clip details[open] summary{margin-bottom:8px}';
 }
