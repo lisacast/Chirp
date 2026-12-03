@@ -34,17 +34,18 @@ $secure = !empty($_SERVER['HTTPS']) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $do = (string) ($_GET['do'] ?? $_POST['do'] ?? '');
 
-// ---- static assets (CSS is public so the sign-in page is styled; app code needs sign-in)
+// ---- page files (CSS is public so the sign-in page is styled; app code needs sign-in).
+// They live inside pro-assets.php because SiteGround serves plain .js/.css/.json files directly.
 if ($method === 'GET' && isset($_GET['asset'])) {
     $asset = (string) $_GET['asset'];
-    $files = ['css' => ['pro.css', 'text/css'], 'js' => ['pro.js', 'application/javascript'], 'skills' => ['skills.json', 'application/json']];
-    if (!isset($files[$asset]) || ($asset !== 'css' && !proSignedIn())) {
+    $types = ['css' => 'text/css', 'js' => 'application/javascript', 'skills' => 'application/json'];
+    if (!isset($types[$asset]) || ($asset !== 'css' && !proSignedIn())) {
         http_response_code(404);
         exit;
     }
-    header('Content-Type: ' . $files[$asset][1] . '; charset=utf-8');
+    header('Content-Type: ' . $types[$asset] . '; charset=utf-8');
     header('Cache-Control: private, max-age=300');
-    readfile(__DIR__ . '/pro/' . $files[$asset][0]);
+    echo proAssets()[$asset];
     exit;
 }
 
@@ -342,9 +343,16 @@ function proRedact(string $t): string
     return $t;
 }
 
+function proAssets(): array
+{
+    if (!defined('CHIRP_PRO')) define('CHIRP_PRO', true);
+    static $a = null;
+    return $a ??= require __DIR__ . '/pro-assets.php';
+}
+
 function proSkills(): array
 {
-    $d = json_decode((string) @file_get_contents(__DIR__ . '/pro/skills.json'), true);
+    $d = json_decode(proAssets()['skills'], true);
     return is_array($d) ? $d : ['modules' => [], 'skills' => []];
 }
 
