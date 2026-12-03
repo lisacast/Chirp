@@ -1,0 +1,2 @@
+# Chirp Pro files are only served through api/pro.php (the code and skills need sign-in).
+Require all denied
