@@ -61,7 +61,7 @@ export const PERSON = {
   "@type": "Person",
   "@id": `${SITE_URL}/about/#lisa-davis`,
   name: "Lisa Davis",
-  jobTitle: "Founder",
+  jobTitle: "Creator of Chirp",
   description: "Founder of NewPath Innovations, a digital therapeutics company, and creator of Chirp, a DBT skills app built since 2016.",
   image: `${SITE_URL}/photos/lisa-davis.webp`,
   url: `${SITE_URL}/about/`,

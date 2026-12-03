@@ -22,7 +22,7 @@ Key facts:
 ## Main pages
 
 - [Home](${SITE_URL}/): what Chirp does, a sample conversation, pricing and common questions
-- [About Chirp and founder Lisa Davis](${SITE_URL}/about/): why Chirp was built, and what DBT is
+- [About Chirp and its creator, Lisa Davis](${SITE_URL}/about/): why Chirp was built, and what DBT is
 - [FAQ](${SITE_URL}/faq/): skills covered, chain analysis, privacy, price, crisis help
 - [Start a free trial](${SITE_URL}/join/): 14 days free, then $4.99 a month or $49.99 a year
 - [Get help now](${SITE_URL}/help/): crisis lines and trusted support organizations

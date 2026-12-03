@@ -202,7 +202,7 @@ export default function Welcome() {
         <Link href="/about" className="card mx-auto flex max-w-3xl flex-col items-center gap-4 p-5 text-center hover:border-[#d9d6ce] sm:flex-row sm:text-left">
           <img src="/photos/lisa-davis-sm.webp" alt="" width={80} height={80} className="h-20 w-20 shrink-0 rounded-full object-cover" />
           <span className="flex-1">
-            <span className="block font-display text-xl font-extrabold">Why Chirp exists, in our founder&apos;s words</span>
+            <span className="block font-display text-xl font-extrabold">Why Chirp exists, in its creator&apos;s words</span>
             <span className="block text-soft">A personal letter from Lisa Davis, plus a quick, friendly guide to what DBT is.</span>
           </span>
           <span className="chip bg-p-lilac text-purple">Our story →</span>

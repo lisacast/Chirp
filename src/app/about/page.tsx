@@ -6,7 +6,7 @@ import ProductHuntBadge from "@/components/ProductHuntBadge";
 
 export const metadata = pageMeta(
   "/about",
-  "About Chirp and founder Lisa Davis",
+  "About Chirp and its creator, Lisa Davis",
   "Why Lisa Davis and NewPath Innovations built Chirp, a DBT skills app, and the four DBT skill areas at its heart: mindfulness, distress tolerance, emotion regulation and relationships.",
 );
 
