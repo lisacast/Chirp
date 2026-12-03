@@ -1,5 +1,5 @@
 {
-  "_note": "One list for the site footer. Read by src/components/SiteFooter.tsx (Next pages) and public/api/site-footer.php (PHP pages). Edit here only.",
+  "_note": "Owner line shows Chirp only (legal company stays in Terms/Privacy). One list for the site footer. Read by src/components/SiteFooter.tsx (Next pages) and public/api/site-footer.php (PHP pages). Edit here only.",
   "tagline": "Practice DBT skills for big feelings, one small step at a time.",
   "email": "support@playchirp.com",
   "columns": [
@@ -86,5 +86,5 @@
   ],
   "crisis": "In crisis? Call or text 988, text HOME to 741741, or call 911 in an emergency.",
   "legal": "Chirp is an educational skills app for ages 13 and up. It is not therapy or a medical service.",
-  "owner": "NewPath Innovations"
+  "owner": "Chirp"
 }
