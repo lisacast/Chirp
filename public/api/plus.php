@@ -243,7 +243,7 @@ function plusChat(array $org): never
         : ['error' => $msg], $keywordRisk === 'urgent' ? 200 : 502);
 
     $settings = plusPrivateSettings();
-    $apiKey = $settings['anthropic_api_key'] ?? getenv('ANTHROPIC_API_KEY') ?: '';
+    $apiKey = function_exists('chirpAnthropicKey') ? chirpAnthropicKey() : (string) ($settings['anthropic_api_key'] ?? getenv('ANTHROPIC_API_KEY') ?: '');
     $autoload = __DIR__ . '/vendor/autoload.php';
     if ($apiKey === '' || !is_file($autoload)) $fallback('offline');
     require $autoload;
@@ -260,7 +260,7 @@ function plusChat(array $org): never
     @set_time_limit(120);
 
     try {
-        $client = new \Anthropic\Client(apiKey: $apiKey);
+        $client = new \Anthropic\Client(apiKey: $apiKey, requestOptions: ['timeout' => 75, 'maxRetries' => 1]);
         $message = $client->beta->messages->create(
             model: $model,
             maxTokens: 2000,
