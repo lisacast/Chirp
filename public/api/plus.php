@@ -91,6 +91,15 @@ if ($method === 'POST' && $do === 'chat') {
 // Participant codes, usage sharing and the staff dashboard (plus-manage.php).
 plusPartnerRoutes($org, $base, $method, $do);
 
+// The web server hands out PDFs in this folder directly, so any request to /plus first
+// moves freshly uploaded partner PDFs into the private data folder (even before sign-in).
+foreach (['onboarding', 'agreement'] as $d) {
+    $up = __DIR__ . '/plus-doc-' . $d . '.pdf';
+    $priv = chirpDataDir() . '/plus-doc-' . $d . '.pdf';
+    if (is_file($up) && (!is_file($priv) || filemtime($up) >= filemtime($priv))) @rename($up, $priv);
+    elseif (is_file($up)) @unlink($up);
+}
+
 if (!plusSignedIn()) plusLockPage($org, $base, '');
 // Partner documents (PDF), for people signed in to the preview.
 if ($method === 'GET' && !$org && isset($_GET['doc'])) {
