@@ -67,10 +67,10 @@ SNIPPETS = [
 AUDIO = [
     {
         "slug": "clip-1-meet-chirp",
-        "title": "Meet Chirp, from the founder",
+        "title": "Meet Chirp, from its creator",
         "minutes": "About 2½ minutes",
         "use": "Opening a podcast interview, or as a guest spot when you can't be there live.",
-        "script": """Hi, I'm Lisa Davis, founder of Chirp.
+        "script": """Hi, I'm Lisa Davis, creator of Chirp.
 
 I want to tell you about the moment Chirp was made for.
 
@@ -189,7 +189,7 @@ Privacy shouldn't be the price of getting support. If you'd like to see how it w
 
 Your client learns a skill on Tuesday. On Friday night, something happens, and that skill needs to show up in real life. Sometimes it does. Sometimes the moment moves faster than the memory.
 
-I'm Lisa Davis, founder of Chirp, and that gap is what we built Chirp to help with.
+I'm Lisa Davis, creator of Chirp, and that gap is what we built Chirp to help with.
 
 Chirp is a DBT skills app that people use in their own words. Your client opens it and says what's happening, and Chirp suggests a skill that fits and walks them through it, step by step. It includes all four DBT skill areas: mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness.
 

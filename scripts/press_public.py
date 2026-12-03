@@ -15,7 +15,7 @@ RELEASES = [
 
 DBT is a well-researched approach that teaches practical skills in four areas: mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness. Many people learn these skills in therapy, in skills groups or from workbooks. The hardest part often comes later, when a feeling spikes and the right skill is hard to remember. Chirp is built for that moment.
 
-"The skills I learned in DBT changed my life," said Lisa Davis, founder of Chirp. "The hard part was never learning them. It was remembering them at 2 a.m., or right after a hard conversation. Chirp is the help I wanted in that moment."
+"The skills I learned in DBT changed my life," said Lisa Davis, creator of Chirp. "The hard part was never learning them. It was remembering them at 2 a.m., or right after a hard conversation. Chirp is the help I wanted in that moment."
 
 What's inside Chirp:
 • A chat guide that listens first, then suggests a DBT skill that fits the situation
@@ -38,7 +38,7 @@ Chirp is an educational skills app, not a medical service, therapy or an emergen
 
 When young people have a hard moment, many reach for their phones first. Chirp's team designed the app on the belief that a skills tool for those moments should keep as little as possible, never be paid for with a user's attention, and always make real help easy to find.
 
-"Privacy matters, especially for teens," said Lisa Davis, founder of Chirp. "Every chat in Chirp starts fresh and is never saved, and help is one tap away on every page."
+"Privacy matters, especially for teens," said Lisa Davis, creator of Chirp. "Every chat in Chirp starts fresh and is never saved, and help is one tap away on every page."
 
 Chirp's privacy and safety commitments:
 • Chats start fresh and are never saved, so there is no conversation history sitting on a server
@@ -62,7 +62,7 @@ Chirp is for ages 13 and up and costs $4.99 a month or $49.99 a year, with a 14-
 
 Skills are learned in session and built in everyday life. Chirp gives people a simple way to keep practicing between appointments: they describe what's happening in their own words, and Chirp suggests a fitting DBT skill and walks them through it.
 
-"We built Chirp to work alongside therapy, workbooks and everything else people use," said Lisa Davis, founder of Chirp. "Think of it as the practice partner that lives in your pocket. I'd love professionals to try it and tell us honestly what would make it more useful."
+"We built Chirp to work alongside therapy, workbooks and everything else people use," said Lisa Davis, creator of Chirp. "Think of it as the practice partner that lives in your pocket. I'd love professionals to try it and tell us honestly what would make it more useful."
 
 What professionals will find in Chirp:
 • Coverage of all four DBT skill areas, with 26 skill cards written in plain, friendly language
@@ -207,5 +207,5 @@ LOGOS = [
     ("press-chirp-logo-white.png", "Chirp logo, white"),
     ("press-chirp-bird.png", "Chirp bird"),
     ("press-chirp-banner.png", "Banner, 1200 × 630"),
-    ("press-lisa-davis-headshot.jpg", "Lisa Davis, founder"),
+    ("press-lisa-davis-headshot.jpg", "Lisa Davis, creator of Chirp"),
 ]
