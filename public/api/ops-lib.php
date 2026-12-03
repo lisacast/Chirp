@@ -785,9 +785,31 @@ function opsServeManual(string $k): never
     exit;
 }
 
+/** Save uploaded manual files into chirp-data/manual (never inside public_html). */
+function opsManualUpload(): string
+{
+    $f = $_FILES['files'] ?? null;
+    if (!$f || !is_array($f['name'])) return 'Choose at least one file.';
+    $dir = chirpDataDir() . '/manual';
+    if (!is_dir($dir)) @mkdir($dir, 0750, true);
+    $saved = [];
+    foreach ($f['name'] as $i => $name) {
+        if (($f['error'][$i] ?? 1) !== UPLOAD_ERR_OK) continue;
+        $n = strtolower((string) $name);
+        $tmp = (string) $f['tmp_name'][$i];
+        $head = (string) file_get_contents($tmp, false, null, 0, 64);
+        $k = str_ends_with($n, '.html') && stripos($head, '<!doctype html') !== false ? 'read'
+            : (str_starts_with($head, '%PDF') ? (str_contains($n, 'access') ? 'access' : (str_contains($n, 'manual') ? 'pdf' : '')) : '');
+        if ($k === '' || filesize($tmp) > 25 * 1024 * 1024) continue;
+        if (move_uploaded_file($tmp, opsManualPath($k))) { @chmod(opsManualPath($k), 0640); $saved[] = ['read' => 'online manual', 'pdf' => 'manual PDF', 'access' => 'Access Sheet'][$k]; }
+    }
+    return $saved ? 'Saved: ' . implode(', ', $saved) . '.' : 'Those files weren’t recognized. Choose the manual web page (.html) or the PDFs.';
+}
+
 function opsManualView(): string
 {
     $o = hubIntro('Operations manual', 'Your guide to running Chirp: every product line, every Chirp Internal screen, money, support, partners, marketing and routines. Only you can see it, after signing in here.');
+    $o .= opsNotice();
     $has = fn($k) => is_file(opsManualPath($k));
     $when = $has('pdf') ? opsDate((int) filemtime(opsManualPath('pdf')), 'F j, Y') : '';
     $o .= '<div class="grid">';
@@ -797,7 +819,11 @@ function opsManualView(): string
         . ($has('pdf') ? '<a class="btn ghost" href="/admin?manual=pdf">Open PDF</a> <a class="btn ghost" href="/admin?manual=pdf&amp;dl=1">Download</a>' : '<p class="note">Not uploaded yet.</p>') . '</div>';
     $o .= '<div class="card tone-blush"><div class="k">Private</div><h3>Access Sheet</h3><p>Preview passwords and codes. Keep the printout somewhere safe and never share or post it.</p>'
         . ($has('access') ? '<a class="btn ghost" href="/admin?manual=access">Open Access Sheet</a>' : '<p class="note">Not uploaded yet.</p>') . '</div>';
-    $o .= '</div><p class="note">Secret keys and your admin password are never in the manual. You manage them in <a href="/admin?view=settings">Settings and keys</a>.</p>';
+    $o .= '</div>';
+    $o .= '<div class="card" style="margin-top:16px"><div class="k">New edition</div><h3>Add or update the manual files</h3><p>Choose the manual files from your computer (Chirp Operations Manual web page, the manual PDF and the Access Sheet PDF). You can pick all three at once.</p>'
+        . '<form method="post" enctype="multipart/form-data" class="row" style="align-items:flex-end"><input type="hidden" name="csrf" value="' . hubH($_SESSION['csrf'] ?? '') . '"><input type="hidden" name="do" value="manual_upload">'
+        . '<input class="field" style="flex:1;min-width:240px" type="file" name="files[]" multiple accept=".html,.pdf" required><button class="btn">Upload</button></form></div>';
+    $o .= '<p class="note">Secret keys and your admin password are never in the manual. You manage them in <a href="/admin?view=settings">Settings and keys</a>.</p>';
     return $o;
 }
 

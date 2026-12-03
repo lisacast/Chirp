@@ -129,6 +129,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['d
 }
 if (isset($_GET['sheetzip']) && class_exists('ZipArchive')) opsSheetZip();
 if (isset($_GET['manual'])) opsServeManual((string) $_GET['manual']);
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['do'] ?? '') === 'manual_upload') {
+    $GLOBALS['hubNotice'] = $csrfOk() ? opsManualUpload() : 'Your session expired. Please try again.';
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['do'] ?? '') === 'welcome_test') {
     require_once __DIR__ . '/welcome-lib.php';
     $GLOBALS['hubNotice'] = $csrfOk() ? welcomeAdminPost() : 'Your session expired. Please try again.';
