@@ -562,7 +562,7 @@ function plusOverviewPage(array $orgs): never
   <div class="card" style="padding:18px"><p class="kicker" style="color:var(--purple)">Chirp Pro, for therapists and staff</p><ol class="small" style="padding-left:1.1rem;margin:6px 0 0">
     <li>Sign the partner agreement and choose monthly or yearly seats.</li>
     <li>Each clinician creates a Chirp Pro account with their work email, then reads the short Chirp Pro guide inside the app.</li>
-    <li>Clients join Chirp themselves at playchirp.com, on their own membership, and must be 13 or older.</li>
+    <li>Clients join Chirp at playchirp.com, on their own membership or a sponsored code you pay for. Everyone must be 13 or older.</li>
     <li>To link, the client opens Settings, taps Share my progress and reads out a six-letter code that lasts 24 hours.</li>
     <li>The clinician types the code under My clients with a private label, such as initials, never a full name.</li>
   </ol></div>
@@ -590,6 +590,9 @@ function plusOverviewPage(array $orgs): never
 
 <h2>Your people are your responsibility</h2>
 <div class="card" style="padding:18px;margin-top:12px"><p>The relationship between your organization, your staff and representatives, and the people in your care belongs to you. Chirp has no part in it. You are responsible for your own care, consent, supervision, crisis procedures and records, and for who on your team can see the dashboard. Chirp provides the app and keeps it private and secure.</p></div>
+
+<h2>Pay for your people, if you like</h2>
+<div class="card" style="padding:18px;margin-top:12px"><p>With Gift Chirp, a clinician or partner can pay for the people they support. You buy sponsored codes and hand one to each person. You are the billing contact and get every billing message, and each person just uses the app with only app messages, never a bill.</p></div>
 
 <h2 id="docs">Documents to download</h2>
 <div class="stack" style="margin-top:12px">
