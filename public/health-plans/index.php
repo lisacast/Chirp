@@ -25,13 +25,12 @@ $refs = [
     6 => ['Neacsiu AD, Eberle JW, Kramer R, Wiesmann T, Linehan MM. Dialectical behavior therapy skills for transdiagnostic emotion dysregulation: a pilot randomized controlled trial. Behaviour Research and Therapy. 2014;59:40-51.', 'https://doi.org/10.1016/j.brat.2014.05.005'],
     7 => ['McCauley E, Berk MS, Asarnow JR, et al. Efficacy of dialectical behavior therapy for adolescents at high risk for suicide: a randomized clinical trial. JAMA Psychiatry. 2018;75(8):777-785.', 'https://doi.org/10.1001/jamapsychiatry.2018.1109'],
     8 => ['Linardon J, Anderson C, McClure Z, et al. A dialectical behavior therapy skills training smartphone app for recurrent binge eating: a randomized clinical trial. Psychological Medicine. 2024;54(16):4646-4657.', 'https://doi.org/10.1017/S0033291724002800'],
-    9 => ['California Department of Health Care Services. Behavioral Health Virtual Services Platform: BrightLife Kids and Soluna (CYBHI). Updated 2026.', 'https://www.dhcs.ca.gov/CYBHI/Pages/BHVS-Platform.aspx'],
 ];
 $c = fn(int ...$n) => '<sup class="cite">' . implode(', ', array_map(fn($i) => '<a href="#ref' . $i . '">' . $i . '</a>', $n)) . '</sup>';
 ?><!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Chirp for health plans and care teams</title>
-<meta name="description" content="Chirp is a self-guided DBT skills practice app for ages 13 and up. Information for health plans, counties, employers and care teams.">
+<meta name="description" content="Chirp is a self-guided DBT skills practice app for ages 13 and up. Information for health plans, employers and care teams.">
 <link rel="icon" href="/chirp-icon-v3.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <style>
 @font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/fonts/baloo2.woff2) format("woff2")}
@@ -92,13 +91,13 @@ footer{margin-top:26px;border-top:1px solid var(--hair);padding:14px 0 34px;font
 @media print{.bar,.cta{display:none}body{background:#fff}}
 </style></head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="/"><img src="/mascot-128.png" alt="" width="32" height="32">Chirp</a>
-<nav aria-label="On this page"><a href="#gap">The gap</a><a href="#staff">Care teams</a><a href="#independence">Independence</a><a href="#evidence">Evidence</a><a href="#ways">Ways to offer</a><a href="#paying">Paying for it</a><a href="#privacy">Privacy</a></nav>
+<nav aria-label="On this page"><a href="#gap">The gap</a><a href="#staff">Care teams</a><a href="#independence">Independence</a><a href="#evidence">Evidence</a><a href="#ways">Ways to offer</a><a href="#paying">How it works</a><a href="#privacy">Privacy</a></nav>
 <a class="btn sm" href="<?= $h($mailto) ?>">Talk with us</a></div></header>
 
 <main class="wrap">
 <div class="hero">
   <div>
-    <div class="k">For health plans, counties, employers and care teams</div>
+    <div class="k">For health plans, employers and care teams</div>
     <h1>DBT skills your members can practice on their own, at any hour</h1>
     <p class="lead">Chirp is a self-guided app for learning and practicing Dialectical Behavior Therapy (DBT) skills, for ages 13 and up. Members get help in the hard moment itself, between visits and on waitlists, while your care teams spend their time where people need them most.</p>
     <div class="cta"><a class="btn" href="<?= $h($mailto) ?>">Ask for a live demo</a><a class="btn ghost" href="#evidence">See the evidence</a></div>
@@ -146,19 +145,19 @@ footer{margin-top:26px;border-top:1px solid var(--hair);padding:14px 0 34px;font
 
 <section id="ways"><div class="sh"><span class="tag t-teal">Ways to offer Chirp</span><h2>Four ways to bring Chirp to your members and staff</h2><p class="sub">Pick one or combine them. Every partner signs a simple partner agreement, with no long-term contract.</p></div>
 <div class="models">
-  <div class="model m1"><span class="who">For members</span><h3>Chirp</h3><p>Full Chirp accounts paid by you. Members redeem a code and never see a bill. You pay only for people who join.</p></div>
+  <div class="model m1"><span class="who">For members</span><h3>Chirp</h3><p>Full Chirp accounts paid by you. Members join with a code and never see a bill, and you pay one simple monthly price per member.</p></div>
   <div class="model m2"><span class="who">Your brand, our skills</span><h3>Chirp+</h3><p>A co-branded version with your logo, your phone numbers and your programs inside the app, always powered by Chirp.</p></div>
   <div class="model m3"><span class="who">For care teams</span><h3>Chirp Pro</h3><p>For clinicians, peer workers and care managers. Suggests skills, builds practice plans and handouts, and shows linked members’ time and skills.</p></div>
   <div class="model m4"><span class="who">The full program</span><h3>Chirp Pro+</h3><p>Chirp+ for members and Chirp Pro for staff, with one dashboard and simple flat monthly pricing.</p></div>
 </div></section>
 
-<section id="paying"><div class="sh"><span class="tag t-coral">Paying for it</span><h2>How plans and programs usually pay for a skills app</h2><p class="sub">Chirp is offered as a self-care and education resource. It is not billed as a medical service, so it fits the budgets that already pay for wellness and self-care tools.</p></div>
+<section id="paying"><div class="sh"><span class="tag t-coral">How it works</span><h2>Offered as a member benefit, alongside the apps you already provide</h2><p class="sub">Many plans already give members free self-care apps for meditation, sleep and coaching. Chirp is specialized in DBT skills practice, so it adds something new instead of overlapping with them.</p></div>
 <div class="pay">
-  <div class="row"><b>Member benefit</b><p>Many health plans already give members free self-care apps as part of their benefits. Chirp can be offered the same way, as a no-cost extra for members.</p></div>
-  <div class="row"><b>Medi-Cal and public programs</b><p>California already funds free digital behavioral health apps for families statewide, used by more than 500,000 people.<?= $c(9) ?> Medi-Cal plans and counties can offer Chirp through community and prevention funds.</p></div>
-  <div class="row"><b>Medicare Advantage</b><p>Plans can include extra benefits beyond Original Medicare, such as wellness programs, and Chirp can be one of them for older adults and caregivers.</p></div>
-  <div class="row"><b>Employers and unions</b><p>Offered alongside an employee assistance program as a self-help resource for employees and their teens.</p></div>
-  <div class="row"><b>Outcomes-based contracts</b><p>Once we measure results together, part of the fee can depend on agreed outcomes, such as engagement and symptom check-ins.<span class="when">As our data grows</span></p></div>
+  <div class="row"><b>A free benefit for members</b><p>Your plan pays for Chirp and members never see a bill. It comes from a wellness or member benefit budget, with no claims or billing codes involved.</p></div>
+  <div class="row"><b>You choose who gets it</b><p>Offer Chirp to everyone, or to a group such as teens and young adults, members on a behavioral health waitlist, or a care management program.</p></div>
+  <div class="row"><b>Members join with a code</b><p>Share the code in a newsletter, a text message, a clinic flyer or a care manager’s note. No member file or health information changes hands.</p></div>
+  <div class="row"><b>Simple per-member pricing</b><p>One monthly price per member with access, lower for large groups, and two months free on yearly billing. Ask us for a quote.</p></div>
+  <div class="row"><b>Reports you can share</b><p>Group totals for joins, active members and skills practiced, so you can show members are using what you offer.</p></div>
 </div></section>
 
 <section id="privacy"><div class="sh"><span class="tag t-navy">Privacy and safety</span><h2>Privacy and safety, built in from the start</h2></div>

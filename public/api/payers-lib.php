@@ -204,7 +204,7 @@ function payersView(string $notice, string $csrf): string {
     $hid = fn($do, $id = '') => '<input type="hidden" name="csrf" value="' . hubH($csrf) . '"><input type="hidden" name="do" value="' . $do . '">' . ($id !== '' ? '<input type="hidden" name="id" value="' . hubH($id) . '">' : '');
     $o = hubIntro('Health plan outreach', 'Leads for health plans, Medi-Cal programs and counties, each with a checked contact, the reason it’s a good fit, and an email draft that links to <a href="/health-plans/" target="_blank" rel="noopener">playchirp.com/health-plans</a>. Nothing here sends email. You export drafts, edit them and send them yourself.', '<a class="btn ghost sm" href="/admin?view=payers&amp;csv=1">⬇ Spreadsheet (CSV)</a>');
     if ($notice !== '') $o .= '<p class="pnote">' . hubH($notice) . '</p>';
-    $tabs = ['drafts' => 'Drafts to send <b>' . count($drafts) . '</b>', 'talks' => 'Conversations <b>' . count($talks) . '</b>', 'add' => 'Add a lead', 'guide' => 'How coverage works'];
+    $tabs = ['drafts' => 'Drafts to send <b>' . count($drafts) . '</b>', 'talks' => 'Conversations <b>' . count($talks) . '</b>', 'add' => 'Add a lead', 'guide' => 'Pricing and talking points'];
     $o .= '<nav class="ptabs">';
     foreach ($tabs as $k => $l) $o .= '<a class="' . ($k === $tab ? 'on' : '') . '" href="/admin?view=payers&amp;tab=' . $k . '">' . $l . '</a>';
     $o .= '</nav>';
@@ -255,13 +255,13 @@ function payersView(string $notice, string $csrf): string {
             . '<div class="row"><button class="btn">Add lead</button></div></form>';
         return $o;
     }
-    // Coverage guide
+    // Pricing and talking points
     $o .= '<div class="cards pguide">'
-        . '<div class="card tone-yellow"><span class="k">Today, 0 to 12 months</span><h3>Plans buy Chirp as a member benefit</h3><p>Health plans, Medi-Cal plans, counties and employers pay for Chirp accounts out of wellness, community or prevention budgets, the same way Kaiser gives members Calm and Headspace Care. No billing codes, no FDA step. Members join with a code.</p></div>'
-        . '<div class="card tone-mint"><span class="k">Medi-Cal, 6 to 18 months</span><h3>State, plans and counties</h3><p>California already funds free apps for youth (BrightLife Kids and Soluna, 500,000+ users). Medi-Cal plans can add extras for members, and counties can use Behavioral Health Services Act early intervention money. Each runs its own procurement.</p></div>'
-        . '<div class="card tone-sky"><span class="k">Medicare Advantage, 1 to 2 years</span><h3>An extra wellness benefit</h3><p>Medicare Advantage plans choose extra benefits each year for the next plan year. Chirp could be one for older adults and caregivers, decided by each plan, not by Medicare.</p></div>'
-        . '<div class="card tone-blush"><span class="k">Original Medicare, 3 to 5+ years</span><h3>Billing codes need FDA clearance</h3><p>Medicare pays clinicians for digital mental health treatment (codes G0552 to G0554) only for FDA-cleared devices used under a treatment plan. The 2027 rule didn’t change that. Chirp would need a clinical trial and FDA clearance first.</p></div>'
-        . '</div><div class="card" style="margin-top:16px"><h2>The full explainer</h2><p>Plain-language guide to how coverage could work for Chirp, Chirp Pro and Pro+ partners, with talking points, timelines and sources.</p><div class="row"><a class="btn" href="' . hubH(PAYER_GUIDE_URL) . '" target="_blank" rel="noopener">Open the coverage guide ↗</a><a class="btn ghost" href="/health-plans/" target="_blank" rel="noopener">Open the health plan page ↗</a></div></div>';
+        . '<div class="card tone-yellow"><span class="k">How plans offer Chirp</span><h3>A free member benefit</h3><p>The plan pays for Chirp from its wellness or member budget, the way Kaiser offers Calm and Headspace Care (formerly Ginger). Members join with a code and never see a bill. No insurance claims, billing codes or member data are involved.</p></div>'
+        . '<div class="card tone-mint"><span class="k">Proposed price</span><h3>$5.50 per member a month</h3><p>For the members a plan gives access to: roughly midway between estimated business prices for Calm (about $3) and Ginger (about $8). Suggested ladder: $5.50 up to 5,000 members, $4.50 up to 25,000, custom above that. Yearly billing gets two months free. Co-branded Chirp+ adds the one-time $500 setup.</p></div>'
+        . '<div class="card tone-sky"><span class="k">Why it doesn’t overlap</span><h3>Specialized, not another meditation app</h3><p>Calm is meditation and sleep. Ginger is coaching and therapy. Chirp teaches the specific DBT skills for intense emotions, urges and conflict, for ages 13 and up, at any hour.</p></div>'
+        . '<div class="card tone-blush"><span class="k">Be upfront</span><h3>No trial yet, no partners yet</h3><p>Say Chirp hasn’t been tested in a trial and that a plan would be among the first partners. Avoid “treats”, “therapy” and “clinically proven”. Say “skills practice” and “built on DBT research”.</p></div>'
+        . '</div><div class="card" style="margin-top:16px"><h2>The full guide</h2><p>Who buys Chirp and from which budget, how each version is priced, how the $5.50 was set (with sources), and answers to hard questions.</p><div class="row"><a class="btn" href="' . hubH(PAYER_GUIDE_URL) . '" target="_blank" rel="noopener">Open the guide ↗</a><a class="btn ghost" href="/health-plans/" target="_blank" rel="noopener">Open the health plan page ↗</a></div></div>';
     return $o;
 }
 
