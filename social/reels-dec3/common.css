@@ -1,0 +1,40 @@
+
+body{background:#000}
+.v{width:1080px;height:1920px;position:relative;overflow:hidden;display:none}
+.v.on{display:block}
+.scene{position:absolute;inset:0;padding:210px 72px 290px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.brand{position:absolute;top:110px;left:0;right:0;display:flex;justify-content:center}
+.brand .logo{font-size:52px}.brand .logo img{width:74px;height:74px}
+.hook{font-family:var(--disp);font-weight:800;font-size:86px;line-height:1;text-align:center;letter-spacing:-.015em}
+.hook .l{display:block;white-space:nowrap}
+.hook .p{color:var(--purple)}
+.cap{font-size:40px;line-height:1.3;color:var(--soft);font-weight:600;text-align:center;margin-top:26px;text-wrap:balance}
+.phone{width:860px;background:#fff;border:3px solid var(--hair);border-radius:56px;box-shadow:0 30px 80px rgba(20,18,31,.12);padding:36px;display:flex;flex-direction:column;gap:20px}
+.phone .hd{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:2px solid var(--hair);font-family:var(--disp);font-weight:800;font-size:40px}
+.phone .hd img{width:66px}
+.phone .hd small{font-family:var(--body);font-size:24px;color:var(--green-ink);font-weight:700;display:block;line-height:1}
+.v .bubble{font-size:38px;max-width:80%;position:relative;text-wrap:balance}
+.brow{display:flex;gap:14px;align-items:flex-end;position:relative}
+.brow img{width:62px}
+.typing{position:absolute;left:76px;bottom:0;background:#f2f0ec;border-radius:28px;border-bottom-left-radius:8px;padding:22px 26px;display:flex;gap:10px}
+.typing i{width:14px;height:14px;border-radius:50%;background:#a7a3b0;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.v .step{font-size:26px;padding:8px 20px}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-8px);opacity:1}}
+@keyframes grow2{from{max-height:0;opacity:0;margin-top:0}to{max-height:600px;opacity:1;margin-top:22px}}
+.msgs{-webkit-mask-image:linear-gradient(transparent,#000 90px);mask-image:linear-gradient(transparent,#000 90px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}.msgs>*{flex:none;margin-top:22px}.msgs>.me{align-self:flex-end}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes popin{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes out{from{opacity:1}to{opacity:0;transform:translateY(-30px)}}
+@keyframes gone{from{opacity:1}to{opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+/* end card */
+.end{position:absolute;inset:0;background:var(--p-lilac);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:150px 72px 300px;text-align:center}
+.end .bird{width:520px}
+.end .btn{font-size:46px;padding:30px 64px;margin-top:50px}
+.end .prices{display:flex;gap:18px;margin-top:40px}
+.end .prices .pill{font-size:38px;padding:18px 34px}
+.end .fine{text-wrap:balance;margin-top:70px;font-size:26px;color:var(--soft);font-weight:600}

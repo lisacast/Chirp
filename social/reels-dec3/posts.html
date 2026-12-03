@@ -1,0 +1,115 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{background:#ccc}
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;padding:70px 72px;display:flex;flex-direction:column;margin-bottom:40px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:26px;padding:12px 24px}
+h1{font-family:var(--disp);font-weight:800;font-size:88px;line-height:1;letter-spacing:-.015em;margin-top:56px}h1 .l{display:block;white-space:nowrap}h1 .l:nth-child(2){color:var(--purple)}
+.sub{font-size:34px;line-height:1.35;color:var(--soft);font-weight:500;margin-top:22px;text-wrap:pretty}
+.foot{position:absolute;left:72px;right:72px;bottom:64px;display:flex;justify-content:space-between;align-items:center}
+.url{font-family:var(--disp);font-weight:800;font-size:40px}
+.foot .btn{font-size:30px;padding:20px 36px}
+.tr{display:grid;grid-template-columns:1fr 70px 1.15fr;align-items:center;gap:14px;margin-top:22px}
+.tr .you{background:var(--p-yellow);border-radius:30px;border-bottom-right-radius:8px;padding:24px 28px;font-size:34px;font-weight:600}
+.tr .arr{font-family:var(--disp);font-weight:800;font-size:56px;color:var(--purple);text-align:center}
+.tr .hear{background:#fff;border:3px solid var(--hair);border-radius:30px;border-bottom-left-radius:8px;padding:22px 28px;font-size:32px;font-weight:600;line-height:1.25}
+.colh{display:grid;grid-template-columns:1fr 70px 1.15fr;gap:14px;font-weight:800;font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-top:46px}
+.cue{background:#fff;border:3px dashed #c9bdf0;border-radius:28px;padding:30px 30px;display:flex;flex-direction:column;gap:10px}
+.cue b{font-family:var(--disp);font-weight:800;font-size:50px;line-height:1}
+.cue span{text-wrap:balance;font-size:27px;line-height:1.3;color:var(--soft);font-weight:600}
+.cue i{font-style:normal;font-size:22px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.menu{background:#fffdf6;border:3px solid #eadfb8;border-radius:40px;padding:44px 52px;margin-top:44px}
+.menu .mt{font-family:var(--disp);font-weight:800;font-size:44px;text-align:center;letter-spacing:.12em;text-transform:uppercase}
+.mi{display:flex;align-items:baseline;gap:14px;margin-top:26px;font-size:36px;font-weight:700}
+.mi .dots{flex:1;border-bottom:4px dotted #cfc6a8;transform:translateY(-8px)}
+.mi .t{color:var(--purple);font-weight:800;white-space:nowrap}
+.mi small{display:block;font-size:26px;color:var(--soft);font-weight:600;margin-top:2px}
+.timer{display:flex;align-items:center;gap:30px;background:#fff;border:3px solid var(--hair);border-radius:36px;padding:22px 34px}
+.ring{flex:none;width:136px;height:136px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:44px}
+.timer .t{font-family:var(--disp);font-weight:800;font-size:44px;line-height:1}
+.timer .d{font-size:28px;color:var(--soft);font-weight:600;margin-top:8px;line-height:1.3}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:46px}
+.vs .c{border-radius:40px;padding:40px 36px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.vs .c .emoji{font-size:150px;line-height:1.1}
+.vs .c b{font-family:var(--disp);font-weight:800;font-size:48px;margin-top:14px;line-height:1}
+.vs ul{list-style:none;margin-top:20px;font-size:29px;font-weight:600;line-height:1.3;display:flex;flex-direction:column;gap:12px}
+</style></head><body>
+
+<!-- q1 Ask Chirp -->
+<section class="post" id="q1" style="background:var(--p-sky)">
+  <div class="top"><div class="logo"><img src="mascot.png">Chirp</div><span class="pill tag"><span class="emoji">💬</span>Ask Chirp</span></div>
+  <h1><span class="l">Chirp speaks fluent</span><span class="l">“idk, I'm just off.”</span></h1>
+  <p class="sub">No perfect words needed. Type it how you'd text a friend, and Chirp figures out where to start.</p>
+  <div class="colh"><span>You type</span><span></span><span>Chirp hears</span></div>
+  <div class="tr"><div class="you">idk I'm fine</div><div class="arr">→</div><div class="hear">Something's up. Want to talk it through together?</div></div>
+  <div class="tr"><div class="you">ugh. everything.</div><div class="arr">→</div><div class="hear">Big day. Let's pick one small thing to start with.</div></div>
+  <div class="tr"><div class="you">can't sleep lol</div><div class="arr">→</div><div class="hear">Busy brain. Let's slow it down with a calming skill.</div></div>
+  <div class="foot"><span class="url">playchirp.com</span><span class="btn">Try 14 days free</span></div>
+</section>
+
+<!-- q2 Printable cue cards -->
+<section class="post" id="q2" style="background:var(--p-lilac)">
+  <div class="top"><div class="logo"><img src="mascot.png">Chirp</div><span class="pill tag"><span class="emoji">✂️</span>Printable cue cards</span></div>
+  <h1><span class="l">Skills that fit in</span><span class="l">your back pocket.</span></h1>
+  <p class="sub">Print a cue card for any of Chirp's 26 skills, four to a page, ready to cut and keep close.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px">
+    <div class="cue" style="transform:rotate(-1.5deg)"><i style="color:var(--orange)">Distress tolerance</i><b>STOP</b><span>Stop, step back, observe, then go on mindfully.</span></div>
+    <div class="cue" style="transform:rotate(1.2deg)"><i style="color:var(--orange)">Distress tolerance</i><b>TIPP</b><span>Cold water, hard exercise, slow breathing, then let your muscles relax.</span></div>
+    <div class="cue" style="transform:rotate(1deg)"><i style="color:var(--green-ink)">Relationships</i><b>DEAR MAN</b><span>Describe it, express it, ask for it, and stay calm and confident.</span></div>
+    <div class="cue" style="transform:rotate(-1deg)"><i style="color:var(--teal)">Mindfulness</i><b>Wise Mind</b><span>Find the place where feeling and thinking meet, then listen.</span></div>
+  </div>
+  <div class="foot"><span class="url">playchirp.com</span><span class="btn">Try 14 days free</span></div>
+</section>
+
+<!-- q3 Daily reflection -->
+<section class="post" id="q3" style="background:var(--p-mint)">
+  <div class="top"><div class="logo"><img src="mascot.png">Chirp</div><span class="pill tag"><span class="emoji">💭</span>Daily reflection</span></div>
+  <h1><span class="l">One thought a day.</span><span class="l">Read it, then try it.</span></h1>
+  <div class="card" style="margin-top:54px;padding:56px 56px 50px;border-radius:44px">
+    <div class="disp" style="font-size:120px;line-height:.6;color:var(--green)">“</div>
+    <div style="font-family:var(--disp);font-weight:700;font-size:54px;line-height:1.15;margin-top:10px">A feeling is information, not an instruction. Anger can tell you a line was crossed without telling you to cross one back.</div>
+    <div class="row" style="gap:14px;margin-top:36px"><span class="skilltag" style="background:var(--p-mint);color:var(--green-ink);font-size:28px">Try next: What is this feeling saying?</span></div>
+  </div>
+  <div class="foot"><span class="url">playchirp.com</span><span class="btn">Try 14 days free</span></div>
+</section>
+
+<!-- q4 Quick tools menu -->
+<section class="post" id="q4" style="background:var(--p-yellow)">
+  <div class="top"><div class="logo"><img src="mascot.png">Chirp</div><span class="pill tag"><span class="emoji">🍽️</span>Open 24/7</span></div>
+  <h1><span class="l">Today's specials,</span><span class="l">ready in minutes.</span></h1>
+  <div class="menu">
+    <div class="mt">Chirp's menu</div>
+    <div class="mi"><div><span class="emoji">🌬️</span> Box breathing<small>Calm, gently paced</small></div><span class="dots"></span><span class="t">2 min</span></div>
+    <div class="mi"><div><span class="emoji">✋</span> 5-4-3-2-1 grounding<small>Served with all five senses</small></div><span class="dots"></span><span class="t">3 min</span></div>
+    <div class="mi"><div><span class="emoji">🧊</span> Cold reset<small>Best enjoyed when it spikes</small></div><span class="dots"></span><span class="t">30 sec</span></div>
+    <div class="mi"><div><span class="emoji">🌊</span> Urge surfing<small>Ride the wave, skip the crash</small></div><span class="dots"></span><span class="t">5 min</span></div>
+    <div class="mi"><div><span class="emoji">⭐</span> Chef's choice<small>100+ more quick tools</small></div><span class="dots"></span><span class="t">Any time</span></div>
+  </div>
+  <div class="foot"><span class="url">playchirp.com</span><span class="btn">Try 14 days free</span></div>
+</section>
+
+<!-- q5 Mindful timers -->
+<section class="post" id="q5" style="background:var(--p-sky)">
+  <div class="top"><div class="logo"><img src="mascot.png">Chirp</div><span class="pill tag"><span class="emoji">⏱️</span>Mindful timers</span></div>
+  <h1><span class="l">Mindfulness, now</span><span class="l">with a finish line.</span></h1>
+  <p class="sub">Not sure how long to “be present” for? Pick a timer, follow simple steps on screen, and you're done.</p>
+  <div class="col" style="gap:22px;margin-top:40px">
+    <div class="timer"><div class="ring" style="background:conic-gradient(var(--coral) 0 40%,var(--p-blush) 0)"><span style="background:#fff;width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center">2:00</span></div><div><div class="t">2-Minute Distraction</div><div class="d">Give your mind a short break from a big feeling.</div></div></div>
+    <div class="timer"><div class="ring" style="background:conic-gradient(var(--green) 0 65%,var(--p-mint) 0)"><span style="background:#fff;width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center">3:00</span></div><div><div class="t">3-Minute Grounding</div><div class="d">Use your five senses to come back to right now.</div></div></div>
+    <div class="timer"><div class="ring" style="background:conic-gradient(var(--purple) 0 85%,var(--p-lilac) 0)"><span style="background:#fff;width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center">5:00</span></div><div><div class="t">5-Minute Wise Mind</div><div class="d">Find the calm place where feeling and thinking meet.</div></div></div>
+  </div>
+  <div class="foot"><span class="url">playchirp.com</span><span class="btn">Try 14 days free</span></div>
+</section>
+
+<!-- q6 Gift -->
+<section class="post" id="q6" style="background:#fff3f0">
+  <div class="top"><div class="logo"><img src="mascot.png">Chirp</div><span class="pill tag" style="background:var(--coral-ink);color:#fff;border-color:transparent"><span class="emoji">🎁</span>Gift Chirp</span></div>
+  <h1><span class="l">Socks get forgotten.</span><span class="l">Skills stick around.</span></h1>
+  <div class="vs">
+    <div class="c" style="background:#fff;border:3px solid var(--hair)"><span class="emoji">🧦</span><b>The usual gift</b><ul><li>Worn twice</li><li>Lost in the dryer</li><li>Regifted by spring</li></ul></div>
+    <div class="c" style="background:var(--purple);color:#fff"><img src="mascot.png" style="width:170px"><b>Gift Chirp</b><ul><li>26 DBT skills</li><li>100+ quick tools</li><li>Joy finder for blah days</li></ul></div>
+  </div>
+  <p class="sub" style="margin-top:34px">You pay and they simply use it. Nothing is charged until they open it, and you never see their chats.</p>
+  <div class="foot"><span class="url">playchirp.com/gift</span><span class="btn">Give Chirp</span></div>
+</section>
+</body></html>

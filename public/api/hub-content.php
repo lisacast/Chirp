@@ -146,6 +146,36 @@ return json_decode(<<<'CHIRP_HUB_JSON'
  ],
  "images": [
   {
+   "file": "chirp-fb-post-ask-chirp.png",
+   "title": "Ask Chirp: speaks fluent idk (Dec 3 post)",
+   "caption": "You don't need the perfect words. 💬\n\nType \"idk, I'm just off\" and Chirp takes it from there. It asks a gentle question or two, then walks you through a DBT skill that fits the moment you're actually having.\n\nEvery chat starts fresh and is never saved, so you can say it messy.\n\nTry every part of Chirp free for 14 days at playchirp.com"
+  },
+  {
+   "file": "chirp-fb-post-cue-cards.png",
+   "title": "Printable cue cards (Dec 3 post)",
+   "caption": "Pocket-sized DBT. ✂️\n\nPrint a cue card for any of Chirp's 26 skills, four to a page. Keep STOP in your wallet, TIPP in your locker and DEAR MAN on the fridge for the next family negotiation.\n\nplaychirp.com"
+  },
+  {
+   "file": "chirp-fb-post-daily-reflection.png",
+   "title": "Daily reflection (Dec 3 post)",
+   "caption": "Some days you don't need a whole lesson. You need one sentence that lands. 💭\n\nToday's, from Chirp: \"A feeling is information, not an instruction. Anger can tell you a line was crossed without telling you to cross one back.\"\n\nSave this one for the next time someone cuts in line at the coffee shop. ☕\n\nEvery day, Chirp's Today page gives you a short reflection like this, plus a quick tool to try right after reading it. There are 50 of them, all written by us.\n\nTry every part of Chirp free for 14 days at playchirp.com"
+  },
+  {
+   "file": "chirp-fb-post-tools-menu.png",
+   "title": "Quick tools menu (Dec 3 post)",
+   "caption": "Table for one? 🍽️ Chirp's menu has 100+ quick tools, most ready in a few minutes. No reservation needed, and the kitchen never closes.\n\nplaychirp.com"
+  },
+  {
+   "file": "chirp-fb-post-mindful-timers.png",
+   "title": "Mindful timers (Dec 3 post)",
+   "caption": "Love the idea of mindfulness, but secretly worried you'll be sitting there forever? 😅\n\nChirp's mindful exercises come with a timer: 2 minutes to distract, 3 minutes to ground yourself, or 5 minutes to find your Wise Mind. Simple steps on screen and a finish line you can see.\n\nTry every part of Chirp free for 14 days at playchirp.com"
+  },
+  {
+   "file": "chirp-fb-post-gift-socks.png",
+   "title": "Gift Chirp vs socks (Dec 3 post)",
+   "caption": "Socks: worn twice, lost in the dryer by February. 🧦\nChirp: skills for big feelings they can use all year. 🐦\n\nWith Gift Chirp, you pay and they simply use it: 26 DBT skills, 100+ quick tools and a Joy finder for the blah days. Nothing is charged until they open it, every bill comes to you, and you never see their chats.\n\nFor anyone 13 and up: playchirp.com/gift"
+  },
+  {
    "file": "chirp-square-01-how-it-works.png",
    "title": "How it works in 3 steps",
    "caption": "Big feeling? Here's how Chirp helps you through it: check in, practice a skill that fits, and keep growing one small win at a time. 🐦\n\nTry it free for 14 days at playchirp.com"
@@ -192,6 +222,31 @@ return json_decode(<<<'CHIRP_HUB_JSON'
   }
  ],
  "videos": [
+  {
+   "file": "chirp-video-11-joy-finder.mp4",
+   "title": "Joy finder (Reel, 12s)",
+   "caption": "Your brain at 9pm: \"one more scroll.\" 📱 Chirp's Joy finder: \"how about a blanket fort?\" 🏰\n\n150+ small ideas for a better ten minutes, one tap away.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#JoyFinder #SelfCare #DBTskills #MentalHealthSkills #Chirp"
+  },
+  {
+   "file": "chirp-video-12-never-saved.mp4",
+   "title": "Chats never saved (Reel, 15s)",
+   "caption": "Your group chat screenshots everything. The internet never forgets. Your mom definitely remembers 7th grade. 📸\n\nChirp doesn't. Every chat starts fresh and is never saved, so you can say the messy thing, practice a skill and get on with your day. 🔒 No ads. Ages 13+.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#Privacy #DBT #DBTskills #MentalHealthSkills #Chirp"
+  },
+  {
+   "file": "chirp-video-13-read-meditation.mp4",
+   "title": "Meditation you can read (Reel, 19s)",
+   "caption": "No headphones? No problem. 🤫\n\nChirp's 9 guided meditations are written, not spoken, so you can read them at your own pace on the bus, in a waiting room, or at 2am without waking anyone. Pick from 3 to 10 minutes, from Arrive to Sleep wind-down.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#Meditation #Mindfulness #DBTskills #CalmDown #Chirp"
+  },
+  {
+   "file": "chirp-video-14-skills-bingo.mp4",
+   "title": "Skills bingo (Reel, 20s)",
+   "caption": "Bingo night, but every square is a skill you actually used in real life. 🎯\n\nPaused before replying to that text? Stamp. Ate a real meal and got some sleep? Stamp. Said no without five \"sorry\"s? Stamp, and BINGO.\n\nChirp's skills bingo card has 24 DBT skills, and every line you finish is proof you're getting stronger at this.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#SkillsBingo #DBT #DBTskills #SmallWins #Chirp"
+  },
+  {
+   "file": "chirp-video-15-practice-boundary.mp4",
+   "title": "Practice a hard talk (Reel, 25s)",
+   "caption": "Your sister \"borrowed\" your hoodie. Again. 🙄\n\nBefore the real talk, rehearse it with Chirp. Pick the situation, pick how tough they'll be (easygoing, busy, or pushes back), and practice until the words come out the way you mean them. Chirp coaches you with DBT skills like DEAR MAN, GIVE and FAST.\n\nThe bird can take it. Your relationship will thank you. 🐦\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#DEARMAN #Boundaries #DBTskills #HealthyRelationships #Chirp"
+  },
   {
    "file": "chirp-video-1-left-on-read.mp4",
    "title": "Left on read (Reel)",

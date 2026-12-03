@@ -72,7 +72,7 @@ function hubServeFile(string $name, bool $download): never {
 
 /** Zips every square image or every video into one download. */
 function hubServeZip(string $kind): never {
-    $pattern = ['videos' => '/chirp-video-*.mp4', 'press' => '/press-*.{png,jpg}'][$kind] ?? '/chirp-square-*.png';
+    $pattern = ['videos' => '/chirp-video-*.mp4', 'press' => '/press-*.{png,jpg}'][$kind] ?? '/{chirp-square-*,chirp-fb-post-*}.png';
     $files = glob(hubDir() . $pattern, GLOB_BRACE) ?: [];
     if (!$files || !class_exists('ZipArchive')) { http_response_code(404); exit('Not available'); }
     $tmp = tempnam(sys_get_temp_dir(), 'chirp');
@@ -151,15 +151,15 @@ function hubView(string $view): string {
             return $o . '</div>';
 
         case 'media':
-            $tools = '<div class="row"><a class="btn" href="/admin?zip=images">⬇ All 9 images</a><a class="btn ghost" href="/admin?zip=videos">⬇ All 4 videos</a></div>';
-            $o = hubIntro('Images and videos', 'Square images (1080 × 1080) for feeds and vertical videos (1080 × 1920) for Reels and Stories. Each one has a caption ready to copy.', class_exists('ZipArchive') ? $tools : '');
-            $o .= '<h2>Vertical videos for Reels and Stories</h2><p class="sub">Silent, 15 to 20 seconds each. All the words are on screen, so they work with the sound off.</p><div class="media vids">';
+            $tools = '<div class="row"><a class="btn" href="/admin?zip=images">⬇ All ' . count($c['images'] ?? []) . ' images</a><a class="btn ghost" href="/admin?zip=videos">⬇ All ' . count($c['videos'] ?? []) . ' videos</a></div>';
+            $o = hubIntro('Images and videos', 'Feed images (square 1080 × 1080 and tall 1080 × 1350) and vertical videos (1080 × 1920) for Reels and Stories. The newest are at the top, and each one has a caption ready to copy.', class_exists('ZipArchive') ? $tools : '');
+            $o .= '<h2>Vertical videos for Reels and Stories</h2><p class="sub">Silent, 12 to 25 seconds each. All the words are on screen, so they work with the sound off.</p><div class="media vids">';
             foreach ($c['videos'] ?? [] as $v) {
                 $poster = preg_replace('/\.mp4$/', '.jpg', $v['file']);
                 $o .= '<article class="card item"><video controls playsinline preload="none" poster="' . hubFileUrl($poster) . '" src="' . hubFileUrl($v['file']) . '"></video>'
                     . '<div class="top"><h3>' . hubH($v['title']) . '</h3><a class="btn sm" href="' . hubFileUrl($v['file'], true) . '">⬇ Download</a></div>' . hubCopy($v['caption'], 'Copy caption') . '</article>';
             }
-            $o .= '</div><h2>Square images for feeds</h2><div class="media imgs">';
+            $o .= '</div><h2>Images for feeds</h2><div class="media imgs">';
             foreach ($c['images'] ?? [] as $im) {
                 $jpg = preg_replace('/\.png$/', '.jpg', $im['file']);
                 $o .= '<article class="card item"><a href="' . hubFileUrl($im['file']) . '" target="_blank" rel="noopener"><img src="' . hubFileUrl($jpg) . '" alt="' . hubH($im['title']) . '" loading="lazy"></a>'
