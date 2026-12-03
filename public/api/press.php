@@ -231,7 +231,7 @@ function pressLockPage(callable $h, bool $wrong): string {
 }
 
 function pressFoot(): string {
-    return '<footer><p>Chirp is an educational skills app, not a medical service. If you’re in crisis, call or text 988 in the US, or text HOME to 741741.</p><p>© ' . date('Y') . ' NewPath Innovations · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p></footer>';
+    return '<footer><p class="ph"><a href="https://www.producthunt.com/products/chirp-7" target="_blank" rel="noopener noreferrer"><img src="/badges/product-hunt.svg" alt="Find Chirp on Product Hunt" width="250" height="54" loading="lazy"></a></p><p>Chirp is an educational skills app, not a medical service. If you’re in crisis, call or text 988 in the US, or text HOME to 741741.</p><p>© ' . date('Y') . ' NewPath Innovations · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p></footer>';
 }
 
 function pressCss(): string {
@@ -254,6 +254,6 @@ label{display:block;font-weight:700;font-size:15px}.opt{font-weight:500;color:va
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fine{font-size:13.5px;color:var(--soft);margin:10px 0 0;text-align:center}
 .done{text-align:center;max-width:620px;margin:40px auto}.done p{margin:0 0 14px}
-footer{max-width:1080px;margin:0 auto;padding:20px 16px 40px;font-size:13.5px;color:var(--soft);border-top:1px solid var(--hair)}footer p{margin:4px 0}
+footer{max-width:1080px;margin:0 auto;padding:20px 16px 40px;font-size:13.5px;color:var(--soft);border-top:1px solid var(--hair)}footer p{margin:4px 0}footer .ph{margin:0 0 12px}footer .ph img{display:block}
 @media (max-width:820px){.top{grid-template-columns:1fr}}@media (max-width:520px){.fact{grid-template-columns:1fr;gap:2px}.card{padding:18px}}';
 }
