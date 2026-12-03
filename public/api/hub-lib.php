@@ -16,7 +16,7 @@ const HUB_VIEWS = [
     'snippets' => ['🎙️', 'Snippets and audio', 'Quick replies and podcast clips'],
     'ambassadors' => ['🤝', 'Ambassador kit', 'For community sharers'],
     'support'  => ['🛟', 'Support answers', 'Replies and fixes'],
-    'gifts'    => ['🎟️', 'Gifts and groups', 'Who pays for whom'],
+    'gifts'    => ['🎟️', 'Gifts and group codes', 'Who pays for whom'],
     'leads'    => ['🔎', 'Leads', 'People asking for a DBT app'],
     'facebook' => ['📣', 'Facebook Page', 'Set it up and post weekly'],
 ];

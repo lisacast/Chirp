@@ -32,7 +32,7 @@ export default function Welcome() {
             🎁
           </span>
           <span className="text-sm sm:text-base">
-            <b>Gift Chirp this December.</b> You pay, they practice, and every bill comes to you. Counselors and programs can buy codes for a group.
+            <b>Gift Chirp this December.</b> You pay, they practice, and every bill comes to you. Nothing is charged until they open it.
           </span>
           <span className="chip hidden shrink-0 bg-white sm:inline-flex">Give Chirp</span>
         </Link>
