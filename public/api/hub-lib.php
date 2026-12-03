@@ -284,7 +284,7 @@ function hubShell(string $view, string $content, string $nonce): string {
     foreach (HUB_VIEWS as $k => [$icon, $label, $hint]) {
         $nav .= '<a class="' . ($k === $view ? 'on' : '') . '" href="/admin?view=' . $k . '"><span class="ic">' . $icon . '</span><span><b>' . $label . '</b><small>' . $hint . '</small></span></a>';
     }
-    return '<div class="app"><aside class="side"><a class="brand" href="/admin"><img src="/mascot-128.png" alt="" width="40" height="40"><span><b>Chirp</b><small>Admin dashboard</small></span></a>'
+    return '<div class="app"><aside class="side"><a class="brand" href="/admin"><img src="/mascot-128.png" alt="" width="40" height="40"><span><b>Chirp</b><small>Internal</small></span></a>'
         . '<nav>' . $nav . '</nav><div class="out"><a href="/" target="_blank" rel="noopener">Open playchirp.com ↗</a><a href="/admin?logout=1">Sign out</a></div></aside>'
         . '<main>' . $content . '</main></div><div class="toast" id="toast" role="status" aria-live="polite"></div>' . hubScript($nonce);
 }
