@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   keywords: KEYWORDS,
   authors: [{ name: "Lisa Davis", url: `${SITE_URL}/about/` }],
-  creator: "NewPath Innovations",
-  publisher: "NewPath Innovations",
+  creator: "Lisa Davis",
+  publisher: "Chirp",
   openGraph: {
     type: "website",
     siteName: SITE_NAME,

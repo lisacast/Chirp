@@ -251,7 +251,7 @@ function payersView(string $notice, string $csrf): string {
             . '<div class="p2"><label>Contact name<input class="field" name="name"></label><label>Their title<input class="field" name="title"></label></div>'
             . '<div class="p2"><label>Email<input class="field" type="email" name="email"></label><label>Stage<select class="field" name="stage"><option value="draft">To send</option><option value="sent">Sent</option><option value="replied">Replied</option><option value="meeting">Meeting set</option></select></label></div>'
             . '<label>Why it’s a good fit<textarea class="field" name="why" rows="3"></textarea></label>'
-            . '<label>Email subject<input class="field" name="subject"></label><label>Email draft<textarea class="field" name="body" rows="8">Hi ,' . "\n\n\n\nA short overview with sources:\nhttps://playchirp.com/health-plans/\n\nThank you,\nLisa Davis\nFounder, Chirp (NewPath Innovations)\npartners@playchirp.com" . '</textarea></label>'
+            . '<label>Email subject<input class="field" name="subject"></label><label>Email draft<textarea class="field" name="body" rows="8">Hi ,' . "\n\n\n\nA short overview with sources:\nhttps://playchirp.com/health-plans/\n\nThank you,\nLisa Davis\nCreator of Chirp\npartners@playchirp.com" . '</textarea></label>'
             . '<div class="row"><button class="btn">Add lead</button></div></form>';
         return $o;
     }

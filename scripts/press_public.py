@@ -12,11 +12,11 @@ RELEASES = [
         "date": "December 1, 2026",
         "title": "Chirp launches partner support for clinicians, clinics, programs and community groups",
         "dek": "Chirp Pro, Chirp+ and group codes help mental health professionals and organizations support DBT skills practice between sessions. Staff see time spent and skills completed, never conversations.",
-        "body": """SACRAMENTO, Calif., December 1, 2026 — Chirp, the DBT skills app from NewPath Innovations, today opened partner support for the people and organizations who help others build emotional skills: therapists and DBT clinics, counseling centers, recovery and community programs, school counselors, and peer support and advocacy groups.
+        "body": """SACRAMENTO, Calif., December 1, 2026 — Chirp, the DBT skills app, today opened partner support for the people and organizations who help others build emotional skills: therapists and DBT clinics, counseling centers, recovery and community programs, school counselors, and peer support and advocacy groups.
 
 Much of the work of Dialectical Behavior Therapy (DBT) happens between sessions, when a feeling spikes and the person who taught the skill isn't in the room. Chirp's partner options are built for that time, and designed to work alongside the therapy, skills groups and programs people already rely on.
 
-"So much of DBT happens between sessions," said Lisa Davis, creator of Chirp, a NewPath product. "Clinicians, programs and community groups do the hard work of teaching these skills. Chirp helps the people they serve practice them in the moment, and gives staff a simple, private view of that practice."
+"So much of DBT happens between sessions," said Lisa Davis, creator of Chirp. "Clinicians, programs and community groups do the hard work of teaching these skills. Chirp helps the people they serve practice them in the moment, and gives staff a simple, private view of that practice."
 
 **Ways to partner with Chirp**
 
@@ -40,8 +40,8 @@ Chirp is an educational skills app, not a medical service, therapy or an emergen
     {
         "slug": "release-launch",
         "title": "Chirp launches a DBT skills app that meets people in the moment they need it",
-        "dek": "The new app from Sacramento-based NewPath Innovations guides people to a Dialectical Behavior Therapy skill that fits what they're feeling, then walks them through it in about a minute.",
-        "body": """SACRAMENTO, Calif., December 2026 — NewPath Innovations today introduced Chirp, a friendly app for practicing Dialectical Behavior Therapy (DBT) skills. People tell Chirp what's going on in their own words, and it suggests a skill that fits and guides them through it step by step, usually in about a minute.
+        "dek": "The new app Chirp guides people to a Dialectical Behavior Therapy skill that fits what they're feeling, then walks them through it in about a minute.",
+        "body": """SACRAMENTO, Calif., December 2026 — Chirp today launched its friendly app for practicing Dialectical Behavior Therapy (DBT) skills. People tell Chirp what's going on in their own words, and it suggests a skill that fits and guides them through it step by step, usually in about a minute.
 
 DBT is a well-researched approach that teaches practical skills in four areas: mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness. Many people learn these skills in therapy, in skills groups or from workbooks. The hardest part often comes later, when a feeling spikes and the right skill is hard to remember. Chirp is built for that moment.
 
@@ -64,7 +64,7 @@ Chirp is an educational skills app, not a medical service, therapy or an emergen
         "slug": "release-privacy",
         "title": "Chirp sets a privacy-first standard for a teen-friendly mental health skills app",
         "dek": "Chats are never saved, there are no ads, and crisis help is one tap away on every page of the DBT skills app for ages 13 and up.",
-        "body": """SACRAMENTO, Calif., December 2026 — Chirp, the DBT skills app from NewPath Innovations, is built around a simple set of privacy and safety promises for the teens and adults who use it.
+        "body": """SACRAMENTO, Calif., December 2026 — Chirp, the DBT skills app, is built around a simple set of privacy and safety promises for the teens and adults who use it.
 
 When young people have a hard moment, many reach for their phones first. Chirp's team designed the app on the belief that a skills tool for those moments should keep as little as possible, never be paid for with a user's attention, and always make real help easy to find.
 
@@ -88,7 +88,7 @@ Chirp is for ages 13 and up and costs $4.99 a month or $49.99 a year, with a 14-
         "slug": "release-professionals",
         "title": "Chirp opens free review accounts for therapists, school counselors and peer specialists",
         "dek": "Mental health professionals can try every part of the DBT skills app at no cost to see whether it fits the people they support.",
-        "body": """SACRAMENTO, Calif., December 2026 — NewPath Innovations is inviting therapists, DBT skills group leaders, school counselors, social workers and peer support specialists to try Chirp, its DBT skills app, with a free review account.
+        "body": """SACRAMENTO, Calif., December 2026 — Chirp is inviting therapists, DBT skills group leaders, school counselors, social workers and peer support specialists to try the app with a free review account.
 
 Skills are learned in session and built in everyday life. Chirp gives people a simple way to keep practicing between appointments: they describe what's happening in their own words, and Chirp suggests a fitting DBT skill and walks them through it.
 

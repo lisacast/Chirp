@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://playchirp.com";
 export const SITE_NAME = "Chirp";
-export const ORG_NAME = "NewPath Innovations";
+export const ORG_NAME = "Chirp";
 export const OG_IMAGE = "/og/chirp-og.png";
 
 export const SITE_DESCRIPTION =
@@ -53,14 +53,6 @@ const ORG = {
   url: SITE_URL,
   logo: `${SITE_URL}/icon-512.png`,
   email: "support@playchirp.com",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "8282 Calvine Road #1080",
-    addressLocality: "Sacramento",
-    addressRegion: "CA",
-    postalCode: "95828",
-    addressCountry: "US",
-  },
   founder: { "@id": `${SITE_URL}/about/#lisa-davis` },
   brand: { "@type": "Brand", name: SITE_NAME, logo: `${SITE_URL}/icon-512.png` },
 };
@@ -70,7 +62,7 @@ export const PERSON = {
   "@id": `${SITE_URL}/about/#lisa-davis`,
   name: "Lisa Davis",
   jobTitle: "Creator of Chirp",
-  description: "Founder of NewPath Innovations, a digital therapeutics company, and creator of Chirp, a DBT skills app built since 2016.",
+  description: "Creator of Chirp, a DBT skills app she has been building since 2016.",
   image: `${SITE_URL}/photos/lisa-davis.webp`,
   url: `${SITE_URL}/about/`,
   worksFor: { "@id": `${SITE_URL}/#org` },

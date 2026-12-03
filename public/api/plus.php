@@ -676,7 +676,7 @@ function plusOverviewPage(array $orgs, string $err = '', array $in = []): never
   <p class="muted small">Please don’t include anything about the people you serve. We use your details only to reply to you, never for marketing lists.</p>
   <button class="btn btn-primary" type="submit">Request setup</button>
 </form>
-<p class="muted small" style="margin:28px 0">Chirp, Chirp Pro and Chirp+ are made by NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828. Questions: <a href="mailto:partners@playchirp.com">partners@playchirp.com</a>. Chirp is an educational skills app, not medical care, therapy or a crisis service. In a crisis, call or text 988.</p>
+<p class="muted small" style="margin:28px 0">Questions about Chirp, Chirp Pro or Chirp+? Write to <a href="mailto:partners@playchirp.com">partners@playchirp.com</a>. Chirp is an educational skills app, not medical care, therapy or a crisis service. In a crisis, call or text 988.</p>
 </main><script src="/plus?asset=ov-js&amp;v={$v4}"></script>
 HTML;
     echo plusTidyScript('/plus') . '</body></html>';
@@ -782,7 +782,7 @@ function plusGuidePage(array $org, string $base): never
 
 <h2>Next steps</h2>
 <p>Questions, or ready to talk? Write to Lisa Davis, creator of Chirp, at <a href="mailto:partners@playchirp.com">partners@playchirp.com</a>. We can walk your team through the demo on a video call.</p>
-<p class="muted small" style="margin:28px 0">Chirp is made by NewPath Innovations. Chirp is not affiliated with or endorsed by {$parent}; this demo is a proposal, and the staff contacts are samples. Chirp is an educational skills app, not medical care, therapy or a crisis service. In a crisis, call or text 988.</p>
+<p class="muted small" style="margin:28px 0">Chirp is not affiliated with or endorsed by {$parent}; this demo is a proposal, and the staff contacts are samples. Chirp is an educational skills app, not medical care, therapy or a crisis service. In a crisis, call or text 988.</p>
 </main>
 HTML;
     echo plusTidyScript($base) . '</body></html>';

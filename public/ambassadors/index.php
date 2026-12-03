@@ -170,7 +170,7 @@ footer{margin-top:28px;border-top:1px solid var(--hair);padding:16px 0 36px;font
 
 <div class="card thanks"><img src="/mascot-128.png" alt="" width="64" height="64"><p><b>Thank you for sharing Chirp.</b> Questions, or want a free account to try it yourself first? Email <a href="mailto:support@playchirp.com">support@playchirp.com</a> and a real person will get back to you.</p></div>
 
-<footer><p>Chirp is an educational skills app, not a medical service. If you’re in crisis, call or text 988 in the US, or text HOME to 741741.</p><p>© <?= date('Y') ?> NewPath Innovations · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p></footer>
+<footer><p>Chirp is an educational skills app, not a medical service. If you’re in crisis, call or text 988 in the US, or text HOME to 741741.</p><p>© <?= date('Y') ?> Chirp · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p></footer>
 </div>
 <script nonce="<?= $h($nonce) ?>">document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var t=document.getElementById(b.dataset.copy).textContent,o=b.textContent;function d(){b.textContent="Copied ✓";b.classList.add("ok");setTimeout(function(){b.textContent=o;b.classList.remove("ok")},1600)}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(d,d);else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}a.remove();d()}})</script>
 </body></html>

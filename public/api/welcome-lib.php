@@ -179,7 +179,7 @@ function welcomeBuild(string $kind, array $v = []): array
     $t[] = 'If you have a question, just reply to this email.'; $t[] = '';
     $t[] = 'Take care,'; $t[] = 'Lisa'; $t[] = 'Creator of Chirp'; $t[] = '';
     $t[] = "P.S. {$ps}"; $t[] = '';
-    $t[] = 'Chirp is a NewPath product · NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828 · ' . $b;
+    $t[] = 'Chirp · NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828 · ' . $b;
     $text = implode("\n", $t);
 
     // ----- HTML (tables and inline styles so it looks right in Gmail, Outlook and Apple Mail)
@@ -244,7 +244,7 @@ function welcomeBuild(string $kind, array $v = []): array
         // P.S. gift (small and quiet)
         . '<div style="border-top:1px solid #EFE6D4;padding:16px 28px 20px;font-size:14px;line-height:1.5;color:#3D3A48"><b>P.S.</b> ' . preg_replace('~playchirp\.com/gift~', '<a href="https://playchirp.com/gift/" style="color:#14121F;font-weight:700">playchirp.com/gift</a>', $e($ps)) . '</div>'
         . '</td></tr>'
-        . '<tr><td style="padding:16px 8px;font-size:12px;line-height:1.6;color:#6E6A7A;text-align:center">Chirp is a NewPath product · NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828<br><a href="' . $b . '" style="color:#6E6A7A">playchirp.com</a> · ' . $e(['gift_payer' => 'You’re getting this because you gifted someone a Chirp subscription.', 'group_payer' => 'You’re getting this because you set up Chirp codes for your group.', 'partner' => 'You’re getting this because your organization partnered with Chirp.', 'pro' => 'You’re getting this because you joined Chirp Pro.'][$kind] ?? 'You’re getting this because you joined Chirp.') . '</td></tr>'
+        . '<tr><td style="padding:16px 8px;font-size:12px;line-height:1.6;color:#6E6A7A;text-align:center">Chirp · NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828<br><a href="' . $b . '" style="color:#6E6A7A">playchirp.com</a> · ' . $e(['gift_payer' => 'You’re getting this because you gifted someone a Chirp subscription.', 'group_payer' => 'You’re getting this because you set up Chirp codes for your group.', 'partner' => 'You’re getting this because your organization partnered with Chirp.', 'pro' => 'You’re getting this because you joined Chirp Pro.'][$kind] ?? 'You’re getting this because you joined Chirp.') . '</td></tr>'
         . '</table></td></tr></table></body></html>';
     return [$subject, $h, $text];
 }

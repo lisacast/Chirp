@@ -33,7 +33,7 @@ function proSiteTop(string $right = ''): string
 
 function proSiteFoot(): string
 {
-    return '<footer class="lp-foot"><div class="lp-wrap"><p><b>Chirp Pro</b> is made by NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828. Questions: <a href="mailto:support@playchirp.com">support@playchirp.com</a>.</p>'
+    return '<footer class="lp-foot"><div class="lp-wrap"><p><b>Chirp Pro</b> helps clinicians support clients between sessions. Questions: <a href="mailto:support@playchirp.com">support@playchirp.com</a>.</p>'
         . '<p class="xs">Chirp Pro is a planning aid for clinicians. It isn’t a medical device, a crisis service or a record system. In an emergency, call 911. For crisis support, call or text 988.</p>'
         . '<p class="lp-links"><a href="/">Chirp for members</a><a href="/plus">For organizations</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/help/">Help right now</a></p></div></footer>';
 }

@@ -904,7 +904,7 @@ ${crisisBar()}`;
         <div class="card" style="padding:14px"><b>🤝 Connected to your people</b><p class="muted small">When you need your sponsor or case manager, Chirp shows their number right in the chat.</p></div>
         <div class="card" style="padding:14px"><b>🩺 Not medical care</b><p class="muted small">Chirp is an AI skills guide, not a counselor, doctor or crisis line. It works alongside your program.</p></div>
       </div></section>
-      <p class="muted small" style="margin-top:18px">For ages 13 and up. Made by NewPath Innovations. DBT was developed by Marsha M. Linehan. Learn more at <a href="${esc(ORG.website.href)}" target="_blank" rel="noreferrer">${esc(ORG.website.label)}</a>.</p>
+      <p class="muted small" style="margin-top:18px">For ages 13 and up. DBT was developed by Marsha M. Linehan. Learn more at <a href="${esc(ORG.website.href)}" target="_blank" rel="noreferrer">${esc(ORG.website.label)}</a>.</p>
       <section class="section"><h2>How Chirp talks</h2><p class="sub">Pick the words Chirp uses in chat. You can switch any time, here or at the top of the chat.</p>${talkSwitch(true)}</section>
       <div id="sharecard"></div>
       <div class="row wrap" style="margin-top:14px"><button class="btn btn-outline" data-act="cleardevice">Clear everything on this device</button><button class="btn btn-outline" data-act="signout">Sign out</button></div>`;
