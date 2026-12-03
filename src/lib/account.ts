@@ -10,6 +10,9 @@ export interface Account {
   plan?: "monthly" | "yearly" | null;
   status?: string;
   trialEnd?: number | null;
+  /** Set when someone else pays: a Gift Chirp or a group/partner seat. */
+  sponsor?: { kind: "gift" | "group"; from: string; active: boolean } | null;
+  ownBilling?: boolean;
 }
 
 const CACHE = "chirp.account";

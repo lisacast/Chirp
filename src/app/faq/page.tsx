@@ -40,6 +40,14 @@ const FAQ = [
     a: "Chirp is $4.99 a month or $49.99 a year. Every new member starts with a 14-day free trial. You add a payment method to start, and you won't be charged if you cancel before the trial ends.",
   },
   {
+    q: "Can I pay for someone else's Chirp?",
+    a: "Yes. With Gift Chirp you pay for one person's Chirp and they simply use it. Receipts and billing emails go only to you, nothing is charged until they open it, and you never see their chats or progress. Start at playchirp.com/gift.",
+  },
+  {
+    q: "Can a counselor or program pay for its clients or group members?",
+    a: "Yes. Counselors, DBT programs and community groups can buy codes and hand one to each person they serve. They pay only for people who join and never see anyone's chats or progress. See playchirp.com/groups.",
+  },
+  {
     q: "How do I cancel?",
     a: "Open Settings, then Membership, and tap \"Manage plan, payment or cancel\". You keep access until the end of the period you've paid for.",
   },

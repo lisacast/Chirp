@@ -24,8 +24,10 @@ export default function SettingsPage() {
   const [saved, setSaved] = useState(false);
   const [acct, setAcct] = useState<Account | null>(null);
   const [billErr, setBillErr] = useState("");
+  const [covered, setCovered] = useState(false);
   useEffect(() => {
     getAccount(true).then(setAcct);
+    setCovered(new URLSearchParams(location.search).get("covered") === "1");
   }, []);
   useEffect(() => {
     const pr = loadProfile();
@@ -68,6 +70,21 @@ export default function SettingsPage() {
       <div className="card mt-3 p-5">
         <p className="text-sm text-soft">Signed in as</p>
         <p className="font-extrabold">{acct?.email ?? "…"}</p>
+        {acct?.sponsor?.active && (
+          <p className="mt-2 rounded-[14px] bg-p-mint px-3 py-2 text-sm">
+            {acct.sponsor.kind === "gift" ? `🎁 A gift from ${acct.sponsor.from}.` : `🎟️ Provided by ${acct.sponsor.from}.`} They take care of billing, so you&apos;ll never get a bill from Chirp, and they can&apos;t see your chats or progress.
+          </p>
+        )}
+        {acct?.sponsor && !acct.sponsor.active && !acct.access && (
+          <p className="mt-2 rounded-[14px] bg-p-yellow px-3 py-2 text-sm">
+            The membership {acct.sponsor.kind === "gift" ? `${acct.sponsor.from} gave you` : `from ${acct.sponsor.from}`} has ended. You can start your own anytime from the Join page.
+          </p>
+        )}
+        {covered && acct?.ownBilling && acct.sponsor?.active && (
+          <p className="mt-2 rounded-[14px] bg-p-yellow px-3 py-2 text-sm font-bold">
+            You also have your own paid membership. Tap the button below to cancel it so you aren&apos;t paying twice.
+          </p>
+        )}
         <p className="mt-2 text-sm">
           {acct?.status === "trialing" && acct.trialEnd
             ? `Free trial until ${new Date(acct.trialEnd * 1000).toLocaleDateString(undefined, { month: "long", day: "numeric" })}, then ${acct.plan === "yearly" ? "$49.99 a year" : "$4.99 a month"}.`
@@ -78,7 +95,7 @@ export default function SettingsPage() {
                 : ""}
         </p>
         <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-          {acct?.status !== "comp" && (
+          {acct?.status !== "comp" && (!acct?.sponsor || acct.ownBilling) && (
             <button
               className="btn btn-secondary sm:!w-auto"
               onClick={async () => {

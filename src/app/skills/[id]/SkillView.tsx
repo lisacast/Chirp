@@ -34,6 +34,7 @@ export default function SkillView({ id }: { id: string }) {
   return (
     <Shell>
       <div className="mx-auto w-full max-w-lg">
+        <h1 className="sr-only">{skill.name}: DBT skill card</h1>
         <Flashcard
           skill={skill}
           backLabel="← Skills"

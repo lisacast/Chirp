@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/faq/", 0.8),
     page("/guide/", 0.7),
     page("/join/", 0.7),
+    page("/gift/", 0.7),
+    page("/groups/", 0.6),
     page("/help/", 0.6),
     ...ARTICLES.map((a) => page(`/learn/${a.slug}/`, a.section === "Skill Guides" ? 0.7 : 0.8)),
     page("/terms/", 0.2, "yearly"),

@@ -251,6 +251,19 @@ const SECTIONS: LegalSection[] = [
     ),
   },
   {
+    heading: "Gifts and group codes",
+    body: (
+      <P>
+        When someone pays for another person&apos;s Chirp, we keep the billing contact&apos;s name and email,
+        the name of their practice or program if they give one, any short note they add to a gift, and
+        the gift codes. If they ask us to email a gift, we use the recipient&apos;s email only to send
+        that one message. Billing messages go only to the billing contact. A sponsor sees only whether
+        each code has been used and when. We never show a sponsor a member&apos;s email, chats, moods
+        or progress.
+      </P>
+    ),
+  },
+  {
     heading: "How long we keep information",
     body: (
       <P>

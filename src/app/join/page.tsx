@@ -27,11 +27,20 @@ export default function Join() {
   }, []);
 
   const p = PLANS.find((x) => x.id === plan)!;
-  const ready = /\S+@\S+\.\S+/.test(email) && pass.length >= 8 && age && terms && !busy;
+  const missing = [
+    !/\S+@\S+\.\S+/.test(email) && "your email",
+    pass.length < 8 && "a password of at least 8 characters",
+    !age && "the 13 or older box",
+    !terms && "the Terms box",
+  ].filter(Boolean) as string[];
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!ready) return;
+    if (busy) return;
+    if (missing.length) {
+      setError(`Almost there. Please add ${missing.length > 1 ? missing.slice(0, -1).join(", ") + " and " + missing[missing.length - 1] : missing[0]}.`);
+      return;
+    }
     setBusy(true);
     setError("");
     if (nickname.trim()) updateProfile({ nickname: nickname.trim().slice(0, 30) });
@@ -41,7 +50,7 @@ export default function Join() {
     if (r.url) location.href = r.url;
     else if (r.next) location.href = r.next;
     else {
-      setError(r.error || "Something went wrong. Please try again.");
+      setError(r.error || "Something went wrong on our side. Please try again, or email support@playchirp.com and we’ll sort it out.");
       setBusy(false);
     }
   }
@@ -51,7 +60,7 @@ export default function Join() {
       <div className="mx-auto w-full max-w-lg">
         <div className="text-center">
           <Mascot size={84} className="mx-auto" />
-          <h1 className="mt-2 text-[2rem] leading-tight">Start your 14-day free trial</h1>
+          <h1 className="mt-2 text-[2rem] leading-tight">Start your <span className="whitespace-nowrap">14-day</span> free trial</h1>
           <p className="mt-1 text-soft">Pick a plan, make your account, and you&apos;re in. Cancel anytime.</p>
         </div>
 
@@ -102,7 +111,7 @@ export default function Join() {
 
           {error && <p role="alert" className="rounded-[14px] bg-p-blush px-4 py-3 text-sm font-bold text-coral-ink">{error}</p>}
 
-          <button type="submit" disabled={!ready} className="btn btn-primary">
+          <button type="submit" disabled={busy} className="btn btn-primary">
             {busy ? "One moment…" : "Continue to secure checkout"}
           </button>
           <p className="text-center text-xs text-soft">

@@ -102,7 +102,14 @@ function chirpIsComp(string $email): bool
 function chirpHasAccess(array $u): bool
 {
     if (chirpIsComp($u['email'])) return true;
-    return in_array($u['status'], ['trialing', 'active', 'past_due'], true);
+    if (in_array($u['status'], ['trialing', 'active', 'past_due'], true)) return true;
+    // Covered by someone else: a Gift Chirp or a group/partner seat (see gift-lib.php).
+    if (!empty($u['seat_id'])) {
+        require_once __DIR__ . '/gift-lib.php';
+        $s = giftSponsorForUser($u);
+        return $s !== null && giftSponsorCovers($s);
+    }
+    return false;
 }
 
 // ----- Sessions -----
@@ -151,7 +158,9 @@ function chirpStripe(string $method, string $path, array $params = []): array
 {
     $key = chirpSettings()['stripe_secret_key'] ?? '';
     if ($key === '') throw new RuntimeException('stripe_not_configured');
-    $url = 'https://api.stripe.com/v1/' . ltrim($path, '/');
+    // CHIRP_STRIPE_TEST_BASE points at a local fake Stripe in tests only; it is never set on the live server.
+    $base = (PHP_SAPI === 'cli-server' && getenv('CHIRP_STRIPE_TEST_BASE')) ? (string) getenv('CHIRP_STRIPE_TEST_BASE') : 'https://api.stripe.com/v1/';
+    $url = $base . ltrim($path, '/');
     $ch = curl_init();
     $body = http_build_query($params);
     if ($method === 'GET' && $body !== '') $url .= '?' . $body;
@@ -249,9 +258,17 @@ function chirpJson(array $data, int $code = 200): never
 
 function chirpPublicUser(array $u): array
 {
+    $sponsor = null;
+    if (!empty($u['seat_id'])) {
+        require_once __DIR__ . '/gift-lib.php';
+        $s = giftSponsorForUser($u);
+        if ($s) $sponsor = giftPublicSponsor($s);
+    }
     return [
         'signedIn' => true,
         'email' => $u['email'],
+        'sponsor' => $sponsor,
+        'ownBilling' => (bool) $u['customer'],
         'plan' => $u['plan'],
         'status' => chirpIsComp($u['email']) ? 'comp' : $u['status'],
         'access' => chirpHasAccess($u),

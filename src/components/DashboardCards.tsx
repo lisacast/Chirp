@@ -30,7 +30,7 @@ export function DailyGoalCard({ profile }: { profile: Profile | null }) {
       <p className="mt-4 font-display text-3xl font-extrabold leading-none">
         {pct}% <span className="text-base font-bold text-soft">done</span>
       </p>
-      <p className="mt-1 text-sm text-soft">{n === 4 ? "All done for today. Lovely work." : `${4 - n} step${4 - n === 1 ? "" : "s"} left today`}</p>
+      <p className="mt-1 text-sm text-soft">{n === 4 ? "All done for today. Lovely work." : n === 0 ? "Start with a 10-second check-in to get going" : `${4 - n} step${4 - n === 1 ? "" : "s"} left today`}</p>
       <div className="meter mt-3" role="progressbar" aria-label="Daily goal" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
         <span style={{ width: `${Math.max(pct, 4)}%` }} />
       </div>
@@ -47,13 +47,16 @@ export function StreakCard({ profile }: { profile: Profile | null }) {
     <section className="card p-5" aria-labelledby="streak-h">
       <div className="flex items-baseline justify-between gap-2">
         <h2 id="streak-h" className="text-sm font-extrabold text-soft">Practice streak</h2>
-        <p className="text-xs font-bold text-soft">
-          Best: <span className="text-ink">{best} days</span>
-        </p>
+        {best > 0 && (
+          <p className="text-xs font-bold text-soft">
+            Best: <span className="text-ink">{best} {best === 1 ? "day" : "days"}</span>
+          </p>
+        )}
       </div>
       <p className="mt-1 font-display text-3xl font-extrabold leading-none">
         {days} {days === 1 ? "day" : "days"} <span className="text-base font-bold text-soft">in a row</span>
       </p>
+      {days === 0 && <p className="mt-1 text-sm text-soft">Practice any skill or tool today to light up your first day.</p>}
       <p className="mt-4 text-sm font-bold">This week</p>
       <ol className="mt-2 grid grid-cols-7 gap-1 text-center">
         {week.map((w) => (
