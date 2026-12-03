@@ -307,28 +307,28 @@ return json_decode(<<<'CHIRP_HUB_JSON'
    "when": "Send to new members on day 1",
    "subject": "Welcome to Chirp! Here's the fastest way to start 🐦",
    "preview": "Three things to try in your first five minutes.",
-   "body": "Hi there,\n\nWelcome to Chirp! We're so glad you're here.\n\nChirp helps you find the right DBT skill right when you need it. Here are three things to try in your first five minutes:\n\n1. Check in on Today. Pick how you feel, and Chirp builds you a short plan for the day.\n\n2. Try a quick tool. Box breathing and 5-4-3-2-1 grounding each take about a minute and are great for big moments.\n\n3. Ask Chirp. Tell it what's going on in your own words, and it'll walk you through a skill that fits. Every chat starts fresh and is never saved.\n\nBonus tip: add Chirp to your home screen so it opens like an app. On iPhone, tap Share and then \"Add to Home Screen.\" On Android, tap the ⋮ menu and then \"Install app.\"\n\nYour 14-day free trial includes every part of Chirp. You can manage or cancel your plan anytime under Settings.\n\nQuestions? Just reply to this email or write to support@playchirp.com, and a real person will help.\n\nHappy practicing,\nLisa Davis\nCreator of Chirp\nplaychirp.com\n\nIf you're ever in crisis, call or text 988 (US), or text HOME to 741741. Chirp is an educational skills app, not a medical service."
+   "body": "Hi there,\n\nWelcome to Chirp! We're so glad you're here.\n\nChirp helps you find the right DBT skill right when you need it. Here are three things to try in your first five minutes:\n\n1. Check in on Today. Pick how you feel, and Chirp builds you a short plan for the day.\n\n2. Try a quick tool. Box breathing and 5-4-3-2-1 grounding each take about a minute and are great for big moments.\n\n3. Ask Chirp. Tell it what's going on in your own words, and it'll walk you through a skill that fits. Every chat starts fresh and is never saved.\n\nHandy tip: add a Chirp shortcut to your phone's home screen. It opens the Chirp website, where you log in. On iPhone, open playchirp.com in Safari, tap Share, then \"Add to Home Screen.\" On Android, open it in Chrome, tap the ⋮ menu, then \"Add to Home screen.\"\n\nYour 14-day free trial includes every part of Chirp. You can manage or cancel your plan anytime under Settings.\n\nQuestions? Just reply to this email or write to support@playchirp.com, and a real person will help.\n\nHappy practicing,\nLisa, Chirp Support\nplaychirp.com\n\nIf you're ever in crisis, call or text 988 (US), or text HOME to 741741. Chirp is an educational skills app, not a medical service."
   },
   {
    "title": "Feature spotlight: chain analysis",
    "when": "Send in week 2",
    "subject": "Why did that happen? Chirp can help you find out 🔗",
    "preview": "Chain analysis turns a hard moment into a plan for next time.",
-   "body": "Hi there,\n\nEver look back at a hard moment and wonder how you got there? That's exactly what chain analysis is for, and it's one of the skills people tell us is the most eye-opening.\n\nHere's how it works in Chirp:\n\n• Trigger: what happened right before? (Saw a group photo I wasn't in.)\n• Thought: what went through your mind? (\"Nobody wants me around.\")\n• Feeling: what did you feel, and how strongly? (Hurt and angry, about an 8.)\n• Action: what did you do? (Sent a text I wish I could unsend.)\n• Next time: where could a skill fit in? (Pause, then Check the Facts first.)\n\nIt takes about five minutes, and you finish with one clear thing to try next time. No judgment, just links in a chain that you can learn to break.\n\nTry it now: open Chirp, go to Tools, and choose Chain analysis.\n\nYou've got this,\nLisa Davis\nCreator of Chirp\nplaychirp.com\n\nIf you're ever in crisis, call or text 988 (US), or text HOME to 741741. Chirp is an educational skills app, not a medical service."
+   "body": "Hi there,\n\nEver look back at a hard moment and wonder how you got there? That's exactly what chain analysis is for, and it's one of the skills people tell us is the most eye-opening.\n\nHere's how it works in Chirp:\n\n• Trigger: what happened right before? (Saw a group photo I wasn't in.)\n• Thought: what went through your mind? (\"Nobody wants me around.\")\n• Feeling: what did you feel, and how strongly? (Hurt and angry, about an 8.)\n• Action: what did you do? (Sent a text I wish I could unsend.)\n• Next time: where could a skill fit in? (Pause, then Check the Facts first.)\n\nIt takes about five minutes, and you finish with one clear thing to try next time. No judgment, just links in a chain that you can learn to break.\n\nTry it now: open Chirp, go to Tools, and choose Chain analysis.\n\nYou've got this,\nLisa, Chirp Support\nplaychirp.com\n\nIf you're ever in crisis, call or text 988 (US), or text HOME to 741741. Chirp is an educational skills app, not a medical service."
   },
   {
    "title": "Skills for a busy end of year",
    "when": "Send in mid-December",
    "subject": "5 quick skills for a busy end of the year",
    "preview": "Small, doable ways to stay steady when everything speeds up.",
-   "body": "Hi there,\n\nThe end of the year can be busy, loud and a lot. Whatever these weeks look like for you, here are five quick skills to keep in your pocket:\n\n1. TIPP for big spikes. Cold water on your face for 30 seconds helps your body settle fast.\n\n2. Check the Facts before you react. What actually happened, and what story am I adding to it?\n\n3. Opposite Action when you want to hide. Send one text, take one short walk, or say yes to one small plan.\n\n4. DEAR MAN for asking. Need a break, more time or a quieter night? Rehearse the ask in Chirp first.\n\n5. One small good thing. Each night, notice one moment that felt okay. Small wins add up.\n\nEach of these lives in Chirp as a skill card or a quick tool, ready whenever you need it.\n\nTake good care,\nLisa Davis\nCreator of Chirp\nplaychirp.com\n\nIf you're struggling, you're not alone. Call or text 988 (US), or text HOME to 741741. Chirp is an educational skills app, not a medical service."
+   "body": "Hi there,\n\nThe end of the year can be busy, loud and a lot. Whatever these weeks look like for you, here are five quick skills to keep in your pocket:\n\n1. TIPP for big spikes. Cold water on your face for 30 seconds helps your body settle fast.\n\n2. Check the Facts before you react. What actually happened, and what story am I adding to it?\n\n3. Opposite Action when you want to hide. Send one text, take one short walk, or say yes to one small plan.\n\n4. DEAR MAN for asking. Need a break, more time or a quieter night? Rehearse the ask in Chirp first.\n\n5. One small good thing. Each night, notice one moment that felt okay. Small wins add up.\n\nEach of these lives in Chirp as a skill card or a quick tool, ready whenever you need it.\n\nTake good care,\nLisa, Chirp Support\nplaychirp.com\n\nIf you're struggling, you're not alone. Call or text 988 (US), or text HOME to 741741. Chirp is an educational skills app, not a medical service."
   },
   {
    "title": "Your trial ends soon",
    "when": "Send 3 days before the trial ends",
    "subject": "Your free Chirp trial ends in 3 days",
    "preview": "Keep your streak going, or change your plan in two taps.",
-   "body": "Hi there,\n\nJust a friendly heads-up: your 14-day free trial of Chirp ends in 3 days.\n\nIf you'd like to keep going, you don't need to do anything. Your plan continues automatically at the price you picked: $4.99 a month or $49.99 a year (that's about two months free).\n\nWant to switch plans or cancel? Open Chirp, go to Settings, and tap \"Manage plan, payment or cancel.\" It only takes a moment, and you won't be charged if you cancel before the trial ends.\n\nBefore your trial wraps up, here are three things worth trying if you haven't yet:\n• Practice a talk: rehearse a hard conversation with Chirp playing the other person.\n• Chain analysis: figure out what led to a tough moment, link by link.\n• Skill cards: flip through all 26 DBT skills in a few minutes.\n\nQuestions? Reply here or write to support@playchirp.com.\n\nThanks for practicing with us,\nLisa Davis\nCreator of Chirp\nplaychirp.com"
+   "body": "Hi there,\n\nJust a friendly heads-up: your 14-day free trial of Chirp ends in 3 days.\n\nIf you'd like to keep going, you don't need to do anything. Your plan continues automatically at the price you picked: $4.99 a month or $49.99 a year (that's about two months free).\n\nWant to switch plans or cancel? Open Chirp, go to Settings, and tap \"Manage plan, payment or cancel.\" It only takes a moment, and you won't be charged if you cancel before the trial ends.\n\nBefore your trial wraps up, here are three things worth trying if you haven't yet:\n• Practice a talk: rehearse a hard conversation with Chirp playing the other person.\n• Chain analysis: figure out what led to a tough moment, link by link.\n• Skill cards: flip through all 26 DBT skills in a few minutes.\n\nQuestions? Reply here or write to support@playchirp.com.\n\nThanks for practicing with us,\nLisa, Chirp Support\nplaychirp.com"
   }
  ],
  "articles": [
@@ -359,7 +359,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
    "items": [
     {
      "q": "How does the free trial work?",
-     "reply": "Hi there,\n\nThanks for trying Chirp! Your free trial lasts 14 days and includes every part of the app. We ask for a payment method when you sign up, but you won't be charged until the trial ends.\n\nWhen the 14 days are up, your plan starts automatically: $4.99 a month or $49.99 a year, whichever you picked. If you'd like to cancel before then, open Chirp, go to Settings, and tap \"Manage plan, payment or cancel.\" You won't be charged.\n\nHappy practicing,\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nThanks for trying Chirp! Your free trial lasts 14 days and includes every part of the app. We ask for a payment method when you sign up, but you won't be charged until the trial ends.\n\nWhen the 14 days are up, your plan starts automatically: $4.99 a month or $49.99 a year, whichever you picked. If you'd like to cancel before then, open Chirp, go to Settings, and tap \"Manage plan, payment or cancel.\" You won't be charged.\n\nHappy practicing,\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Trial is 14 days, set in Stripe Checkout. Card is collected up front.",
       "People who had a trial before don't get a second one.",
@@ -368,7 +368,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     },
     {
      "q": "I can't finish signing up",
-     "reply": "Hi there,\n\nSorry about the trouble signing up! A few quick things usually fix it:\n\n1. Make sure you're 13 or older and have ticked both boxes (age and terms).\n2. Use a password with at least 8 characters.\n3. If you see \"That email already has an account,\" tap Log in instead and use the same password.\n4. If the payment page closed before you finished, just log in again and Chirp will take you back to it.\n\nIf none of that works, reply with the email you used and what you see on screen (a screenshot helps), and we'll sort it out.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nSorry about the trouble signing up! A few quick things usually fix it:\n\n1. Make sure you're 13 or older and have ticked both boxes (age and terms).\n2. Use a password with at least 8 characters.\n3. If you see \"That email already has an account,\" tap Log in instead and use the same password.\n4. If the payment page closed before you finished, just log in again and Chirp will take you back to it.\n\nIf none of that works, reply with the email you used and what you see on screen (a screenshot helps), and we'll sort it out.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Look up the email in the admin Memberships box counts, then Stripe.",
       "Status 'pending' means checkout was never finished. Logging in sends them back to checkout.",
@@ -377,7 +377,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     },
     {
      "q": "Is Chirp right for my age?",
-     "reply": "Hi there,\n\nThanks for asking! Chirp is made for people 13 and older. Everyone who signs up confirms they're at least 13, and we can't offer accounts to anyone younger.\n\nIf you're a parent or a professional looking for something for a younger child, we'd suggest talking with their doctor or school counselor about age-appropriate options.\n\nWarmly,\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nThanks for asking! Chirp is made for people 13 and older. Everyone who signs up confirms they're at least 13, and we can't offer accounts to anyone younger.\n\nIf you're a parent or a professional looking for something for a younger child, we'd suggest talking with their doctor or school counselor about age-appropriate options.\n\nWarmly,\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Never create an account for someone under 13 (COPPA). If you learn a member is under 13, cancel the subscription in Stripe and delete the account."
      ]
@@ -389,7 +389,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
    "items": [
     {
      "q": "How do I cancel?",
-     "reply": "Hi there,\n\nYou can cancel anytime, right from the app:\n\n1. Open Chirp and log in.\n2. Go to Settings.\n3. Tap \"Manage plan, payment or cancel.\"\n4. Choose Cancel plan.\n\nYou'll keep access until the end of the time you've already paid for. If you're still in your free trial, you won't be charged at all.\n\nThanks for practicing with Chirp. You're always welcome back.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nYou can cancel anytime, right from the app:\n\n1. Open Chirp and log in.\n2. Go to Settings.\n3. Tap \"Manage plan, payment or cancel.\"\n4. Choose Cancel plan.\n\nYou'll keep access until the end of the time you've already paid for. If you're still in your free trial, you won't be charged at all.\n\nThanks for practicing with Chirp. You're always welcome back.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Settings button opens the Stripe customer portal.",
       "If the button fails, cancel for them in Stripe: Customers > their email > Subscription > Cancel."
@@ -397,14 +397,14 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     },
     {
      "q": "How do I switch between monthly and yearly?",
-     "reply": "Hi there,\n\nHappy to help! To switch plans, open Chirp, go to Settings, and tap \"Manage plan, payment or cancel.\" From there you can change between monthly ($4.99) and yearly ($49.99, about two months free).\n\nIf you don't see the option, reply and let us know which plan you'd like, and we'll switch it for you.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nHappy to help! To switch plans, open Chirp, go to Settings, and tap \"Manage plan, payment or cancel.\" From there you can change between monthly ($4.99) and yearly ($49.99, about two months free).\n\nIf you don't see the option, reply and let us know which plan you'd like, and we'll switch it for you.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "If the portal doesn't offer switching, change the subscription price in Stripe by hand."
      ]
     },
     {
      "q": "I was charged and didn't expect it",
-     "reply": "Hi there,\n\nThanks for reaching out, and sorry for the surprise. Chirp starts with a 14-day free trial, and the plan begins automatically when the trial ends unless it's cancelled first.\n\nCould you reply with the email on your account and the date and amount of the charge? We'll look into it right away and make it right if something went wrong.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nThanks for reaching out, and sorry for the surprise. Chirp starts with a 14-day free trial, and the plan begins automatically when the trial ends unless it's cancelled first.\n\nCould you reply with the email on your account and the date and amount of the charge? We'll look into it right away and make it right if something went wrong.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Find the payment in Stripe: Payments, search by email.",
       "Our terms say payments are non-refundable except where the law requires, but you can choose to refund in Stripe (Payments > the charge > Refund) when it's fair, for example a forgotten trial charged within a day or two.",
@@ -413,7 +413,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     },
     {
      "q": "How do I update my card?",
-     "reply": "Hi there,\n\nYou can update your card in a minute: open Chirp, go to Settings, tap \"Manage plan, payment or cancel,\" and choose Update payment method. Payments are handled securely by Stripe, so we never see your full card number.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nYou can update your card in a minute: open Chirp, go to Settings, tap \"Manage plan, payment or cancel,\" and choose Update payment method. Payments are handled securely by Stripe, so we never see your full card number.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "If a renewal failed, Stripe retries automatically. Access returns once payment goes through."
      ]
@@ -425,7 +425,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
    "items": [
     {
      "q": "I forgot my password",
-     "reply": "Hi there,\n\nNo problem! On the log in page, tap \"Forgot your password?\" and enter your email. We'll send you a link to choose a new password. The link works for one hour.\n\nIf the email doesn't show up within a few minutes, please check your spam or promotions folder. Still nothing? Reply here and we'll help.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nNo problem! On the log in page, tap \"Forgot your password?\" and enter your email. We'll send you a link to choose a new password. The link works for one hour.\n\nIf the email doesn't show up within a few minutes, please check your spam or promotions folder. Still nothing? Reply here and we'll help.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Reset emails come from the server. If several people say they never arrive, check SiteGround email sending and spam.",
       "For safety, we never set or send passwords by email."
@@ -433,7 +433,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     },
     {
      "q": "It says my membership isn't active",
-     "reply": "Hi there,\n\nSorry about that! This usually means a payment didn't go through or the plan was cancelled. When you log in, Chirp should take you to a page where you can restart your membership.\n\nIf you think your plan should be active, reply with the email you signed up with, and we'll check it for you right away.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nSorry about that! This usually means a payment didn't go through or the plan was cancelled. When you log in, Chirp should take you to a page where you can restart your membership.\n\nIf you think your plan should be active, reply with the email you signed up with, and we'll check it for you right away.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "In Stripe, check the subscription status (active, trialing, past_due or canceled).",
       "Testers and friends can get free access: add their email under 'Free access for these emails' on the Numbers page."
@@ -441,24 +441,24 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     },
     {
      "q": "I keep getting logged out",
-     "reply": "Hi there,\n\nThanks for letting us know. Chirp keeps you signed in with a small cookie, so it can log you out if your browser clears cookies or you're browsing in private mode.\n\nTry these:\n1. Use a regular (not private) browser window.\n2. Add Chirp to your home screen so it opens in its own window.\n3. On iPhone, check Settings > Safari and make sure \"Block All Cookies\" is off.\n\nIf it still happens, tell us your phone and browser, and we'll take a look.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nThanks for letting us know. Chirp keeps you signed in with a small cookie, so it can log you out if your browser clears cookies or you're browsing in private mode.\n\nTry these:\n1. Use a regular (not private) browser window.\n2. Add a Chirp shortcut to your home screen and open Chirp from there.\n3. On iPhone, check Settings > Safari and make sure \"Block All Cookies\" is off.\n\nIf it still happens, tell us your phone and browser, and we'll take a look.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": []
     }
    ]
   },
   {
-   "group": "Add Chirp to your home screen",
+   "group": "Chirp shortcut on your home screen",
    "items": [
     {
-     "q": "How do I add Chirp to my home screen?",
-     "reply": "Hi there,\n\nGreat idea! Chirp works like an app once it's on your home screen.\n\nOn iPhone or iPad:\n1. Open playchirp.com in Safari.\n2. Tap the Share button (the square with an arrow pointing up).\n3. Scroll down, tap \"Add to Home Screen,\" then tap Add.\n\nOn Android:\n1. Open playchirp.com in Chrome.\n2. Tap the ⋮ menu in the top right corner.\n3. Tap \"Install app\" or \"Add to Home screen,\" then tap Install.\n\nYou'll see the Chirp bird on your home screen, ready whenever you need it.\n\nThe Chirp team\nsupport@playchirp.com",
+     "q": "How do I put Chirp on my home screen?",
+     "reply": "Hi there,\n\nGreat idea! Chirp is a website, not an app you download. You can add a shortcut to your phone's home screen so it's one tap away. The shortcut opens the Chirp website, where you log in.\n\nOn iPhone or iPad:\n1. Open playchirp.com in Safari.\n2. Tap the Share button (the square with an arrow pointing up).\n3. Tap \"Add to Home Screen,\" then tap Add.\n\nOn Android:\n1. Open playchirp.com in Chrome.\n2. Tap the ⋮ menu in the top right corner.\n3. Tap \"Add to Home screen\" and confirm.\n\nThe Chirp bird shows up on your home screen. Tap it any time to open Chirp and log in.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "On iPhone this only works in Safari, not inside Instagram, Facebook or other in-app browsers."
      ]
     },
     {
      "q": "Is there an App Store or Google Play app?",
-     "reply": "Hi there,\n\nNot yet! Right now Chirp runs in your phone's browser, so there's nothing to download or update. Add it to your home screen and it opens just like an app:\n\n• iPhone: in Safari, tap Share, then \"Add to Home Screen.\"\n• Android: in Chrome, tap the ⋮ menu, then \"Install app.\"\n\nWe'll share the news if Chirp comes to the app stores.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nNot yet! Chirp is a website, so there's nothing to download or update. You log in at playchirp.com on any phone or computer. For one-tap access, add a Chirp shortcut to your home screen:\n\n• iPhone: in Safari, tap Share, then \"Add to Home Screen.\"\n• Android: in Chrome, tap the ⋮ menu, then \"Add to Home screen.\"\n\nWe'll share the news if Chirp comes to the app stores.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": []
     }
    ]
@@ -468,7 +468,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
    "items": [
     {
      "q": "Chirp isn't answering in the chat",
-     "reply": "Hi there,\n\nSorry the chat isn't responding! A few quick fixes:\n\n1. Check your internet connection and try again.\n2. Refresh the page, or close and reopen Chirp.\n3. Make sure you're logged in, since the chat is for members.\n\nIf it's still not working, reply with roughly when it happened and what you saw, and we'll look into it.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nSorry the chat isn't responding! A few quick fixes:\n\n1. Check your internet connection and try again.\n2. Refresh the page, or close and reopen Chirp.\n3. Make sure you're logged in, since the chat is for members.\n\nIf it's still not working, reply with roughly when it happened and what you saw, and we'll look into it.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Check 'Chat replies' and errors on the Numbers page. A jump in errors means the AI key may have a problem.",
       "The Anthropic API key expires on Dec 26, 2026. After that the chat stops until a new key is added.",
@@ -477,14 +477,14 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     },
     {
      "q": "Are my chats saved? Who can read them?",
-     "reply": "Hi there,\n\nGreat question! Every chat with Chirp starts fresh and is never saved. We don't keep a copy of your messages, and they're never used for ads.\n\nChirp only keeps what you choose to save in the app, like your streak, badges and favorite skills. You can read more in our Privacy Policy at playchirp.com/privacy.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nGreat question! Every chat with Chirp starts fresh and is never saved. We don't keep a copy of your messages, and they're never used for ads.\n\nChirp only keeps what you choose to save in the app, like your streak, badges and favorite skills. You can read more in our Privacy Policy at playchirp.com/privacy.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Usage numbers on the Numbers page are anonymous counts only."
      ]
     },
     {
      "q": "Chirp's answer didn't feel right",
-     "reply": "Hi there,\n\nThank you for telling us. Chirp is an AI skills coach, and sometimes it misses the mark. We'd love to make it better.\n\nIf you can, reply with roughly what you asked and what felt off (please leave out anything private). It helps us improve.\n\nAnd if you ever need to talk to a person right away, you can call or text 988, or text HOME to 741741.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nThank you for telling us. Chirp is an AI skills coach, and sometimes it misses the mark. We'd love to make it better.\n\nIf you can, reply with roughly what you asked and what felt off (please leave out anything private). It helps us improve.\n\nAnd if you ever need to talk to a person right away, you can call or text 988, or text HOME to 741741.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Chats aren't saved, so we can only go on what they tell us.",
       "Share patterns with Claude so the chat instructions can be improved."
@@ -497,7 +497,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
    "items": [
     {
      "q": "Someone writes to support in crisis",
-     "reply": "Hi,\n\nThank you for reaching out. I'm really glad you did, and I'm sorry you're going through this.\n\nPlease contact people who can help you right now:\n• Call or text 988 (Suicide & Crisis Lifeline, US), any time, free and confidential.\n• Text HOME to 741741 (Crisis Text Line).\n• If you or someone else is in danger, call 911.\n\nYou don't have to handle this alone. Chirp is a skills app and can't provide crisis care, but these lines have trained people ready to listen right now.\n\nPlease reach out to them now. We care about you.\n\nThe Chirp team",
+     "reply": "Hi,\n\nThank you for reaching out. I'm really glad you did, and I'm sorry you're going through this.\n\nPlease contact people who can help you right now:\n• Call or text 988 (Suicide & Crisis Lifeline, US), any time, free and confidential.\n• Text HOME to 741741 (Crisis Text Line).\n• If you or someone else is in danger, call 911.\n\nYou don't have to handle this alone. Chirp is a skills app and can't provide crisis care, but these lines have trained people ready to listen right now.\n\nPlease reach out to them now. We care about you.\n\nLisa, Chirp Support",
      "steps": [
       "Reply right away with this message. Don't wait to look anything up.",
       "If they mention immediate danger and give a location, call 911 for them.",
@@ -507,12 +507,12 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     },
     {
      "q": "Is Chirp therapy?",
-     "reply": "Hi there,\n\nThanks for asking! Chirp is an educational app for practicing DBT skills. It isn't therapy, medical care or a crisis service, and it doesn't diagnose or treat any condition.\n\nMany people use Chirp alongside therapy to practice skills between sessions. If you're looking for a therapist, Psychology Today has a directory where you can search for DBT therapists near you.\n\nIf you're ever in crisis, call or text 988 (US), or text HOME to 741741.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nThanks for asking! Chirp is an educational app for practicing DBT skills. It isn't therapy, medical care or a crisis service, and it doesn't diagnose or treat any condition.\n\nMany people use Chirp alongside therapy to practice skills between sessions. If you're looking for a therapist, Psychology Today has a directory where you can search for DBT therapists near you.\n\nIf you're ever in crisis, call or text 988 (US), or text HOME to 741741.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": []
     },
     {
      "q": "Where are the crisis lines in the app?",
-     "reply": "Hi there,\n\nEvery page in Chirp has a \"Get help now\" button. It opens a list of crisis lines you can call or text right away, including:\n\n• 988 Suicide & Crisis Lifeline: call or text 988\n• Crisis Text Line: text HOME to 741741\n• Teen Line: text TEEN to 839863\n• Emergency: 911\n\nThere's also a \"right now\" finder on the Help page that points you to the best line for what you're facing.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nEvery page in Chirp has a \"Get help now\" button. It opens a list of crisis lines you can call or text right away, including:\n\n• 988 Suicide & Crisis Lifeline: call or text 988\n• Crisis Text Line: text HOME to 741741\n• Teen Line: text TEEN to 839863\n• Emergency: 911\n\nThere's also a \"right now\" finder on the Help page that points you to the best line for what you're facing.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": []
     }
    ]
@@ -522,7 +522,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
    "items": [
     {
      "q": "Please delete my account",
-     "reply": "Hi there,\n\nOf course. We'll delete your Chirp account and the information tied to it. First, please make sure your plan is cancelled (Settings > \"Manage plan, payment or cancel\") so you're not charged again. Or just tell us and we'll cancel it for you.\n\nWe'll confirm by email once your account is deleted.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nOf course. We'll delete your Chirp account and the information tied to it. First, please make sure your plan is cancelled (Settings > \"Manage plan, payment or cancel\") so you're not charged again. Or just tell us and we'll cancel it for you.\n\nWe'll confirm by email once your account is deleted.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Cancel the subscription in Stripe first.",
       "Ask Claude to delete the account from the accounts database on the server, then confirm to the person."
@@ -530,7 +530,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     },
     {
      "q": "How do I change my email address?",
-     "reply": "Hi there,\n\nHappy to help! Please reply from the email currently on your account and tell us the new address you'd like to use. We'll update it and let you know when it's done.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nHappy to help! Please reply from the email currently on your account and tell us the new address you'd like to use. We'll update it and let you know when it's done.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Update the email in Stripe (Customers) and ask Claude to update it in the accounts database."
      ]
@@ -542,14 +542,14 @@ return json_decode(<<<'CHIRP_HUB_JSON'
    "items": [
     {
      "q": "The app looks broken or won't load",
-     "reply": "Hi there,\n\nSorry about that! These steps fix most display problems:\n\n1. Refresh the page.\n2. Close the browser tab (or the Chirp home screen app) and open it again.\n3. Make sure your phone's browser is up to date.\n4. Try playchirp.com in another browser.\n\nIf it's still not right, reply with your phone model, browser and a screenshot, and we'll fix it.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nSorry about that! These steps fix most display problems:\n\n1. Refresh the page.\n2. Close the browser tab (or the Chirp shortcut) and open it again.\n3. Make sure your phone's browser is up to date.\n4. Try playchirp.com in another browser.\n\nIf it's still not right, reply with your phone model, browser and a screenshot, and we'll fix it.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "If the whole site is blank right after an update, the SiteGround cache needs flushing. Ask Claude to do it."
      ]
     },
     {
      "q": "My streak or progress disappeared",
-     "reply": "Hi there,\n\nSorry to hear that! Chirp saves your streak, badges and favorites on your device, so they can reset if you clear your browser data, use private browsing, or switch to a different phone or browser.\n\nTo keep your progress safe, use the same browser each time, and add Chirp to your home screen. Your membership itself is safe and tied to your email.\n\nThe Chirp team\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nSorry to hear that! Chirp saves your streak, badges and favorites on your device, so they can reset if you clear your browser data, use private browsing, or switch to a different phone or browser.\n\nTo keep your progress safe, use the same phone and browser each time. A Chirp shortcut on your home screen helps with that. Your membership itself is safe and tied to your email.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": []
     }
    ]

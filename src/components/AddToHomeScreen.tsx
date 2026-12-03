@@ -4,58 +4,38 @@ import { useEffect, useState } from "react";
 import Mascot from "@/components/Mascot";
 
 type Platform = "ios" | "android" | "desktop";
-interface InstallEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: string }>;
-}
 
 const DISMISS = "chirp.a2hs.dismissed";
 
-/** "Add Chirp to your home screen": a one-tap install where the browser allows it, simple steps where it doesn't. */
+/**
+ * "Add a Chirp shortcut to your home screen". Chirp is a website, not an installed app:
+ * the shortcut just opens playchirp.com, where people log in. Plain steps only, no browser
+ * "Install app" prompt (owner 2026-12-03: that wording confused people).
+ */
 export default function AddToHomeScreen({ dismissible = false, className = "" }: { dismissible?: boolean; className?: string }) {
   const [platform, setPlatform] = useState<Platform | null>(null);
-  const [installed, setInstalled] = useState(false);
+  const [onHomeScreen, setOnHomeScreen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [evt, setEvt] = useState<InstallEvent | null>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const ua = navigator.userAgent;
     const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     setPlatform(ios ? "ios" : /Android/i.test(ua) ? "android" : "desktop");
-    setInstalled(window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true);
+    setOnHomeScreen(window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true);
     try {
       if (dismissible && localStorage.getItem(DISMISS)) setHidden(true);
     } catch {}
-    const onPrompt = (e: Event) => {
-      e.preventDefault();
-      setEvt(e as InstallEvent);
-    };
-    const onInstalled = () => setInstalled(true);
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
-    return () => {
-      window.removeEventListener("beforeinstallprompt", onPrompt);
-      window.removeEventListener("appinstalled", onInstalled);
-    };
   }, [dismissible]);
 
-  if (!platform || installed || hidden) return null;
-
-  const install = async () => {
-    if (evt) {
-      await evt.prompt();
-      await evt.userChoice.catch(() => null);
-      setEvt(null);
-    } else setOpen((o) => !o);
-  };
+  if (!platform || onHomeScreen || hidden) return null;
 
   const steps =
     platform === "ios"
-      ? ["Open playchirp.com in Safari.", "Tap the Share button (the square with an arrow pointing up).", "Scroll down and tap “Add to Home Screen”, then tap Add."]
+      ? ["Open playchirp.com in Safari.", "Tap Share (the square with an arrow pointing up).", "Tap “Add to Home Screen”, then tap Add."]
       : platform === "android"
-        ? ["Open playchirp.com in Chrome.", "Tap the ⋮ menu in the top right corner.", "Tap “Add to Home screen” or “Install app”, then tap Install."]
-        : ["Open Chirp on your phone at playchirp.com.", "On iPhone, tap Share, then “Add to Home Screen”.", "On Android, tap the ⋮ menu, then “Install app”."];
+        ? ["Open playchirp.com in Chrome.", "Tap the ⋮ menu in the top right corner.", "Tap “Add to Home screen” and confirm."]
+        : ["On your phone, open playchirp.com.", "iPhone: in Safari, tap Share, then “Add to Home Screen”.", "Android: in Chrome, tap ⋮, then “Add to Home screen”."];
 
   return (
     <div className={`card relative flex flex-col gap-3 p-4 sm:p-5 ${className}`}>
@@ -79,14 +59,14 @@ export default function AddToHomeScreen({ dismissible = false, className = "" }:
           <Mascot size={46} />
         </span>
         <div>
-          <p className="font-display text-lg font-extrabold leading-tight">Add Chirp to your home screen</p>
-          <p className="text-sm text-soft">Open Chirp in one tap, just like an app. It&apos;s free and takes about 10 seconds.</p>
+          <p className="font-display text-lg font-extrabold leading-tight">Add a Chirp shortcut to your home screen</p>
+          <p className="text-sm text-soft">It opens the Chirp website, where you log in. Nothing to download, and it takes about 10 seconds.</p>
         </div>
       </div>
-      <button type="button" onClick={install} className="btn btn-primary sm:!w-auto sm:self-start sm:px-6" aria-expanded={evt ? undefined : open}>
-        {evt ? "Add to home screen" : open ? "Hide the steps" : "Show me how"}
+      <button type="button" onClick={() => setOpen((o) => !o)} className="btn btn-primary sm:!w-auto sm:self-start sm:px-6" aria-expanded={open}>
+        {open ? "Hide the steps" : "Show me how"}
       </button>
-      {open && !evt && (
+      {open && (
         <ol className="space-y-2 rounded-2xl bg-p-sky p-4 text-sm">
           {steps.map((s, i) => (
             <li key={s} className="flex items-start gap-3">

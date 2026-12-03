@@ -179,7 +179,7 @@ export default function Welcome() {
             ["Who is Chirp for?", "People 13 and older who want practical ways to handle stress, big emotions and tricky relationships."],
             ["Is what I type private?", "Yes. Every chat starts fresh and is never saved. Your streaks and progress stay on your own device, and your account holds only your email and membership."],
             ["How do I cancel?", "Open Settings in Chirp and tap Manage plan, payment or cancel. Cancel before your 14-day trial ends and you won't be charged. If you cancel later, you keep Chirp until the end of the time you paid for."],
-            ["Is there a Chirp app?", "Chirp works in your phone's browser, and you can add it to your home screen so it opens in one tap, just like an app. On iPhone, tap Share, then Add to Home Screen. On Android, tap the menu, then Install app."],
+            ["Is there a Chirp app?", "Chirp is a website, so there's nothing to download. You can add a Chirp shortcut to your phone's home screen. It opens the Chirp website, where you log in. iPhone: in Safari, tap Share, then Add to Home Screen. Android: in Chrome, tap ⋮, then Add to Home screen."],
             ["Can Chirp answer any question?", "Chirp sticks to what it does best: feelings, stress, relationships and coping skills. It isn't a search engine or homework helper."],
             ["What if I'm in crisis?", "Call or text 988, text HOME to 741741, or call 911 in an emergency. Help now is always one tap away, and Chirp shows these lines right away if you're in trouble."],
           ].map(([q, a]) => (
