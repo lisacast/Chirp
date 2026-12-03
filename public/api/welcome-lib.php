@@ -238,7 +238,7 @@ function welcomeBuild(string $kind, array $v = []): array
         . '<div style="font-size:13px;line-height:1.5;margin:10px 0 0;color:#3D3A48">' . str_replace(['988', 'HOME', '741741', '911'], ['<b>988</b>', '<b>HOME</b>', '<b>741741</b>', '<b>911</b>'], $e($crisis)) . '</div>'
         . '</td></tr></table>';
     // signature
-    $h .= '<table role="presentation" cellpadding="0" cellspacing="0" style="width:auto;margin:0 0 24px"><tr><td style="vertical-align:middle;padding-right:12px"><img src="' . WELCOME_PHOTO . '" width="48" height="48" alt="" style="display:block;border-radius:50%"></td>'
+    $h .= '<table role="presentation" cellpadding="0" cellspacing="0" style="width:auto;margin:0 0 24px"><tr><td style="vertical-align:middle;padding-right:12px"><img src="' . WELCOME_PHOTO . '" width="36" height="36" alt="" style="display:block;border-radius:50%"></td>'
         . '<td style="vertical-align:middle;font-size:15.5px;line-height:1.4">Take care,<br><b style="font-size:17px">Lisa</b><br><span style="color:#625F6E;font-size:13.5px">Creator of Chirp</span></td></tr></table>'
         . '</div>'
         // P.S. gift (small and quiet)
