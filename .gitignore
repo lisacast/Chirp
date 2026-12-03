@@ -46,3 +46,6 @@ next-env.d.ts
 /php/vendor
 /playchirp-config.php
 __pycache__/
+
+# local test data (live data sits above public_html on the server)
+/chirp-data/

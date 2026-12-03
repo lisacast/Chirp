@@ -1,0 +1,250 @@
+{
+  "id": "wayout",
+  "name": "The Way Out",
+  "parent": "The Salvation Army",
+  "place": "San Francisco",
+  "logo": "logo-wayout",
+  "logoAlt": "The Salvation Army",
+  "accent": "#D7192D",
+  "accentDeep": "#A80F20",
+  "accentSoft": "#FDECEE",
+  "welcome": "Recovery skills for the hard hours, wherever you are in The Way Out.",
+  "website": {
+    "label": "thewayoutsf.org",
+    "href": "https://thewayoutsf.org"
+  },
+  "demo": true,
+  "audience": "Adults in The Salvation Army's The Way Out Recovery System of Care in San Francisco: people in withdrawal management, residential drug treatment, recovery-focused transitional housing, independent living and the alumni network. Many have experienced homelessness, trauma, incarceration or long-term substance use. Some are rebuilding family relationships and starting work.",
+  "faith": "The Salvation Army is a faith-based organization and some participants attend Celebrate Recovery, a Christ-centered 12-step program. If the person brings up God, prayer, faith, a Higher Power or the 12 Steps, warmly support that as part of their recovery and connect it to skills (for example prayer as a way to self-soothe or practice Wise Mind). Never bring up religion first, never preach, and fully respect people of any faith or none.",
+  "contacts": [
+    {
+      "id": "case_manager",
+      "role": "Your case manager",
+      "name": "Case manager on duty",
+      "detail": "Plans, housing, benefits, paperwork and anything that feels stuck.",
+      "phone": "(415) 555-0141",
+      "sms": true,
+      "when": "Mon to Fri, 8 AM to 6 PM",
+      "icon": "clipboard"
+    },
+    {
+      "id": "counselor",
+      "role": "Your counselor",
+      "name": "Drug and alcohol counseling",
+      "detail": "Cravings, slips, hard feelings, groups and your treatment plan.",
+      "phone": "(415) 555-0162",
+      "sms": false,
+      "when": "Mon to Sat, 9 AM to 5 PM",
+      "icon": "heart"
+    },
+    {
+      "id": "front_desk",
+      "role": "Harbor Light front desk",
+      "name": "Staff on site, day and night",
+      "detail": "If you're on site and need a person right now, any hour of the day.",
+      "phone": "(415) 555-0100",
+      "sms": false,
+      "when": "24 hours a day, 7 days a week",
+      "icon": "home"
+    },
+    {
+      "id": "intake",
+      "role": "Treatment on Demand",
+      "name": "Same-day intake at Harbor Light",
+      "detail": "Ready to start or restart treatment? Intake happens without a waitlist.",
+      "phone": "(415) 555-0123",
+      "sms": false,
+      "when": "6 days a week",
+      "icon": "door"
+    },
+    {
+      "id": "alumni",
+      "role": "Alumni Support Network",
+      "name": "Peer recovery support",
+      "detail": "People who walked this road before you. Outings, meetings and a friendly voice.",
+      "phone": "(415) 555-0187",
+      "sms": true,
+      "when": "Evenings and weekends",
+      "icon": "people"
+    },
+    {
+      "id": "chaplain",
+      "role": "Chaplain and spiritual care",
+      "name": "Talk with a chaplain",
+      "detail": "Prayer, faith questions or someone to listen, for people of any belief.",
+      "phone": "(415) 555-0119",
+      "sms": false,
+      "when": "By appointment",
+      "icon": "dove"
+    }
+  ],
+  "personal": [
+    {
+      "id": "sponsor",
+      "role": "My sponsor",
+      "hint": "Your sponsor or recovery coach"
+    },
+    {
+      "id": "my_person",
+      "role": "My safe person",
+      "hint": "A friend or family member who supports your recovery"
+    }
+  ],
+  "phases": [
+    {
+      "id": "stabilize",
+      "name": "Stabilization",
+      "where": "Recovery Wellness Center",
+      "short": "Getting through withdrawal and the first days, one hour at a time.",
+      "color": "#C81E4A",
+      "goals": [
+        "Get through cravings one hour at a time, without using",
+        "Tell staff right away when withdrawal feels too hard",
+        "Eat something, drink water and rest every day",
+        "Try one calming skill each time an urge hits 6 out of 10",
+        "Decide on residential treatment with my counselor"
+      ],
+      "skills": [
+        "stop",
+        "tipp",
+        "radical-acceptance",
+        "self-soothe",
+        "wise-mind",
+        "urge-surfing"
+      ]
+    },
+    {
+      "id": "residential",
+      "name": "Residential treatment",
+      "where": "Harbor Light or the Adult Rehabilitation Center",
+      "short": "Six months of groups, counseling and a steady daily rhythm.",
+      "color": "#7B3FF2",
+      "goals": [
+        "Go to every group and class on my schedule this week",
+        "Do one chain analysis on an urge or a slip, with Chirp or my counselor",
+        "Practice one skill before bed and write down how it went",
+        "Name the people, places and things that trigger me",
+        "Ask for what I need from staff or peers in a calm, clear way"
+      ],
+      "skills": [
+        "chain-analysis",
+        "check-the-facts",
+        "opposite-action-er",
+        "pros-cons",
+        "dialectical-abstinence",
+        "dear-man",
+        "clear-mind"
+      ]
+    },
+    {
+      "id": "transitional",
+      "name": "Transitional housing",
+      "where": "Joseph McFee Center",
+      "short": "Up to two years of recovery-focused housing, work and family repair.",
+      "color": "#0F7A47",
+      "goals": [
+        "Keep up my meetings and check in with my case manager weekly",
+        "Take one step toward work, school or the Culinary Training Academy",
+        "Put something into my savings program this week",
+        "Plan one hard family conversation and practice it first",
+        "Do my community service with my whole mind on it"
+      ],
+      "skills": [
+        "problem-solving",
+        "cope-ahead",
+        "give",
+        "fast",
+        "abc",
+        "community-reinforcement",
+        "burning-bridges"
+      ]
+    },
+    {
+      "id": "independent",
+      "name": "Independent living",
+      "where": "Railton Place",
+      "short": "Working toward financial independence and a permanent home.",
+      "color": "#2563EB",
+      "goals": [
+        "Follow my weekly budget and pay bills on time",
+        "Write my own relapse prevention plan and share it",
+        "Notice early warning signs, like isolating or skipping meetings",
+        "Build one new routine that I enjoy and that keeps me well",
+        "Stay in touch with my sponsor and my recovery community"
+      ],
+      "skills": [
+        "please",
+        "cope-ahead",
+        "positive-events",
+        "effectively",
+        "alternate-rebellion",
+        "dialectics"
+      ]
+    },
+    {
+      "id": "alumni",
+      "name": "Alumni and aftercare",
+      "where": "Alumni Support Network",
+      "short": "Recovery for life: staying connected and giving back.",
+      "color": "#B45309",
+      "goals": [
+        "Go to one alumni outing, meeting or activity this month",
+        "Reach out to someone newer in recovery",
+        "Check in with myself every week using Wise Mind",
+        "Keep my crisis plan and my people's numbers up to date",
+        "Celebrate a milestone, big or small"
+      ],
+      "skills": [
+        "wise-mind",
+        "validation",
+        "participate",
+        "abc",
+        "community-reinforcement",
+        "turning-the-mind"
+      ]
+    }
+  ],
+  "quick": [
+    "I'm having a craving",
+    "I need my sponsor",
+    "I slipped and I feel ashamed",
+    "I want to call my family"
+  ],
+  "resources": [
+    {
+      "name": "SAMHSA National Helpline",
+      "detail": "Free, confidential treatment referral and information, 24/7, in English and Spanish.",
+      "href": "tel:18006624357",
+      "action": "Call 1-800-662-4357",
+      "logo": "/logos/samhsa.svg"
+    },
+    {
+      "name": "Narcotics Anonymous meetings",
+      "detail": "Find a meeting near you, in person or online.",
+      "href": "https://na.org/meetingsearch/",
+      "action": "Find a meeting",
+      "badge": "NA"
+    },
+    {
+      "name": "Alcoholics Anonymous meetings",
+      "detail": "Find a local or online AA meeting today.",
+      "href": "https://www.aa.org/find-aa",
+      "action": "Find a meeting",
+      "badge": "AA"
+    },
+    {
+      "name": "Celebrate Recovery",
+      "detail": "A Christ-centered 12-step program offered at some Salvation Army locations.",
+      "href": "https://www.celebraterecovery.com",
+      "action": "Learn more",
+      "badge": "CR"
+    },
+    {
+      "name": "Naloxone (Narcan) saves lives",
+      "detail": "Naloxone can reverse an opioid overdose. Ask staff where to get it free, and keep it close.",
+      "href": "",
+      "action": "",
+      "badge": "Narcan"
+    }
+  ]
+}

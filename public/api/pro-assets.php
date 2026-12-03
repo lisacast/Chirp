@@ -75,20 +75,30 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .note { display: flex; gap: 0.6rem; align-items: flex-start; border-radius: 16px; padding: 0.7rem 0.9rem; font-size: 0.9rem; }
 .note b { font-weight: 800; }
 
-/* ---------- sign-in page */
+/* ---------- sign-in page: the whole card always fits on one screen (phone or laptop) */
 body.lock { min-height: 100dvh; display: flex; flex-direction: column; }
-.lock-top { height: 4rem; display: flex; align-items: center; padding: 0 1rem; max-width: 1100px; width: 100%; margin: 0 auto; }
-.lock-main { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 1rem 1rem 3rem; }
-.lock-card { width: 100%; max-width: 30rem; background: #fff; border: 1px solid var(--hair); border-radius: 26px; padding: 2rem 1.5rem; }
-.lock-card .hero { display: flex; justify-content: center; margin-bottom: 1rem; }
-.lock-card .hero span { width: 6rem; height: 6rem; border-radius: 999px; background: var(--p-mint); display: flex; align-items: center; justify-content: center; }
-.lock-card h1 { font-size: 1.75rem; text-align: center; }
-.lock-card .lead { text-align: center; color: var(--soft); margin-top: 0.5rem; }
-.lock-card form { margin-top: 1.25rem; display: grid; gap: 0.75rem; }
-.lock-card .err { margin-top: 1rem; background: var(--p-blush); color: var(--coral-ink); border-radius: 14px; padding: 0.7rem 0.9rem; font-weight: 700; font-size: 0.9rem; }
-.lock-steps { margin: 1.25rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
-.lock-steps li { display: flex; gap: 0.6rem; align-items: center; font-size: 0.92rem; }
-.lock-steps li span { width: 2rem; height: 2rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex: none; }
+.lock-top { height: 3.5rem; flex: none; display: flex; align-items: center; padding: 0 1rem; max-width: 1100px; width: 100%; margin: 0 auto; }
+.lock-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0.25rem 1rem 1.25rem; }
+.lock-card { width: 100%; max-width: 30rem; background: #fff; border: 1px solid var(--hair); border-radius: 26px; padding: 1.4rem 1.35rem; }
+.lock-card .hero { display: flex; justify-content: center; margin-bottom: 0.6rem; }
+.lock-card .hero span { width: 4.5rem; height: 4.5rem; border-radius: 999px; background: var(--p-mint); display: flex; align-items: center; justify-content: center; }
+.lock-card .hero img { width: 56px; height: 56px; }
+.lock-card h1 { font-size: 1.6rem; line-height: 1.12; text-align: center; }
+.lock-card .lead { text-align: center; color: var(--soft); margin-top: 0.35rem; line-height: 1.4; }
+.lock-card form { margin-top: 1rem; display: grid; gap: 0.6rem; }
+.lock-card .err { margin-top: 0.75rem; background: var(--p-blush); color: var(--coral-ink); border-radius: 14px; padding: 0.6rem 0.85rem; font-weight: 700; font-size: 0.9rem; line-height: 1.35; }
+.lock-card .note { margin-top: 0.75rem; line-height: 1.35; padding: 0.6rem 0.8rem; font-size: 0.85rem; }
+.lock-steps { margin: 0.9rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; }
+.lock-steps li { display: flex; gap: 0.6rem; align-items: center; font-size: 0.92rem; line-height: 1.3; }
+.lock-steps li span { width: 1.9rem; height: 1.9rem; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex: none; }
+@media (max-height: 720px) and (max-width: 859px) { .lock-card .hero { display: none; } }
+@media (min-width: 860px) {
+  .lock-card { max-width: 56rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 2.5rem; align-items: center; padding: 2rem 2.25rem; }
+  .lock-card .hero { justify-content: flex-start; }
+  .lock-card h1, .lock-card .lead { text-align: left; }
+  .lock-card .act { border-left: 1px solid var(--hair); padding-left: 2.5rem; }
+  .lock-card .act form { margin-top: 0; }
+}
 
 /* ---------- form fields */
 .label { display: block; font-weight: 800; margin-bottom: 0.35rem; }
@@ -568,32 +578,8 @@ CHIRP_PRO_END,
     toast.t = setTimeout(() => (t.hidden = true), ms);
   }
   // Owner's rule: no paragraph ends with a lonely one to three words. Glue the last four.
-  function glue(root) {
-    $$("p, li", root).forEach((el) => {
-      if (el.dataset.glued || (el.textContent || "").trim().split(/\s+/).length < 8) return;
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      let n;
-      while ((n = walker.nextNode())) nodes.push(n);
-      let need = 3;
-      for (let i = nodes.length - 1; i >= 0 && need > 0; i--) {
-        const t = nodes[i];
-        let s = t.data.replace(/\s+$/, "");
-        const trail = t.data.slice(s.length);
-        let out = "";
-        while (need > 0) {
-          const k = s.lastIndexOf(" ");
-          if (k < 0) break;
-          out = " " + s.slice(k + 1) + out;
-          s = s.slice(0, k);
-          need--;
-        }
-        t.data = s + out + trail;
-        if (need > 0 && i > 0) break;
-      }
-      el.dataset.glued = "1";
-    });
-  }
+  // Short last lines are handled site-wide by the tidy-text runtime (src/lib/tidyText.ts).
+  function glue() {}
   // Rough check for identifying details, before anything is sent.
   const PHI = [/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, /\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/, /\b\d{3}-\d{2}-\d{4}\b/, /\b\d{1,2}[\/.-]\d{1,2}[\/.-](19|20)?\d{2}\b/, /\bname is\s+[A-Z][a-z]+/, /\b(DOB|date of birth|born on)\b/i, /\b\d{1,5}\s+\w+\s+(street|st|avenue|ave|road|rd|drive|dr|lane|ln)\b/i];
   const looksIdentifying = (s) => PHI.some((r) => r.test(s));
@@ -1207,6 +1193,12 @@ CHIRP_PRO_END,
    "logo": "/partner-logos/trans-lifeline.png"
   },
   {
+   "name": "The Salvation Army",
+   "detail": "Recovery programs, shelter, food and family services in your community.",
+   "href": "https://www.salvationarmyusa.org",
+   "logo": "/logos/salvation-army.webp"
+  },
+  {
    "name": "SAMHSA",
    "detail": "Find mental health and substance use treatment near you.",
    "href": "https://findtreatment.gov",
@@ -1724,6 +1716,188 @@ CHIRP_PRO_END,
   }
  ]
 }
+
+CHIRP_PRO_END,
+  'tidy' => <<<'CHIRP_PRO_END'
+(function installTidyText()       {
+  const w = window                                        ;
+  if (typeof document === "undefined" || w.__chirpTidy) return;
+  w.__chirpTidy = true;
+
+  const SKIP = "script,style,noscript,textarea,input,select,option,svg,code,pre,[contenteditable],.no-tidy,[aria-hidden='true'],.sr-only";
+                                                  
+  // Elements already checked at their current width and text (reset when fonts or sizes change).
+  let done = new WeakMap                 ();
+  const isInline = (el         ) => {
+    const d = getComputedStyle(el).display;
+    return d === "inline" || d === "contents";
+  };
+
+  function blocks(root         )                   {
+    const out = new Set             ();
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n             ;
+    while ((n = tw.nextNode())) {
+      if (!(n        ).data.trim()) continue;
+      let el = (n        ).parentElement;
+      if (!el || el.closest(SKIP)) continue;
+      while (el && el !== root && isInline(el)) el = el.parentElement;
+      if (el) out.add(el               );
+    }
+    return out;
+  }
+
+  // Words of el's own text run: text in el itself or in its inline children. Text inside
+  // block or flex children (an icon tile, a nested paragraph) is checked on its own.
+  function owner(t      )                 {
+    let el = t.parentElement;
+    while (el && isInline(el)) el = el.parentElement;
+    return el;
+  }
+  function tokens(el             )               {
+    const out        = [];
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n             ;
+    while ((n = tw.nextNode())) {
+      const t = n        ;
+      if (!t.data.trim() || owner(t) !== el || t.parentElement?.closest(SKIP)) continue;
+      const re = /[^\s\u00a0]+/g;
+      let m                        ;
+      while ((m = re.exec(t.data))) out.push({ node: t, s: m.index, e: m.index + m[0].length });
+    }
+    return out;
+  }
+
+  function rect(t     ) {
+    const r = document.createRange();
+    r.setStart(t.node, t.s);
+    r.setEnd(t.node, t.e);
+    const rs = r.getClientRects();
+    return rs[rs.length - 1] || null;
+  }
+
+  // Returns whether the text wraps, how many words sit on the last line, and how wide
+  // that line is compared with a full line (the line above for two-line text, the
+  // text box for longer text, so balanced paragraphs are judged fairly).
+  function measure(el             , toks       ) {
+    const last = rect(toks[toks.length - 1]);
+    if (!last) return null;
+    // Same line = the boxes overlap vertically (mixed font sizes still count as one line).
+    const same = (a         , b         ) => a.top < b.bottom - 2 && a.bottom > b.top + 2;
+    let i = toks.length - 1;
+    let left = last.left;
+    let r                 = last;
+    while (i > 0) {
+      r = rect(toks[i - 1]);
+      if (!r || !same(r, last)) break;
+      left = Math.min(left, r.left);
+      i--;
+    }
+    if (i === 0 || !r) return { lines: 1, words: toks.length, ratio: 1, total: toks.length };
+    const above = r;
+    let j = i - 1;
+    let pl = above.left;
+    let third = false;
+    while (j > 0) {
+      const q = rect(toks[j - 1]);
+      if (!q) break;
+      if (!same(q, above)) {
+        third = true;
+        break;
+      }
+      pl = Math.min(pl, q.left);
+      j--;
+    }
+    const cs = getComputedStyle(el);
+    const box = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const ref = third && box > 0 ? box : above.right - pl;
+    return { lines: third ? 3 : 2, words: toks.length - i, ratio: (last.right - left) / Math.max(1, ref), total: toks.length };
+  }
+
+  const wrapStyle = (el         ) => {
+    const cs = getComputedStyle(el);
+    return cs.getPropertyValue("text-wrap-style") || cs.getPropertyValue("text-wrap");
+  };
+
+  const bad = (m                            ) => !!m && m.lines > 1 && m.words <= 3 && m.ratio < 0.5;
+
+  // Keep the last k words together (only plain spaces; never touch line breaks).
+  function glue(toks       , k        ) {
+    for (let i = toks.length - 1; i > toks.length - k && i > 0; i--) {
+      const a = toks[i - 1];
+      const b = toks[i];
+      if (a.node === b.node) {
+        const gap = a.node.data.slice(a.e, b.s);
+        if (/^[ \t]+$/.test(gap)) a.node.data = a.node.data.slice(0, a.e) + " " + a.node.data.slice(b.s);
+      } else {
+        const tail = a.node.data.slice(a.e);
+        const head = b.node.data.slice(0, b.s);
+        if (/^[ \t]+$/.test(tail)) a.node.data = a.node.data.slice(0, a.e) + " ";
+        else if (/^[ \t]+$/.test(head)) b.node.data = " " + b.node.data.slice(b.s);
+      }
+    }
+  }
+
+  function fix(el             ) {
+    if (!el.isConnected || el.offsetWidth === 0) return;
+    const sig = `${el.offsetWidth}|${el.textContent?.length}`;
+    if (done.get(el) === sig) return;
+    let toks = tokens(el);
+    if (!toks || toks.length < 2) return done.set(el, sig), undefined;
+    const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
+    if (el.getBoundingClientRect().height < lh * 1.6) return done.set(el, sig), undefined;
+    let m = measure(el, toks);
+    if (bad(m) && m .total <= 40 && !/balance/.test(wrapStyle(el))) {
+      el.style.setProperty("text-wrap", "balance");
+      m = measure(el, toks);
+      if (bad(m)) el.style.removeProperty("text-wrap");
+    }
+    for (let k = 2; k <= 4 && bad(m); k++) {
+      glue(toks, k);
+      toks = tokens(el) ;
+      m = measure(el, toks);
+    }
+    if (bad(m) && m .total <= 5) {
+      const base = parseFloat(getComputedStyle(el).fontSize);
+      for (const f of [0.94, 0.88]) {
+        el.style.fontSize = `${(base * f).toFixed(2)}px`;
+        m = measure(el, toks);
+        if (!bad(m) || m .lines === 1) break;
+      }
+      if (bad(m)) el.style.fontSize = "";
+    }
+    done.set(el, `${el.offsetWidth}|${el.textContent?.length}`);
+  }
+
+  let timer                                           ;
+  let running = false;
+  function run() {
+    if (running) return;
+    running = true;
+    try {
+      for (const el of blocks(document.body)) fix(el);
+    } finally {
+      running = false;
+    }
+  }
+  const soon = (ms = 120) => {
+    clearTimeout(timer);
+    timer = setTimeout(run, ms);
+  };
+  const start = () => {
+    soon(0);
+    new MutationObserver(() => soon()).observe(document.body, { childList: true, subtree: true, characterData: true });
+    const recheck = (ms        ) => {
+      done = new WeakMap();
+      soon(ms);
+    };
+    addEventListener("resize", () => recheck(200));
+    document.fonts?.ready.then(() => recheck(0));
+    document.fonts?.addEventListener?.("loadingdone", () => recheck(50));
+  };
+  if (document.body) start();
+  else addEventListener("DOMContentLoaded", start);
+})();
 
 CHIRP_PRO_END,
   'clients' => <<<'CHIRP_PRO_END'

@@ -81,6 +81,12 @@
    "logo": "/partner-logos/trans-lifeline.png"
   },
   {
+   "name": "The Salvation Army",
+   "detail": "Recovery programs, shelter, food and family services in your community.",
+   "href": "https://www.salvationarmyusa.org",
+   "logo": "/logos/salvation-army.webp"
+  },
+  {
    "name": "SAMHSA",
    "detail": "Find mental health and substance use treatment near you.",
    "href": "https://findtreatment.gov",

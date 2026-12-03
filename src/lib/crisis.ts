@@ -161,6 +161,7 @@ export const RECOMMENDED_ORGS: RecommendedOrg[] = [
   { name: "Teen Line", detail: "Teens helping teens, with resources on stress, school and relationships.", href: "https://www.teenline.org", logo: "/logos/teen-line.webp" },
   { name: "The Trevor Project", detail: "Support, resources and community for LGBTQ+ young people.", href: "https://www.thetrevorproject.org", logo: "/logos/trevor.svg" },
   { name: "Trans Lifeline", detail: "Peer support and resources run by and for trans people.", href: "https://translifeline.org", logo: "/partner-logos/trans-lifeline.png" },
+  { name: "The Salvation Army", detail: "Recovery programs, shelter, food and family services in your community.", href: "https://www.salvationarmyusa.org", logo: "/logos/salvation-army.webp" },
   { name: "SAMHSA", detail: "Find mental health and substance use treatment near you.", href: "https://findtreatment.gov", logo: "/logos/samhsa.svg" },
   { name: "National Domestic Violence Hotline", detail: "Learn the signs of abuse and make a plan to stay safe.", href: "https://www.thehotline.org", logo: "/logos/dv-hotline-wide.svg" },
   { name: "RAINN", detail: "Information and support for survivors of sexual violence and their loved ones.", href: "https://rainn.org", logo: "/logos/rainn.webp" },

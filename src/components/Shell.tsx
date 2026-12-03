@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { glueLastWords } from "@/lib/noWidows";
+import { installTidyText } from "@/lib/tidyText";
 import {
   BookIcon,
   CardsIcon,
@@ -112,21 +112,8 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
   }, [path]);
 
   useEffect(() => {
-    if (!ready) return;
-    let t: ReturnType<typeof setTimeout> | undefined;
-    const run = () => {
-      clearTimeout(t);
-      t = setTimeout(() => glueLastWords(), 120);
-    };
-    run();
-    const main = document.getElementById("main");
-    const mo = main ? new MutationObserver(run) : null;
-    mo?.observe(main!, { childList: true, subtree: true });
-    return () => {
-      clearTimeout(t);
-      mo?.disconnect();
-    };
-  }, [ready, path]);
+    installTidyText();
+  }, []);
 
   const signedIn = member;
   const showNav = !hideNav && signedIn;

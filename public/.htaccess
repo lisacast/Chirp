@@ -14,6 +14,10 @@ RewriteRule ^admin/?$ api/admin.php [L,QSA]
 # Chirp Pro private preview at /pro (password protected, not linked anywhere)
 RewriteRule ^pro/?$ api/pro.php [L,QSA]
 
+# Chirp Pro+ private preview: /plus (overview) and /plus/{org} (co-branded app), password protected, not linked
+RewriteRule ^plus/?$ api/plus.php [L,QSA]
+RewriteRule ^plus/([a-z0-9-]+)/?$ api/plus.php?org=$1 [L,QSA]
+
 # Press page and request form at /press
 RewriteRule ^press/?$ api/press.php [L,QSA]
 
