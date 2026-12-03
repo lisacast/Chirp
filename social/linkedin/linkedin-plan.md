@@ -73,13 +73,13 @@ I searched LinkedIn's group directory from your account on Dec 3, 2026. Member c
 **How we'd use the groups**
 1. Request to join the 18 groups above (most approve within a few days).
 2. Share each carousel and article in the two or three groups where it fits best, the day after it goes on your profile, with a short note written for that group. No more than one share per group every two weeks, and always within each group's rules. Many groups don't allow promotion, so the shares lead with the useful skill or checklist, not the app.
-3. Spend 15 minutes on weekdays leaving thoughtful comments on posts by therapists, school counselors and mental health journalists. Comments from a founder with real experience are one of the strongest ways to grow on LinkedIn.
+3. Spend 15 minutes on weekdays leaving thoughtful comments on posts by therapists, school counselors and mental health journalists. Comments from a creator with real experience are one of the strongest ways to grow on LinkedIn.
 4. Send a short personal message to 5 to 10 school counselors, DBT skills group leaders and clinic directors each week, offering a free review account. Template below.
 
 ## One-time profile touches (with your OK)
 
 - Add playchirp.com to your Featured section, so the "link on my profile" line works. (The press page has a password, so it's shared by message instead.)
-- Add "Founder, Chirp" to your headline, for example: "Founder, Chirp: DBT skills in your pocket · NewPath Innovations · Product, Partnerships & Growth".
+- Add "Creator of Chirp" to your headline, for example: "Creator of Chirp: DBT skills in your pocket · NewPath Innovations · Product, Partnerships & Growth".
 
 ---
 
@@ -274,8 +274,8 @@ What should a mental health app for teens keep, and what should it never keep? H
 
 ## Direct message template (for counselors, group leaders and clinic directors)
 
-Hi [Name], I came across your work with [teens / DBT skills groups / your clinic] and wanted to say hello. I'm the founder of Chirp, a DBT skills app built to support practice between sessions. I'd love to offer you a free review account, no strings attached, and I'd be grateful for your honest take. Would that be helpful?
+Hi [Name], I came across your work with [teens / DBT skills groups / your clinic] and wanted to say hello. I'm the creator of Chirp, a DBT skills app built to support practice between sessions. I'd love to offer you a free review account, no strings attached, and I'd be grateful for your honest take. Would that be helpful?
 
 ## Group share template
 
-Hi everyone, I put together [a quick 7-slide guide on X / an article on X] that might be useful for the people you work with. [One sentence on the practical takeaway.] I'm the founder of Chirp, a DBT skills app, but the guide stands on its own. I'd love to hear what you'd add.
+Hi everyone, I put together [a quick 7-slide guide on X / an article on X] that might be useful for the people you work with. [One sentence on the practical takeaway.] I'm the creator of Chirp, a DBT skills app, but the guide stands on its own. I'd love to hear what you'd add.

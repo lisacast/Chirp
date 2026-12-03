@@ -8,6 +8,36 @@
 
 RELEASES = [
     {
+        "slug": "release-partners",
+        "date": "December 1, 2026",
+        "title": "Chirp launches partner support for clinicians, clinics, programs and community groups",
+        "dek": "Chirp Pro, Chirp+ and group codes help mental health professionals and organizations support DBT skills practice between sessions. Staff see time spent and skills completed, never conversations.",
+        "body": """SACRAMENTO, Calif., December 1, 2026 — Chirp, the DBT skills app from NewPath Innovations, today opened partner support for the people and organizations who help others build emotional skills: therapists and DBT clinics, counseling centers, recovery and community programs, school counselors, and peer support and advocacy groups.
+
+Much of the work of Dialectical Behavior Therapy (DBT) happens between sessions, when a feeling spikes and the person who taught the skill isn't in the room. Chirp's partner options are built for that time, and designed to work alongside the therapy, skills groups and programs people already rely on.
+
+"So much of DBT happens between sessions," said Lisa Davis, creator of Chirp, a NewPath product. "Clinicians, programs and community groups do the hard work of teaching these skills. Chirp helps the people they serve practice them in the moment, and gives staff a simple, private view of that practice."
+
+**Ways to partner with Chirp**
+
+• Chirp Pro, for therapists, counselors, case managers and sponsors: describe what someone is working on, without names, and Chirp Pro suggests skills, walks through a chain analysis and makes a practice plan. $19.99 a month or $199 a year per clinician, or $14.99 a month each for 5 or more.
+• Chirp+, for programs and agencies: a co-branded Chirp app with the organization's logo, stages, goals, staff contacts and Help screen, plus a staff dashboard. From $199 a month for up to 50 participants.
+• Chirp Pro+ partner, for programs that do both: participants get the Chirp+ app and staff get Chirp Pro. From $249 a month with 5 staff included.
+• Group codes, for support groups, school counselors, faith and peer groups: $4.99 a month or $49.99 a year per person who joins, with no setup fee.
+
+**Privacy built in**
+
+Staff see only what helps them support practice: minutes in the app and which skills and tools a person completed, and only for people who choose to share. They never see chats, which are never saved, or anything a person typed. Anyone can tap Stop sharing at any time, which also deletes their shared history.
+
+**Simple to start**
+
+There is no long-term contract. Chirp Support sets everything up with each partner first, and billing starts only once the partner has checked the setup and agreed it's ready to launch. Program setup is a one-time $500, waived when a program pays for a year up front. Every program partner gets a one-hour staff training, a staff guide and a participant handout.
+
+Clinicians, clinics, programs and community groups can see pricing and request setup at playchirp.com/plus, learn about Chirp Pro at playchirp.com/pro, or email partners@playchirp.com. Individuals can still join Chirp on their own for $4.99 a month or $49.99 a year, with a 14-day free trial.
+
+Chirp is an educational skills app, not a medical service, therapy or an emergency service. If you're in crisis, call or text 988 in the US, or text HOME to 741741.""",
+    },
+    {
         "slug": "release-launch",
         "title": "Chirp launches a DBT skills app that meets people in the moment they need it",
         "dek": "The new app from Sacramento-based NewPath Innovations guides people to a Dialectical Behavior Therapy skill that fits what they're feeling, then walks them through it in about a minute.",
@@ -207,5 +237,4 @@ LOGOS = [
     ("press-chirp-logo-white.png", "Chirp logo, white"),
     ("press-chirp-bird.png", "Chirp bird"),
     ("press-chirp-banner.png", "Banner, 1200 × 630"),
-    ("press-lisa-davis-headshot.jpg", "Lisa Davis, creator of Chirp"),
 ]

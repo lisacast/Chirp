@@ -13,7 +13,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--page); color: var(--ink); }
-body { font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--body); font-size: 16px; line-height: 1.35; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { font-family: var(--disp); font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; margin: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }
@@ -397,3 +397,12 @@ details.guide li { margin: 3px 0; }
 #wizout .big { font-size: 1.6rem; font-family: var(--disp); margin: 4px 0; }
 @media (max-width: 720px) { #reqform .grid2 { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .ov header .hdrlinks .btn-outline { display: none; } .ov header .plustag { display: none; } }
+/* Owner 2026-12-03: tight line spacing everywhere, solid sticky header on the partner pages */
+.ov header { position: sticky; top: 0; z-index: 30; background: #fff; margin: -16px -16px 12px; padding: 0 16px; border-bottom: 1px solid var(--hair); box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+.ov .feature b, details.guide > summary, .ov .card b { line-height: 1.2; }
+.ov .lead, .ov .heroov p, .ov .feature p, .ov .small, .ov li { line-height: 1.35; }
+.ov .steps li { padding: 8px 12px; }
+details.guide { position: relative; }
+details.guide > summary { padding-right: 26px; }
+details.guide > summary::after { position: absolute; right: 16px; top: 14px; margin: 0; }
+.ov .grid2:has(> details.guide) { align-items: start; }
