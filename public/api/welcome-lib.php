@@ -81,7 +81,7 @@ function welcomeBuild(string $kind, array $v = []): array
                 !empty($v['codes']) ? 'Codes: ' . $v['codes'] : '',
                 'Billing: you’re the billing contact. You pay ' . ($v['price'] ?? '$4.99 a month') . ' for each person who joins, and nothing for unused codes. Your members never get a bill.',
                 !empty($v['manage']) ? 'Your private group page (keep it to yourself): ' . $v['manage'] : '',
-                'Privacy: you see whether a code was used and when, never anyone’s chats, moods or progress.',
+                'Your dashboard: that private page shows each code as Not used yet or Joined. For members who choose to share, it also shows their minutes and the skills they’ve completed. It never shows chats or moods.',
             ])];
             $res = [
                 ['How Chirp works', $b . '/guide/', 'A short tour you can share with your members.'],
@@ -113,7 +113,7 @@ function welcomeBuild(string $kind, array $v = []): array
                 !empty($v['codes']) ? 'Codes ready: ' . $v['codes'] : '',
                 !empty($v['manage']) ? 'Your private partner page (keep it to yourself): ' . $v['manage'] : '',
                 'Billing: by invoice under your signed partner agreement.',
-                'Privacy: you see who has joined and when. Nobody at your organization ever sees anyone’s chats.',
+                'Your dashboard: that private page shows each code as Not used yet or Joined. For people who choose to share, it also shows their minutes over the last 14 days and the skills they’ve completed. It never shows chats.',
             ])];
             $res = [
                 ['How codes work', $b . '/groups/', 'Handing out codes, adding seats and what participants see.'],
