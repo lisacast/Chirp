@@ -506,6 +506,11 @@ legend { padding: 0; }
 .linkish { align-self: flex-start; }
 @media (max-width: 480px) { .cl-stats b { font-size: 1rem; } .cl-stats span { font-size: 0.7rem; } .cl-stats > div { padding: 0.5rem; } }
 .spill[data-mod=""] .dot { background: var(--soft); }
+/* My clients: Default settings */
+.cl-defaults { padding: 1rem 1.1rem; margin-bottom: 1.1rem; }
+.cl-defaults h3 { font-size: 1rem; font-weight: 800; margin: 0 0 0.5rem; }
+.cl-defaults .help { margin-top: 0.6rem; }
+@media (min-width: 900px) { .cl-defaults .talkopts { grid-template-columns: repeat(3, 1fr); } }
 
 CHIRP_PRO_END,
   'js' => <<<'CHIRP_PRO_END'
@@ -1104,7 +1109,7 @@ CHIRP_PRO_END,
     $("composeHelp").hidden = true;
     $$("[data-phi]").forEach((el) => (el.hidden = true));
     setMode("recommend");
-    state.talk = "dbt";
+    state.talk = state.defaultTalk || "dbt";
     renderTalk();
     renderPlan();
     renderLibrary();
@@ -1129,6 +1134,13 @@ CHIRP_PRO_END,
   resetIdle();
   // Don't let the browser restore this page from its back/forward cache after sign out.
   window.addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+
+  // The clinician's Default settings (My clients) pick the starting client wording.
+  document.addEventListener("pro:defaults", (e) => {
+    const t = e.detail && e.detail.talk;
+    state.defaultTalk = t === "everyday" || t === "dbt" ? t : "";
+    if (!state.messages.length) { state.talk = state.defaultTalk || "dbt"; renderTalk(); }
+  });
 
   // ---------- start
   fetch("/pro?asset=skills", { credentials: "same-origin" }).then((r) => r.json()).then((d) => {
@@ -2122,9 +2134,23 @@ CHIRP_PRO_END,
       <button type="button" class="linkish" data-toggle="${c.id}">${open ? "Show less" : "Show 4 weeks, rename or remove"}</button>
     </article>`;
   }
+  // Default settings for every linked client. Clients still see the choice and can switch.
+  function defaultsView() {
+    const cur = (st.me.prefs && st.me.prefs.talk) || "";
+    const opts = [
+      ["", "Let each client choose", "Chirp asks when they start chatting."],
+      ["everyday", "Everyday words", "Plain, friendly talk, no therapy terms."],
+      ["dbt", "DBT terms", "Skill names like TIPP and DEAR MAN, so clients learn them."],
+    ];
+    return `<div class="sh"><span class="tile t-lav" aria-hidden="true">⚙️</span><div><h2>Default settings</h2><p>For every client who shares with you. They can still change it.</p></div></div>
+      <section class="card cl-defaults" aria-labelledby="cl-def-h"><h3 id="cl-def-h">How Chirp talks with your clients</h3>
+      <div class="talkopts" role="group" aria-labelledby="cl-def-h">${opts.map(([id, label, desc]) => `<button type="button" class="talkopt" aria-pressed="${cur === id}" data-deftalk="${id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(label)}</b><small>${esc(desc)}</small></span></button>`).join("")}</div>
+      <p class="help">Clients see “Suggested by ${esc(st.me.name || "your clinician")}” the first time they chat. Chirp Pro also uses this for your scripts and handouts.</p></section>`;
+  }
   function listView() {
     const me = st.me;
     return `<div class="cl-me card"><span class="tile t-sand" aria-hidden="true">🩺</span><div><b>${esc(me.name)}</b><span class="xs soft">${esc([me.org, me.email].filter(Boolean).join(" · "))}</span></div><button type="button" class="btn btn-secondary btn-sm" data-cl-out>Sign out of my account</button></div>
+      ${defaultsView()}
       <div class="sh"><span class="tile t-mint" aria-hidden="true">➕</span><div><h2>Add a client</h2><p>Ask them for the code from Chirp: Settings, then Share my progress.</p></div></div>
       <form id="clAdd" class="cl-add card" autocomplete="off">
         <div><label class="label" for="cl-code">Client’s 6-letter code</label><input class="field code" id="cl-code" maxlength="9" placeholder="KT7MRA" required></div>
@@ -2155,6 +2181,15 @@ CHIRP_PRO_END,
       if (!confirm("Stop viewing this client? Their shared progress is removed from your list. They can share again with a new code.")) return;
       await api({ act: "unlink", id: +ul.dataset.unlink }); st.open = null; render(); return;
     }
+    const dt = t.closest("[data-deftalk]");
+    if (dt) {
+      const talk = dt.dataset.deftalk;
+      const d = await api({ act: "prefs", prefs: talk ? { talk } : {} });
+      render();
+      if (d) document.dispatchEvent(new CustomEvent("pro:defaults", { detail: st.me.prefs || {} }));
+      document.querySelector(`[data-deftalk="${talk}"]`)?.focus();
+      return;
+    }
     if (t.closest("[data-cl-out]")) { await api({ act: "logout" }); st.me = null; st.clients = []; render(); }
   });
   root.addEventListener("submit", async (e) => {
@@ -2178,6 +2213,8 @@ CHIRP_PRO_END,
 
   // Load when the view opens (and refresh each time it's opened).
   const watch = () => { if (document.body.dataset.view === "clients") api({ act: "me" }).then(render); };
+  // Signed-in clinician's defaults also set the starting wording in Consult.
+  api({ act: "me" }).then(() => { if (st.me && st.me.prefs) document.dispatchEvent(new CustomEvent("pro:defaults", { detail: st.me.prefs })); });
   new MutationObserver(watch).observe(document.body, { attributes: true, attributeFilter: ["data-view"] });
   watch();
 })();

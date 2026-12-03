@@ -4,8 +4,30 @@ import { useEffect, useState } from "react";
 import { loadProfile, updateProfile } from "@/lib/profile";
 import { TALK_OPTIONS, type Talk } from "@/lib/talk";
 
+/** The member's choice, else their clinician's default, else everyday words. */
 export function getTalk(): Talk {
-  return loadProfile().talk === "dbt" ? "dbt" : "everyday";
+  const p = loadProfile();
+  return (p.talk ?? p.talkSuggested) === "dbt" ? "dbt" : "everyday";
+}
+
+/** Has the member picked a style themselves yet? */
+export function talkChosen(): boolean {
+  return loadProfile().talk !== undefined;
+}
+
+/** Fetch the default a linked clinician set in Chirp Pro (if any) and keep it on this device. */
+export async function syncTalkDefault(): Promise<void> {
+  try {
+    const r = await fetch("/api/progress.php?action=status", { credentials: "same-origin", cache: "no-store" });
+    if (!r.ok) return;
+    const d = (await r.json()) as { defaults?: { talk?: Talk; by?: string } | null };
+    const t = d.defaults?.talk === "dbt" || d.defaults?.talk === "everyday" ? d.defaults.talk : undefined;
+    const before = getTalk();
+    const p = loadProfile();
+    if (p.talkSuggested === t && p.talkBy === (t ? d.defaults?.by : undefined)) return;
+    updateProfile({ talkSuggested: t, talkBy: t ? (d.defaults?.by ?? "").slice(0, 80) : undefined });
+    if (getTalk() !== before || !p.talk) window.dispatchEvent(new CustomEvent("chirp:talk", { detail: getTalk() }));
+  } catch {}
 }
 
 export function setTalk(t: Talk) {
@@ -26,6 +48,48 @@ export function useTalk(): [Talk, (t: Talk) => void] {
 }
 
 /** Two-way switch. "full" = settings card with examples; "compact" = small pill for the chat header. */
+/** First-chat question: shown at the start of a chat until the member picks a style. */
+export function TalkStart({ onChange }: { onChange?: (t: Talk) => void }) {
+  const [talk, set] = useTalk();
+  const [state, setState] = useState<{ chosen: boolean; by?: string; suggested?: Talk } | null>(null);
+  useEffect(() => {
+    const read = () => {
+      const p = loadProfile();
+      setState({ chosen: p.talk !== undefined, by: p.talkBy, suggested: p.talkSuggested });
+    };
+    read();
+    window.addEventListener("chirp:talk", read);
+    return () => window.removeEventListener("chirp:talk", read);
+  }, []);
+  if (!state || state.chosen) return null;
+  return (
+    <section className="mx-auto mt-3 max-w-md rounded-[18px] border-2 border-hair bg-white p-3 text-left" aria-labelledby="talk-start-h" data-help="chat-talk-start">
+      <h3 id="talk-start-h" className="font-extrabold leading-tight">How should Chirp talk with you?</h3>
+      <div role="group" aria-labelledby="talk-start-h" className="mt-2 grid grid-cols-2 gap-2">
+        {TALK_OPTIONS.map((o) => {
+          const on = talk === o.id;
+          return (
+            <button
+              key={o.id}
+              aria-pressed={on}
+              onClick={() => {
+                set(o.id);
+                onChange?.(o.id);
+              }}
+              className={`flex flex-col justify-start rounded-[14px] border-2 px-3 py-2 text-left ${on ? "border-purple bg-p-lilac" : "border-hair hover:border-[#d9d6ce]"}`}
+            >
+              <span className="block font-extrabold leading-tight">{o.label}</span>
+              <span className="mt-0.5 block text-xs leading-snug text-soft">{o.id === "dbt" ? "Names like TIPP and DEAR MAN." : "Plain talk, no therapy terms."}</span>
+              {state.suggested === o.id && state.by && <span className="mt-1 block text-xs font-bold text-purple">Suggested by {state.by}</span>}
+            </button>
+          );
+        })}
+      </div>
+      <p className="mt-2 text-xs text-soft">Pick one, or just start typing. You can switch any time at the top of the chat or in Settings.</p>
+    </section>
+  );
+}
+
 export default function TalkSwitch({ variant = "full", onChange }: { variant?: "full" | "compact"; onChange?: (t: Talk) => void }) {
   const [talk, set] = useTalk();
   const pick = (t: Talk) => {

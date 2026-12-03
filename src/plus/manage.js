@@ -19,6 +19,15 @@
     const r = await post("m-add", { name });
     if (r.code) { showCode(name, r.code); $("#pname").value = ""; } else $("#codeout").innerHTML = `<p class="bad">That didn't work. Try again in a minute.</p>`;
   };
+  const df = $("#defform");
+  if (df) df.onsubmit = async (e) => {
+    e.preventDefault();
+    const show = [...df.querySelectorAll('input[name="show"]')];
+    const defaults = { talk: (df.querySelector('input[name="talk"]:checked') || {}).value || "", phase: df.phase.value, hide: show.filter((c) => !c.checked).map((c) => c.value) };
+    if (!show.some((c) => c.checked)) { $("#defsaved").textContent = "Keep at least one contact ticked."; return; }
+    const r = await post("m-defaults", { defaults });
+    $("#defsaved").textContent = r.ok ? "Saved. People see it the next time they open the app." : "That didn't save. Try again in a minute.";
+  };
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-m]"); if (!b) return;
     e.preventDefault();

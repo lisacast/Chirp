@@ -1,6 +1,6 @@
 <?php
 // Member side of progress sharing (see share-lib.php).
-//   GET  ?action=status            -> {sharing, viewers:[{id,name,org,kind,since}]}
+//   GET  ?action=status            -> {sharing, viewers:[{id,name,org,kind,since}], defaults:{talk,by}|null}
 //   POST ?action=code              -> {code, expires}  (member gives it to their clinician)
 //   POST ?action=unlink {id}       -> {ok}
 //   POST ?action=ping   {seconds}  -> {ok, sharing}    (active time, only stored while sharing)
@@ -32,7 +32,10 @@ $id = (int) $u['id'];
 switch ($action) {
     case 'status':
         $v = shareViewersFor($id);
-        chirpJson(['sharing' => (bool) $v, 'viewers' => $v]);
+        $defaults = shareDefaultsFor($v);
+        foreach ($v as &$one) unset($one['prefs']);
+        unset($one);
+        chirpJson(['sharing' => (bool) $v, 'viewers' => $v, 'defaults' => $defaults]);
 
     case 'code':
         if ($method !== 'POST') chirpJson(['error' => 'POST only'], 405);

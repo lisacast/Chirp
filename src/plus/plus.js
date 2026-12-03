@@ -18,13 +18,19 @@
 
   // ---------------- device storage (plan + my people only) ----------------
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
+  // Staff Default settings: word style and starting stage, until the person picks their own.
+  const DEF = ORG.defaults || {};
   let S = Object.assign({ phase: ORG.phases[0].id, done: {}, people: {}, name: "", talk: "everyday" }, load());
+  if (!S.talkSet) S.talk = DEF.talk || "everyday";
+  if (!S.phaseSet && DEF.phase && ORG.phases.some((p) => p.id === DEF.phase)) S.phase = DEF.phase;
   // How Chirp talks: everyday words (default) or DBT terms. Same wording as the main Chirp app.
   const TALK = BOOT.talk || { options: [], plain: {} };
   const skillName = (s) => (S.talk === "everyday" && TALK.plain[s.id]) || s.name;
   const talkSwitch = (full) => full
     ? `<div class="talkopts" role="group" aria-label="How Chirp talks">${TALK.options.map((o) => `<button class="talkopt" aria-pressed="${S.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.desc)}</small><em>${esc(o.example)}</em></span></button>`).join("")}</div>`
     : `<div class="talk" role="group" aria-label="How Chirp talks">${TALK.options.map((o) => `<button aria-pressed="${S.talk === o.id}" aria-label="${esc(o.label + ": " + o.desc)}" data-talk="${o.id}" title="${esc(o.desc)}">${o.id === "dbt" ? "DBT" : "Everyday"}</button>`).join("")}</div>`;
+  // First chat: ask how Chirp should talk, until the person picks one.
+  const talkStart = () => `<section class="talkstart" aria-labelledby="ts-h"><h3 id="ts-h">How should Chirp talk with you?</h3><div class="talkopts" role="group" aria-labelledby="ts-h">${TALK.options.map((o) => `<button class="talkopt" aria-pressed="${S.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.id === "dbt" ? "Names like TIPP and DEAR MAN." : "Plain talk, no therapy terms.")}</small>${DEF.talk === o.id ? `<em>Suggested by ${esc(ORG.name)}</em>` : ""}</span></button>`).join("")}</div><p class="muted small">Pick one, or just start typing. You can switch any time with the Everyday / DBT button at the top.</p></section>`;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
   const phase = () => ORG.phases.find((p) => p.id === S.phase) || ORG.phases[0];
   const phaseIdx = () => ORG.phases.indexOf(phase());
@@ -512,7 +518,7 @@ ${crisisBar()}`;
     const th = $("#thread"); if (!th) return;
     if (!chat.length) {
       th.innerHTML = `<div class="start"><div class="bigbird">${bird(88)}</div><h2>How would you like to start?</h2><p class="muted">Pick one to get a starter sentence, change the words to fit you, then send.</p>
-        <div class="modes">${MODES.map((md2) => `<button class="mode ${md2.c}" data-startmode="${md2.id}"><span class="emo">${md2.emo}</span><b>${esc(md2.name)}</b><small>${esc(md2.sub)}</small><span class="go">${ic("arrow")}</span></button>`).join("")}</div>
+        ${S.talkSet ? "" : talkStart()}<div class="modes">${MODES.map((md2) => `<button class="mode ${md2.c}" data-startmode="${md2.id}"><span class="emo">${md2.emo}</span><b>${esc(md2.name)}</b><small>${esc(md2.sub)}</small><span class="go">${ic("arrow")}</span></button>`).join("")}</div>
         <div class="msg bot" style="margin-top:16px;text-align:left"><span class="bav">${bird(28)}</span><div class="bubble"><p>Hi${S.name ? " " + esc(S.name) : ""}, I'm Chirp. I'm here to help with cravings, hard feelings and tough conversations, any hour. What's going on?</p></div></div></div>`;
       glue(th); return;
     }
@@ -599,8 +605,8 @@ ${crisisBar()}`;
   function onClick(e) {
     const tk = e.target.closest("[data-talk]");
     if (tk) {
-      if (S.talk === tk.dataset.talk) return;
-      S.talk = tk.dataset.talk; save();
+      if (S.talk === tk.dataset.talk && S.talkSet) return;
+      S.talk = tk.dataset.talk; S.talkSet = true; save();
       if (chat.some((c) => c.role === "user")) chat.push({ role: "assistant", content: S.talk === "dbt" ? "Got it! From now on I'll use DBT terms and skill names, so you can learn them as we go." : "Got it! From now on I'll keep it in everyday words, no therapy terms." });
       const scroll = window.scrollY; render(); window.scrollTo(0, scroll);
       toast(S.talk === "dbt" ? "Chirp will use DBT terms." : "Chirp will use everyday words.");
@@ -614,7 +620,7 @@ ${crisisBar()}`;
     if (t.dataset.mode) { const md2 = MODES.find((x) => x.id === t.dataset.mode); fillAsk(md2.text, md2.tip); return; }
     if (t.dataset.startmode) { const md2 = MODES.find((x) => x.id === t.dataset.startmode); fillAsk(md2.text, md2.tip); return; }
     if (t.dataset.skill) { openSkill(t.dataset.skill); return; }
-    if (t.dataset.phase) { S.phase = t.dataset.phase; save(); render(); toast("Plan updated for " + phase().name + "."); return; }
+    if (t.dataset.phase) { S.phase = t.dataset.phase; S.phaseSet = true; save(); render(); toast("Plan updated for " + phase().name + "."); return; }
     if (t.dataset.filter) { skillFilter = t.dataset.filter; render(); return; }
     const a = t.dataset.act;
     if (a === "exit") { chat = []; location.replace("https://www.google.com"); }
@@ -630,7 +636,7 @@ ${crisisBar()}`;
     else if (a === "printpage") window.print();
     else if (a === "emailplan") location.href = "mailto:?subject=" + encodeURIComponent("My recovery plan") + "&body=" + encodeURIComponent(planText());
     else if (a === "clearpeople") { S.people = {}; save(); render(); toast("Removed from this device."); }
-    else if (a === "cleardevice") { try { localStorage.removeItem(KEY); } catch {} S = { phase: ORG.phases[0].id, done: {}, people: {}, name: "", talk: "everyday" }; chat = []; render(); toast("Everything on this device was cleared."); }
+    else if (a === "cleardevice") { try { localStorage.removeItem(KEY); } catch {} S = { phase: DEF.phase || ORG.phases[0].id, done: {}, people: {}, name: "", talk: DEF.talk || "everyday" }; chat = []; render(); toast("Everything on this device was cleared."); }
     else if (a === "signout") { chat = []; fetch(BASE + "?do=logout", { method: "POST" }).finally(() => location.replace(BASE)); }
     else if (a === "beginyes") { chat = []; lastError = ""; $("#layer").innerHTML = ""; drawThread(); const ta = $("#msg"); ta && (ta.value = "", ta.focus()); toast("Fresh start. Nothing from that chat was kept."); }
   }

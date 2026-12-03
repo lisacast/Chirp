@@ -24,7 +24,7 @@ const PRO_PASSWORD_HASH = '$2y$10$/znBp4hxnbHsiDVA3c.GR.RUabXTV3Frex2wZxyiH1ofNg
 const PRO_SESSION_HOURS = 8;
 const PRO_MAX_INPUT = 4000;
 const PRO_MAX_HISTORY = 30;
-const PRO_VERSION = '3';
+const PRO_VERSION = '4';
 
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
@@ -524,6 +524,8 @@ function proGuideHtml(): string
   <li><b>Everyday words</b> keeps client-facing wording plain, for example “Let’s try something to calm your body down”. The handout leads with a friendly name for each skill and lists the DBT name in small print.</li>
 </ul>
 <p>Chirp still talks to you, colleague to colleague, in standard DBT language either way. Your clients can pick the same setting for themselves in the Chirp app, under All features, or with the Everyday / DBT switch at the top of the chat.</p>
+<h3>Default settings for your clients</h3>
+<p>In <b>My clients</b>, signed in to your clinician account, <b>Default settings</b> lets you pick the word style for every client who shares with you: let each client choose, Everyday words or DBT terms. Clients see “Suggested by” with your name the first time they chat, and their own choice always comes first. Your default also sets the starting <b>Words for this client</b> in Consult.</p>
 
 <h2 id="g-plan">Plans and handouts</h2>
 <p>The handout is built for writing on. Depending on what you tick, it includes a diagram of each skill’s steps, lined space for when the client will use it and what might get in the way, step checkboxes, a seven-day log with large boxes and a 0 to 10 “how much it helped” scale, and an optional review page for the next session.</p>

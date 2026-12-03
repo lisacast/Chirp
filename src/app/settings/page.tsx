@@ -5,7 +5,7 @@ import ShareProgress from "@/components/ShareProgress"; // clients
 import { useEffect, useState } from "react";
 import Shell from "@/components/Shell";
 import PageHeader from "@/components/PageHeader";
-import TalkSwitch from "@/components/TalkSwitch";
+import TalkSwitch, { syncTalkDefault } from "@/components/TalkSwitch";
 import { FEATURES, isOn, setFeature } from "@/lib/features";
 import { accountPost, getAccount, logOut, type Account } from "@/lib/account";
 import { clearProfile, loadProfile, updateProfile, type Profile } from "@/lib/profile";
@@ -34,6 +34,10 @@ export default function SettingsPage() {
     const pr = loadProfile();
     setP(pr);
     setName(pr.nickname ?? "");
+    syncTalkDefault().then(() => setP(loadProfile()));
+    const on = () => setP(loadProfile());
+    window.addEventListener("chirp:talk", on);
+    return () => window.removeEventListener("chirp:talk", on);
   }, []);
 
   return (
@@ -44,6 +48,11 @@ export default function SettingsPage() {
         <h2 id="talk-h" className="font-display text-xl font-extrabold">How Chirp talks</h2>
         <p className="mb-3 mt-0.5 text-sm text-soft">Pick the words Chirp uses in chat. You can switch any time, here or at the top of the chat.</p>
         <TalkSwitch />
+        {p?.talkSuggested && p.talkBy && (
+          <p className="mt-2 text-xs text-soft">
+            {p.talkBy} suggests {p.talkSuggested === "dbt" ? "DBT terms" : "everyday words"}.{p.talk ? " Your own choice comes first." : " Chirp uses that until you pick one."}
+          </p>
+        )}
       </section>
 
       <ul className="card divide-y divide-hair overflow-hidden">

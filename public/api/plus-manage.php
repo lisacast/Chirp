@@ -321,6 +321,11 @@ function plusManagerApi(array $org, string $do): never
         });
         plusJson($ok ? ['ok' => true, 'code' => $code] : ['error' => 'id'], $ok ? 200 : 404);
     }
+    if ($do === 'm-defaults') {
+        $new = plusCleanDefaults($org, is_array($b['defaults'] ?? null) ? $b['defaults'] : []);
+        plusStore($org, function (array $d) use ($new) { $d['defaults'] = $new; return $d; });
+        plusJson(['ok' => true, 'defaults' => $new]);
+    }
     if ($do === 'm-remove') {
         plusStore($org, function (array $d) use ($pid) {
             if (isset($d['participants'][$pid]) && empty($d['participants'][$pid]['sample'])) unset($d['participants'][$pid]);
@@ -329,6 +334,57 @@ function plusManagerApi(array $org, string $do): never
         plusJson(['ok' => true]);
     }
     plusJson(['error' => 'bad'], 400);
+}
+
+// ---------------------------------------------------------------------------
+// Default settings staff choose for everyone in their program. People can still change
+// their own word style and stage in the app.
+
+function plusCleanDefaults(array $org, array $in): array
+{
+    $phases = array_column($org['phases'], 'id');
+    $contacts = array_column($org['contacts'], 'id');
+    $hide = array_values(array_intersect($contacts, array_map('strval', is_array($in['hide'] ?? null) ? $in['hide'] : [])));
+    if (count($hide) >= count($contacts)) $hide = array_slice($hide, 0, max(0, count($contacts) - 1)); // keep at least one contact
+    return [
+        'talk' => in_array($in['talk'] ?? '', ['everyday', 'dbt'], true) ? $in['talk'] : '',
+        'phase' => in_array($in['phase'] ?? '', $phases, true) ? $in['phase'] : '',
+        'hide' => $hide,
+    ];
+}
+
+function plusDefaults(array $org): array
+{
+    return plusCleanDefaults($org, plusStore($org)['defaults'] ?? []);
+}
+
+/** The org as participants see it: hidden contacts removed, default word style and stage attached. */
+function plusApplyDefaults(array $org): array
+{
+    $def = plusDefaults($org);
+    $org['contacts'] = array_values(array_filter($org['contacts'], fn($c) => !in_array($c['id'], $def['hide'], true)));
+    $org['defaults'] = ['talk' => $def['talk'], 'phase' => $def['phase']];
+    return $org;
+}
+
+function plusDefaultsCard(array $org): string
+{
+    $def = plusDefaults($org);
+    $talk = '';
+    foreach (['' => ['Let each person choose', 'Chirp asks when they start chatting.'], 'everyday' => ['Everyday words', 'Plain, friendly talk with no therapy terms.'], 'dbt' => ['DBT terms', 'Skill names like TIPP and DEAR MAN, so people learn the language of DBT.']] as $id => [$label, $desc]) {
+        $talk .= '<label class="defopt"><input type="radio" name="talk" value="' . h($id) . '"' . ($def['talk'] === $id ? ' checked' : '') . '><span><b>' . h($label) . '</b><small>' . h($desc) . '</small></span></label>';
+    }
+    $stages = '<option value="">' . h('1. ' . $org['phases'][0]['name'] . ' (the first stage)') . '</option>';
+    foreach ($org['phases'] as $i => $p) if ($i > 0) $stages .= '<option value="' . h($p['id']) . '"' . ($def['phase'] === $p['id'] ? ' selected' : '') . '>' . h(($i + 1) . '. ' . $p['name']) . '</option>';
+    $contacts = '';
+    foreach ($org['contacts'] as $c) {
+        $contacts .= '<label class="defchk"><input type="checkbox" name="show" value="' . h($c['id']) . '"' . (in_array($c['id'], $def['hide'], true) ? '' : ' checked') . '><span><b>' . h($c['role']) . '</b><small>' . h($c['name'] . ' · ' . $c['when']) . '</small></span></label>';
+    }
+    return '<section class="card defcard" aria-labelledby="def-h"><h2 id="def-h">Default settings</h2><p class="small muted">These apply to everyone in your program. People can still change their own word style and stage in the app.</p>'
+        . '<form id="defform"><fieldset><legend>How Chirp talks</legend><div class="defopts">' . $talk . '</div></fieldset>'
+        . '<div class="defrow"><label class="lbl" for="defphase">Starting stage for new participants</label><select class="field" id="defphase" name="phase">' . $stages . '</select></div>'
+        . '<fieldset><legend>Contacts shown in the app</legend><p class="small muted">Untick any your program doesn’t want people to call through Chirp. Crisis lines always show.</p><div class="defchks">' . $contacts . '</div></fieldset>'
+        . '<div class="row" style="gap:10px;align-items:center"><button class="btn btn-primary">Save defaults</button><span id="defsaved" class="small" role="status"></span></div></form></section>';
 }
 
 function plusManagerLogin(array $org, string $base, string $err): never
@@ -425,6 +481,7 @@ function plusManagerPage(array $org, string $base): never
         . '<div class="kpi"><b>' . $tot['skills'] . '</b><small>skills and tools completed</small></div></div>'
         . '<section class="card addcard"><h2>Add a participant</h2><p class="small muted">Type a first name or initials. Chirp makes a personal code to give them. They type it once, the first time they open the app.</p>'
         . '<form id="addform" class="row wrap" style="gap:8px;margin-top:8px"><input id="pname" class="field" maxlength="40" placeholder="First name or initials" required style="flex:1;min-width:180px"><button class="btn btn-primary">Make a code</button></form><div id="codeout"></div></section>'
+        . plusDefaultsCard($org)
         . '<section><h2 style="margin-top:22px">Participants</h2><p class="small muted">Tap a row for their last 14 days and every skill they’ve completed.</p><div class="plist">' . $out . '</div></section>'
         . ($isPro ? '<section class="card procard"><span class="tag tag-pro">Chirp Pro</span><h2>Plan practice for someone</h2><p>Describe what a participant is working on, without names or details that identify them. Chirp Pro suggests skills to practice, walks through a chain analysis and makes a printable practice plan.</p><a class="btn btn-primary" href="/pro" target="_blank" rel="noreferrer">Open Chirp Pro</a></section>' : '')
         . '<p class="small muted" style="margin:24px 0">Participants can stop sharing at any time in the app, under About. When they do, their history is deleted. Chirp is an educational skills app, not medical care or a crisis service.</p>'
