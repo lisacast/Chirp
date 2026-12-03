@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: HOME_TITLE, description: SITE_DESCRIPTION, images: [OG_IMAGE] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   manifest: "/manifest.webmanifest",
-  icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon-192.png", type: "image/png" }], apple: "/apple-touch-icon.png" },
+  icons: { icon: [{ url: "/chirp-icon-v3.ico", sizes: "any" }, { url: "/icon-192.png?v=3", type: "image/png" }], shortcut: "/chirp-icon-v3.ico", apple: "/apple-touch-icon.png?v=3" },
   appleWebApp: { capable: true, title: "Chirp", statusBarStyle: "default" },
 };
 
