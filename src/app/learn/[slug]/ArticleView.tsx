@@ -10,6 +10,7 @@ import { ARTICLES, getArticle, readMinutes } from "@/data/articles";
 import { getSkill, MODULES } from "@/data/skills";
 import { markRead } from "@/lib/profile";
 import { track } from "@/lib/track";
+import JoinNudge from "@/components/JoinNudge";
 
 export default function ArticleView({ slug }: { slug: string }) {
   const a = getArticle(slug)!;
@@ -30,7 +31,7 @@ export default function ArticleView({ slug }: { slug: string }) {
 
 
   return (
-    <Shell width="medium">
+    <Shell gated={false} width="medium">
       <article className="mx-auto w-full max-w-[42rem]">
         <nav className="text-sm font-bold">
           <Link href="/learn" className="text-purple hover:underline">
@@ -74,6 +75,8 @@ export default function ArticleView({ slug }: { slug: string }) {
             </ul>
           </section>
         )}
+
+        <JoinNudge />
 
         <p className="mt-10 rounded-2xl border border-[#ffc2d1] bg-p-blush p-4 text-sm text-ink">
           Chirp articles are for learning and practice. They are not medical advice, therapy or a diagnosis. In a crisis, call or text{" "}

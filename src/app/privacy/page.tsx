@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import LegalPage, {
   COMPANY,
@@ -6,7 +7,11 @@ import LegalPage, {
   type LegalSection,
 } from "@/components/LegalPage";
 
-export const metadata = { title: "Privacy Policy · Chirp" };
+export const metadata = pageMeta(
+  "/privacy",
+  "Privacy Policy",
+  "How Chirp protects your privacy: no ads, no third-party trackers, chats that are never saved, and progress that stays on your device. Plain-language details inside.",
+);
 
 const P = ({ children }: { children: React.ReactNode }) => <p>{children}</p>;
 const UL = ({ items }: { items: React.ReactNode[] }) => (

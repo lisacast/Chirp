@@ -5,11 +5,13 @@ import Mascot from "@/components/Mascot";
 import PageHeader, { SectionHeader } from "@/components/PageHeader";
 import { ART, articleTheme, sectionTheme, THEMES } from "@/data/art";
 import { ARTICLES, readMinutes, SECTIONS } from "@/data/articles";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Learn DBT skills · Chirp",
-  description: "Plain-language articles about DBT skills: mindfulness, distress tolerance, emotion regulation and relationships.",
-};
+export const metadata = pageMeta(
+  "/learn",
+  "Learn DBT skills: free guides to every skill",
+  "Free, plain-language guides to DBT skills: emotion regulation, distress tolerance, TIPP, chain analysis, DEAR MAN, Wise Mind and more, with real examples and ways to practice.",
+);
 
 const th = (a: (typeof ARTICLES)[number]) => articleTheme(a);
 
@@ -17,8 +19,8 @@ export default function LearnPage() {
   const lead = ARTICLES[0];
   const picks = [ARTICLES[9], ARTICLES[17], ARTICLES[13]];
   return (
-    <Shell width="wide">
-      <PageHeader art={ART.learn} kicker={`${ARTICLES.length} short guides to DBT skills`} title="Learn" />
+    <Shell gated={false} width="wide">
+      <PageHeader art={ART.learn} kicker={`${ARTICLES.length} short guides to DBT skills`} title="Learn DBT skills" />
 
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <Link href={`/learn/${lead.slug}`} className="flex flex-col justify-between gap-6 rounded-[28px] bg-p-yellow p-6 hover:ring-2 hover:ring-yellow sm:flex-row sm:items-center sm:p-8">

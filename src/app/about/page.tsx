@@ -1,10 +1,21 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import Mascot from "@/components/Mascot";
+import { ldJson, pageMeta, PERSON } from "@/lib/seo";
 
-export const metadata = {
-  title: "About · Chirp",
-  description: "Why Chirp was created, who builds it, and the DBT skills at its heart.",
+export const metadata = pageMeta(
+  "/about",
+  "About Chirp and founder Lisa Davis",
+  "Why Lisa Davis and NewPath Innovations built Chirp, a DBT skills app, and the four DBT skill areas at its heart: mindfulness, distress tolerance, emotion regulation and relationships.",
+);
+
+const ABOUT_GRAPH = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  url: "https://playchirp.com/about/",
+  name: "About Chirp",
+  about: { "@id": "https://playchirp.com/#app" },
+  mainEntity: PERSON,
 };
 
 const MODULES = [
@@ -15,9 +26,25 @@ const MODULES = [
 ];
 
 
+const LETTER = [
+  "Hi, I’m Lisa Davis.",
+  "I was six when I was first sent to therapy. I grew up around people I loved who were struggling with their mental health, and I got used to my feelings taking a back seat to whoever was having the hardest day. Even from the back seat, apparently, I managed to get loud enough for the grown-ups to call my behavior “too much.”",
+  "That first appointment led to years of psychologists trying to help me, or trying to help my parents figure out how to help me. Somewhere along the way, I decided I wanted to skill up emotionally for my own sake. I wanted better relationships with the people I loved. I wanted a little peace in my own head, too.",
+  "One of my psychologists suggested dialectical behavior therapy (DBT) and did the yearlong training. We learned the skills in order, one at a time, and it was some of the most valuable work I’ve ever done. Back in my everyday life, the hard part was remembering the right skill in the heat of the moment.",
+  "In training, they tell you to practice, practice, practice. Practice when you’re only a little irritated. Practice on an ordinary Tuesday when you have time to fumble through a skill and try it again. Then one day, one day, when you really need it, a skill will kick in on its own. In my experience, that’s exactly what happens. I’ve caught myself using a skill before I even realized I’d reached for it.",
+  "Practice takes time, and I leaned on everything I could find. My therapists were a huge part of it. So were DBT workbooks, skill apps, diary apps and flashcard decks, which all have real value for getting familiar with the skills, learning the theory, and understanding DBT deeply. What I still wanted was help in the moment itself, at 2 a.m. or right after a hard conversation.",
+  "I kept thinking about the moments when I could still use some help. I wanted something I could open and say, “I’m furious and I’m about to send a text I’ll regret.” Something that would meet me right there, help me choose a skill, and walk me through it while the text was still in drafts.",
+  "So in 2016, I started building Chirp with my team at NewPath Innovations, the digital therapeutics company. We built it to work alongside therapy, workbooks and everything else you use, as an independent tool that’s in your pocket 24/7, ready to help in the moment. Of everything we’ve made, it’s the one closest to my heart.",
+  "Early on, Dr. Marsha Linehan, who created DBT, saw our first prototypes and encouraged us to keep going. Hearing that from the person whose work had already helped me so much meant a great deal to us.",
+  "Since then, our designers, developers, and mental health specialists have spent years listening to feedback, testing, and refining Chirp. We care about getting the skills right and making them easy to reach for in everyday life.",
+  "You can use Chirp to practice between therapy sessions, learn at your own pace, or get help finding a skill in the middle of a hard moment. You can start by saying exactly what’s going on, in your own words.",
+  "I think about that six-year-old sometimes. I wish I could tell her that she’d feel things deeply her whole life, and that she’d learn what to do when those feelings showed up. I built Chirp because I wanted more people to have that chance. I hope it helps you find a little of the peace I was looking for, too."
+];
+
 export default function AboutPage() {
   return (
     <Shell gated={false} hideNav width="wide">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(ABOUT_GRAPH)} />
       {/* Hero */}
       <section className="pb-12 pt-6 text-center sm:pt-10">
         <span className="chip border border-hair bg-white">About Chirp</span>
@@ -64,32 +91,9 @@ export default function AboutPage() {
           </header>
 
           <div className="mt-6 space-y-4 text-[1.08rem] leading-relaxed">
-            <p>Hi, I&apos;m Lisa Davis.</p>
-            <p>
-              I&apos;ve spent my career building technology for one reason: to help people feel better and live fuller lives. I run NewPath Innovations, a digital therapeutics company that creates apps for mental and behavioral health. Of everything we&apos;ve made, Chirp is the one closest to my heart.
-            </p>
-            <p>
-              Here&apos;s what I kept seeing. The hardest moments in life rarely happen in a therapist&apos;s office. They happen at 2 a.m. when your thoughts won&apos;t stop. They happen in the hallway after a friend says something that cuts deep, or in the car right after a fight with someone you love. Those are the moments when the skills that could help feel furthest away.
-            </p>
-            <p>
-              DBT gives people real, practical skills for those moments. I&apos;ve watched those skills change lives. But knowing a skill and reaching for it when your heart is pounding are two very different things. I wanted to close that gap. I wanted something that shows up for you right when you need it, listens without judging, and gently walks you through what to do next.
-            </p>
-            <p className="font-display text-[1.35rem] font-extrabold leading-snug text-ink">
-              So in 2016, we started building Chirp. We&apos;ve never stopped.
-            </p>
-            <p>
-              Early on, Dr. Marsha Linehan, who created DBT, saw our first prototypes and encouraged us to keep going. I&apos;ll never forget that. It reminded me why the work mattered and how much care it deserved.
-            </p>
-            <p>
-              Since then, a large team of designers, developers and mental health specialists has poured love and passion into Chirp, testing, listening, rebuilding and refining it again and again. We understand DBT deeply and we honor it. Our job has been to carry it into today&apos;s world, so it fits the way people actually live, talk and ask for help now.
-            </p>
-            <p>
-              Chirp is here for you in whatever way you need. If you&apos;re in therapy, it helps you practice between sessions so the skills really stick. If you&apos;re on your own, it&apos;s a patient guide that lets you learn at your own pace. And in the tough moments, it meets you where you are with the skill you need right then.
-            </p>
-            <p>
-              If you take one thing from me, let it be this: struggling doesn&apos;t mean you&apos;re broken. It means you&apos;re human. Skills can be learned. Feelings can be survived. Small steps, taken again and again, can change a life. I&apos;ve believed that my whole career, and I believe it about you.
-            </p>
-            <p>Thank you for letting Chirp be part of your journey.</p>
+            {LETTER.map((t, i) => (
+              <p key={i}>{t}</p>
+            ))}
           </div>
 
           <footer className="mt-8 flex items-center gap-3 border-t border-white/70 pt-6">

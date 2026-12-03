@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_SESSION['admin'])) {
 $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 
 function page(string $title, string $body): never {
-    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/icon-192.png"><title>' . $title . '</title><style>' . hubCss() . '</style></head><body>' . $body . '</body></html>';
+    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/chirp-icon-v3.ico" sizes="any"><link rel="icon" href="/icon-192.png?v=3" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><title>' . $title . '</title><style>' . hubCss() . '</style></head><body>' . $body . '</body></html>';
     exit;
 }
 

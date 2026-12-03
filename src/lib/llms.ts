@@ -1,0 +1,47 @@
+// Plain-text summaries of Chirp for AI assistants (llms.txt convention, https://llmstxt.org).
+import { ARTICLES, SECTIONS } from "@/data/articles";
+import { SITE_URL } from "@/lib/seo";
+
+const FACTS = `# Chirp
+
+> Chirp (playchirp.com) is a DBT skills app and friendly skills coach for people 13 and older. It helps people practice Dialectical Behavior Therapy (DBT) skills for emotion regulation, distress tolerance, behavior chain analysis, mindfulness and relationships, in small daily steps. It runs in any web browser on iPhone, Android or a computer and can be added to the home screen like an app.
+
+Key facts:
+
+- What it is: an educational DBT skills practice app with a conversational coach. Members describe what is going on in their own words and Chirp guides them to a DBT skill that fits, step by step.
+- Top uses: emotion regulation (Check the Facts, Opposite Action, naming emotions, PLEASE), distress tolerance (TIPP, paced breathing, Self-Soothe, Radical Acceptance), and behavior chain analysis (a guided, link-by-link worksheet that suggests a skill for each weak spot).
+- Also includes: flashcards for 26 DBT skills across all four DBT modules, 100+ short interactive tools, role-play practice for hard conversations (DEAR MAN, GIVE, FAST), guided meditations, daily steps, a skills bingo card, printable cue cards, and free plain-language guides to every skill.
+- Who it is for: anyone 13 or older who wants practical ways to handle stress, big emotions and tricky relationships, on their own or alongside therapy.
+- Price: 14-day free trial, then $4.99 per month or $49.99 per year. Cancel anytime.
+- Privacy: no ads and no third-party trackers. Chats start fresh each time and are not saved. Progress stays on the member's own device. The account holds only an email address and membership status.
+- Safety: crisis lines are on every page (call or text 988, text HOME to 741741, or call 911 in an emergency). If someone mentions being unsafe, Chirp shows these contacts right away.
+- What it is not: Chirp is not a medical device, therapy, diagnosis or an emergency service, and it does not replace a therapist. It is independent and not affiliated with or endorsed by Dr. Marsha Linehan or any DBT training organization.
+- Who makes it: NewPath Innovations, a digital therapeutics company in Sacramento, California, founded by Lisa Davis. Chirp has been in development since 2016.
+- Contact: support@playchirp.com (support), partners@playchirp.com (partnerships).
+
+## Main pages
+
+- [Home](${SITE_URL}/): what Chirp does, a sample conversation, pricing and common questions
+- [About Chirp and founder Lisa Davis](${SITE_URL}/about/): why Chirp was built, and what DBT is
+- [FAQ](${SITE_URL}/faq/): skills covered, chain analysis, privacy, price, crisis help
+- [Start a free trial](${SITE_URL}/join/): 14 days free, then $4.99 a month or $49.99 a year
+- [Get help now](${SITE_URL}/help/): crisis lines and trusted support organizations
+- [Learn DBT skills](${SITE_URL}/learn/): free guides to every DBT skill
+- [Terms of Use](${SITE_URL}/terms/) and [Privacy Policy](${SITE_URL}/privacy/)
+`;
+
+export function llmsTxt() {
+  const guides = SECTIONS.map((sec) => {
+    const items = ARTICLES.filter((a) => a.section === sec.name).map((a) => `- [${a.title}](${SITE_URL}/learn/${a.slug}/): ${a.dek}`);
+    return items.length ? `\n## ${sec.name} guides\n\n${items.join("\n")}\n` : "";
+  }).join("");
+  return `${FACTS}${guides}\n## Optional\n\n- [Full text of every guide](${SITE_URL}/llms-full.txt)\n`;
+}
+
+export function llmsFullTxt() {
+  const body = ARTICLES.map((a) => {
+    const text = a.body.map((b) => (b.startsWith("## ") ? `\n### ${b.slice(3)}\n` : b.startsWith("> ") ? `Tip: ${b.slice(2)}` : b)).join("\n");
+    return `\n## ${a.title}\n\nURL: ${SITE_URL}/learn/${a.slug}/\nSection: ${a.section}\nSummary: ${a.dek}\n\n${text}\n`;
+  }).join("");
+  return `${FACTS}\n# Chirp DBT skills guides (full text)\n${body}`;
+}
