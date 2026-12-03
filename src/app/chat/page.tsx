@@ -11,7 +11,7 @@ import { getSkill, getModule, SKILLS } from "@/data/skills";
 import { checkMessage, crisisTopics, maxRisk, type CrisisTopic } from "@/lib/crisis";
 import { loadProfile, logToday, todaysMood } from "@/lib/profile";
 import { isOn } from "@/lib/features";
-import TalkSwitch, { useTalk } from "@/components/TalkSwitch";
+import TalkSwitch, { TalkStart, getTalk, syncTalkDefault, useTalk } from "@/components/TalkSwitch";
 import { skillLabel, type Talk } from "@/lib/talk";
 import type { ChatMessage, ChatResponse } from "@/lib/types";
 
@@ -62,6 +62,7 @@ export default function ChatPage() {
       history.replaceState(null, "", "/chat/");
     }
     setRoleplay(isOn(loadProfile(), "roleplay"));
+    syncTalkDefault();
     if (q) {
       pendingQ.current = q.slice(0, MAX_INPUT);
       history.replaceState(null, "", "/chat/");
@@ -110,7 +111,7 @@ export default function ChatPage() {
         body: JSON.stringify({
           messages: next.map(({ role, content }) => ({ role, content })),
           mood: todaysMood(loadProfile()),
-          talk: loadProfile().talk === "dbt" ? "dbt" : "everyday",
+          talk: getTalk(),
         }),
       });
       if (res.status === 401 && localRisk !== "urgent") {
@@ -293,6 +294,7 @@ export default function ChatPage() {
             </span>
             <h2 className="mt-3 font-display text-2xl font-extrabold">How would you like to start?</h2>
             <p className="text-sm text-soft">Talk something through, or practice a hard conversation.</p>
+            <TalkStart />
             <p className="mx-auto mt-3 flex max-w-md items-start gap-2 rounded-[16px] bg-p-mint px-3.5 py-2.5 text-left text-sm">
               <span aria-hidden>🔒</span>
               <span>

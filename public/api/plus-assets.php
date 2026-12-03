@@ -381,6 +381,14 @@ body.overview { background: var(--page); }
 .talkopt small { display: block; color: var(--soft); font-size: .85rem; line-height: 1.35; margin-top: 2px; }
 .talkopt em { display: block; font-size: .85rem; line-height: 1.35; margin-top: 3px; }
 
+/* First-chat word style question */
+.talkstart { max-width: 560px; margin: 14px auto 0; text-align: left; border: 2px solid var(--hair); border-radius: 18px; background: #fff; padding: 12px; }
+.talkstart h3 { font-size: 1.05rem; margin: 0 0 8px; }
+.talkstart .talkopts { grid-template-columns: 1fr 1fr; }
+.talkstart .talkopt { padding: 10px 12px; border-radius: 14px; }
+.talkstart .talkopt em { color: var(--org-deep, var(--org)); font-style: normal; font-weight: 700; }
+.talkstart p { margin-top: 8px; }
+
 /* Chirp+ usage sharing (About card) and staff dashboard. Appended to plus.css by plus-build.mjs. */
 .sharecard { padding: 16px; border-left: 4px solid var(--org); }
 .sharecard h2 { font-size: 1.25rem; }
@@ -468,6 +476,23 @@ body.mgr { background: var(--page); }
 .pricetable td:first-child b { font-size: 1.05rem; }
 .pricetable tr.hi td { background: var(--p-yellow); }
 
+/* Default settings */
+.defcard { padding: 16px; margin-top: 16px; }
+.defcard h2 { margin: 0; }
+.defcard fieldset { border: 0; padding: 0; margin: 14px 0 0; }
+.defcard legend { font-weight: 800; margin-bottom: .4rem; }
+.defrow { margin-top: 14px; max-width: 420px; }
+.defopts { display: grid; gap: 8px; }
+@media (min-width: 760px) { .defopts { grid-template-columns: repeat(3, 1fr); } }
+.defchks { display: grid; gap: 8px; margin-top: 8px; }
+@media (min-width: 760px) { .defchks { grid-template-columns: 1fr 1fr; } }
+.defopt, .defchk { display: flex; gap: 10px; align-items: flex-start; border: 2px solid var(--hair); border-radius: 14px; padding: 10px 12px; cursor: pointer; background: #fff; }
+.defopt:has(input:checked), .defchk:has(input:checked) { border-color: var(--org); background: var(--p-yellow); }
+.defopt input, .defchk input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--org); }
+.defopt b, .defchk b { display: block; font-weight: 800; line-height: 1.2; }
+.defopt small, .defchk small { display: block; color: var(--soft); font-size: .85rem; line-height: 1.35; margin-top: 2px; }
+.defcard .row { margin-top: 14px; }
+
 CHIRP_PLUS_END,
   'js' => <<<'CHIRP_PLUS_END'
 // Chirp Pro+ : the client-facing Chirp app, co-branded for an organization.
@@ -490,13 +515,19 @@ CHIRP_PLUS_END,
 
   // ---------------- device storage (plan + my people only) ----------------
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
+  // Staff Default settings: word style and starting stage, until the person picks their own.
+  const DEF = ORG.defaults || {};
   let S = Object.assign({ phase: ORG.phases[0].id, done: {}, people: {}, name: "", talk: "everyday" }, load());
+  if (!S.talkSet) S.talk = DEF.talk || "everyday";
+  if (!S.phaseSet && DEF.phase && ORG.phases.some((p) => p.id === DEF.phase)) S.phase = DEF.phase;
   // How Chirp talks: everyday words (default) or DBT terms. Same wording as the main Chirp app.
   const TALK = BOOT.talk || { options: [], plain: {} };
   const skillName = (s) => (S.talk === "everyday" && TALK.plain[s.id]) || s.name;
   const talkSwitch = (full) => full
     ? `<div class="talkopts" role="group" aria-label="How Chirp talks">${TALK.options.map((o) => `<button class="talkopt" aria-pressed="${S.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.desc)}</small><em>${esc(o.example)}</em></span></button>`).join("")}</div>`
     : `<div class="talk" role="group" aria-label="How Chirp talks">${TALK.options.map((o) => `<button aria-pressed="${S.talk === o.id}" aria-label="${esc(o.label + ": " + o.desc)}" data-talk="${o.id}" title="${esc(o.desc)}">${o.id === "dbt" ? "DBT" : "Everyday"}</button>`).join("")}</div>`;
+  // First chat: ask how Chirp should talk, until the person picks one.
+  const talkStart = () => `<section class="talkstart" aria-labelledby="ts-h"><h3 id="ts-h">How should Chirp talk with you?</h3><div class="talkopts" role="group" aria-labelledby="ts-h">${TALK.options.map((o) => `<button class="talkopt" aria-pressed="${S.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.id === "dbt" ? "Names like TIPP and DEAR MAN." : "Plain talk, no therapy terms.")}</small>${DEF.talk === o.id ? `<em>Suggested by ${esc(ORG.name)}</em>` : ""}</span></button>`).join("")}</div><p class="muted small">Pick one, or just start typing. You can switch any time with the Everyday / DBT button at the top.</p></section>`;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
   const phase = () => ORG.phases.find((p) => p.id === S.phase) || ORG.phases[0];
   const phaseIdx = () => ORG.phases.indexOf(phase());
@@ -984,7 +1015,7 @@ ${crisisBar()}`;
     const th = $("#thread"); if (!th) return;
     if (!chat.length) {
       th.innerHTML = `<div class="start"><div class="bigbird">${bird(88)}</div><h2>How would you like to start?</h2><p class="muted">Pick one to get a starter sentence, change the words to fit you, then send.</p>
-        <div class="modes">${MODES.map((md2) => `<button class="mode ${md2.c}" data-startmode="${md2.id}"><span class="emo">${md2.emo}</span><b>${esc(md2.name)}</b><small>${esc(md2.sub)}</small><span class="go">${ic("arrow")}</span></button>`).join("")}</div>
+        ${S.talkSet ? "" : talkStart()}<div class="modes">${MODES.map((md2) => `<button class="mode ${md2.c}" data-startmode="${md2.id}"><span class="emo">${md2.emo}</span><b>${esc(md2.name)}</b><small>${esc(md2.sub)}</small><span class="go">${ic("arrow")}</span></button>`).join("")}</div>
         <div class="msg bot" style="margin-top:16px;text-align:left"><span class="bav">${bird(28)}</span><div class="bubble"><p>Hi${S.name ? " " + esc(S.name) : ""}, I'm Chirp. I'm here to help with cravings, hard feelings and tough conversations, any hour. What's going on?</p></div></div></div>`;
       glue(th); return;
     }
@@ -1071,8 +1102,8 @@ ${crisisBar()}`;
   function onClick(e) {
     const tk = e.target.closest("[data-talk]");
     if (tk) {
-      if (S.talk === tk.dataset.talk) return;
-      S.talk = tk.dataset.talk; save();
+      if (S.talk === tk.dataset.talk && S.talkSet) return;
+      S.talk = tk.dataset.talk; S.talkSet = true; save();
       if (chat.some((c) => c.role === "user")) chat.push({ role: "assistant", content: S.talk === "dbt" ? "Got it! From now on I'll use DBT terms and skill names, so you can learn them as we go." : "Got it! From now on I'll keep it in everyday words, no therapy terms." });
       const scroll = window.scrollY; render(); window.scrollTo(0, scroll);
       toast(S.talk === "dbt" ? "Chirp will use DBT terms." : "Chirp will use everyday words.");
@@ -1086,7 +1117,7 @@ ${crisisBar()}`;
     if (t.dataset.mode) { const md2 = MODES.find((x) => x.id === t.dataset.mode); fillAsk(md2.text, md2.tip); return; }
     if (t.dataset.startmode) { const md2 = MODES.find((x) => x.id === t.dataset.startmode); fillAsk(md2.text, md2.tip); return; }
     if (t.dataset.skill) { openSkill(t.dataset.skill); return; }
-    if (t.dataset.phase) { S.phase = t.dataset.phase; save(); render(); toast("Plan updated for " + phase().name + "."); return; }
+    if (t.dataset.phase) { S.phase = t.dataset.phase; S.phaseSet = true; save(); render(); toast("Plan updated for " + phase().name + "."); return; }
     if (t.dataset.filter) { skillFilter = t.dataset.filter; render(); return; }
     const a = t.dataset.act;
     if (a === "exit") { chat = []; location.replace("https://www.google.com"); }
@@ -1102,7 +1133,7 @@ ${crisisBar()}`;
     else if (a === "printpage") window.print();
     else if (a === "emailplan") location.href = "mailto:?subject=" + encodeURIComponent("My recovery plan") + "&body=" + encodeURIComponent(planText());
     else if (a === "clearpeople") { S.people = {}; save(); render(); toast("Removed from this device."); }
-    else if (a === "cleardevice") { try { localStorage.removeItem(KEY); } catch {} S = { phase: ORG.phases[0].id, done: {}, people: {}, name: "", talk: "everyday" }; chat = []; render(); toast("Everything on this device was cleared."); }
+    else if (a === "cleardevice") { try { localStorage.removeItem(KEY); } catch {} S = { phase: DEF.phase || ORG.phases[0].id, done: {}, people: {}, name: "", talk: DEF.talk || "everyday" }; chat = []; render(); toast("Everything on this device was cleared."); }
     else if (a === "signout") { chat = []; fetch(BASE + "?do=logout", { method: "POST" }).finally(() => location.replace(BASE)); }
     else if (a === "beginyes") { chat = []; lastError = ""; $("#layer").innerHTML = ""; drawThread(); const ta = $("#msg"); ta && (ta.value = "", ta.focus()); toast("Fresh start. Nothing from that chat was kept."); }
   }
@@ -1244,6 +1275,15 @@ CHIRP_PLUS_END,
     const name = $("#pname").value.trim(); if (!name) return;
     const r = await post("m-add", { name });
     if (r.code) { showCode(name, r.code); $("#pname").value = ""; } else $("#codeout").innerHTML = `<p class="bad">That didn't work. Try again in a minute.</p>`;
+  };
+  const df = $("#defform");
+  if (df) df.onsubmit = async (e) => {
+    e.preventDefault();
+    const show = [...df.querySelectorAll('input[name="show"]')];
+    const defaults = { talk: (df.querySelector('input[name="talk"]:checked') || {}).value || "", phase: df.phase.value, hide: show.filter((c) => !c.checked).map((c) => c.value) };
+    if (!show.some((c) => c.checked)) { $("#defsaved").textContent = "Keep at least one contact ticked."; return; }
+    const r = await post("m-defaults", { defaults });
+    $("#defsaved").textContent = r.ok ? "Saved. People see it the next time they open the app." : "That didn't save. Try again in a minute.";
   };
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-m]"); if (!b) return;

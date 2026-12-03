@@ -18,7 +18,7 @@ function proClientsApi(): never
         proJson(['error' => 'Client sharing isn’t available right now. Please try again soon.'], 503);
     }
     $me = shareCurrentViewer('pro');
-    $pub = fn(array $v) => ['name' => $v['name'], 'org' => $v['org'], 'email' => $v['email']];
+    $pub = fn(array $v) => ['name' => $v['name'], 'org' => $v['org'], 'email' => $v['email'], 'prefs' => (object) shareCleanPrefs(json_decode((string) ($v['prefs'] ?? '{}'), true))];
 
     if ($act === 'signup' || $act === 'login') {
         if (chirpThrottle('proacct', 8)) proJson(['error' => 'Too many tries. Please wait a minute.'], 429);
@@ -45,6 +45,9 @@ function proClientsApi(): never
             break;
         case 'unlink':
             shareViewerUnlink($vid, (int) ($in['id'] ?? 0));
+            break;
+        case 'prefs':
+            $me['prefs'] = json_encode(shareViewerSetPrefs($vid, is_array($in['prefs'] ?? null) ? $in['prefs'] : []));
             break;
         case 'relabel':
             shareRelabel($vid, (int) ($in['id'] ?? 0), (string) ($in['label'] ?? ''));

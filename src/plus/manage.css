@@ -84,3 +84,20 @@ body.mgr { background: var(--page); }
 .pricetable td b { font-family: var(--disp); font-size: 1.35rem; }
 .pricetable td:first-child b { font-size: 1.05rem; }
 .pricetable tr.hi td { background: var(--p-yellow); }
+
+/* Default settings */
+.defcard { padding: 16px; margin-top: 16px; }
+.defcard h2 { margin: 0; }
+.defcard fieldset { border: 0; padding: 0; margin: 14px 0 0; }
+.defcard legend { font-weight: 800; margin-bottom: .4rem; }
+.defrow { margin-top: 14px; max-width: 420px; }
+.defopts { display: grid; gap: 8px; }
+@media (min-width: 760px) { .defopts { grid-template-columns: repeat(3, 1fr); } }
+.defchks { display: grid; gap: 8px; margin-top: 8px; }
+@media (min-width: 760px) { .defchks { grid-template-columns: 1fr 1fr; } }
+.defopt, .defchk { display: flex; gap: 10px; align-items: flex-start; border: 2px solid var(--hair); border-radius: 14px; padding: 10px 12px; cursor: pointer; background: #fff; }
+.defopt:has(input:checked), .defchk:has(input:checked) { border-color: var(--org); background: var(--p-yellow); }
+.defopt input, .defchk input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--org); }
+.defopt b, .defchk b { display: block; font-weight: 800; line-height: 1.2; }
+.defopt small, .defchk small { display: block; color: var(--soft); font-size: .85rem; line-height: 1.35; margin-top: 2px; }
+.defcard .row { margin-top: 14px; }

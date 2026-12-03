@@ -22,7 +22,7 @@ const PLUS_PASSWORD_HASH = '$2y$10$3LaRWUfaoWd.atpKRWDsKOf2wtVyNugG8QFHNHLRkagH2
 const PLUS_SESSION_HOURS = 12;
 const PLUS_MAX_INPUT = 500;
 const PLUS_MAX_HISTORY = 20;
-const PLUS_VERSION = '2';
+const PLUS_VERSION = '3';
 
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
@@ -90,6 +90,8 @@ if ($method === 'POST' && $do === 'chat') {
 }
 // Participant codes, usage sharing and the staff dashboard (plus-manage.php).
 plusPartnerRoutes($org, $base, $method, $do);
+// Staff Default settings (word style, starting stage, contacts shown) for the app and the chat.
+if ($org) $org = plusApplyDefaults($org);
 
 // The web server hands out PDFs in this folder directly, so any request to /plus first
 // moves freshly uploaded partner PDFs into the private data folder (even before sign-in).

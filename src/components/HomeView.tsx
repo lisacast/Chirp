@@ -9,6 +9,7 @@ import { PLANS } from "@/components/PlanPicker";
 import { CheckIcon } from "@/components/Icons";
 import { useEffect, useState } from "react";
 import { giftCampaignOn } from "@/lib/gift";
+import ProductHuntBadge from "@/components/ProductHuntBadge";
 
 export default function Welcome() {
   const perks = [
@@ -222,6 +223,9 @@ export default function Welcome() {
           </Link>
         </div>
       </section>
+      <div className="flex justify-center pt-8">
+        <ProductHuntBadge />
+      </div>
     </Shell>
   );
 }
