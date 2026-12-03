@@ -41,8 +41,9 @@ for (const f of readdirSync(new URL("src/plus/orgs/", root))) {
 }
 
 const parts = {
-  css: read("src/plus/plus.css"),
-  js: read("src/plus/plus.js"),
+  css: read("src/plus/plus.css") + "\n" + read("src/plus/manage.css"),
+  js: read("src/plus/plus.js") + "\n" + read("src/plus/track.js"),
+  "manage-js": read("src/plus/manage.js"),
   tidy: `(${installTidyText.toString()})();\n`,
   skills: JSON.stringify(skills),
   crisis: JSON.stringify(crisis),

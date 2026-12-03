@@ -12,6 +12,8 @@
 // keeps no copy. Only anonymous daily counts are kept (no text, no IDs).
 declare(strict_types=1);
 require_once __DIR__ . '/metrics-lib.php';
+define('CHIRP_PLUS_APP', true);
+require_once __DIR__ . '/plus-manage.php';
 
 // Shared preview password, stored only as a hash (the code is public on GitHub).
 // To change it: php -r 'echo password_hash("NEW", PASSWORD_DEFAULT);' and paste the hash here,
@@ -51,10 +53,11 @@ if ($method === 'GET' && isset($_GET['asset'])) {
     $assets = plusAssets();
     $public = ['css' => 'text/css', 'font-baloo' => 'font/woff2', 'font-figtree' => 'font/woff2'];
     $public['tidy'] = 'application/javascript';
-    $type = $public[$a] ?? (str_starts_with($a, 'logo-') ? 'image/png' : ($a === 'js' ? 'application/javascript' : null));
-    if ($type === null || !isset($assets[$a]) || ($a === 'js' && !plusSignedIn())) { http_response_code(404); exit; }
-    header('Content-Type: ' . $type . ($type === 'text/css' || $a === 'js' || $a === 'tidy' ? '; charset=utf-8' : ''));
-    header('Cache-Control: ' . ($a === 'js' ? 'private, max-age=300' : 'public, max-age=86400'));
+    $type = $public[$a] ?? (str_starts_with($a, 'logo-') ? 'image/png' : (in_array($a, ['js', 'manage-js'], true) ? 'application/javascript' : null));
+    if ($type === null || !isset($assets[$a]) || ($a === 'js' && !plusSignedIn()) || ($a === 'manage-js' && (!$org || !plusManagerSignedIn($org)))) { http_response_code(404); exit; }
+    $priv = $a === 'js' || $a === 'manage-js';
+    header('Content-Type: ' . $type . ($type === 'text/css' || $priv || $a === 'tidy' ? '; charset=utf-8' : ''));
+    header('Cache-Control: ' . ($priv ? 'private, max-age=300' : 'public, max-age=86400'));
     echo str_starts_with($a, 'font-') || str_starts_with($a, 'logo-') ? base64_decode($assets[$a]) : $assets[$a];
     exit;
 }
@@ -64,7 +67,7 @@ header('Cache-Control: no-store');
 if ($method === 'POST' && $do === 'unlock') {
     $pw = (string) ($_POST['pw'] ?? '');
     $age = !empty($_POST['age']) || $org === null;
-    $ok = !chirpThrottle('pluspw', 8) && password_verify(trim($pw), plusPasswordHash());
+    $ok = !chirpThrottle('pluspw', 8) && (password_verify(trim($pw), plusPasswordHash()) || ($org && $age && plusUnlockWithCode($org, $pw)));
     if ($ok && $age) {
         plusSetCookie(plusIssueToken());
         chirpCount(['plus_signin' => 1] + ($orgId ? ['plus_signin:' . $orgId => 1] : []));
@@ -85,6 +88,8 @@ if ($method === 'POST' && $do === 'chat') {
     if (!$org) plusJson(['error' => 'org'], 400);
     plusChat($org);
 }
+// Participant codes, usage sharing and the staff dashboard (plus-manage.php).
+plusPartnerRoutes($org, $base, $method, $do);
 
 if (!plusSignedIn()) plusLockPage($org, $base, '');
 $org ? plusAppPage($org, $base) : plusOverviewPage($orgs);
@@ -209,7 +214,7 @@ function plusAppPage(array $org, string $base): never
     header('Content-Type: text/html; charset=utf-8');
     $cat = json_decode(plusAssets()['skills'], true);
     $crisis = json_decode(plusAssets()['crisis'], true);
-    $boot = ['org' => $org, 'base' => rtrim($base, '/') === '' ? '/' : $base, 'skills' => $cat, 'urgent' => $crisis['urgent'], 'fallback' => $crisis['fallback']];
+    $boot = ['org' => $org, 'base' => rtrim($base, '/') === '' ? '/' : $base, 'skills' => $cat, 'urgent' => $crisis['urgent'], 'fallback' => $crisis['fallback'], 'participant' => plusParticipantBoot($org)];
     $js = (rtrim($base, '/') === '' ? '/' : $base) . '?asset=js&amp;v=' . PLUS_VERSION;
     echo plusHead($org['name'] . ' · powered by Chirp', $base, $org);
     echo '<body><noscript>Chirp needs JavaScript turned on.</noscript>'

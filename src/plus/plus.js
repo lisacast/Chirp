@@ -5,6 +5,7 @@
 (() => {
   "use strict";
   const BOOT = JSON.parse(document.getElementById("boot").textContent);
+  window.chirpPlusBoot = BOOT; // read by track.js (the page body is redrawn below)
   const ORG = BOOT.org;
   const BASE = BOOT.base; // e.g. /plus/wayout
   const CAT = BOOT.skills;
@@ -298,7 +299,7 @@ ${crisisBar()}`;
     modal(`<div style="--mc:${m.color}"><p class="kicker" style="color:${m.color}">${esc(m.name || "")}</p><h2 style="font-size:1.7rem;margin-top:2px">${esc(s.name)}</h2>
       <p style="font-weight:700;margin-top:4px">${esc(s.tagline)}</p><p class="muted" style="margin-top:6px">${esc(s.what)}</p>
       <ol class="steps">${s.steps.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ol>
-      <div class="row wrap" style="margin-top:16px"><button class="btn btn-primary" data-fill="${esc("I'd like to practice " + s.name + " on something going on in my life.")}">Practice with Chirp</button><button class="btn btn-outline" data-act="closemodal">Close</button></div></div>`);
+      <div class="row wrap" style="margin-top:16px"><button class="btn btn-primary" data-fill="${esc("I'd like to practice " + s.name + " on something going on in my life.")}">Practice with Chirp</button><button class="btn btn-outline" data-practiced="${esc(s.id)}">I practiced this</button><button class="btn btn-outline" data-act="closemodal">Close</button></div></div>`);
   }
   function modal(inner, menu = false) {
     $("#layer").innerHTML = `<div class="sheet-bg ${menu ? "menu" : "modal"}" data-act="closebg"><div class="sheet" role="dialog" aria-modal="true">${inner}</div></div>`;
@@ -357,6 +358,7 @@ ${crisisBar()}`;
         <div class="card" style="padding:14px"><b>🩺 Not medical care</b><p class="muted small">Chirp is an AI skills guide, not a counselor, doctor or crisis line. It works alongside your program.</p></div>
       </div></section>
       <p class="muted small" style="margin-top:18px">For ages 13 and up. Made by NewPath Innovations. DBT was developed by Marsha M. Linehan. Learn more at <a href="${esc(ORG.website.href)}" target="_blank" rel="noreferrer">${esc(ORG.website.label)}</a>.</p>
+      <div id="sharecard"></div>
       <div class="row wrap" style="margin-top:14px"><button class="btn btn-outline" data-act="cleardevice">Clear everything on this device</button><button class="btn btn-outline" data-act="signout">Sign out</button></div>`;
     return { html, title: "About" };
   }
@@ -382,8 +384,8 @@ ${crisisBar()}`;
   function vTool(id) {
     const t = TOOLS.find((x) => x.id === id); if (!t) return vTools();
     const head = `<a class="small" href="#tools" style="font-weight:800">← All tools</a><div class="pagehead" style="margin-top:8px"><span class="ph-ic ${t.c}">${t.emo}</span><div><h1>${esc(t.name)}</h1><p>${esc(t.sub)}</p></div></div>`;
-    const done = (what) => `<div class="card" style="padding:16px;margin-top:14px;text-align:center"><h2 style="font-size:1.4rem">Nice work. ${what}</h2><p class="muted" style="margin-top:4px">Want to talk about what came up? Chirp can help you plan your next hour.</p>
-      <div class="row wrap" style="justify-content:center;margin-top:12px"><button class="btn btn-primary" data-fill="${esc("I just finished the " + t.name + " tool. Can you help me plan my next hour?")}">Talk it through</button><a class="btn btn-outline" href="#tools">Back to tools</a></div></div>`;
+    const done = (what) => (window.dispatchEvent(new CustomEvent("chirp:done", { detail: { tool: t.id } })), `<div class="card" style="padding:16px;margin-top:14px;text-align:center"><h2 style="font-size:1.4rem">Nice work. ${what}</h2><p class="muted" style="margin-top:4px">Want to talk about what came up? Chirp can help you plan your next hour.</p>
+      <div class="row wrap" style="justify-content:center;margin-top:12px"><button class="btn btn-primary" data-fill="${esc("I just finished the " + t.name + " tool. Can you help me plan my next hour?")}">Talk it through</button><a class="btn btn-outline" href="#tools">Back to tools</a></div></div>`);
     if (t.kind === "steps") {
       let i = 0;
       return { title: t.name, html: head + `<div id="tbox"></div>`, after: (m) => {

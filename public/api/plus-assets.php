@@ -365,6 +365,60 @@ body.overview { background: var(--page); }
   .contact .who { flex: 1 1 160px; }
 }
 
+/* Chirp+ usage sharing (About card) and staff dashboard. Appended to plus.css by plus-build.mjs. */
+.sharecard { padding: 16px; border-left: 4px solid var(--org); }
+.sharecard h2 { font-size: 1.25rem; }
+.seelist { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; font-size: .92rem; }
+.seelist li::before { display: inline-block; width: 1.4em; font-weight: 800; }
+.seelist .yes::before { content: "✓"; color: var(--green-ink); }
+.seelist .no::before { content: "✕"; color: var(--coral-ink); }
+
+body.mgr { background: var(--page); }
+.mgrbar { background: #fff; border-bottom: 1px solid var(--hair); position: sticky; top: 0; z-index: 5; }
+.mgrbar .in { max-width: 1080px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mgrbar .cobrand { flex-direction: row; gap: .6rem; text-align: left; }
+.mgrbar .orgname { font-size: 1.05rem; }
+.tag-pro { background: var(--org-soft); color: var(--org-deep); }
+.tag-wait { background: var(--p-yellow); margin-left: 6px; }
+.tag-off { background: var(--p-blush); color: var(--coral-ink); margin-left: 6px; }
+.mgrmain { max-width: 1080px; margin: 0 auto; padding: 16px 16px 40px; }
+.mgrmain h1 { font-size: 1.8rem; margin-top: 6px; }
+.mgrmain h2 { font-size: 1.3rem; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+.kpi { background: #fff; border: 1px solid var(--hair); border-radius: 18px; padding: 12px 14px; border-top: 4px solid var(--org); }
+.kpi b { font-family: var(--disp); font-size: 1.6rem; display: block; line-height: 1.1; }
+.kpi small { color: var(--soft); }
+.addcard { padding: 16px; }
+.codebox { margin-top: 12px; background: var(--p-mint); border: 1px solid #bfe8d2; border-radius: 16px; padding: 12px 14px; }
+.codebox .code { font-family: ui-monospace, Menlo, monospace; font-size: 1.8rem; font-weight: 800; letter-spacing: .08em; margin: 4px 0; }
+.plist { display: grid; gap: 8px; margin-top: 10px; }
+.prow { background: #fff; border: 1px solid var(--hair); border-radius: 16px; }
+.prow summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.4fr .8fr 1.6fr .6fr .9fr; gap: 10px; align-items: center; padding: 12px 14px; }
+.prow summary::-webkit-details-marker { display: none; }
+.prow summary b { display: block; font-weight: 800; }
+.prow summary .pn b { display: inline; }
+.prow summary .pn .tag { margin-left: 6px; vertical-align: 1px; background: var(--page); }
+.prow summary small { display: block; color: var(--soft); font-size: .8rem; line-height: 1.3; }
+.prow[open] summary { border-bottom: 1px solid var(--hair); }
+.pdetail { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px; }
+.pacts { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 44px; margin: 6px 0 2px; }
+.bars span { flex: 1; background: var(--org); border-radius: 4px 4px 0 0; min-width: 6px; }
+.bars span.z { background: var(--hair); }
+.sklist { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 2px; font-size: .9rem; }
+.sklist li { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--hair); padding: 2px 0; }
+.procard { margin-top: 22px; padding: 18px; background: var(--org-soft); border-color: transparent; }
+.procard h2 { margin: 6px 0 4px; }
+.procard .btn { margin-top: 10px; }
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr; }
+  .kpi { display: flex; align-items: baseline; gap: 10px; }
+  .prow summary { grid-template-columns: 1fr 1fr; }
+  .prow summary .pn { grid-column: 1 / -1; }
+  .prow summary .wide { grid-column: 1 / -1; }
+  .pdetail { grid-template-columns: 1fr; }
+}
+
 CHIRP_PLUS_END,
   'js' => <<<'CHIRP_PLUS_END'
 // Chirp Pro+ : the client-facing Chirp app, co-branded for an organization.
@@ -374,6 +428,7 @@ CHIRP_PLUS_END,
 (() => {
   "use strict";
   const BOOT = JSON.parse(document.getElementById("boot").textContent);
+  window.chirpPlusBoot = BOOT; // read by track.js (the page body is redrawn below)
   const ORG = BOOT.org;
   const BASE = BOOT.base; // e.g. /plus/wayout
   const CAT = BOOT.skills;
@@ -667,7 +722,7 @@ ${crisisBar()}`;
     modal(`<div style="--mc:${m.color}"><p class="kicker" style="color:${m.color}">${esc(m.name || "")}</p><h2 style="font-size:1.7rem;margin-top:2px">${esc(s.name)}</h2>
       <p style="font-weight:700;margin-top:4px">${esc(s.tagline)}</p><p class="muted" style="margin-top:6px">${esc(s.what)}</p>
       <ol class="steps">${s.steps.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ol>
-      <div class="row wrap" style="margin-top:16px"><button class="btn btn-primary" data-fill="${esc("I'd like to practice " + s.name + " on something going on in my life.")}">Practice with Chirp</button><button class="btn btn-outline" data-act="closemodal">Close</button></div></div>`);
+      <div class="row wrap" style="margin-top:16px"><button class="btn btn-primary" data-fill="${esc("I'd like to practice " + s.name + " on something going on in my life.")}">Practice with Chirp</button><button class="btn btn-outline" data-practiced="${esc(s.id)}">I practiced this</button><button class="btn btn-outline" data-act="closemodal">Close</button></div></div>`);
   }
   function modal(inner, menu = false) {
     $("#layer").innerHTML = `<div class="sheet-bg ${menu ? "menu" : "modal"}" data-act="closebg"><div class="sheet" role="dialog" aria-modal="true">${inner}</div></div>`;
@@ -726,6 +781,7 @@ ${crisisBar()}`;
         <div class="card" style="padding:14px"><b>🩺 Not medical care</b><p class="muted small">Chirp is an AI skills guide, not a counselor, doctor or crisis line. It works alongside your program.</p></div>
       </div></section>
       <p class="muted small" style="margin-top:18px">For ages 13 and up. Made by NewPath Innovations. DBT was developed by Marsha M. Linehan. Learn more at <a href="${esc(ORG.website.href)}" target="_blank" rel="noreferrer">${esc(ORG.website.label)}</a>.</p>
+      <div id="sharecard"></div>
       <div class="row wrap" style="margin-top:14px"><button class="btn btn-outline" data-act="cleardevice">Clear everything on this device</button><button class="btn btn-outline" data-act="signout">Sign out</button></div>`;
     return { html, title: "About" };
   }
@@ -751,8 +807,8 @@ ${crisisBar()}`;
   function vTool(id) {
     const t = TOOLS.find((x) => x.id === id); if (!t) return vTools();
     const head = `<a class="small" href="#tools" style="font-weight:800">← All tools</a><div class="pagehead" style="margin-top:8px"><span class="ph-ic ${t.c}">${t.emo}</span><div><h1>${esc(t.name)}</h1><p>${esc(t.sub)}</p></div></div>`;
-    const done = (what) => `<div class="card" style="padding:16px;margin-top:14px;text-align:center"><h2 style="font-size:1.4rem">Nice work. ${what}</h2><p class="muted" style="margin-top:4px">Want to talk about what came up? Chirp can help you plan your next hour.</p>
-      <div class="row wrap" style="justify-content:center;margin-top:12px"><button class="btn btn-primary" data-fill="${esc("I just finished the " + t.name + " tool. Can you help me plan my next hour?")}">Talk it through</button><a class="btn btn-outline" href="#tools">Back to tools</a></div></div>`;
+    const done = (what) => (window.dispatchEvent(new CustomEvent("chirp:done", { detail: { tool: t.id } })), `<div class="card" style="padding:16px;margin-top:14px;text-align:center"><h2 style="font-size:1.4rem">Nice work. ${what}</h2><p class="muted" style="margin-top:4px">Want to talk about what came up? Chirp can help you plan your next hour.</p>
+      <div class="row wrap" style="justify-content:center;margin-top:12px"><button class="btn btn-primary" data-fill="${esc("I just finished the " + t.name + " tool. Can you help me plan my next hour?")}">Talk it through</button><a class="btn btn-outline" href="#tools">Back to tools</a></div></div>`);
     if (t.kind === "steps") {
       let i = 0;
       return { title: t.name, html: head + `<div id="tbox"></div>`, after: (m) => {
@@ -992,6 +1048,129 @@ ${crisisBar()}`;
   shell();
   window.addEventListener("hashchange", () => { render(); if (route()[0] === "ask") showTip(); });
   render();
+})();
+
+// Chirp+ usage sharing, loaded after plus.js.
+// When a participant signed in with a personal code from staff, their program can see:
+// active minutes per day, which skills and tools they completed, their stage and how many goals
+// they ticked. Never chats, never what they typed, never their saved people.
+// Active time counts only while the page is visible and the person touched it in the last 2 minutes.
+(() => {
+  "use strict";
+  const BOOT = window.chirpPlusBoot;
+  const P = BOOT.participant || {};
+  const ORG = BOOT.org;
+  const BASE = BOOT.base;
+  const KEY = "chirpplus:" + ORG.id;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  let joined = !!P.joined, sharing = !!P.sharing, name = P.name || "";
+
+  const post = (doName, body) => fetch(BASE + "?do=" + doName, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}), credentials: "same-origin" })
+    .then((r) => r.json().catch(() => ({})).then((j) => ({ status: r.status, ...j }))).catch(() => ({ status: 0 }));
+  const toast = (msg) => { const el = $("#toast"); if (!el) return; el.textContent = msg; el.hidden = false; setTimeout(() => (el.hidden = true), 3200); };
+  const state = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
+  const goalsTicked = () => Object.values(state().done || {}).filter(Boolean).length;
+
+  // ---- active time
+  let lastTouch = Date.now(), acc = 0, lastTick = Date.now();
+  ["pointerdown", "keydown", "scroll", "touchstart"].forEach((e) => addEventListener(e, () => (lastTouch = Date.now()), { passive: true, capture: true }));
+  setInterval(() => {
+    const now = Date.now();
+    if (document.visibilityState === "visible" && now - lastTouch < 120000) acc += Math.min(5, (now - lastTick) / 1000);
+    lastTick = now;
+  }, 5000);
+  const send = (extra = {}) => {
+    if (!joined) return;
+    const sec = Math.min(90, Math.round(acc)); acc -= sec;
+    const st = state();
+    post("track", { sec, stage: st.phase || "", goals: goalsTicked(), ...extra }).then((r) => { if (r.status === 410) { joined = false; sharing = false; } });
+  };
+  setInterval(() => { if (acc >= 15) send(); }, 60000);
+  addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && acc >= 5) send(); });
+
+  // ---- skills and tools completed
+  addEventListener("chirp:done", (e) => send({ tool: e.detail && e.detail.tool }));
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-practiced]");
+    if (b) {
+      b.disabled = true; b.textContent = "✓ Nice work";
+      if (joined && sharing) send({ skill: b.dataset.practiced });
+      toast(joined && sharing ? "Logged. Your program sees that you practiced this skill." : "Nice work practicing that skill.");
+      return;
+    }
+    if (e.target.closest("[data-phase]")) setTimeout(() => send(), 50);
+  });
+  document.addEventListener("change", (e) => { if (e.target.matches("[data-goal]")) setTimeout(() => send(), 50); });
+
+  // ---- "What your program sees" card on the About screen
+  const card = () => {
+    const el = $("#sharecard"); if (!el || el.dataset.done) return;
+    el.dataset.done = "1";
+    if (!joined) {
+      el.innerHTML = `<section class="section"><div class="card sharecard"><h2>Got a personal code from staff?</h2><p class="muted small">With a personal code, ${esc(ORG.name)} can see how much time you spend in Chirp and which skills you practice. They never see your chats.</p>
+        <form class="row wrap" id="joinform" style="margin-top:10px"><input class="field" id="joincode" placeholder="For example ABCD-2345" autocomplete="off" style="flex:1;min-width:170px" required><button class="btn btn-primary">Use my code</button></form>
+        ${P.demo ? `<p class="small muted" style="margin-top:8px">Demo: use the code <b>${esc(P.demoCode)}</b>.</p>` : ""}<p class="small" id="joinmsg" role="status"></p></div></section>`;
+      $("#joinform", el).onsubmit = async (ev) => {
+        ev.preventDefault();
+        const r = await post("join", { code: $("#joincode", el).value });
+        if (r.ok) { joined = true; sharing = true; name = r.name; el.dataset.done = ""; card(); send(); toast("You're connected to " + ORG.name + "."); }
+        else $("#joinmsg", el).textContent = r.status === 429 ? "Too many tries. Wait a minute and try again." : "That code didn't work. Check it with your case manager.";
+      };
+      return;
+    }
+    el.innerHTML = `<section class="section"><div class="card sharecard"><h2>What ${esc(ORG.name)} can see</h2>
+      <p class="muted small">Signed in as <b>${esc(name)}</b>${/[.!?]$/.test(name) ? "" : "."} ${sharing ? "Staff can see:" : "You stopped sharing, so staff only see your name and stage."}</p>
+      ${sharing ? `<ul class="seelist"><li class="yes">How many minutes you use Chirp each day</li><li class="yes">Which skills and tools you complete</li><li class="yes">Your stage and how many goals you ticked</li><li class="no">Never your chats or anything you type</li><li class="no">Never the people you saved</li></ul>` : ""}
+      <div class="row wrap" style="margin-top:10px"><button class="btn btn-outline btn-sm" id="sharetoggle">${sharing ? "Stop sharing and delete my history" : "Start sharing again"}</button></div></div></section>`;
+    $("#sharetoggle", el).onclick = async () => {
+      const on = !sharing;
+      const r = await post("share", { on });
+      if (r.ok) { sharing = on; el.dataset.done = ""; card(); toast(on ? "Sharing is back on." : "Sharing is off and your history was deleted."); }
+    };
+  };
+  new MutationObserver(card).observe(document.body, { childList: true, subtree: true });
+
+  // ---- one-time welcome line after signing in with a personal code
+  if (joined && sharing) {
+    const seen = "chirpplus-welcomed:" + ORG.id;
+    try { if (!localStorage.getItem(seen)) { localStorage.setItem(seen, "1"); setTimeout(() => toast(`Welcome, ${name}. ${ORG.name} sees your time and skills, never your chats.`), 800); } } catch {}
+    send();
+  }
+})();
+
+CHIRP_PLUS_END,
+  'manage-js' => <<<'CHIRP_PLUS_END'
+// Chirp+ staff dashboard: add a participant (makes a one-time personal code), make a new code, remove.
+(() => {
+  "use strict";
+  const BASE = JSON.parse(document.getElementById("mboot").textContent).base;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const post = (d, body) => fetch(BASE + "?do=" + d, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), credentials: "same-origin" }).then((r) => r.json()).catch(() => ({}));
+  const showCode = (who, code) => {
+    $("#codeout").innerHTML = `<div class="codebox" role="status"><p class="small">Personal code for <b>${esc(who)}</b>. Give it to them now. It is shown only once.</p>
+      <p class="code">${esc(code)}</p><p class="small muted">They open ${esc(location.origin + BASE)}, type this code and tick the age box. Chirp then shares their time and skills with you, never their chats.</p>
+      <button class="btn btn-outline btn-sm" id="copycode">Copy code</button> <button class="btn btn-outline btn-sm" id="reload">Done, refresh the list</button></div>`;
+    $("#copycode").onclick = () => navigator.clipboard && navigator.clipboard.writeText(code).then(() => ($("#copycode").textContent = "Copied"));
+    $("#reload").onclick = () => location.reload();
+    $("#codeout").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  $("#addform").onsubmit = async (e) => {
+    e.preventDefault();
+    const name = $("#pname").value.trim(); if (!name) return;
+    const r = await post("m-add", { name });
+    if (r.code) { showCode(name, r.code); $("#pname").value = ""; } else $("#codeout").innerHTML = `<p class="bad">That didn't work. Try again in a minute.</p>`;
+  };
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-m]"); if (!b) return;
+    e.preventDefault();
+    if (b.dataset.m === "reset") { const r = await post("m-reset", { id: b.dataset.id }); if (r.code) showCode(b.closest(".prow").querySelector(".pn b").textContent, r.code); }
+    if (b.dataset.m === "remove") {
+      if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = "Tap again to remove " + b.dataset.name; return; }
+      await post("m-remove", { id: b.dataset.id }); b.closest(".prow").remove();
+    }
+  });
 })();
 
 CHIRP_PLUS_END,
