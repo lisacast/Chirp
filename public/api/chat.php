@@ -71,7 +71,7 @@ if (rateLimited(clientIp())) {
     respond(safeFallback($keywordRisk, "Whoa, that's a lot of chirping! Let's take a breath and try again in a minute.", $config));
 }
 
-$apiKey = $settings['anthropic_api_key'] ?? getenv('ANTHROPIC_API_KEY') ?: '';
+$apiKey = chirpAnthropicKey();
 if ($apiKey === '') {
     respond(safeFallback($keywordRisk, "Chirp's chat isn't connected yet (no API key is set up). You can still explore the skills library and mindful exercises!", $config));
 }

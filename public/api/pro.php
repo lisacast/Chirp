@@ -70,6 +70,19 @@ if ($method === 'POST' && $do === 'logout') {
     exit;
 }
 
+// Health check with a fixed made-up example (no visitor text): /pro?do=selftest
+if ($method === 'GET' && $do === 'selftest') {
+    header('Content-Type: application/json; charset=utf-8');
+    if (chirpThrottle('proself', 2)) proJson(['error' => 'slow'], 429);
+    $settings = proPrivateSettings();
+    $apiKey = chirpAnthropicKey();
+    if ($apiKey === '' || !is_file(__DIR__ . '/vendor/autoload.php')) proJson(['ok' => false, 'error' => 'offline']);
+    require __DIR__ . '/vendor/autoload.php';
+    @set_time_limit(120);
+    [$p, $err] = proAsk($apiKey, $settings['model'] ?? 'claude-opus-5-5', proSystemPrompt(proSkills()), "Mode the clinician picked: " . proModeLabel('chain') . "\nThe clinician has not filled in a client sketch yet.", [['role' => 'user', 'content' => 'Walk a chain with me: a made-up adult client got a short text from a manager, replayed it all evening, slept badly and called in sick the next day.']]);
+    proJson($p ? ['ok' => true, 'secs' => $p['_secs'], 'tokens_out' => $p['_out'] ?? 0, 'words' => str_word_count($p['reply'])] : ['ok' => false, 'error' => $err, 'last' => proLastError()]);
+}
+
 if ($method === 'POST' && $do === 'chat') {
     header('Content-Type: application/json; charset=utf-8');
     if (!proSignedIn()) proJson(['error' => 'signin'], 401);
@@ -263,7 +276,7 @@ function proChat(): never
     $validIds = array_flip(array_column($catalog['skills'], 'id'));
 
     $settings = proPrivateSettings();
-    $apiKey = $settings['anthropic_api_key'] ?? getenv('ANTHROPIC_API_KEY') ?: '';
+    $apiKey = chirpAnthropicKey();
     $autoload = __DIR__ . '/vendor/autoload.php';
     if ($apiKey === '' || !is_file($autoload)) proJson(['error' => 'offline'], 503);
     require $autoload;
@@ -273,12 +286,39 @@ function proChat(): never
     $model = $settings['model'] ?? getenv('CHIRP_MODEL') ?: 'claude-opus-5-5';
     chirpCount(['pro_msg' => 1, 'pro_mode:' . $mode => 1]);
     @set_time_limit(180);
+    [$parsed, $err] = proAsk($apiKey, $model, $system, $context, $history);
+    if ($parsed === null) {
+        chirpCount(['pro_error' => 1]);
+        proJson(['error' => $err === 'timeout' ? 'slow_ai' : 'ai'], 502);
+    }
 
     try {
-        $client = new \Anthropic\Client(apiKey: $apiKey);
+        chirpCount(['pro_tokens_in' => (int) ($parsed['_in'] ?? 0), 'pro_tokens_out' => (int) ($parsed['_out'] ?? 0)]);
+    } catch (\Throwable) {}
+
+    $ids = array_values(array_unique(array_filter(is_array($parsed['skill_ids'] ?? null) ? $parsed['skill_ids'] : [], fn($id) => is_string($id) && isset($validIds[$id]))));
+    proJson([
+        'reply' => $parsed['reply'],
+        'skillIds' => array_slice($ids, 0, 5),
+        'coachNote' => is_string($parsed['coach_note'] ?? null) ? $parsed['coach_note'] : '',
+        'nextSteps' => array_slice(array_values(array_filter(is_array($parsed['next_steps'] ?? null) ? $parsed['next_steps'] : [], 'is_string')), 0, 3),
+        'risk' => (bool) ($parsed['risk'] ?? false),
+        'redacted' => $last['content'] !== mb_substr((string) (end($body['messages'])['content'] ?? ''), 0, PRO_MAX_INPUT),
+    ]);
+}
+
+/**
+ * One Claude call. Returns [parsed array or null, error code]. Errors are written to
+ * chirp-data/pro-errors.log with the reason only (never what anyone typed).
+ */
+function proAsk(string $apiKey, string $model, string $system, string $context, array $history): array
+{
+    $t0 = microtime(true);
+    try {
+        $client = new \Anthropic\Client(apiKey: $apiKey, requestOptions: ['timeout' => 75, 'maxRetries' => 1]);
         $message = $client->beta->messages->create(
             model: $model,
-            maxTokens: 3000,
+            maxTokens: 1800,
             betas: ['server-side-fallback-2026-07-01'],
             fallbacks: 'default',
             system: [
@@ -306,32 +346,44 @@ function proChat(): never
             ],
         );
     } catch (\Throwable $e) {
-        chirpCount(['pro_error' => 1]);
-        error_log('Chirp Pro chat error: ' . $e->getMessage());
-        proJson(['error' => 'ai'], 502);
+        $msg = $e->getMessage();
+        $code = (stripos($msg, 'timed out') !== false || stripos($msg, 'timeout') !== false) ? 'timeout' : 'api';
+        proLogError($code, get_class($e) . ': ' . $msg, microtime(true) - $t0);
+        return [null, $code];
     }
-
     $parsed = null;
     if ($message->stopReason !== 'refusal') {
         foreach ($message->content as $block) {
             if ($block->type === 'text') { $parsed = json_decode($block->text, true); break; }
         }
     }
-    if (!is_array($parsed) || !is_string($parsed['reply'] ?? null)) proJson(['error' => 'ai'], 502);
-
+    if (!is_array($parsed) || !is_string($parsed['reply'] ?? null)) {
+        proLogError('parse', 'stop=' . ($message->stopReason ?? '?'), microtime(true) - $t0);
+        return [null, 'parse'];
+    }
     try {
-        chirpCount(['pro_tokens_in' => (int) ($message->usage->inputTokens ?? 0), 'pro_tokens_out' => (int) ($message->usage->outputTokens ?? 0)]);
+        $parsed['_in'] = (int) ($message->usage->inputTokens ?? 0);
+        $parsed['_out'] = (int) ($message->usage->outputTokens ?? 0);
     } catch (\Throwable) {}
+    $parsed['_secs'] = round(microtime(true) - $t0, 1);
+    return [$parsed, ''];
+}
 
-    $ids = array_values(array_unique(array_filter(is_array($parsed['skill_ids'] ?? null) ? $parsed['skill_ids'] : [], fn($id) => is_string($id) && isset($validIds[$id]))));
-    proJson([
-        'reply' => $parsed['reply'],
-        'skillIds' => array_slice($ids, 0, 5),
-        'coachNote' => is_string($parsed['coach_note'] ?? null) ? $parsed['coach_note'] : '',
-        'nextSteps' => array_slice(array_values(array_filter(is_array($parsed['next_steps'] ?? null) ? $parsed['next_steps'] : [], 'is_string')), 0, 3),
-        'risk' => (bool) ($parsed['risk'] ?? false),
-        'redacted' => $last['content'] !== mb_substr((string) (end($body['messages'])['content'] ?? ''), 0, PRO_MAX_INPUT),
-    ]);
+function proLastError(): string
+{
+    $f = chirpDataDir() . '/pro-errors.log';
+    if (!is_file($f)) return '';
+    $lines = file($f, FILE_IGNORE_NEW_LINES) ?: [];
+    return (string) end($lines);
+}
+
+function proLogError(string $code, string $detail, float $secs): void
+{
+    $line = gmdate('c') . " {$code} " . round($secs, 1) . "s " . mb_substr(str_replace(["\r", "\n"], ' ', $detail), 0, 400) . "\n";
+    $f = chirpDataDir() . '/pro-errors.log';
+    if (is_file($f) && filesize($f) > 200000) @rename($f, $f . '.old');
+    @file_put_contents($f, $line, FILE_APPEND | LOCK_EX);
+    error_log('Chirp Pro: ' . $line);
 }
 
 /** Remove obvious identifiers before anything leaves the server. */
@@ -433,7 +485,7 @@ Safety and scope
 
 Style
 - Write like a skilled, supportive DBT consultant: clear, concise and kind, no jargon beyond standard DBT terms.
-- Use short sections and bullet points when listing skills or steps. Use **bold** for skill names. Keep most replies under 300 words unless the clinician asks for more depth.
+- Use short sections and bullet points when listing skills or steps. Use **bold** for skill names. Keep replies under 220 words unless the clinician asks for more depth. In a chain analysis, cover only the next one or two links per reply.
 - Do not leave a line or bullet ending with just one to three dangling words; finish thoughts fully.
 
 Output fields
