@@ -284,20 +284,31 @@ body.chatmode main#main { display: flex; flex-direction: column; padding-bottom:
 .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: .9rem; z-index: 80; max-width: calc(100% - 32px); text-align: center; }
 @media (min-width: 820px) { .toast { bottom: 28px; } }
 
-/* ---------- gate (co-branded sign-in) ---------- */
-body.gate { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px; background: var(--org-soft); }
-.gatecard { background: #fff; border: 1px solid var(--hair); border-radius: 28px; padding: 28px 22px; max-width: 460px; width: 100%; text-align: center; }
-.gatecard .cobrand { --lh: 96px; margin-bottom: 12px; }
-.gatecard h1 { font-size: 1.6rem; margin-top: 10px; }
-.gatecard .lead { color: var(--soft); margin-top: 6px; }
-.gatecard form { text-align: left; margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
-.gatecard .tick { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; font-weight: 600; }
-.gatecard .tick input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--org); }
-.gatecard .bad { background: var(--p-blush); color: var(--coral-ink); border-radius: 12px; padding: 10px 12px; font-weight: 700; font-size: .9rem; }
-.gatecard .fine { font-size: .8rem; color: var(--soft); margin-top: 14px; }
-.gatefeat { display: grid; gap: 8px; margin-top: 16px; text-align: left; }
-.gatefeat div { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: .92rem; }
-.gatefeat span { font-size: 22px; width: 30px; text-align: center; }
+/* ---------- gate (co-branded sign-in): the whole card always fits on one screen ---------- */
+body.gate { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 14px; background: var(--org-soft); }
+.gatecard { background: #fff; border: 1px solid var(--hair); border-radius: 26px; padding: 20px 20px 18px; max-width: 440px; width: 100%; text-align: center; }
+.gatecard .cobrand { --lh: 64px; gap: 2px; }
+.gatecard .cobrand .orgname { font-size: 1.35rem; margin-top: 4px; }
+.gatecard .brandrow { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.gatecard .brandrow .word { font-family: var(--disp); font-weight: 800; font-size: 1.9rem; line-height: 1; }
+.gatecard h1 { font-size: 1.5rem; line-height: 1.12; margin-top: 10px; }
+.gatecard .lead { color: var(--soft); margin-top: 4px; line-height: 1.4; }
+.gatecard form { text-align: left; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.gatecard .tick { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; font-weight: 600; line-height: 1.35; }
+.gatecard .tick input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--org); }
+.gatecard .bad { background: var(--p-blush); color: var(--coral-ink); border-radius: 12px; padding: 8px 12px; font-weight: 700; font-size: .88rem; line-height: 1.35; margin-top: 10px; text-align: left; }
+.gatecard .fine { font-size: .78rem; line-height: 1.4; color: var(--soft); margin-top: 10px; }
+.gatefeat { display: grid; gap: 4px; margin-top: 12px; text-align: left; }
+.gatefeat div { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: .9rem; line-height: 1.3; }
+.gatefeat span { font-size: 18px; width: 26px; text-align: center; flex: none; }
+@media (max-height: 700px) and (max-width: 859px) { .gatecard .cobrand { --lh: 46px; } .gatecard h1 { font-size: 1.35rem; } }
+@media (min-width: 860px) {
+  .gatecard.split { max-width: 860px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 36px; align-items: center; text-align: left; padding: 30px 32px; }
+  .gatecard.split .cobrand { align-items: flex-start; text-align: left; }
+  .gatecard.split .act { border-left: 1px solid var(--hair); padding-left: 36px; }
+  .gatecard.split .act form { margin-top: 0; }
+  .gatecard.split .brandrow { justify-content: flex-start; }
+}
 
 /* ---------- Pro+ overview (for organizations) ---------- */
 body.overview { background: var(--page); }
@@ -483,21 +494,8 @@ CHIRP_PLUS_END,
 
   // ---------------- text helpers ----------------
   // Owner's rule: never leave 1 to 3 words alone on the last line. Glue the last four words.
-  function glue(root) {
-    root.querySelectorAll("p, li, small, .t").forEach((el) => {
-      if (el.dataset.g || (el.textContent || "").trim().split(/\s+/).length < 8) return;
-      const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      const nodes = []; let n; while ((n = tw.nextNode())) nodes.push(n);
-      let need = 3;
-      for (let i = nodes.length - 1; i >= 0 && need > 0; i--) {
-        let s = nodes[i].data.replace(/\s+$/, ""); const trail = nodes[i].data.slice(s.length); let out = "";
-        while (need > 0) { const k = s.lastIndexOf(" "); if (k < 0) break; out = NB + s.slice(k + 1) + out; s = s.slice(0, k); need--; }
-        nodes[i].data = s + out + trail;
-        if (need > 0) break;
-      }
-      el.dataset.g = "1";
-    });
-  }
+  // Short last lines are handled site-wide by the tidy-text runtime (src/lib/tidyText.ts).
+  function glue() {}
   // Tiny, safe markdown: paragraphs, "- " bullets, **bold**.
   function md(t) {
     const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
@@ -1199,6 +1197,188 @@ CHIRP_PLUS_END,
       await post("m-remove", { id: b.dataset.id }); b.closest(".prow").remove();
     }
   });
+})();
+
+CHIRP_PLUS_END,
+  'tidy' => <<<'CHIRP_PLUS_END'
+(function installTidyText()       {
+  const w = window                                        ;
+  if (typeof document === "undefined" || w.__chirpTidy) return;
+  w.__chirpTidy = true;
+
+  const SKIP = "script,style,noscript,textarea,input,select,option,svg,code,pre,[contenteditable],.no-tidy,[aria-hidden='true'],.sr-only";
+                                                  
+  // Elements already checked at their current width and text (reset when fonts or sizes change).
+  let done = new WeakMap                 ();
+  const isInline = (el         ) => {
+    const d = getComputedStyle(el).display;
+    return d === "inline" || d === "contents";
+  };
+
+  function blocks(root         )                   {
+    const out = new Set             ();
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n             ;
+    while ((n = tw.nextNode())) {
+      if (!(n        ).data.trim()) continue;
+      let el = (n        ).parentElement;
+      if (!el || el.closest(SKIP)) continue;
+      while (el && el !== root && isInline(el)) el = el.parentElement;
+      if (el) out.add(el               );
+    }
+    return out;
+  }
+
+  // Words of el's own text run: text in el itself or in its inline children. Text inside
+  // block or flex children (an icon tile, a nested paragraph) is checked on its own.
+  function owner(t      )                 {
+    let el = t.parentElement;
+    while (el && isInline(el)) el = el.parentElement;
+    return el;
+  }
+  function tokens(el             )               {
+    const out        = [];
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n             ;
+    while ((n = tw.nextNode())) {
+      const t = n        ;
+      if (!t.data.trim() || owner(t) !== el || t.parentElement?.closest(SKIP)) continue;
+      const re = /[^\s\u00a0]+/g;
+      let m                        ;
+      while ((m = re.exec(t.data))) out.push({ node: t, s: m.index, e: m.index + m[0].length });
+    }
+    return out;
+  }
+
+  function rect(t     ) {
+    const r = document.createRange();
+    r.setStart(t.node, t.s);
+    r.setEnd(t.node, t.e);
+    const rs = r.getClientRects();
+    return rs[rs.length - 1] || null;
+  }
+
+  // Returns whether the text wraps, how many words sit on the last line, and how wide
+  // that line is compared with a full line (the line above for two-line text, the
+  // text box for longer text, so balanced paragraphs are judged fairly).
+  function measure(el             , toks       ) {
+    const last = rect(toks[toks.length - 1]);
+    if (!last) return null;
+    // Same line = the boxes overlap vertically (mixed font sizes still count as one line).
+    const same = (a         , b         ) => a.top < b.bottom - 2 && a.bottom > b.top + 2;
+    let i = toks.length - 1;
+    let left = last.left;
+    let r                 = last;
+    while (i > 0) {
+      r = rect(toks[i - 1]);
+      if (!r || !same(r, last)) break;
+      left = Math.min(left, r.left);
+      i--;
+    }
+    if (i === 0 || !r) return { lines: 1, words: toks.length, ratio: 1, total: toks.length };
+    const above = r;
+    let j = i - 1;
+    let pl = above.left;
+    let third = false;
+    while (j > 0) {
+      const q = rect(toks[j - 1]);
+      if (!q) break;
+      if (!same(q, above)) {
+        third = true;
+        break;
+      }
+      pl = Math.min(pl, q.left);
+      j--;
+    }
+    const cs = getComputedStyle(el);
+    const box = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const ref = third && box > 0 ? box : above.right - pl;
+    return { lines: third ? 3 : 2, words: toks.length - i, ratio: (last.right - left) / Math.max(1, ref), total: toks.length };
+  }
+
+  const wrapStyle = (el         ) => {
+    const cs = getComputedStyle(el);
+    return cs.getPropertyValue("text-wrap-style") || cs.getPropertyValue("text-wrap");
+  };
+
+  const bad = (m                            ) => !!m && m.lines > 1 && m.words <= 3 && m.ratio < 0.5;
+
+  // Keep the last k words together (only plain spaces; never touch line breaks).
+  function glue(toks       , k        ) {
+    for (let i = toks.length - 1; i > toks.length - k && i > 0; i--) {
+      const a = toks[i - 1];
+      const b = toks[i];
+      if (a.node === b.node) {
+        const gap = a.node.data.slice(a.e, b.s);
+        if (/^[ \t]+$/.test(gap)) a.node.data = a.node.data.slice(0, a.e) + " " + a.node.data.slice(b.s);
+      } else {
+        const tail = a.node.data.slice(a.e);
+        const head = b.node.data.slice(0, b.s);
+        if (/^[ \t]+$/.test(tail)) a.node.data = a.node.data.slice(0, a.e) + " ";
+        else if (/^[ \t]+$/.test(head)) b.node.data = " " + b.node.data.slice(b.s);
+      }
+    }
+  }
+
+  function fix(el             ) {
+    if (!el.isConnected || el.offsetWidth === 0) return;
+    const sig = `${el.offsetWidth}|${el.textContent?.length}`;
+    if (done.get(el) === sig) return;
+    let toks = tokens(el);
+    if (!toks || toks.length < 2) return done.set(el, sig), undefined;
+    const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
+    if (el.getBoundingClientRect().height < lh * 1.6) return done.set(el, sig), undefined;
+    let m = measure(el, toks);
+    if (bad(m) && m .total <= 40 && !/balance/.test(wrapStyle(el))) {
+      el.style.setProperty("text-wrap", "balance");
+      m = measure(el, toks);
+      if (bad(m)) el.style.removeProperty("text-wrap");
+    }
+    for (let k = 2; k <= 4 && bad(m); k++) {
+      glue(toks, k);
+      toks = tokens(el) ;
+      m = measure(el, toks);
+    }
+    if (bad(m) && m .total <= 5) {
+      const base = parseFloat(getComputedStyle(el).fontSize);
+      for (const f of [0.94, 0.88]) {
+        el.style.fontSize = `${(base * f).toFixed(2)}px`;
+        m = measure(el, toks);
+        if (!bad(m) || m .lines === 1) break;
+      }
+      if (bad(m)) el.style.fontSize = "";
+    }
+    done.set(el, `${el.offsetWidth}|${el.textContent?.length}`);
+  }
+
+  let timer                                           ;
+  let running = false;
+  function run() {
+    if (running) return;
+    running = true;
+    try {
+      for (const el of blocks(document.body)) fix(el);
+    } finally {
+      running = false;
+    }
+  }
+  const soon = (ms = 120) => {
+    clearTimeout(timer);
+    timer = setTimeout(run, ms);
+  };
+  const start = () => {
+    soon(0);
+    new MutationObserver(() => soon()).observe(document.body, { childList: true, subtree: true, characterData: true });
+    const recheck = (ms        ) => {
+      done = new WeakMap();
+      soon(ms);
+    };
+    addEventListener("resize", () => recheck(200));
+    document.fonts?.ready.then(() => recheck(0));
+    document.fonts?.addEventListener?.("loadingdone", () => recheck(50));
+  };
+  if (document.body) start();
+  else addEventListener("DOMContentLoaded", start);
 })();
 
 CHIRP_PLUS_END,

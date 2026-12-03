@@ -82,32 +82,8 @@
     toast.t = setTimeout(() => (t.hidden = true), ms);
   }
   // Owner's rule: no paragraph ends with a lonely one to three words. Glue the last four.
-  function glue(root) {
-    $$("p, li", root).forEach((el) => {
-      if (el.dataset.glued || (el.textContent || "").trim().split(/\s+/).length < 8) return;
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      let n;
-      while ((n = walker.nextNode())) nodes.push(n);
-      let need = 3;
-      for (let i = nodes.length - 1; i >= 0 && need > 0; i--) {
-        const t = nodes[i];
-        let s = t.data.replace(/\s+$/, "");
-        const trail = t.data.slice(s.length);
-        let out = "";
-        while (need > 0) {
-          const k = s.lastIndexOf(" ");
-          if (k < 0) break;
-          out = " " + s.slice(k + 1) + out;
-          s = s.slice(0, k);
-          need--;
-        }
-        t.data = s + out + trail;
-        if (need > 0 && i > 0) break;
-      }
-      el.dataset.glued = "1";
-    });
-  }
+  // Short last lines are handled site-wide by the tidy-text runtime (src/lib/tidyText.ts).
+  function glue() {}
   // Rough check for identifying details, before anything is sent.
   const PHI = [/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, /\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/, /\b\d{3}-\d{2}-\d{4}\b/, /\b\d{1,2}[\/.-]\d{1,2}[\/.-](19|20)?\d{2}\b/, /\bname is\s+[A-Z][a-z]+/, /\b(DOB|date of birth|born on)\b/i, /\b\d{1,5}\s+\w+\s+(street|st|avenue|ave|road|rd|drive|dr|lane|ln)\b/i];
   const looksIdentifying = (s) => PHI.some((r) => r.test(s));

@@ -60,21 +60,8 @@
 
   // ---------------- text helpers ----------------
   // Owner's rule: never leave 1 to 3 words alone on the last line. Glue the last four words.
-  function glue(root) {
-    root.querySelectorAll("p, li, small, .t").forEach((el) => {
-      if (el.dataset.g || (el.textContent || "").trim().split(/\s+/).length < 8) return;
-      const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      const nodes = []; let n; while ((n = tw.nextNode())) nodes.push(n);
-      let need = 3;
-      for (let i = nodes.length - 1; i >= 0 && need > 0; i--) {
-        let s = nodes[i].data.replace(/\s+$/, ""); const trail = nodes[i].data.slice(s.length); let out = "";
-        while (need > 0) { const k = s.lastIndexOf(" "); if (k < 0) break; out = NB + s.slice(k + 1) + out; s = s.slice(0, k); need--; }
-        nodes[i].data = s + out + trail;
-        if (need > 0) break;
-      }
-      el.dataset.g = "1";
-    });
-  }
+  // Short last lines are handled site-wide by the tidy-text runtime (src/lib/tidyText.ts).
+  function glue() {}
   // Tiny, safe markdown: paragraphs, "- " bullets, **bold**.
   function md(t) {
     const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
