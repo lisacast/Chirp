@@ -96,8 +96,13 @@ if (!plusSignedIn()) plusLockPage($org, $base, '');
 if ($method === 'GET' && !$org && isset($_GET['doc'])) {
     $docs = ['onboarding' => 'chirp-partner-onboarding-guide.pdf', 'agreement' => 'chirp-partner-agreement-draft.pdf'];
     $f = $docs[(string) $_GET['doc']] ?? null;
-    $path = __DIR__ . '/plus-doc-' . $_GET['doc'] . '.pdf';
-    if ($f === null || !is_file($path)) { http_response_code(404); exit; }
+    if ($f === null) { http_response_code(404); exit; }
+    // The web server can hand out PDFs in this folder directly, so on first use
+    // each one is moved into the private data folder and served only from there.
+    $path = chirpDataDir() . '/plus-doc-' . $_GET['doc'] . '.pdf';
+    $up = __DIR__ . '/plus-doc-' . $_GET['doc'] . '.pdf';
+    if (is_file($up) && (!is_file($path) || filemtime($up) > filemtime($path))) @rename($up, $path);
+    if (!is_file($path)) { http_response_code(404); exit; }
     header('Content-Type: application/pdf');
     header('Content-Disposition: attachment; filename="' . $f . '"');
     header('Cache-Control: private, max-age=300');
