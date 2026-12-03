@@ -82,7 +82,7 @@ foreach ($kit['facts'] ?? [] as [$k, $v]) $facts .= '<div class="fact"><b>' . $h
 $posts = '';
 foreach ($kit['posts'] ?? [] as $i => $p) {
     $posts .= '<article class="card post"><div class="top"><h3>' . $h($p['title']) . '</h3><span class="tag">' . $h($p['where']) . '</span></div>'
-        . '<pre id="p' . $i . '">' . $h($p['text']) . '</pre><button type="button" class="btn sm" data-copy="p' . $i . '">Copy post</button></article>';
+        . '<pre id="p' . $i . '" tabindex="0">' . $h($p['text']) . '</pre><button type="button" class="btn sm" data-copy="p' . $i . '">Copy post</button></article>';
 }
 
 $prints = '';

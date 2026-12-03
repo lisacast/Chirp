@@ -608,7 +608,7 @@ function Rate({ e, th, done }: { e: Extract<Engine, { kind: "rate" }>; th: Theme
             }}
             aria-pressed={r === n}
             className="aspect-[3/4] rounded-lg text-sm font-extrabold sm:text-base"
-            style={{ background: r === n ? "#fff" : `color-mix(in srgb, ${th.stops[3]} ${20 + n * 8}%, transparent)`, color: r === n ? th.stops[0] : "#fff" }}
+            style={{ background: r === n ? "#fff" : `color-mix(in srgb, ${th.stops[3]} ${20 + n * 8}%, transparent)`, color: r === n || n >= 10 ? th.stops[0] : "#fff" }}
           >
             {n}
           </button>

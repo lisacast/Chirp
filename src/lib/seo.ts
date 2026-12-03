@@ -7,7 +7,7 @@ export const ORG_NAME = "NewPath Innovations";
 export const OG_IMAGE = "/og/chirp-og.png";
 
 export const SITE_DESCRIPTION =
-  "Chirp is a DBT skills app and friendly coach for ages 13+. Practice emotion regulation, distress tolerance, chain analysis and calmer conversations in small daily steps. 14-day free trial.";
+  "Chirp is a DBT skills app and friendly coach for ages 13+. Practice emotion regulation, distress tolerance and calmer conversations in small daily steps. Free 14-day trial.";
 
 export const KEYWORDS = [
   "DBT app",

@@ -52,8 +52,9 @@ export default function Welcome() {
             See a conversation
           </a>
         </div>
+        <p className="mt-3 text-sm text-soft">Free for 14 days, then $4.99 a month. Cancel anytime in Settings.</p>
         <ul className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Highlights">
-          {["Ages 13+", "No ads", "Chats are never saved", "Cancel anytime"].map((t) => (
+          {["Ages 13+", "No ads", "Chats are never saved", "Works on any phone or computer"].map((t) => (
             <li key={t} className="chip h-9 border border-hair bg-white px-4 text-sm">
               {t}
             </li>
@@ -87,8 +88,8 @@ export default function Welcome() {
 
       {/* What you get */}
       <section className="pb-14">
-        <h2 className="text-center text-[2rem] leading-tight sm:text-[2.6rem]">Real skills for real-life moments</h2>
-        <p className="mx-auto mt-2 max-w-lg text-center text-soft">For school stress, friend drama, family stuff and the feelings that come with them.</p>
+        <h2 className="text-center text-[2rem] leading-tight sm:text-[2.6rem]">Real skills for everyday moments</h2>
+        <p className="mx-auto mt-2 max-w-lg text-center text-soft">For stress at school or work, friend and family drama, and the feelings that come with them.</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {perks.map((c) => (
             <div key={c.title} className="flex flex-col rounded-[26px] p-6" style={{ background: c.tint }}>
@@ -136,6 +137,9 @@ export default function Welcome() {
             </div>
           ))}
         </div>
+        <p className="mx-auto mt-5 max-w-lg text-center text-sm text-soft">
+          Secure checkout by Stripe. Nothing is charged today, and your welcome email shows the exact date your trial ends.
+        </p>
       </section>
 
       {/* What Chirp helps with (plain answers for search and AI assistants) */}
@@ -172,7 +176,8 @@ export default function Welcome() {
             ["How much does Chirp cost?", "$4.99 a month or $49.99 a year, after a 14-day free trial. You add a payment method to start the trial, and you can cancel anytime before it ends without being charged."],
             ["Is Chirp therapy?", "No. Chirp is an educational skills app, not a medical service, therapy or an emergency service. It can sit alongside the support you already have."],
             ["Who is Chirp for?", "People 13 and older who want practical ways to handle stress, big emotions and tricky relationships."],
-            ["Is what I type private?", "Every chat starts fresh and isn't saved, because we don't keep personal data. Your streaks and progress stay on your own device. Your account only holds your email and membership."],
+            ["Is what I type private?", "Yes. Every chat starts fresh and is never saved. Your streaks and progress stay on your own device, and your account holds only your email and membership."],
+            ["How do I cancel?", "Open Settings in Chirp and tap Manage plan, payment or cancel. Cancel before your 14-day trial ends and you won't be charged. If you cancel later, you keep Chirp until the end of the time you paid for."],
             ["Is there a Chirp app?", "Chirp works in your phone's browser, and you can add it to your home screen so it opens in one tap, just like an app. On iPhone, tap Share, then Add to Home Screen. On Android, tap the menu, then Install app."],
             ["Can Chirp answer any question?", "Chirp sticks to what it does best: feelings, stress, relationships and coping skills. It isn't a search engine or homework helper."],
             ["What if I'm in crisis?", "Call or text 988, text HOME to 741741, or call 911 in an emergency. Help now is always one tap away, and Chirp shows these lines right away if you're in trouble."],
@@ -207,7 +212,7 @@ export default function Welcome() {
       <section className="rounded-[32px] bg-p-lilac p-6 text-center sm:p-12">
         <Mascot size={110} className="mx-auto" />
         <h2 className="mt-3 text-[2rem] leading-tight sm:text-[2.6rem]">Feel more in control, starting today.</h2>
-        <p className="mx-auto mt-2 max-w-md text-soft">Start your 14-day free trial today. Cancel anytime.</p>
+        <p className="mx-auto mt-2 max-w-md text-soft">Try every skill, tool and chat free for 14 days. Cancel in Settings before your trial ends and you won&apos;t pay a thing.</p>
         <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <Link href="/join" className="btn btn-primary sm:!w-auto sm:px-8">
             Start your free trial
@@ -216,10 +221,6 @@ export default function Welcome() {
             I already have an account
           </Link>
         </div>
-        <p className="mt-6 text-sm text-soft">
-          In crisis? Call or text <a href="tel:988" className="font-bold text-coral-ink">988</a> or text HOME to{" "}
-          <a href="sms:741741?&body=HOME" className="font-bold text-coral-ink">741741</a>.
-        </p>
       </section>
     </Shell>
   );
