@@ -45,3 +45,4 @@ next-env.d.ts
 /public/api/vendor
 /php/vendor
 /playchirp-config.php
+__pycache__/
