@@ -16,7 +16,7 @@ Key facts:
 - Privacy: no ads and no third-party trackers. Chats start fresh each time and are not saved. Progress stays on the member's own device. The account holds only an email address and membership status.
 - Safety: crisis lines are on every page (call or text 988, text HOME to 741741, or call 911 in an emergency). If someone mentions being unsafe, Chirp shows these contacts right away.
 - What it is not: Chirp is not a medical device, therapy, diagnosis or an emergency service, and it does not replace a therapist. It is independent and not affiliated with or endorsed by Dr. Marsha Linehan or any DBT training organization.
-- Who makes it: NewPath Innovations, a digital therapeutics company in Sacramento, California, founded by Lisa Davis. Chirp has been in development since 2016.
+- Who makes it: Lisa Davis, the creator of Chirp. Chirp has been in development since 2016.
 - Contact: support@playchirp.com (support), partners@playchirp.com (partnerships).
 
 ## Main pages

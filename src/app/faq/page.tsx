@@ -25,7 +25,7 @@ const FAQ = [
   },
   {
     q: "Does Chirp work on iPhone and Android?",
-    a: "Yes. Chirp runs in the web browser on any phone, tablet or computer, so there is nothing to download from an app store. You can add it to your home screen and open it just like an app.",
+    a: "Yes. Chirp runs in the web browser on any phone, tablet or computer, so there is nothing to download from an app store. You log in at playchirp.com. For one-tap access, add a Chirp shortcut to your phone's home screen. It opens the Chirp website, where you log in.",
   },
   {
     q: "What is Chirp?",

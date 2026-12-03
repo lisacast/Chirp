@@ -158,7 +158,7 @@ const SECTIONS: { id: string; icon: string; tint: string; title: string; body: R
     title: "Tips for getting the most out of Chirp",
     body: (
       <ul>
-        <li>Add Chirp to your phone&apos;s home screen so it opens like an app.</li>
+        <li>Add a Chirp shortcut to your phone&apos;s home screen. It opens the Chirp website, where you log in. Settings shows you how.</li>
         <li>Check in on Today once a day, even for a minute. Small, steady practice builds the habit.</li>
         <li>Tell Chirp how strong a feeling is, from 0 to 10. It helps Chirp pick a skill that fits.</li>
         <li>If you see a counselor, bring the skills you practiced to your next session.</li>

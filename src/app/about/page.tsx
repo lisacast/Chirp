@@ -7,7 +7,7 @@ import ProductHuntBadge from "@/components/ProductHuntBadge";
 export const metadata = pageMeta(
   "/about",
   "About Chirp and its creator, Lisa Davis",
-  "Why Lisa Davis and NewPath Innovations built Chirp, a DBT skills app, and the four DBT skill areas at its heart: mindfulness, distress tolerance, emotion regulation and relationships.",
+  "Why Lisa Davis built Chirp, a DBT skills app, and the four DBT skill areas at its heart: mindfulness, distress tolerance, emotion regulation and relationships.",
 );
 
 const ABOUT_GRAPH = {
@@ -35,7 +35,7 @@ const LETTER = [
   "In training, they tell you to practice, practice, practice. Practice when you’re only a little irritated. Practice on an ordinary Tuesday when you have time to fumble through a skill and try it again. Then one day, one day, when you really need it, a skill will kick in on its own. In my experience, that’s exactly what happens. I’ve caught myself using a skill before I even realized I’d reached for it.",
   "Practice takes time, and I leaned on everything I could find. My therapists were a huge part of it. So were DBT workbooks, skill apps, diary apps and flashcard decks, which all have real value for getting familiar with the skills, learning the theory, and understanding DBT deeply. What I still wanted was help in the moment itself, at 2 a.m. or right after a hard conversation.",
   "I kept thinking about the moments when I could still use some help. I wanted something I could open and say, “I’m furious and I’m about to send a text I’ll regret.” Something that would meet me right there, help me choose a skill, and walk me through it while the text was still in drafts.",
-  "So in 2016, I started building Chirp with my team at NewPath Innovations, the digital therapeutics company. We built it to work alongside therapy, workbooks and everything else you use, as an independent tool that’s in your pocket 24/7, ready to help in the moment. Of everything we’ve made, it’s the one closest to my heart.",
+  "So in 2016, I started building Chirp with my team. We built it to work alongside therapy, workbooks and everything else you use, as an independent tool that’s in your pocket 24/7, ready to help in the moment. Of everything we’ve made, it’s the one closest to my heart.",
   "Early on, Dr. Marsha Linehan, who created DBT, saw our first prototypes and encouraged us to keep going. Hearing that from the person whose work had already helped me so much meant a great deal to us.",
   "Since then, our designers, developers, and mental health specialists have spent years listening to feedback, testing, and refining Chirp. We care about getting the skills right and making them easy to reach for in everyday life.",
   "You can use Chirp to practice between therapy sessions, learn at your own pace, or get help finding a skill in the middle of a hard moment. You can start by saying exactly what’s going on, in your own words.",
@@ -101,7 +101,7 @@ export default function AboutPage() {
             <img src="/photos/lisa-davis-sm.webp" alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
             <div>
               <p className="font-display text-2xl font-extrabold italic leading-none">Lisa Davis</p>
-              <p className="mt-1 text-sm text-soft">NewPath Innovations, the team behind Chirp</p>
+              <p className="mt-1 text-sm text-soft">Creator of Chirp</p>
             </div>
           </footer>
         </article>

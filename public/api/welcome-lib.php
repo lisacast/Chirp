@@ -1,11 +1,10 @@
 <?php
-// Welcome and confirmation emails, signed by Lisa (creator of Chirp) with her photo,
-// like a friendly "hi, I'm the person behind this" note. Every email has the
+// Welcome and confirmation emails, signed "Lisa, Chirp Support" (first name only, no photo,
+// no title; owner 2026-12-03). Every email has the
 // resources the reader needs, the crisis lines, and a short Gift Chirp P.S.
 // Sent as HTML with a plain-text twin. Preview them in Chirp Internal › Welcome emails.
 declare(strict_types=1);
 
-const WELCOME_PHOTO = 'https://playchirp.com/api/hub-files/press-lisa-davis-headshot.jpg';
 const WELCOME_KINDS = [
     'member' => 'New member (own plan, trial)',
     'gift_member' => 'New member using a gift or group code',
@@ -36,7 +35,7 @@ function welcomeBuild(string $kind, array $v = []): array
         ['mint', '🔗', 'Understand what happened', 'Chain analysis goes link by link and shows where a skill could change things next time.', $b . '/tools/chain-analysis', 'Open the tool'],
     ];
     $memberSteps = [
-        ['Put Chirp on your home screen', 'iPhone: tap Share, then Add to Home Screen. Android: tap the menu, then Install app. It opens in one tap after that.'],
+        ['Add a Chirp shortcut to your phone', 'It goes on your home screen and opens the Chirp website, where you log in. iPhone: in Safari, tap Share, then Add to Home Screen. Android: in Chrome, tap ⋮, then Add to Home screen.'],
         ['Choose how Chirp talks', 'Pick everyday words or DBT terms when you start a chat. You don’t need to know DBT to begin.'],
         ['Try one skill today', 'Even one minute counts. Small, regular practice is what makes skills show up when you need them.'],
     ];
@@ -177,9 +176,9 @@ function welcomeBuild(string $kind, array $v = []): array
     $t[] = 'USEFUL LINKS'; foreach ($links as [$l, $u]) $t[] = "- {$l}: {$u}"; $t[] = '';
     $t[] = $crisis; $t[] = '';
     $t[] = 'If you have a question, just reply to this email.'; $t[] = '';
-    $t[] = 'Take care,'; $t[] = 'Lisa'; $t[] = 'Creator of Chirp'; $t[] = '';
+    $t[] = 'Take care,'; $t[] = 'Lisa, Chirp Support'; $t[] = '';
     $t[] = "P.S. {$ps}"; $t[] = '';
-    $t[] = 'Chirp is a NewPath product · NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828 · ' . $b;
+    $t[] = 'Chirp · NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828 · ' . $b;
     $text = implode("\n", $t);
 
     // ----- HTML (tables and inline styles so it looks right in Gmail, Outlook and Apple Mail)
@@ -238,13 +237,12 @@ function welcomeBuild(string $kind, array $v = []): array
         . '<div style="font-size:13px;line-height:1.5;margin:10px 0 0;color:#3D3A48">' . str_replace(['988', 'HOME', '741741', '911'], ['<b>988</b>', '<b>HOME</b>', '<b>741741</b>', '<b>911</b>'], $e($crisis)) . '</div>'
         . '</td></tr></table>';
     // signature
-    $h .= '<table role="presentation" cellpadding="0" cellspacing="0" style="width:auto;margin:0 0 24px"><tr><td style="vertical-align:middle;padding-right:12px"><img src="' . WELCOME_PHOTO . '" width="36" height="36" alt="" style="display:block;border-radius:50%"></td>'
-        . '<td style="vertical-align:middle;font-size:15.5px;line-height:1.4">Take care,<br><b style="font-size:17px">Lisa</b><br><span style="color:#625F6E;font-size:13.5px">Creator of Chirp</span></td></tr></table>'
+    $h .= '<div style="margin:0 0 24px;font-size:15.5px;line-height:1.4">Take care,<br><b style="font-size:17px">Lisa, Chirp Support</b></div>'
         . '</div>'
         // P.S. gift (small and quiet)
         . '<div style="border-top:1px solid #EFE6D4;padding:16px 28px 20px;font-size:14px;line-height:1.5;color:#3D3A48"><b>P.S.</b> ' . preg_replace('~playchirp\.com/gift~', '<a href="https://playchirp.com/gift/" style="color:#14121F;font-weight:700">playchirp.com/gift</a>', $e($ps)) . '</div>'
         . '</td></tr>'
-        . '<tr><td style="padding:16px 8px;font-size:12px;line-height:1.6;color:#6E6A7A;text-align:center">Chirp is a NewPath product · NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828<br><a href="' . $b . '" style="color:#6E6A7A">playchirp.com</a> · ' . $e(['gift_payer' => 'You’re getting this because you gifted someone a Chirp subscription.', 'group_payer' => 'You’re getting this because you set up Chirp codes for your group.', 'partner' => 'You’re getting this because your organization partnered with Chirp.', 'pro' => 'You’re getting this because you joined Chirp Pro.'][$kind] ?? 'You’re getting this because you joined Chirp.') . '</td></tr>'
+        . '<tr><td style="padding:16px 8px;font-size:12px;line-height:1.6;color:#6E6A7A;text-align:center">Chirp · NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828<br><a href="' . $b . '" style="color:#6E6A7A">playchirp.com</a> · ' . $e(['gift_payer' => 'You’re getting this because you gifted someone a Chirp subscription.', 'group_payer' => 'You’re getting this because you set up Chirp codes for your group.', 'partner' => 'You’re getting this because your organization partnered with Chirp.', 'pro' => 'You’re getting this because you joined Chirp Pro.'][$kind] ?? 'You’re getting this because you joined Chirp.') . '</td></tr>'
         . '</table></td></tr></table></body></html>';
     return [$subject, $h, $text];
 }
@@ -286,7 +284,7 @@ function welcomeAdminView(string $notice): string
     $pick = (string) ($_GET['kind'] ?? 'member');
     if (!isset(WELCOME_KINDS[$pick])) $pick = 'member';
     [$subject, $html] = welcomeBuild($pick, welcomeSample($pick));
-    $o = hubIntro('Welcome emails', 'Every new member, gift giver, group buyer, clinician and partner gets a short, practical welcome with what they need to start, signed by you with your photo, and a one-line gift P.S. They’re sent automatically.');
+    $o = hubIntro('Welcome emails', 'Every new member, gift giver, group buyer, clinician and partner gets a short, practical welcome with what they need to start, signed “Lisa, Chirp Support”, and a one-line gift P.S. They’re sent automatically.');
     if ($notice !== '') $o .= '<div class="okmsg" role="status">' . hubH($notice) . '</div>';
     $o .= '<div class="chips">';
     foreach (WELCOME_KINDS as $k => $l) $o .= '<a class="chip' . ($k === $pick ? ' on' : '') . '" href="/admin?view=welcome&amp;kind=' . $k . '"' . ($k === $pick ? ' aria-current="page" style="background:#14121f;color:#fff"' : '') . '>' . hubH($l) . '</a>';

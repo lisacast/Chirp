@@ -176,6 +176,6 @@ footer{margin-top:26px;border-top:1px solid var(--hair);padding:14px 0 34px;font
 <?php foreach ($refs as $i => [$t, $u]): ?><li id="ref<?= $i ?>"><?= $h($t) ?> <a href="<?= $h($u) ?>" rel="noopener" target="_blank"><?= $h(preg_replace('#^https?://(www\.)?#', '', $u)) ?></a></li>
 <?php endforeach; ?></ol></section>
 
-<footer><p>Chirp is an educational skills app from NewPath Innovations. It is not therapy, not a medical device and not a replacement for professional care. In a crisis, call or text 988 in the US, or text HOME to 741741.</p><p>© <?= date('Y') ?> NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828 · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p></footer>
+<footer><p>Chirp is an educational skills app. It is not therapy, not a medical device and not a replacement for professional care. In a crisis, call or text 988 in the US, or text HOME to 741741.</p><p>© <?= date('Y') ?> Chirp · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p></footer>
 </main>
 </body></html>

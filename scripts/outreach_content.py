@@ -78,7 +78,7 @@ You've learned some coping skills. Maybe in therapy, maybe from a workbook, mayb
 
 I know that moment well. I learned DBT, dialectical behavior therapy, in a yearlong skills training, and it was some of the most valuable work I've ever done. But back in my everyday life, the hard part wasn't learning the skills. It was remembering the right one in the heat of the moment.
 
-So my team at NewPath Innovations and I built Chirp.
+So my team and I built Chirp.
 
 Chirp is a DBT skills app. It isn't a mood tracker and it isn't a diary. You open it and you tell it what's going on, in your own words. Something like, "I'm furious and I'm about to send a text I'll regret." Chirp meets you right there. It helps you pick a skill that fits, and it walks you through it, step by step, while that text is still in drafts.
 

@@ -8,22 +8,21 @@ CONTACT = "Press: support@playchirp.com · Partnerships: partners@playchirp.com 
 ONE_LINER = "Chirp is a friendly DBT skills app that helps people find the right skill right when they need it, and walks them through it in about a minute."
 
 BOILERPLATE = """About Chirp
-Chirp is a mobile-friendly app for practicing Dialectical Behavior Therapy (DBT) skills, made by NewPath Innovations, a digital therapeutics company in Sacramento, California. People tell Chirp what's going on in their own words, and it guides them to a skill that fits, from calming down in a hard moment to working through what led up to it. Chirp includes skill cards for core skills in all four DBT modules, more than 100 quick tools, guided chain analysis and a daily plan shaped by how you feel. It's for ages 13 and up, costs $4.99 a month or $49.99 a year with a 14-day free trial, and every chat starts fresh and is never saved. Chirp is an educational skills app, not a medical service. Learn more at playchirp.com."""
+Chirp is a mobile-friendly app for practicing Dialectical Behavior Therapy (DBT) skills, created by Lisa Davis. People tell Chirp what's going on in their own words, and it guides them to a skill that fits, from calming down in a hard moment to working through what led up to it. Chirp includes skill cards for core skills in all four DBT modules, more than 100 quick tools, guided chain analysis and a daily plan shaped by how you feel. It's for ages 13 and up, costs $4.99 a month or $49.99 a year with a 14-day free trial, and every chat starts fresh and is never saved. Chirp is an educational skills app, not a medical service. Learn more at playchirp.com."""
 
-BOILERPLATE_SHORT = "Chirp is a DBT skills app from NewPath Innovations that helps people ages 13 and up find and practice the right skill in the moment they need it. $4.99 a month or $49.99 a year, with a 14-day free trial, at playchirp.com."
+BOILERPLATE_SHORT = "Chirp is a DBT skills app that helps people ages 13 and up find and practice the right skill in the moment they need it. $4.99 a month or $49.99 a year, with a 14-day free trial, at playchirp.com."
 
-BIO_SHORT = "Lisa Davis is the creator of Chirp, a NewPath product, and leads NewPath Innovations, a digital therapeutics company in Sacramento, California. She began building Chirp in 2016, inspired by her own years of learning DBT skills and the moments she most needed them."
+BIO_SHORT = "Lisa Davis is the creator of Chirp, a DBT skills app for ages 13 and up. She began building Chirp in 2016, inspired by her own years of learning DBT skills and the moments she most needed them."
 
-BIO_LONG = """Lisa Davis is the creator of Chirp, a NewPath product, and leads NewPath Innovations, a digital therapeutics company based in Sacramento, California.
+BIO_LONG = """Lisa Davis is the creator of Chirp, a DBT skills app that helps people ages 13 and up find and practice the right skill in the moment.
 
 Lisa was six when she first went to therapy, and she spent years working with psychologists before one suggested Dialectical Behavior Therapy (DBT). She completed a yearlong DBT skills program and calls it some of the most valuable work she has ever done. Back in everyday life, she found the hardest part was remembering the right skill in the heat of the moment.
 
-In 2016 she started building Chirp with her team at NewPath Innovations: a pocket guide that meets people in the moment, helps them choose a skill and walks them through it. Chirp is designed to work alongside therapy, workbooks and the other tools people already use. Lisa speaks about emotional skills, designing mental health technology people actually use, and building products for teens and adults with privacy and safety at the center."""
+In 2016 she started building Chirp with her team: a pocket guide that meets people in the moment, helps them choose a skill and walks them through it. Chirp is designed to work alongside therapy, workbooks and the other tools people already use. Lisa speaks about emotional skills, designing mental health technology people actually use, and building products for teens and adults with privacy and safety at the center."""
 
 FACTS = [
     ("What it is", "A DBT skills app that guides people to the right skill in the moment and walks them through it"),
     ("Website", "playchirp.com (works in any phone or computer browser and can be added to the home screen)"),
-    ("Made by", "A NewPath product, Sacramento, California"),
     ("Created by", "Lisa Davis"),
     ("In development since", "2016"),
     ("Who it's for", "Ages 13 and up: people learning DBT on their own, people in therapy who want to practice between sessions, and anyone who wants better tools for big emotions"),
@@ -83,7 +82,7 @@ I'm happy to talk, share images, or write an exclusive piece just for [outlet]. 
 
 Warmly,
 Lisa Davis
-Creator of Chirp, a NewPath product · playchirp.com
+Creator of Chirp · playchirp.com
 support@playchirp.com"""),
     ("Therapist, counselor or clinic", "A between-sessions tool for DBT skills practice", """Hi [Name],
 
@@ -97,7 +96,7 @@ If you'd like to explore it, I'll gladly set you up with a free account. And if 
 
 With gratitude,
 Lisa Davis
-Creator of Chirp, a NewPath product · playchirp.com"""),
+Creator of Chirp · playchirp.com"""),
     ("Blogger, newsletter or podcast", "Something for your readers: 5 DBT skills in 5 minutes", """Hi [Name],
 
 I've been enjoying [their blog / newsletter / show], especially [a specific post or episode].
@@ -108,7 +107,7 @@ Your readers can try every part of Chirp free for 14 days at playchirp.com. I ca
 
 Thanks so much for considering it,
 Lisa Davis
-Creator of Chirp, a NewPath product · playchirp.com"""),
+Creator of Chirp · playchirp.com"""),
     ("Friendly follow-up", "Re: Chirp", """Hi [Name],
 
 Just floating this back to the top of your inbox in case it's helpful. I'm glad to send a ready-to-run article, an exclusive piece for [outlet], images or a free account, whatever is easiest for you.
@@ -163,7 +162,7 @@ She leaned on everything that helped: her therapists, DBT workbooks, skill apps,
 
 Building Chirp
 
-In 2016, Davis started building that tool with her team at NewPath Innovations, the digital therapeutics company she leads in Sacramento, California. The result is Chirp, a DBT skills app that starts with what you're feeling instead of a menu.
+In 2016, Davis started building that tool with her team. The result is Chirp, a DBT skills app that starts with what you're feeling instead of a menu.
 
 You tell Chirp what's going on in your own words. It suggests a skill that fits and walks you through it, usually in about a minute. If you're spiraling about an unanswered text, that might be Check the Facts. If a feeling is at a 9 out of 10, it might be TIPP, a set of body-based skills that starts with cold water. If you want to understand why a night went sideways, Chirp can guide you through a chain analysis, link by link.
 
@@ -202,7 +201,7 @@ If you or someone you know is struggling, call or text 988 in the US, or text HO
 
 Practice between sessions is where skills become habits. It's also where support is thinnest.
 
-Chirp is a DBT skills app built for that in-between time. It was created by Lisa Davis, who learned DBT herself and found the hardest part was using skills in the moment. Chirp is a NewPath product, made in Sacramento, California.
+Chirp is a DBT skills app built for that in-between time. It was created by Lisa Davis, who learned DBT herself and found the hardest part was using skills in the moment.
 
 "The skills I learned in DBT changed my life," Davis says. "The hard part was never learning them. It was remembering them at 2 a.m., or right after a hard conversation."
 
@@ -306,7 +305,7 @@ Chirp is an educational skills app, not a medical service. If you or someone you
         "audience": "Parents, educators and education press",
         "body": """Teenagers feel things intensely, and many of them turn to their phones first when something goes wrong. For parents, school counselors and teens themselves, that raises a fair question: what should a good mental health skills app actually look like?
 
-Lisa Davis has been thinking about that question since 2016, when she started building Chirp, a DBT skills app for ages 13 and up, with her team at NewPath Innovations in Sacramento, California. Davis first went to therapy at age six and later learned Dialectical Behavior Therapy (DBT) skills herself.
+Lisa Davis has been thinking about that question since 2016, when she started building Chirp, a DBT skills app for ages 13 and up, with her team. Davis first went to therapy at age six and later learned Dialectical Behavior Therapy (DBT) skills herself.
 
 "Privacy matters, especially for teens," she says. "Every chat in Chirp starts fresh and is never saved, and help is one tap away on every page."
 

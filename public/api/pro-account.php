@@ -146,8 +146,7 @@ function proAcctNotify(array $v): void
         '',
         'You can sign in any time at https://playchirp.com/pro to read the guide while you wait.',
         '',
-        'Lisa',
-        'Chirp Support',
+        'Lisa, Chirp Support',
         '',
         'Chirp Pro is a planning aid for clinicians, not a medical device or crisis service.',
     ];

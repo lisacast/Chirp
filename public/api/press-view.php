@@ -86,7 +86,7 @@ function pressScript(): string {
 }
 
 function pressFoot(): string {
-    return '<footer><p class="ph"><a href="https://www.producthunt.com/products/chirp-7" target="_blank" rel="noopener noreferrer"><img src="/badges/product-hunt.svg" alt="Find Chirp on Product Hunt" width="250" height="54" loading="lazy"></a></p><p>Chirp is an educational skills app, not a medical service. If you’re in crisis, call or text 988 in the US, or text HOME to 741741.</p><p>© ' . date('Y') . ' NewPath Innovations · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p></footer>';
+    return '<footer><p class="ph"><a href="https://www.producthunt.com/products/chirp-7" target="_blank" rel="noopener noreferrer"><img src="/badges/product-hunt.svg" alt="Find Chirp on Product Hunt" width="250" height="54" loading="lazy"></a></p><p>Chirp is an educational skills app, not a medical service. If you’re in crisis, call or text 988 in the US, or text HOME to 741741.</p><p>© ' . date('Y') . ' Chirp · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p></footer>';
 }
 
 function pressCss(): string {

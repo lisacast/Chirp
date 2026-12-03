@@ -598,7 +598,7 @@ Learn more at playchirp.com.""",
 {"slug": "campus-calm", "group": "Announcements to publish once they launch", "status": "launch",
  "title": "Campus Calm Campaign Launches: College Life Gets an Emotional Reset",
  "dek": "A [semester / month]-long campaign bringing free DBT skills practice to college students through Chirp.",
- "body": """SACRAMENTO, Calif., [date] — Chirp, the DBT skills app from NewPath Innovations, today launched Campus Calm, a campaign to help college students practice skills for stress, homesickness, conflict and big emotions.
+ "body": """SACRAMENTO, Calif., [date] — Chirp, the DBT skills app, today launched Campus Calm, a campaign to help college students practice skills for stress, homesickness, conflict and big emotions.
 
 **Why now**
 
@@ -629,7 +629,7 @@ Chirp is an educational skills app, not a counseling service. Students in crisis
 {"slug": "recovery-programs-reentry", "group": "Announcements to publish once they launch", "status": "launch",
  "title": "Chirp Expands to Recovery Programs: A New Tool for Reentry and Support Groups",
  "dek": "Chirp+ brings a co-branded DBT skills app to recovery, reentry and support programs, with progress reports that never show conversations.",
- "body": """SACRAMENTO, Calif., [date] — NewPath Innovations today announced Chirp+, a version of its DBT skills app built for organizations that run recovery, reentry and support programs.
+ "body": """SACRAMENTO, Calif., [date] — Chirp today announced Chirp+, a version of its DBT skills app built for organizations that run recovery, reentry and support programs.
 
 **Why programs need skills support**
 
@@ -658,7 +658,7 @@ To learn more, programs can email partners@playchirp.com.
 {"slug": "chirp-plus-recovery", "group": "Announcements to publish once they launch", "status": "launch",
  "title": "Introducing Chirp Pro+: A Specialized Recovery Companion for Substance Use Programs",
  "dek": "A co-branded DBT skills app for substance use programs, with clinician tools and progress reports that keep conversations private.",
- "body": """SACRAMENTO, Calif., [date] — NewPath Innovations today introduced Chirp Pro+, a co-branded DBT skills companion for substance use and recovery programs.
+ "body": """SACRAMENTO, Calif., [date] — Chirp today introduced Chirp Pro+, a co-branded DBT skills companion for substance use and recovery programs.
 
 **Built for recovery**
 
@@ -692,7 +692,7 @@ Programs can learn more at partners@playchirp.com.
 {"slug": "nami-qa-series", "group": "Partnership drafts: publish only once signed", "status": "partner",
  "title": "Chirp and NAMI to Co-Host National Q&A Series on Emotional Skills and DBT",
  "dek": "A [number]-part live series answering questions about emotion skills, DBT and finding support.",
- "body": """[CITY], [date] — Chirp, the DBT skills app from NewPath Innovations, and the National Alliance on Mental Illness (NAMI) today announced [series name], a national Q&A series on emotional skills and Dialectical Behavior Therapy (DBT).
+ "body": """[CITY], [date] — Chirp, the DBT skills app, and the National Alliance on Mental Illness (NAMI) today announced [series name], a national Q&A series on emotional skills and Dialectical Behavior Therapy (DBT).
 
 **About the series**
 
@@ -725,7 +725,7 @@ Chirp is an educational skills app, not a medical service.
 {"slug": "samhsa-crisis-support", "group": "Partnership drafts: publish only once signed", "status": "partner",
  "title": "Chirp Partners with SAMHSA to Extend Crisis Support for Users Nationwide",
  "dek": "[Describe the agreement exactly as signed, for example a grant, a pilot or a resource collaboration.]",
- "body": """[CITY], [date] — NewPath Innovations, maker of the DBT skills app Chirp, today announced [describe the agreement exactly as signed] with the Substance Abuse and Mental Health Services Administration (SAMHSA).
+ "body": """[CITY], [date] — Chirp, the DBT skills app, today announced [describe the agreement exactly as signed] with the Substance Abuse and Mental Health Services Administration (SAMHSA).
 
 **What it means for Chirp users**
 

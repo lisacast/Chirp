@@ -607,7 +607,7 @@ function proGuideHtml(): string
   <li>Use <b>Copy notes</b> to paste a summary into your own records, following your agency’s documentation rules.</li>
   <li>Use the practice scenarios on the Start page to train new staff without touching real client information.</li>
 </ul>
-<p class="small soft mt15">Chirp Pro is made by NewPath Innovations. Questions or ideas: support@playchirp.com.</p>
+<p class="small soft mt15">Questions or ideas about Chirp Pro? Write to support@playchirp.com anytime.</p>
 </div>
 HTML;
 }
