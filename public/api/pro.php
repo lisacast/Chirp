@@ -38,8 +38,8 @@ $do = (string) ($_GET['do'] ?? $_POST['do'] ?? '');
 // They live inside pro-assets.php because SiteGround serves plain .js/.css/.json files directly.
 if ($method === 'GET' && isset($_GET['asset'])) {
     $asset = (string) $_GET['asset'];
-    $types = ['css' => 'text/css', 'js' => 'application/javascript', 'skills' => 'application/json'];
-    if (!isset($types[$asset]) || ($asset !== 'css' && !proSignedIn())) {
+    $types = ['css' => 'text/css', 'js' => 'application/javascript', 'skills' => 'application/json', 'tidy' => 'application/javascript'];
+    if (!isset($types[$asset]) || (!in_array($asset, ['css', 'tidy'], true) && !proSignedIn())) {
         http_response_code(404);
         exit;
     }
@@ -153,6 +153,12 @@ function proHead(string $title): string
         . '<link rel="stylesheet" href="/pro?asset=css&amp;v=' . $v . '"></head>';
 }
 
+/** Public script that keeps short last lines off every page (owner's writing rule). */
+function proTidyScript(): string
+{
+    return '<script src="/pro?asset=tidy&amp;v=' . PRO_VERSION . '"></script>';
+}
+
 /** Line icons, same set and stroke as the Chirp app. */
 function proIcon(string $name): string
 {
@@ -183,20 +189,20 @@ function proLockPage(bool $wrong): never
     header('Content-Type: text/html; charset=utf-8');
     echo proHead('Chirp Pro');
     echo '<body class="lock"><header class="lock-top"><span class="brand"><img src="/mascot-128.png" alt="" width="34" height="34"><span class="word">Chirp</span><span class="pro-tag">PRO</span></span></header>'
-        . '<main class="lock-main"><div class="lock-card">'
+        . '<main class="lock-main"><div class="lock-card"><div class="intro">'
         . '<div class="hero"><span><img src="/mascot-128.png" alt="" width="76" height="76"></span></div>'
         . '<h1>Skills planning for therapists and DBT teams</h1>'
         . '<p class="lead">Chirp Pro helps you choose DBT skills for the people you support, then hands you a plan to print or email.</p>'
         . '<ul class="lock-steps">'
         . '<li><span class="t-sky">👤</span>Describe who you’re helping, in general terms only</li>'
         . '<li><span class="t-mint">💬</span>Talk it through: skills, chains, role-plays and scripts</li>'
-        . '<li><span class="t-sand">📝</span>Print or email a handout with room to write</li></ul>'
+        . '<li><span class="t-sand">📝</span>Print or email a handout with room to write</li></ul></div><div class="act">'
         . ($wrong ? '<p class="err" role="alert">That password didn’t work. Please check the spelling and capital letters, then try again.</p>' : '')
         . '<form method="post" action="/pro" autocomplete="off"><input type="hidden" name="do" value="unlock">'
         . '<div><label class="label" for="pw">Preview password</label><input class="field" id="pw" name="pw" type="password" required autofocus></div>'
         . '<button type="submit" class="btn btn-primary btn-block">Open Chirp Pro</button></form>'
         . '<p class="note t-mint mt1"><span aria-hidden="true">🔒</span><span><b>Nothing is saved.</b> Your session clears when you sign out, tap Begin again, close the tab or step away for 30 minutes.</span></p>'
-        . '</div></main></body></html>';
+        . '</div></div></main>' . proTidyScript() . '</body></html>';
     exit;
 }
 
@@ -430,6 +436,7 @@ function proAppPage(): never
 <div class="modal" id="skillModal" hidden><div role="dialog" aria-modal="true" aria-labelledby="skTitle" id="skillBody"></div></div>
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" hidden></div>
+<script src="/pro?asset=tidy&amp;v={$v}"></script>
 <script src="/pro?asset=js&amp;v={$v}"></script>
 </body></html>
 HTML;

@@ -50,9 +50,10 @@ if ($method === 'GET' && isset($_GET['asset'])) {
     $a = (string) $_GET['asset'];
     $assets = plusAssets();
     $public = ['css' => 'text/css', 'font-baloo' => 'font/woff2', 'font-figtree' => 'font/woff2'];
+    $public['tidy'] = 'application/javascript';
     $type = $public[$a] ?? (str_starts_with($a, 'logo-') ? 'image/png' : ($a === 'js' ? 'application/javascript' : null));
     if ($type === null || !isset($assets[$a]) || ($a === 'js' && !plusSignedIn())) { http_response_code(404); exit; }
-    header('Content-Type: ' . $type . ($type === 'text/css' || $a === 'js' ? '; charset=utf-8' : ''));
+    header('Content-Type: ' . $type . ($type === 'text/css' || $a === 'js' || $a === 'tidy' ? '; charset=utf-8' : ''));
     header('Cache-Control: ' . ($a === 'js' ? 'private, max-age=300' : 'public, max-age=86400'));
     echo str_starts_with($a, 'font-') || str_starts_with($a, 'logo-') ? base64_decode($assets[$a]) : $assets[$a];
     exit;
@@ -160,6 +161,12 @@ function plusHead(string $title, string $base, ?array $org): string
         . '<link rel="stylesheet" href="' . h($css) . '&amp;v=' . $v . '">' . ($vars ? '<style>' . $vars . '</style>' : '') . '</head>';
 }
 
+/** Public script that keeps short last lines off every page (owner's writing rule). */
+function plusTidyScript(string $base): string
+{
+    return '<script src="' . h(rtrim($base, '/') === '' ? '/' : $base) . '?asset=tidy&amp;v=' . PLUS_VERSION . '"></script>';
+}
+
 function plusPowered(): string
 {
     return '<span class="powered">powered by <img src="/mascot-128.png" alt=""><b>Chirp</b></span>';
@@ -171,28 +178,29 @@ function plusLockPage(?array $org, string $base, string $err): never
     header('Content-Type: text/html; charset=utf-8');
     if ($org) {
         echo plusHead($org['name'] . ' · powered by Chirp', $base, $org);
-        echo '<body class="gate"><main class="gatecard">'
-            . '<div class="cobrand"><img class="orglogo" src="' . h($base) . '?asset=' . h($org['logo']) . '" alt="' . h($org['logoAlt'] ?? $org['parent']) . '"><span class="orgname" style="font-size:1.5rem;margin-top:6px">' . h($org['name']) . '</span>' . plusPowered() . '</div>'
+        echo '<body class="gate"><main class="gatecard split"><div class="intro">'
+            . '<div class="cobrand"><img class="orglogo" src="' . h($base) . '?asset=' . h($org['logo']) . '" alt="' . h($org['logoAlt'] ?? $org['parent']) . '"><span class="orgname">' . h($org['name']) . '</span>' . plusPowered() . '</div>'
             . '<h1>Your recovery skills, any hour</h1><p class="lead">' . h($org['welcome']) . '</p>'
             . '<div class="gatefeat"><div><span>🌊</span>Ride out cravings with guided tools</div><div><span>🧭</span>Follow your plan for each stage of the program</div><div><span>🤝</span>Reach your sponsor or case manager in one tap</div></div>'
+            . '</div><div class="act">'
             . ($err === 'pw' ? '<p class="bad" role="alert">That code didn’t work. Check the spelling and capital letters, then try again.</p>' : '')
             . ($err === 'age' ? '<p class="bad" role="alert">Please tick the box to confirm you are 13 or older.</p>' : '')
             . '<form method="post" action="' . h($base) . '" autocomplete="off"><input type="hidden" name="do" value="unlock">'
             . '<div><label class="lbl" for="pw">Program code</label><input class="field" id="pw" name="pw" type="password" required autofocus></div>'
-            . '<label class="tick"><input type="checkbox" name="age" value="1" required> I am 13 or older and agree to the Chirp Terms and Privacy Policy.</label>'
+            . '<label class="tick"><input type="checkbox" name="age" value="1" required> <span>I am 13 or older and agree to the Chirp Terms and Privacy&nbsp;Policy.</span></label>'
             . '<button class="btn btn-primary full" type="submit">Open Chirp</button></form>'
             . '<p class="fine">Chats are never saved. Chirp is an AI skills guide, not a counselor or crisis line. In crisis, call or text 988.' . (!empty($org['demo']) ? ' This is a private demo.' : '') . '</p>'
-            . '</main></body></html>';
+            . '</div></main>' . plusTidyScript($base) . '</body></html>';
         exit;
     }
     echo plusHead('Chirp Pro+', $base, null);
     echo '<body class="gate"><main class="gatecard">'
-        . '<div class="row" style="justify-content:center;gap:8px"><img class="mascot" style="--s:44px" src="/mascot-128.png" alt=""><span style="font-family:var(--disp);font-weight:800;font-size:2rem">Chirp</span><span class="plustag">PRO+</span></div>'
+        . '<div class="brandrow"><img class="mascot" style="--s:44px" src="/mascot-128.png" alt=""><span class="word">Chirp</span><span class="plustag">PRO+</span></div>'
         . '<h1>Chirp, branded for your organization</h1><p class="lead">This is a private preview. Enter the shared password to continue.</p>'
         . ($err ? '<p class="bad" role="alert">That password didn’t work. Check the spelling and capital letters, then try again.</p>' : '')
         . '<form method="post" action="/plus" autocomplete="off"><input type="hidden" name="do" value="unlock">'
         . '<div><label class="lbl" for="pw">Preview password</label><input class="field" id="pw" name="pw" type="password" required autofocus></div>'
-        . '<button class="btn btn-primary full" type="submit">Open the Pro+ preview</button></form></main></body></html>';
+        . '<button class="btn btn-primary full" type="submit">Open the Pro+ preview</button></form></main>' . plusTidyScript($base) . '</body></html>';
     exit;
 }
 
@@ -206,7 +214,7 @@ function plusAppPage(array $org, string $base): never
     echo plusHead($org['name'] . ' · powered by Chirp', $base, $org);
     echo '<body><noscript>Chirp needs JavaScript turned on.</noscript>'
         . '<script type="application/json" id="boot">' . json_encode($boot, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>'
-        . '<script src="' . $js . '"></script></body></html>';
+        . plusTidyScript($base) . '<script src="' . $js . '"></script></body></html>';
     exit;
 }
 

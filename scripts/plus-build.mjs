@@ -4,6 +4,8 @@
 // fonts, logos and every org config under src/plus/orgs into one PHP file, because SiteGround's
 // nginx serves plain .js/.css/.json/.png files directly without checking .htaccess.
 import { readFileSync, readdirSync } from "node:fs";
+// Shared runtime that fixes short last lines (owner's writing rule), same code as the main site.
+const { installTidyText } = await import("../src/lib/tidyText.ts");
 const { URGENT_PATTERNS, CONCERN_PATTERNS, URGENT_FALLBACK_REPLY } = await import("../src/lib/crisis.ts");
 
 const root = new URL("../", import.meta.url);
@@ -41,6 +43,7 @@ for (const f of readdirSync(new URL("src/plus/orgs/", root))) {
 const parts = {
   css: read("src/plus/plus.css"),
   js: read("src/plus/plus.js"),
+  tidy: `(${installTidyText.toString()})();\n`,
   skills: JSON.stringify(skills),
   crisis: JSON.stringify(crisis),
   orgs: JSON.stringify(orgs),
