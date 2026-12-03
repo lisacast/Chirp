@@ -726,6 +726,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import press_content  # noqa: E402
 import outreach_content as oc  # noqa: E402
+import media_articles  # noqa: E402
 
 data = {
     "social": [{"group": g, "title": t, "where": w, "pair": p, "text": x} for g, t, w, p, x in social],
@@ -739,6 +740,7 @@ data = {
     "press": press_content.press(),
     "snippets": [{"group": g, "title": t, "where": w, "text": x} for g, t, w, x in oc.SNIPPETS],
     "audio": oc.AUDIO,
+    "media_library": media_articles.media_articles(press_content.BOILERPLATE, press_content.CONTACT, press_content._plain),
     "ambassador": {**oc.AMBASSADOR, "facts": [list(f) for f in oc.AMBASSADOR["facts"]],
                    "posts": [{"title": t, "where": w, "text": x} for t, w, x in oc.AMBASSADOR["posts"]],
                    "printables": [{"file": f, "title": t, "note": n} for f, t, n in oc.AMBASSADOR["printables"]]},

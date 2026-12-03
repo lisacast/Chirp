@@ -91,6 +91,15 @@ if ($method === 'POST' && $do === 'chat') {
 // Participant codes, usage sharing and the staff dashboard (plus-manage.php).
 plusPartnerRoutes($org, $base, $method, $do);
 
+// The web server hands out PDFs in this folder directly, so any request to /plus first
+// moves freshly uploaded partner PDFs into the private data folder (even before sign-in).
+foreach (['onboarding', 'agreement'] as $d) {
+    $up = __DIR__ . '/plus-doc-' . $d . '.pdf';
+    $priv = chirpDataDir() . '/plus-doc-' . $d . '.pdf';
+    if (is_file($up) && (!is_file($priv) || filemtime($up) >= filemtime($priv))) @rename($up, $priv);
+    elseif (is_file($up)) @unlink($up);
+}
+
 if (!plusSignedIn()) plusLockPage($org, $base, '');
 // Partner documents (PDF), for people signed in to the preview.
 if ($method === 'GET' && !$org && isset($_GET['doc'])) {
@@ -592,7 +601,7 @@ function plusOverviewPage(array $orgs): never
 <div class="card" style="padding:18px;margin-top:12px"><p>The relationship between your organization, your staff and representatives, and the people in your care belongs to you. Chirp has no part in it. You are responsible for your own care, consent, supervision, crisis procedures and records, and for who on your team can see the dashboard. Chirp provides the app and keeps it private and secure.</p></div>
 
 <h2>Pay for your people, if you like</h2>
-<div class="card" style="padding:18px;margin-top:12px"><p>With Gift Chirp, a clinician or partner can pay for the people they support. You buy sponsored codes and hand one to each person. You are the billing contact and get every billing message, and each person just uses the app with only app messages, never a bill.</p></div>
+<div class="card" style="padding:18px;margin-top:12px"><p>With group codes, a counselor, program or partner can pay for the people they support. You buy codes and hand one to each person. You are the billing contact and get every billing message, and each person just uses the app with only app messages, never a bill.</p><p style="margin-top:12px"><a class="btn btn-primary" href="/groups/">See group codes and prices</a></p></div>
 
 <h2 id="docs">Documents to download</h2>
 <div class="stack" style="margin-top:12px">
