@@ -1,5 +1,5 @@
 # Press kit content for the owner hub (playchirp.com/admin?view=press).
-# Imported by hub-content.py, which writes everything to public/api/hub-content.json.
+# Imported by hub-content.py, which writes everything to public/api/hub-content.php.
 # press.php also reads the "rules", "facts" and "boilerplate" from that JSON when it
 # drafts an exclusive article, so edit them here and they stay in sync.
 
