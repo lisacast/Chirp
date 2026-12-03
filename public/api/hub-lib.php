@@ -146,7 +146,7 @@ function hubView(string $view): string {
             return $o . '</div>';
 
         case 'media':
-            $tools = '<div class="row"><a class="btn" href="/admin?zip=images">⬇ All 10 images</a><a class="btn ghost" href="/admin?zip=videos">⬇ All 5 videos</a></div>';
+            $tools = '<div class="row"><a class="btn" href="/admin?zip=images">⬇ All 9 images</a><a class="btn ghost" href="/admin?zip=videos">⬇ All 4 videos</a></div>';
             $o = hubIntro('Images and videos', 'Square images (1080 × 1080) for feeds and vertical videos (1080 × 1920) for Reels and Stories. Each one has a caption ready to copy.', class_exists('ZipArchive') ? $tools : '');
             $o .= '<h2>Vertical videos for Reels and Stories</h2><p class="sub">Silent, 15 to 20 seconds each. All the words are on screen, so they work with the sound off.</p><div class="media vids">';
             foreach ($c['videos'] ?? [] as $v) {

@@ -73,8 +73,6 @@ images = [
      "Calm your body down in about a minute. Box breathing, grounding, a cold reset and urge surfing are all ready in Chirp whenever you need one. 🌬️\n\nplaychirp.com"),
     ("chirp-square-04-chain-analysis.png", "Chain analysis",
      "Figure out what happened, one link at a time. Chirp's guided chain analysis turns a bad night into a plan for next time. 🔗\n\nTry it free for 14 days at playchirp.com"),
-    ("chirp-square-05-practice-a-talk.png", "Practice a talk",
-     "Rehearse the hard talk before the real one. Chirp plays the teacher, the friend or the parent, so you can practice asking for what you need. 🎓\n\nplaychirp.com"),
     ("chirp-square-06-daily-plan.png", "Your daily plan",
      "A short plan every day, shaped by how you feel. Check in, try a tool, practice one skill, and you're done. ✅\n\nStart free at playchirp.com"),
     ("chirp-square-07-skill-cards.png", "Skill cards",
@@ -93,8 +91,6 @@ videos = [
      "Breathe along with us for 15 seconds. 🌬️ This is one of more than 100 quick calming tools in Chirp.\n\nFree for 14 days at playchirp.com\n\n#BoxBreathing #DistressTolerance #DBTskills #CalmDown #SelfCare"),
     ("chirp-video-3-chain-analysis.mp4", "Chain analysis (Reel)",
      "A bad night, broken down link by link. 🔗 Chirp's chain analysis helps you see what led to it and plan a different next time.\n\nplaychirp.com\n\n#ChainAnalysis #DBT #DBTskills #SelfReflection #MentalHealthSkills"),
-    ("chirp-video-4-practice-a-talk.mp4", "Practice a talk (Reel)",
-     "Need more time on an assignment? Practice asking with Chirp first. 🎓 It plays the teacher, so the real conversation feels easier.\n\nplaychirp.com\n\n#DEARMAN #DBTskills #Communication #StudentLife #MentalHealthSkills"),
     ("chirp-video-5-how-it-works.mp4", "How it works (Reel)",
      "Check in, try a skill, watch your streak grow. 🔥 That's Chirp: DBT skills practice that fits in your day.\n\nTry it free for 14 days at playchirp.com\n\n#DBT #DBTskills #EmotionalWellness #HabitBuilding #MentalHealthSkills"),
 ]
