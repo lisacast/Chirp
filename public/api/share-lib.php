@@ -52,6 +52,9 @@ function shareDb(): PDO
         skills TEXT NOT NULL DEFAULT "[]",
         PRIMARY KEY (member_id, day)
     )');
+    // Default settings a clinician picks for all their linked clients (JSON, e.g. {"talk":"dbt"}).
+    $cols = array_column($db->query('PRAGMA table_info(share_viewers)')->fetchAll(), 'name');
+    if (!in_array('prefs', $cols, true)) $db->exec('ALTER TABLE share_viewers ADD COLUMN prefs TEXT NOT NULL DEFAULT "{}"');
     $ready = true;
     return $db;
 }
@@ -81,7 +84,7 @@ function shareCreateCode(int $memberId): array
 /** Who can see this member's progress. */
 function shareViewersFor(int $memberId): array
 {
-    $st = shareDb()->prepare('SELECT l.id, l.created_at, v.kind, v.name, v.org FROM share_links l JOIN share_viewers v ON v.id = l.viewer_id WHERE l.member_id = ? ORDER BY l.created_at');
+    $st = shareDb()->prepare('SELECT l.id, l.created_at, v.kind, v.name, v.org, v.prefs FROM share_links l JOIN share_viewers v ON v.id = l.viewer_id WHERE l.member_id = ? ORDER BY l.created_at');
     $st->execute([$memberId]);
     return array_map(fn($r) => [
         'id' => (int) $r['id'],
@@ -89,7 +92,33 @@ function shareViewersFor(int $memberId): array
         'org' => $r['org'],
         'kind' => $r['kind'],
         'since' => (int) $r['created_at'],
+        'prefs' => shareCleanPrefs(json_decode((string) $r['prefs'], true)),
     ], $st->fetchAll());
+}
+
+/** Only the default settings we know about, with safe values. */
+function shareCleanPrefs($p): array
+{
+    $p = is_array($p) ? $p : [];
+    $out = [];
+    if (in_array($p['talk'] ?? '', ['everyday', 'dbt'], true)) $out['talk'] = $p['talk'];
+    return $out;
+}
+
+/** The default settings a member's most recent clinician chose, and who chose them. */
+function shareDefaultsFor(array $viewers): ?array
+{
+    foreach (array_reverse($viewers) as $v) {
+        if (!empty($v['prefs']['talk'])) return ['talk' => $v['prefs']['talk'], 'by' => $v['name'] !== 'Your clinician' ? $v['name'] : ($v['org'] !== '' ? $v['org'] : 'Your clinician')];
+    }
+    return null;
+}
+
+function shareViewerSetPrefs(int $viewerId, array $prefs): array
+{
+    $prefs = shareCleanPrefs($prefs);
+    shareDb()->prepare('UPDATE share_viewers SET prefs = ? WHERE id = ?')->execute([json_encode((object) $prefs), $viewerId]);
+    return $prefs;
 }
 
 /** Member stops sharing with one viewer. Deletes stored usage when nobody is left. */

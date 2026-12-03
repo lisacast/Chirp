@@ -593,7 +593,7 @@
     $("composeHelp").hidden = true;
     $$("[data-phi]").forEach((el) => (el.hidden = true));
     setMode("recommend");
-    state.talk = "dbt";
+    state.talk = state.defaultTalk || "dbt";
     renderTalk();
     renderPlan();
     renderLibrary();
@@ -618,6 +618,13 @@
   resetIdle();
   // Don't let the browser restore this page from its back/forward cache after sign out.
   window.addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+
+  // The clinician's Default settings (My clients) pick the starting client wording.
+  document.addEventListener("pro:defaults", (e) => {
+    const t = e.detail && e.detail.talk;
+    state.defaultTalk = t === "everyday" || t === "dbt" ? t : "";
+    if (!state.messages.length) { state.talk = state.defaultTalk || "dbt"; renderTalk(); }
+  });
 
   // ---------- start
   fetch("/pro?asset=skills", { credentials: "same-origin" }).then((r) => r.json()).then((d) => {

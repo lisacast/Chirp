@@ -501,3 +501,8 @@ legend { padding: 0; }
 .linkish { align-self: flex-start; }
 @media (max-width: 480px) { .cl-stats b { font-size: 1rem; } .cl-stats span { font-size: 0.7rem; } .cl-stats > div { padding: 0.5rem; } }
 .spill[data-mod=""] .dot { background: var(--soft); }
+/* My clients: Default settings */
+.cl-defaults { padding: 1rem 1.1rem; margin-bottom: 1.1rem; }
+.cl-defaults h3 { font-size: 1rem; font-weight: 800; margin: 0 0 0.5rem; }
+.cl-defaults .help { margin-top: 0.6rem; }
+@media (min-width: 900px) { .cl-defaults .talkopts { grid-template-columns: repeat(3, 1fr); } }
