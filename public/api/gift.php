@@ -276,6 +276,8 @@ switch ($action) {
         }
         $db->prepare('UPDATE users SET seat_id = ? WHERE id = ?')->execute([$seat['id'], $u['id']]);
         chirpCount(['gift_redeem' => 1, 'gift_redeem:' . $s['kind'] => 1]);
+        require_once __DIR__ . '/welcome-lib.php';
+        welcomeSend($email, 'gift_member', ['email' => $email, 'name' => $s['kind'] === 'gift' ? (string) $s['recipient_name'] : '', 'from' => $s['kind'] === 'gift' ? (string) $s['name'] : (string) ($s['group_name'] ?: $s['name'])]);
         chirpStartSession((int) $u['id']);
         $own = in_array($u['status'], ['trialing', 'active', 'past_due'], true) && $u['customer'];
         chirpJson(['ok' => true, 'next' => $own ? '/settings/?covered=1' : '/lobby/?welcome=1', 'ownBilling' => (bool) $own]);

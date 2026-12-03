@@ -16,7 +16,7 @@ header('X-Robots-Tag: noindex, nofollow');
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 $cspNonce = base64_encode(random_bytes(12));
-header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self' 'nonce-$cspNonce'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: https://playchirp.com; media-src 'self'; font-src 'self'; script-src 'self' 'nonce-$cspNonce'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 
 // Business spreadsheet feed: Google Sheets reads these with IMPORTDATA and a secret key (no sign-in).
 if (isset($_GET['sheet'])) opsServeSheet((string) $_GET['sheet'], (string) ($_GET['k'] ?? ''));
@@ -128,6 +128,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['d
     $GLOBALS['hubNotice'] = $csrfOk() ? giftAdminPost() : 'Your session expired. Please try again.';
 }
 if (isset($_GET['sheetzip']) && class_exists('ZipArchive')) opsSheetZip();
+if (isset($_GET['manual'])) opsServeManual((string) $_GET['manual']);
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['do'] ?? '') === 'welcome_test') {
+    require_once __DIR__ . '/welcome-lib.php';
+    $GLOBALS['hubNotice'] = $csrfOk() ? welcomeAdminPost() : 'Your session expired. Please try again.';
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'ops_')) {
     $_SESSION['ops_notice'] = $csrfOk() ? opsPost() : 'Your session expired. Please try again.';
     $back = (string) ($_GET['view'] ?? 'home');

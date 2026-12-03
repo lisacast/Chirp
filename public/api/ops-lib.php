@@ -543,6 +543,7 @@ function opsView(string $view): string
         'sheet' => opsSheetView(),
         'settings' => opsSettingsView(),
         'links' => opsLinksView(),
+        'manual' => opsManualView(),
         default => '',
     };
 }
@@ -754,6 +755,49 @@ function opsSettingsView(): string
     $o .= '<article class="card tone-sky"><h3>Your business spreadsheet</h3><p class="sub">Paste the web address of your Google Sheet so the Open button on Business spreadsheet takes you straight to it.</p><input class="field" type="url" name="sheet_url" value="' . opsH((string) ($ls['sheet_url'] ?? '')) . '" placeholder="https://docs.google.com/spreadsheets/…"></article>';
     $o .= '<div><button class="btn">Save settings</button></div></form>';
     $o .= '<p class="note">Admin password forgotten? Ask Claude to reset it. You’ll then pick a new one the next time you open playchirp.com/admin.</p>';
+    return $o;
+}
+
+// ----- Operations manual: kept in chirp-data/manual (above public_html), shown only after admin sign-in.
+const OPS_MANUAL_FILES = [
+    'read' => ['manual.html', 'text/html; charset=utf-8', ''],
+    'pdf' => ['Chirp-Operations-Manual.pdf', 'application/pdf', 'Chirp-Operations-Manual.pdf'],
+    'access' => ['Chirp-Access-Sheet-PRIVATE.pdf', 'application/pdf', 'Chirp-Access-Sheet-PRIVATE.pdf'],
+];
+
+function opsManualPath(string $k): string { return chirpDataDir() . '/manual/' . OPS_MANUAL_FILES[$k][0]; }
+
+function opsServeManual(string $k): never
+{
+    if (!isset(OPS_MANUAL_FILES[$k]) || !is_file(opsManualPath($k))) { http_response_code(404); echo 'Not found'; exit; }
+    [, $type, $dl] = OPS_MANUAL_FILES[$k];
+    header('Content-Type: ' . $type);
+    header('Cache-Control: no-store');
+    header('X-Robots-Tag: noindex, nofollow');
+    if ($k === 'read') {
+        // The manual is one self-contained page: inline styles, embedded fonts and pictures, no scripts.
+        header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: https://playchirp.com; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+    } else {
+        header('Content-Disposition: ' . (($_GET['dl'] ?? '') === '1' ? 'attachment' : 'inline') . '; filename="' . $dl . '"');
+    }
+    header('Content-Length: ' . filesize(opsManualPath($k)));
+    readfile(opsManualPath($k));
+    exit;
+}
+
+function opsManualView(): string
+{
+    $o = hubIntro('Operations manual', 'Your guide to running Chirp: every product line, every Chirp Internal screen, money, support, partners, marketing and routines. Only you can see it, after signing in here.');
+    $has = fn($k) => is_file(opsManualPath($k));
+    $when = $has('pdf') ? opsDate((int) filemtime(opsManualPath('pdf')), 'F j, Y') : '';
+    $o .= '<div class="grid">';
+    $o .= '<div class="card tone-lilac"><div class="k">Read online</div><h3>Chirp Operations Manual</h3><p>Works on your phone and computer, with the same colors, diagrams and checklists as the printout.' . ($when ? ' Updated ' . hubH($when) . '.' : '') . '</p>'
+        . ($has('read') ? '<a class="btn" href="/admin?manual=read">📘 Open the manual</a>' : '<p class="note">The online copy isn’t uploaded yet.</p>') . '</div>';
+    $o .= '<div class="card"><div class="k">Print</div><h3>Printable PDF</h3><p>Letter size, 23 pages with page numbers. Print in color so the product colors and callouts show.</p>'
+        . ($has('pdf') ? '<a class="btn ghost" href="/admin?manual=pdf">Open PDF</a> <a class="btn ghost" href="/admin?manual=pdf&amp;dl=1">Download</a>' : '<p class="note">Not uploaded yet.</p>') . '</div>';
+    $o .= '<div class="card tone-blush"><div class="k">Private</div><h3>Access Sheet</h3><p>Preview passwords and codes. Keep the printout somewhere safe and never share or post it.</p>'
+        . ($has('access') ? '<a class="btn ghost" href="/admin?manual=access">Open Access Sheet</a>' : '<p class="note">Not uploaded yet.</p>') . '</div>';
+    $o .= '</div><p class="note">Secret keys and your admin password are never in the manual. You manage them in <a href="/admin?view=settings">Settings and keys</a>.</p>';
     return $o;
 }
 

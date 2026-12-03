@@ -248,26 +248,17 @@ function giftMail(string $to, string $subject, string $body): void
     @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
 }
 
-/** To the sponsor: the billing contact. */
+/** To the sponsor: the billing contact. A welcome from Lisa with every detail they need. */
 function giftMailSponsor(array $s, string $token): void
 {
+    require_once __DIR__ . '/welcome-lib.php';
     $plan = $s['plan'] === 'yearly' ? '$49.99 a year' : '$4.99 a month';
     $seats = giftSeats((int) $s['id']);
     if ($s['kind'] === 'gift') {
         $code = $seats[0]['code'] ?? '';
-        $who = $s['recipient_name'] ? $s['recipient_name'] : 'the person you\'re giving it to';
-        $body = "Hi {$s['name']},\n\nThank you for giving Chirp. Your gift is ready.\n\nGift code: {$code}\nRedeem link: " . giftRedeemUrl($code) . "\n\n"
-            . "How billing works\nYou're the billing contact, so receipts and any billing emails come to you, not to {$who}. Your card isn't charged until the gift is opened. From that day it's {$plan} until you cancel.\n\n"
-            . "Your private gift page\nSend or print the gift, change your card, or cancel anytime here. Please keep this link to yourself:\n" . giftManageUrl($token) . "\n\n"
-            . "You'll never see their chats, moods or progress. Chirp keeps that private.\n\nQuestions? Just reply to this email.\n\nChirp\nhttps://playchirp.com";
-        giftMail($s['email'], 'Your Chirp gift is ready', $body);
+        welcomeSend($s['email'], 'gift_payer', ['name' => $s['name'], 'code' => $code, 'redeem' => giftRedeemUrl($code), 'manage' => giftManageUrl($token), 'price' => $plan]);
     } else {
-        $n = count($seats);
-        $body = "Hi {$s['name']},\n\nYour Chirp group" . ($s['group_name'] ? " for {$s['group_name']}" : '') . " is ready with {$n} codes.\n\n"
-            . "How billing works\nYou're the billing contact, so receipts and billing emails come to you. Your members never get a bill. You pay {$plan} for each person who has joined with a code, and nothing for codes nobody has used.\n\n"
-            . "Your private group page\nSee and print your codes, label them, add more, free up a seat or update billing here. Please keep this link to yourself:\n" . giftManageUrl($token) . "\n\n"
-            . "Chirp never shows you anyone's chats, moods, progress or email address.\n\nQuestions? Just reply to this email.\n\nChirp\nhttps://playchirp.com";
-        giftMail($s['email'], 'Your Chirp group is ready', $body);
+        welcomeSend($s['email'], 'group_payer', ['name' => $s['name'], 'group' => (string) $s['group_name'], 'codes' => (string) count($seats), 'manage' => giftManageUrl($token), 'price' => $plan . ' per person']);
     }
 }
 
@@ -302,6 +293,8 @@ function giftAdminPost(): string
         ->execute([mb_substr($name !== '' ? $name : $group, 0, 60), $email, mb_substr($group, 0, 60), $n, hash('sha256', $token), time()]);
     giftAddSeats((int) giftDb()->lastInsertId(), $n);
     $GLOBALS['giftNewLink'] = giftManageUrl($token);
+    require_once __DIR__ . '/welcome-lib.php';
+    $GLOBALS['giftWelcomeSent'] = welcomeSend($email, 'partner', ['name' => $name, 'group' => $group, 'codes' => (string) $n, 'manage' => $GLOBALS['giftNewLink']]);
     return '';
 }
 
@@ -310,7 +303,7 @@ function giftAdminView(string $notice): string
     $o = hubIntro('Gifts and group codes', 'Two separate ways someone else pays: a gift for one person, and group codes for counselors, programs and partners. The person who pays is the billing contact and gets every receipt. The people using Chirp never get a bill.');
     if ($notice !== '') $o .= '<div class="err">' . hubH($notice) . '</div>';
     if (!empty($GLOBALS['giftNewLink'])) {
-        $o .= '<div class="card tone-mint"><h3>Partner group made</h3><p>Send this private link to the partner’s contact. It shows their codes and who has joined, and it only appears once here, so copy it now.</p>' . hubCopy((string) $GLOBALS['giftNewLink'], 'Copy private link') . '</div>';
+        $o .= '<div class="card tone-mint"><h3>Partner group made</h3><p>' . (!empty($GLOBALS['giftWelcomeSent']) ? 'We emailed a welcome from you with this private link to the partner’s contact. ' : 'Send this private link to the partner’s contact. ') . 'It shows their codes and who has joined, and it only appears once here, so copy it now.</p>' . hubCopy((string) $GLOBALS['giftNewLink'], 'Copy private link') . '</div>';
     }
     try {
         $rows = giftDb()->query('SELECT s.*, (SELECT COUNT(*) FROM seats WHERE sponsor_id = s.id) AS codes, (SELECT COUNT(*) FROM seats WHERE sponsor_id = s.id AND user_id IS NOT NULL) AS joined FROM sponsors s WHERE s.status = "ready" ORDER BY s.id DESC LIMIT 300')->fetchAll();

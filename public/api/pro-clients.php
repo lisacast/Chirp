@@ -25,6 +25,8 @@ function proClientsApi(): never
         if ($act === 'signup') {
             [$v, $err] = shareViewerCreate('pro', (string) ($in['email'] ?? ''), (string) ($in['password'] ?? ''), (string) ($in['name'] ?? ''), (string) ($in['org'] ?? ''));
             if (!$v) proJson(['error' => $err], 400);
+            require_once __DIR__ . '/welcome-lib.php';
+            welcomeSend((string) $v['email'], 'pro', ['name' => (string) ($v['name'] ?? ''), 'email' => (string) $v['email'], 'org' => (string) ($v['org'] ?? '')]);
         } else {
             $v = shareViewerLogin('pro', (string) ($in['email'] ?? ''), (string) ($in['password'] ?? ''));
             if (!$v) proJson(['error' => 'That email and password don’t match. Please try again.'], 400);

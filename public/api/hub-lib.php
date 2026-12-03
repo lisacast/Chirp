@@ -26,6 +26,8 @@ const HUB_VIEWS = [
     'facebook' => ['📣', 'Facebook Page', 'Set it up and post weekly'],
     'leads'    => ['🔎', 'Leads', 'People asking for a DBT app'],
     'settings' => ['🔑', 'Settings and keys', 'Claude, Stripe, testers'],
+    'manual'   => ['📘', 'Operations manual', 'Read online or print'],
+    'welcome'  => ['💌', 'Welcome emails', 'What new people get from you'],
     'links'    => ['🧭', 'Where things live', 'Every login and link'],
 ];
 // Headings shown above these menu items.
@@ -138,7 +140,8 @@ function hubImageFor(string $pair): string {
 
 function hubView(string $view): string {
     $c = hubContent();
-    if (function_exists('opsView') && in_array($view, ['home', 'members', 'money', 'partners', 'pro', 'sheet', 'settings', 'links'], true)) return opsView($view);
+    if (function_exists('opsView') && in_array($view, ['home', 'members', 'money', 'partners', 'pro', 'sheet', 'settings', 'links', 'manual'], true)) return opsView($view);
+    if ($view === 'welcome') { require_once __DIR__ . '/welcome-lib.php'; return welcomeAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     switch ($view) {
         case 'social':
             $o = hubIntro('Social posts', 'Captions written for Facebook, Instagram, Threads and LinkedIn. Tap Copy, paste it into your post, and add the matching image.', hubSearch('Search posts'));

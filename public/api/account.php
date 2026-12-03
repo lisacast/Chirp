@@ -62,39 +62,14 @@ function chirpMail(string $to, string $subject, string $body): bool
 /** Welcome + membership confirmation after checkout: plan, price, trial end date and how to cancel. */
 function chirpWelcomeEmail(array $u): bool
 {
-    $plan = ($u['plan'] ?? '') === 'yearly' ? 'yearly' : 'monthly';
-    $price = $plan === 'yearly' ? '$49.99 a year' : '$4.99 a month';
-    $host = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'playchirp.com');
+    // A welcome from Lisa (HTML + plain text) with the plan, trial, renewal and cancel details.
+    require_once __DIR__ . '/welcome-lib.php';
     $trialing = ($u['status'] ?? '') === 'trialing' && !empty($u['trial_end']);
-    $when = $trialing ? date('l, F j, Y', (int) $u['trial_end']) : '';
-    $lines = [
-        'Hi, and welcome to Chirp!',
-        '',
-        $trialing
-            ? "Your 14-day free trial has started. You won't be charged today. Your first payment of {$price} is on {$when}, unless you cancel before then."
-            : "Your Chirp membership is active at {$price}.",
-        '',
-        'Your plan: Chirp ' . ($plan === 'yearly' ? 'Yearly' : 'Monthly') . " ({$price}, renews automatically until you cancel)",
-        'Your login: ' . $u['email'],
-        '',
-        'To cancel or change your plan anytime: open Chirp, go to Settings, and tap "Manage plan, payment or cancel":',
-        $host . '/settings/',
-        $trialing ? "Cancel before {$when} and you won't pay anything." : 'When you cancel, you keep Chirp until the end of the time you paid for.',
-        '',
-        'Three good ways to start:',
-        '1. Tell Chirp what is going on, in your own words: ' . $host . '/chat/',
-        '2. Try a one-minute calm-down tool: ' . $host . '/tools/',
-        '3. Add Chirp to your home screen so it opens in one tap (Share, then Add to Home Screen on iPhone).',
-        '',
-        'Chirp is a skills app, not therapy or an emergency service. If you are ever in crisis, call or text 988, text HOME to 741741, or call 911.',
-        '',
-        'Questions? Just reply to this email.',
-        '',
-        'Chirp',
-        $host,
-        'NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828',
-    ];
-    return chirpMail($u['email'], $trialing ? 'Welcome to Chirp: your free trial has started' : 'Welcome to Chirp: your membership is active', implode("\n", $lines));
+    return welcomeSend((string) $u['email'], 'member', [
+        'email' => (string) $u['email'],
+        'plan' => (string) ($u['plan'] ?? ''),
+        'trial_end_text' => $trialing ? date('l, F j, Y', (int) $u['trial_end']) : '',
+    ]);
 }
 
 switch ($action) {
