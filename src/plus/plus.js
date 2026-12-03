@@ -335,14 +335,15 @@ ${crisisBar()}`;
 
   // ---------------- Help ----------------
   const LINES = [
-    { b: "Emergency", s: "Call now if anyone is in danger or may have overdosed.", h: "tel:911", a: "Call 911" },
-    { b: "988 Suicide & Crisis Lifeline", s: "Call or text 988, any time. Free and confidential.", h: "tel:988", a: "Call 988" },
-    { b: "988 by text", s: "Text 988 to reach a trained counselor.", h: "sms:988", a: "Text 988" },
-    { b: "SAMHSA National Helpline", s: "Substance use help and treatment referral, 1-800-662-4357, 24/7.", h: "tel:18006624357", a: "Call SAMHSA" },
-    { b: "Crisis Text Line", s: "Text HOME to 741741, any time of day or night.", h: "sms:741741?&body=HOME", a: "Text 741741" },
-    { b: "Poison Control", s: "If someone took too much of something, call 1-800-222-1222.", h: "tel:18002221222", a: "Call" },
+    { b: "Emergency", s: "Call now if anyone is in danger or may have overdosed.", h: "tel:911", a: "Call 911", badge: "911" },
+    { b: "988 Suicide & Crisis Lifeline", s: "Call or text 988, any time. Free and confidential.", h: "tel:988", a: "Call 988", logo: "/logos/988.webp" },
+    { b: "988 by text", s: "Text 988 to reach a trained counselor.", h: "sms:988", a: "Text 988", logo: "/logos/988.webp" },
+    { b: "SAMHSA National Helpline", s: "Substance use help and treatment referral, 1-800-662-4357, 24/7.", h: "tel:18006624357", a: "Call SAMHSA", logo: "/logos/samhsa.svg" },
+    { b: "Crisis Text Line", s: "Text HOME to 741741, any time of day or night.", h: "sms:741741?&body=HOME", a: "Text 741741", logo: "/logos/crisis-text-line.svg" },
+    { b: "Poison Control", s: "If someone took too much of something, call 1-800-222-1222.", h: "tel:18002221222", a: "Call", logo: "/partner-logos/poison-control.svg" },
   ];
-  const lineRow = (l) => `<div class="line"><div><b>${esc(l.b)}</b><small>${esc(l.s)}</small></div><a class="btn" href="${l.h}">${esc(l.a)}</a></div>`;
+  const mark = (logo, badge, alt) => logo ? `<span class="mark"><img src="${esc(logo)}" alt="${esc(alt)} logo" loading="lazy"></span>` : `<span class="mark badge">${esc(badge || "")}</span>`;
+  const lineRow = (l) => `<div class="line">${mark(l.logo, l.badge, l.b)}<div class="lt"><b>${esc(l.b)}</b><small>${esc(l.s)}</small></div><a class="btn" href="${l.h}">${esc(l.a)}</a></div>`;
   function vHelp() {
     const html = `<div class="pagehead"><span class="ph-ic c-blush">🛟</span><div><h1>Get help now</h1><p>Real people are ready to help, any time, for free.</p></div></div>
       <div class="crisis"><h2>You don't have to go through this alone.</h2><p style="margin:4px 0 12px">Trained counselors are free and open 24/7. If someone may have overdosed, call 911 and use naloxone if you have it.</p>
@@ -350,7 +351,7 @@ ${crisisBar()}`;
       <section class="section"><h2>Your program: ${esc(ORG.name)}</h2><p class="sub">${esc(ORG.parent)} staff who know you and your plan.</p>
       <div class="stack">${["front_desk", "counselor", "case_manager", "intake"].map((id) => contactRow(contactById(id))).join("")}${ORG.personal.map(personalRow).join("")}</div></section>
       <section class="section"><h2>Recovery support near you</h2><p class="sub">Meetings and trusted services. Chirp recommends these but is not affiliated with them.</p>
-      <div class="stack">${ORG.resources.map((r) => `<div class="contact"><span class="av">${ic("info")}</span><div class="who"><b>${esc(r.name)}</b><small>${esc(r.detail)}</small></div>${r.href ? `<div class="acts"><a class="btn btn-outline btn-sm" href="${esc(r.href)}" ${r.href.startsWith("http") ? 'target="_blank" rel="noreferrer"' : ""}>${esc(r.action)}</a></div>` : ""}</div>`).join("")}</div></section>
+      <div class="stack">${ORG.resources.map((r) => `<div class="contact">${r.logo || r.badge ? mark(r.logo, r.badge, r.name) : `<span class="av">${ic("info")}</span>`}<div class="who"><b>${esc(r.name)}</b><small>${esc(r.detail)}</small></div>${r.href ? `<div class="acts"><a class="btn btn-outline btn-sm" href="${esc(r.href)}" ${r.href.startsWith("http") ? 'target="_blank" rel="noreferrer"' : ""}>${esc(r.action)}</a></div>` : ""}</div>`).join("")}</div></section>
       <p class="muted small" style="margin-top:18px">Chirp is a skills app, not a crisis service or medical care. ${esc(ORG.website.label)} has more about ${esc(ORG.name)}.</p>`;
     return { html, title: "Get help" };
   }

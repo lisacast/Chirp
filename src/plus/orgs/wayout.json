@@ -215,31 +215,36 @@
       "name": "SAMHSA National Helpline",
       "detail": "Free, confidential treatment referral and information, 24/7, in English and Spanish.",
       "href": "tel:18006624357",
-      "action": "Call 1-800-662-4357"
+      "action": "Call 1-800-662-4357",
+      "logo": "/logos/samhsa.svg"
     },
     {
       "name": "Narcotics Anonymous meetings",
       "detail": "Find a meeting near you, in person or online.",
       "href": "https://na.org/meetingsearch/",
-      "action": "Find a meeting"
+      "action": "Find a meeting",
+      "badge": "NA"
     },
     {
       "name": "Alcoholics Anonymous meetings",
       "detail": "Find a local or online AA meeting today.",
       "href": "https://www.aa.org/find-aa",
-      "action": "Find a meeting"
+      "action": "Find a meeting",
+      "badge": "AA"
     },
     {
       "name": "Celebrate Recovery",
       "detail": "A Christ-centered 12-step program offered at some Salvation Army locations.",
       "href": "https://www.celebraterecovery.com",
-      "action": "Learn more"
+      "action": "Learn more",
+      "badge": "CR"
     },
     {
       "name": "Naloxone (Narcan) saves lives",
       "detail": "Naloxone can reverse an opioid overdose. Ask staff where to get it free, and keep it close.",
       "href": "",
-      "action": ""
+      "action": "",
+      "badge": "Narcan"
     }
   ]
 }
