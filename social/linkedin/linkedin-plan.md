@@ -157,7 +157,7 @@ Which one do you reach for first? 🧊
 
 ### Tue, Dec 15 · Carousel: 5 questions to ask before recommending a mental health app to a teen
 
-File: chirp-linkedin-c2-teen-app-questions.pdf · Document title: 5 questions to ask before recommending a mental health app to a teen
+File: chirp-linkedin-c2-teen-app-questions.pdf · Document title: Before you recommend a mental health app to a teen (LinkedIn allows 58 characters)
 
 School counselors and therapists get asked this all the time: "Is there an app I can use?"
 
