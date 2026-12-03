@@ -2,6 +2,7 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import Mascot from "@/components/Mascot";
 import { ldJson, pageMeta, PERSON } from "@/lib/seo";
+import ProductHuntBadge from "@/components/ProductHuntBadge";
 
 export const metadata = pageMeta(
   "/about",
@@ -147,6 +148,7 @@ export default function AboutPage() {
         <p className="mx-auto mt-6 max-w-2xl text-xs text-soft">
           Chirp is an educational skills app, not a medical service, therapy or an emergency service. Chirp is independent and is not affiliated with or endorsed by Dr. Marsha Linehan or any DBT training organization.
         </p>
+        <ProductHuntBadge className="mt-5" />
       </section>
     </Shell>
   );

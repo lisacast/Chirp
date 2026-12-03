@@ -6,20 +6,31 @@
 declare(strict_types=1);
 
 const HUB_VIEWS = [
-    'numbers'  => ['📊', 'Numbers', 'Visits, chats and memberships'],
+    'home'     => ['🏠', 'Overview', 'Today at a glance'],
+    'members'  => ['👥', 'Members', 'Accounts, cancels, refunds'],
+    'money'    => ['💵', 'Money', 'Payments from Stripe'],
+    'gifts'    => ['🎟️', 'Gifts and group codes', 'Who pays for whom'],
+    'partners' => ['🏛️', 'Partners', 'Chirp+ and Pro+ apps'],
+    'pro'      => ['🩺', 'Chirp Pro clinicians', 'Therapist accounts'],
+    'numbers'  => ['📊', 'Numbers', 'Visits, chats and skills'],
+    'sheet'    => ['📗', 'Business spreadsheet', 'Your auto-updating sheet'],
+    'support'  => ['🛟', 'Support answers', 'Replies and fixes'],
+    'press'    => ['🗞️', 'Press kit', 'For journalists and clinicians'],
     'social'   => ['💬', 'Social posts', 'Ready-to-post captions'],
     'giftcampaign' => ['🎁', 'Gift Chirp campaign', 'December posts and images'],
     'media'    => ['🖼️', 'Images and videos', 'Squares and Reels to download'],
     'email'    => ['✉️', 'Newsletters', 'Emails for members'],
     'articles' => ['📰', 'Articles', 'Facebook and LinkedIn'],
-    'press'    => ['🗞️', 'Press kit', 'For journalists and clinicians'],
     'snippets' => ['🎙️', 'Snippets and audio', 'Quick replies and podcast clips'],
     'ambassadors' => ['🤝', 'Ambassador kit', 'For community sharers'],
-    'support'  => ['🛟', 'Support answers', 'Replies and fixes'],
-    'gifts'    => ['🎟️', 'Gifts and group codes', 'Who pays for whom'],
-    'leads'    => ['🔎', 'Leads', 'People asking for a DBT app'],
     'facebook' => ['📣', 'Facebook Page', 'Set it up and post weekly'],
+    'leads'    => ['🔎', 'Leads', 'People asking for a DBT app'],
+    'settings' => ['🔑', 'Settings and keys', 'Claude, Stripe, testers'],
+    'links'    => ['🧭', 'Where things live', 'Every login and link'],
 ];
+// Headings shown above these menu items.
+const HUB_SECTIONS = ['home' => 'Run the business', 'support' => 'Help people', 'social' => 'Marketing', 'settings' => 'Setup'];
+
 
 function hubDir(): string { return __DIR__ . '/hub-files'; }
 
@@ -127,6 +138,7 @@ function hubImageFor(string $pair): string {
 
 function hubView(string $view): string {
     $c = hubContent();
+    if (function_exists('opsView') && in_array($view, ['home', 'members', 'money', 'partners', 'pro', 'sheet', 'settings', 'links'], true)) return opsView($view);
     switch ($view) {
         case 'social':
             $o = hubIntro('Social posts', 'Captions written for Facebook, Instagram, Threads and LinkedIn. Tap Copy, paste it into your post, and add the matching image.', hubSearch('Search posts'));
@@ -298,6 +310,7 @@ function hubMarkdown(string $md): string {
 function hubShell(string $view, string $content, string $nonce): string {
     $nav = '';
     foreach (HUB_VIEWS as $k => [$icon, $label, $hint]) {
+        if (isset(HUB_SECTIONS[$k])) $nav .= '<div class="navh">' . HUB_SECTIONS[$k] . '</div>';
         $nav .= '<a class="' . ($k === $view ? 'on' : '') . '" href="/admin?view=' . $k . '"><span class="ic">' . $icon . '</span><span><b>' . $label . '</b><small>' . $hint . '</small></span></a>';
     }
     return '<div class="app"><aside class="side"><a class="brand" href="/admin"><img src="/mascot-128.png" alt="" width="40" height="40"><span><b>Chirp</b><small>Internal</small></span></a>'
@@ -329,7 +342,7 @@ function hubScript(string $nonce): string {
 }
 
 function hubCss(): string {
-    return (function_exists('hubPressCss') ? hubPressCss() : '') . (function_exists('outreachCss') ? outreachCss() : '') . '@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/admin?file=baloo.woff2) format("woff2")}
+    return (function_exists('hubPressCss') ? hubPressCss() : '') . (function_exists('outreachCss') ? outreachCss() : '') . (function_exists('opsCss') ? opsCss() : '') . '@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/admin?file=baloo.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:400 800;font-display:swap;src:url(/admin?file=figtree.woff2) format("woff2")}
 :root{--ink:#14121f;--soft:#625f6e;--page:#f7f6f2;--hair:#ebe9e3;--purple:#7b3ff2;--purple-deep:#6a2fe0;--yellow:#ffcd05;--green:#1fb26b;--green-ink:#0f7a47;--coral-ink:#c81e4a;--p-yellow:#fff8dc;--p-lilac:#f1eaff;--p-blush:#ffeaf1;--p-sky:#e8f1ff;--p-mint:#e6f7ee;--field:#faf9f6}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:16px}

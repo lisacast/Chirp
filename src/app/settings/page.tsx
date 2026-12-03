@@ -9,6 +9,7 @@ import TalkSwitch from "@/components/TalkSwitch";
 import { FEATURES, isOn, setFeature } from "@/lib/features";
 import { accountPost, getAccount, logOut, type Account } from "@/lib/account";
 import { clearProfile, loadProfile, updateProfile, type Profile } from "@/lib/profile";
+import { PRODUCT_HUNT_URL } from "@/components/ProductHuntBadge";
 
 function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
@@ -143,6 +144,16 @@ export default function SettingsPage() {
             <span className="block text-sm text-soft">Short tips that explain each screen, one at a time.</span>
           </span>
           <Switch on={!!p?.helper} label="Helper tips" onChange={(v) => { setP(updateProfile({ helper: v })); location.reload(); }} />
+        </div>
+
+        <div className="mt-5 flex items-center gap-3 border-t border-hair pt-5">
+          <span className="min-w-0 flex-1">
+            <span className="block font-extrabold">Enjoying Chirp?</span>
+            <span className="block text-sm text-soft">A short review on Product Hunt helps other people find the skills too.</span>
+          </span>
+          <a href={PRODUCT_HUNT_URL} target="_blank" rel="noopener noreferrer" className="chip shrink-0 border border-hair bg-white px-4 text-sm">
+            Review
+          </a>
         </div>
       </div>
 
