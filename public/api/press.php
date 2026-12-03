@@ -112,7 +112,7 @@ function pressPage(callable $h, array $v, array $errors, bool $done): string {
         . '<div class="card tint offer"><h2>What we can offer you</h2><ul class="ticks">'
         . '<li><b>An exclusive article</b> written just for your outlet, never published anywhere else and yours to edit</li>'
         . '<li><b>An interview</b> with Chirp creator Lisa Davis</li>'
-        . '<li><b>Images and logos</b>, including app visuals, the Chirp bird and a photo of Chirp’s creator</li>'
+        . '<li><b>Images and logos</b>, including app visuals, the Chirp bird and the Chirp logo</li>'
         . '<li><b>A free account</b> so you can try every part of Chirp yourself</li></ul>'
         . '<p class="sub">Prefer email? Write to <a href="mailto:support@playchirp.com">support@playchirp.com</a>. For partnerships, <a href="mailto:partners@playchirp.com">partners@playchirp.com</a>.</p></div></section>';
 
@@ -125,10 +125,8 @@ function pressPage(callable $h, array $v, array $errors, bool $done): string {
         $imgs .= '<figure class="shot"><a href="' . $h($u) . '"><img src="' . $h($u) . '" alt="' . $h($m['title'] . ': ' . $m['note']) . '" loading="lazy" width="540" height="540"></a>'
             . '<figcaption><b>' . $h($m['title']) . '</b><span>' . $h($m['note']) . '</span><a class="btn sm" href="' . $h($u . '&save=1') . '">Download</a></figcaption></figure>';
     }
-    $logos = '';
-    foreach ($p['logos'] ?? [] as $l) $logos .= '<a class="chip" href="/press?img=' . $h(rawurlencode($l['file'])) . '&amp;save=1">' . $h($l['title']) . '</a>';
     $o .= '<section id="images" class="sec"><div class="sechead"><h2>Images for articles and social posts</h2><p class="sub">Six square images, 1080 × 1080, free to use with stories about Chirp. Please keep the Chirp name and web address in view when you crop or resize them.</p></div>'
-        . '<div class="shots">' . $imgs . '</div><div class="logos"><b>Logos and photos</b>' . $logos . '</div></section>';
+        . '<div class="shots">' . $imgs . '</div>' . pressLogos($h, $p['logos'] ?? [], '/press') . '</section>';
 
     $o .= '<section id="facts" class="card"><h2>Quick facts</h2><div class="facts">' . $facts . '</div></section>';
 

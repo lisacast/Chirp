@@ -612,7 +612,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
    },
    {
     "k": "Made by",
-    "v": "NewPath Innovations, Sacramento, California"
+    "v": "A NewPath product, Sacramento, California"
    },
    {
     "k": "Created by",
@@ -837,11 +837,6 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     "file": "press-chirp-cover.png",
     "title": "Cover image",
     "note": "Wide header · 1640 × 624 PNG"
-   },
-   {
-    "file": "press-lisa-davis-headshot.jpg",
-    "title": "Lisa Davis headshot",
-    "note": "Lisa Davis photo · 800 × 800 JPG"
    }
   ],
   "deck": "https://claude.ai/artifact/PHTwGoXTbJ7YfpWpU3Gtmi",
@@ -970,10 +965,6 @@ return json_decode(<<<'CHIRP_HUB_JSON'
    {
     "file": "press-chirp-banner.png",
     "title": "Banner, 1200 × 630"
-   },
-   {
-    "file": "press-lisa-davis-headshot.jpg",
-    "title": "Lisa Davis, creator of Chirp"
    }
   ]
  },

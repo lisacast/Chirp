@@ -23,7 +23,7 @@ In 2016 she started building Chirp with her team at NewPath Innovations: a pocke
 FACTS = [
     ("What it is", "A DBT skills app that guides people to the right skill in the moment and walks them through it"),
     ("Website", "playchirp.com (works in any phone or computer browser and can be added to the home screen)"),
-    ("Made by", "NewPath Innovations, Sacramento, California"),
+    ("Made by", "A NewPath product, Sacramento, California"),
     ("Created by", "Lisa Davis"),
     ("In development since", "2016"),
     ("Who it's for", "Ages 13 and up: people learning DBT on their own, people in therapy who want to practice between sessions, and anyone who wants better tools for big emotions"),
@@ -362,7 +362,6 @@ ASSETS = [
     ("press-chirp-bird.png", "Chirp bird", "The mascot on its own · 512 × 512 PNG"),
     ("press-chirp-banner.png", "Social banner", "Link preview image · 1200 × 630 PNG"),
     ("press-chirp-cover.png", "Cover image", "Wide header · 1640 × 624 PNG"),
-    ("press-lisa-davis-headshot.jpg", "Lisa Davis headshot", "Lisa Davis photo · 800 × 800 JPG"),
 ]
 
 DECK_URL = "https://claude.ai/artifact/PHTwGoXTbJ7YfpWpU3Gtmi"

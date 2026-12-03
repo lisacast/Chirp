@@ -22,6 +22,19 @@ function pressDocs(callable $h, string $id, string $title, string $intro, array 
 }
 
 // Turns the plain-text body into simple HTML: **Subhead**, *italic note*, and • bullet lines.
+// Logos as visible previews: tap to open full size, with a separate Download button.
+function pressLogos(callable $h, array $logos, string $base): string {
+    if (!$logos) return '';
+    $o = '<h3 class="logohead">Logos and banner</h3><div class="logogrid">';
+    foreach ($logos as $l) {
+        $u = $base . '?img=' . rawurlencode($l['file']);
+        $dark = str_contains($l['file'], 'white') ? ' dark' : '';
+        $o .= '<figure class="logo"><a class="lthumb' . $dark . '" href="' . $h($u) . '" target="_blank" rel="noopener"><img src="' . $h($u) . '" alt="' . $h($l['title']) . '" loading="lazy"></a>'
+            . '<figcaption><b>' . $h($l['title']) . '</b><span class="row"><a class="btn sm ghost" href="' . $h($u) . '" target="_blank" rel="noopener">View</a><a class="btn sm" href="' . $h($u . '&save=1') . '">Download</a></span></figcaption></figure>';
+    }
+    return $o . '</div>';
+}
+
 function pressFormat(callable $h, string $body): string {
     $out = '';
     foreach (preg_split("/\n{2,}/", trim($body)) as $para) {
@@ -97,5 +110,7 @@ label{display:block;font-weight:700;font-size:15px}.opt{font-weight:500;color:va
 .fine{font-size:13.5px;color:var(--soft);margin:10px 0 0;text-align:center}
 .done{text-align:center;max-width:620px;margin:40px auto}.done p{margin:0 0 14px}
 footer{max-width:1080px;margin:0 auto;padding:20px 16px 40px;font-size:13.5px;color:var(--soft);border-top:1px solid var(--hair)}footer p{margin:4px 0}footer .ph{margin:0 0 12px}footer .ph img{display:block}
-@media (max-width:820px){.top{grid-template-columns:1fr}}@media (max-width:520px){.fact{grid-template-columns:1fr;gap:2px}.card{padding:18px}}';
+.logohead{font-size:18px;margin:22px 0 10px}.logogrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}.logo{margin:0;background:#fff;border:1px solid var(--hair);border-radius:18px;overflow:hidden}.lthumb{display:grid;place-items:center;height:140px;padding:16px;background:#faf9f6;border-bottom:1px solid var(--hair)}.lthumb.dark{background:#6a2fe0}.lthumb img{max-width:100%;max-height:108px;object-fit:contain}.logo figcaption{display:flex;flex-direction:column;gap:8px;padding:10px 14px 12px}.logo figcaption b{font-size:15px}.logo .row{display:flex;gap:8px;flex-wrap:wrap}
+.fact{grid-template-columns:minmax(150px,34%) minmax(0,1fr)!important;gap:14px!important}.fact b{text-wrap:wrap!important;overflow-wrap:normal;word-break:normal;hyphens:none}.fact span{min-width:0;text-wrap:pretty!important}.facts{display:block!important;columns:2 400px;column-gap:28px}.fact{break-inside:avoid}
+@media (max-width:820px){.top{grid-template-columns:1fr}}@media (max-width:520px){.fact{grid-template-columns:1fr!important;gap:2px!important}.card{padding:18px}}';
 }

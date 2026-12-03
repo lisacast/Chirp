@@ -237,5 +237,4 @@ LOGOS = [
     ("press-chirp-logo-white.png", "Chirp logo, white"),
     ("press-chirp-bird.png", "Chirp bird"),
     ("press-chirp-banner.png", "Banner, 1200 × 630"),
-    ("press-lisa-davis-headshot.jpg", "Lisa Davis, creator of Chirp"),
 ]

@@ -53,14 +53,12 @@ foreach ($p['media'] ?? [] as $m) {
     $imgs .= '<figure class="shot"><a href="' . $h($u) . '"><img src="' . $h($u) . '" alt="' . $h($m['title'] . ': ' . $m['note']) . '" loading="lazy" width="540" height="540"></a>'
         . '<figcaption><b>' . $h($m['title']) . '</b><span>' . $h($m['note']) . '</span><a class="btn sm" href="' . $h($u . '&save=1') . '">Download</a></figcaption></figure>';
 }
-$logos = '';
-foreach ($p['logos'] ?? [] as $l) $logos .= '<a class="chip" href="/newsroom/?img=' . $h(rawurlencode($l['file'])) . '&amp;save=1">' . $h($l['title']) . '</a>';
-$o .= '<section id="images" class="sec"><div class="sechead"><h2>Images and logos</h2><p class="sub">Square images, 1080 × 1080, plus logos and a photo of Lisa Davis, creator of Chirp. Please keep the Chirp name and web address in view when you crop or resize them.</p></div>'
-    . '<div class="shots">' . $imgs . '</div><div class="logos"><b>Logos and photos</b>' . $logos . '</div></section>';
+$o .= '<section id="images" class="sec"><div class="sechead"><h2>Images and logos</h2><p class="sub">Square images, 1080 × 1080, plus the Chirp logo, bird and banner. Tap any image to see it full size. Please keep the Chirp name and web address in view when you crop or resize them.</p></div>'
+    . '<div class="shots">' . $imgs . '</div>' . pressLogos($h, $p['logos'] ?? [], '/newsroom/') . '</section>';
 
 $o .= '<section id="facts" class="card"><h2>Quick facts</h2><div class="facts">' . $facts . '</div></section>';
 
-$o .= '<section id="contact" class="card tint"><h2>Press contact</h2><p>For interviews with Lisa Davis, an exclusive article, a free review account or anything else, email <a href="mailto:support@playchirp.com">support@playchirp.com</a>. A real person reads every message.</p>'
+$o .= '<section id="contact" class="card tint"><h2>Press contact</h2><p>For interviews, an exclusive article, a free review account or anything else, email <a href="mailto:support@playchirp.com">support@playchirp.com</a>. A real person reads every message.</p>'
     . '<div class="nr-contact"><span>Partnerships: <a href="mailto:partners@playchirp.com">partners@playchirp.com</a></span><span>For clinicians and programs: <a href="/plus">playchirp.com/plus</a></span><span>Journalists with a press password: <a href="/press">press kit</a></span></div></section>';
 
 echo $o . '</main>' . pressFoot() . pressScript() . '<script src="/pro?asset=tidy&amp;v=3"></script></body></html>';
