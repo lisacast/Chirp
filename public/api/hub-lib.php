@@ -2,7 +2,7 @@
 // Owner hub for playchirp.com/admin: social posts, images and videos, newsletters,
 // articles, support answers, leads and the Facebook Page guide.
 // Included by admin.php only after the admin has signed in. Content lives in
-// hub-content.json (edit scripts/hub-content.py) and media in hub-files/.
+// hub-content.php (edit scripts/hub-content.py) and media in hub-files/.
 declare(strict_types=1);
 
 const HUB_VIEWS = [
@@ -21,7 +21,7 @@ function hubDir(): string { return __DIR__ . '/hub-files'; }
 
 function hubContent(): array {
     static $c = null;
-    if ($c === null) $c = json_decode((string) @file_get_contents(__DIR__ . '/hub-content.json'), true) ?: [];
+    if ($c === null) $c = (@include __DIR__ . '/hub-content.php') ?: [];
     return $c;
 }
 

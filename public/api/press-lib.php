@@ -64,7 +64,7 @@ function pressPrivateSettings(): array {
 
 function pressContent(): array {
     static $c = null;
-    if ($c === null) $c = (json_decode((string) @file_get_contents(__DIR__ . '/hub-content.json'), true) ?: [])['press'] ?? [];
+    if ($c === null) $c = ((@include __DIR__ . '/hub-content.php') ?: [])['press'] ?? [];
     return $c;
 }
 
