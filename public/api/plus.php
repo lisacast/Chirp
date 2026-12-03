@@ -577,8 +577,8 @@ function plusOverviewPage(array $orgs): never
 
 <h2>What Chirp does, and what it does not</h2>
 <div class="grid2" style="margin-top:12px">
-  <div class="card seebox yes"><b>Chirp does</b><ul><li>Teach and coach DBT skills, any time of day</li><li>Guide tools like urge surfing, paced breathing and chain analysis</li><li>Point people to your staff and to crisis lines when they need a person</li><li>Show staff time spent and skills practiced, when a person chooses to share</li></ul></div>
-  <div class="card seebox no"><b>Chirp does not</b><ul><li>Provide therapy, counseling or a one-to-one program</li><li>Diagnose, treat or monitor anyone, or replace your clinicians</li><li>Watch for risk or alert anyone in a crisis</li><li>Run your program, your records or your relationship with your people</li></ul></div>
+  <div class="card seebox yes"><b>Chirp does</b><ul><li>Teach and coach DBT skills, any time of day</li><li>Guide tools like urge surfing, paced breathing and chain analysis</li><li>Point people to your staff and to crisis lines</li><li>Show staff time and skills, only if a person shares</li></ul></div>
+  <div class="card seebox no"><b>Chirp does not</b><ul><li>Provide therapy, counseling or a one-to-one program</li><li>Diagnose, treat or monitor anyone, or replace your clinicians</li><li>Watch for risk or alert anyone in a crisis</li><li>Run your program, records or client relationships</li></ul></div>
 </div>
 
 <h2>Private and secure by design</h2>
