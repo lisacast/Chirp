@@ -1,6 +1,7 @@
 "use client";
 
 import AddToHomeScreen from "@/components/AddToHomeScreen";
+import ShareProgress from "@/components/ShareProgress"; // clients
 import { useEffect, useState } from "react";
 import Shell from "@/components/Shell";
 import PageHeader from "@/components/PageHeader";
@@ -89,6 +90,9 @@ export default function SettingsPage() {
         </div>
         {billErr && <p className="mt-2 text-sm font-bold text-coral-ink">{billErr}</p>}
       </div>
+
+      <h2 className="mt-8 font-display text-xl font-extrabold">Share my progress</h2>
+      <ShareProgress />
 
       <h2 className="mt-8 font-display text-xl font-extrabold">You</h2>
       <div className="card mt-3 p-5">
