@@ -12,6 +12,18 @@
   ];
   const TARGETS = ["Emotional flooding", "Self-harm urges", "Suicidal thoughts", "Anger outbursts", "Conflict at home", "Relationship conflict", "Substance use", "Disordered eating", "Panic and worry", "Avoidance of school or work", "Impulsive spending", "Emptiness or numbness", "Shame and self-criticism", "Sleep problems", "Grief or loss"];
 
+  // Ready-made practice scenarios (fictional, no real people) for trying Chirp Pro or training staff.
+  const SCENARIOS = [
+    { title: "Flooded after family fights", age: "13 to 17", setting: "Individual therapy", stage: "Learning skills, practicing sometimes", targets: ["Emotional flooding", "Conflict at home"], mode: "recommend", text: "A 15-year-old gets flooded after arguments with a parent, slams doors, then locks themselves in their room and texts friends until 2 AM. They say skills feel fake in the moment. What should they practice this week?" },
+    { title: "Urges after a breakup", age: "18 to 25", setting: "Individual therapy", stage: "Knows skills, struggles to use them in the moment", targets: ["Self-harm urges", "Emptiness or numbness"], mode: "recommend", text: "A college student had a breakup two weeks ago. Urges to self-harm spike at night when they look at old photos. They know TIPP and STOP but forget them when urges hit. Help me plan what to practice." },
+    { title: "Skipped work after a text", age: "26 to 64", setting: "Individual therapy", stage: "Learning skills, practicing sometimes", targets: ["Avoidance of school or work", "Shame and self-criticism"], mode: "chain", text: "Walk a chain with me: my client got a short text from their manager, spent the evening replaying it, slept badly, and called in sick the next day. They feel ashamed and are worried about their job." },
+    { title: "Teen who hates DBT homework", age: "13 to 17", setting: "Skills group", stage: "New to DBT skills", targets: ["Anger outbursts"], mode: "rehearse", text: "Play a 14-year-old in my skills group who rolls their eyes at homework and says breathing exercises are stupid. I want to practice orienting them to Opposite Action." },
+    { title: "Asking a parent for something", age: "13 to 17", setting: "Family or multifamily group", stage: "Learning skills, practicing sometimes", targets: ["Conflict at home"], mode: "rehearse", text: "Play my client's parent while I coach my 16-year-old client to use DEAR MAN to ask for a later curfew on weekends." },
+    { title: "Drinking to cope after shifts", age: "26 to 64", setting: "Intensive outpatient or partial hospital", stage: "Knows skills, struggles to use them in the moment", targets: ["Substance use", "Sleep problems"], mode: "recommend", text: "A nurse in our IOP drinks most nights after long shifts to come down and sleep. They want to cut back. Which skills fit, and how do we build them into the end of a shift?" },
+    { title: "Panic before exams", age: "18 to 25", setting: "School or college counseling", stage: "New to DBT skills", targets: ["Panic and worry"], mode: "explain", text: "Explain paced breathing and Cope Ahead to a first-year student who panics before exams, in words that won't feel babyish." },
+    { title: "Grief and pulling away", age: "65 and older", setting: "Individual therapy", stage: "New to DBT skills", targets: ["Grief or loss", "Emptiness or numbness"], mode: "recommend", text: "A recently widowed client in their seventies has stopped seeing friends and says there's no point in plans anymore. Which skills could gently help, and how do I introduce them?" },
+  ];
+
   const state = { mode: "recommend", messages: [], plan: [], busy: false, skills: [], modules: [], byId: {} };
 
   // ---------- helpers
@@ -92,11 +104,14 @@
   }
   function renderThread() {
     const th = $("thread");
+    $("copyNotes").hidden = !state.messages.length;
     if (!state.messages.length) {
       const m = MODES.find((x) => x.id === state.mode);
       th.innerHTML = `<div class="empty"><h2>${esc(m.label)}</h2><p>${esc(m.hint)}</p>
         <p class="small">Filling in <button type="button" class="linkish" data-go="case">who you’re helping</button> first makes suggestions more specific. Use general terms only, with no names.</p>
-        <div class="starter">${starters().map((s) => `<button type="button" class="next" data-say="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>`;
+        <div class="starter">${starters().map((s) => `<button type="button" class="next" data-say="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>
+        <div class="scenarios"><h3>Or try a practice scenario</h3><p class="small">Made-up clients for trying Chirp Pro or training staff. Picking one fills in the client sketch for you.</p>
+        <div class="scen-grid">${SCENARIOS.map((sc, i) => `<button type="button" class="scen" data-scen="${i}"><span class="scen-mode">${esc(MODES.find((m) => m.id === sc.mode).label)}</span><strong>${esc(sc.title)}</strong><span>${esc(sc.age)} · ${esc(sc.setting)}</span></button>`).join("")}</div></div>`;
       return;
     }
     th.innerHTML = state.messages.map((m, i) => {
@@ -126,8 +141,44 @@
     if (say) { $("msg").value = say.dataset.say; send(); return; }
     const add = e.target.closest("[data-add]");
     if (add) { togglePlan(add.dataset.add); return; }
+    const scen = e.target.closest("[data-scen]");
+    if (scen) { loadScenario(SCENARIOS[+scen.dataset.scen]); return; }
     const go = e.target.closest("[data-go]");
     if (go) setTab(go.dataset.go);
+  });
+
+  function loadScenario(sc) {
+    const f = $("caseForm");
+    f.reset();
+    f.age.value = sc.age;
+    f.setting.value = sc.setting;
+    f.stage.value = sc.stage;
+    f.querySelectorAll("input[name=targets]").forEach((i) => (i.checked = sc.targets.includes(i.value)));
+    f.notes.value = "Practice scenario (fictional): " + sc.title;
+    $("modes").querySelector(`[data-mode="${sc.mode}"]`).click();
+    $("msg").value = sc.text;
+    send();
+  }
+
+  // ---------- consult notes (copied to the clinician's clipboard; we never keep them)
+  function notesText() {
+    const sk = sketch();
+    const lines = ["Chirp Pro consult notes", new Date().toLocaleDateString(), ""];
+    const about = [sk.age, sk.setting, sk.stage].filter(Boolean).join(", ");
+    if (about) lines.push("Client: " + about);
+    if (sk.targets.length) lines.push("Working on: " + sk.targets.join(", "));
+    lines.push("");
+    for (const m of state.messages) {
+      lines.push((m.role === "user" ? "Me: " : m.meta && m.meta.mode === "rehearse" ? "Client (role-play): " : "Chirp Pro: ") + m.content.replace(/\*\*/g, "").replace(/^#{1,4}\s+/gm, ""));
+      if (m.meta && m.meta.coachNote) lines.push("Coach note: " + m.meta.coachNote);
+      lines.push("");
+    }
+    if (state.plan.length) lines.push("Practice plan: " + state.plan.map((id) => state.byId[id]?.name).filter(Boolean).join(", "));
+    return lines.join("\n").trim();
+  }
+  $("copyNotes").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(notesText()); toast("Consult notes copied. Paste them into your own records."); }
+    catch { toast("Your browser blocked copying. Select the text and copy it instead."); }
   });
 
   // ---------- send

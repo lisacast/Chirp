@@ -202,6 +202,7 @@ function proAppPage(): never
       <textarea id="msg" rows="3" maxlength="4000" placeholder="Describe the situation you’d like help with"></textarea>
       <button type="submit" class="btn-primary" id="sendBtn">Send</button>
     </form>
+    <div class="consult-tools"><button type="button" class="btn-ghost small-btn" id="copyNotes" hidden>Copy consult notes</button></div>
     <p class="fine center">Chirp Pro supports your clinical judgment. It doesn’t diagnose, and it isn’t a medical device or a substitute for supervision or your agency’s risk protocol.</p>
   </main>
 
