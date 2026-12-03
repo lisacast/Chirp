@@ -202,7 +202,7 @@ function payersView(string $notice, string $csrf): string {
     $drafts = array_filter($all, fn($l) => $l['stage'] === 'draft');
     $talks = array_filter($all, fn($l) => $l['stage'] !== 'draft');
     $hid = fn($do, $id = '') => '<input type="hidden" name="csrf" value="' . hubH($csrf) . '"><input type="hidden" name="do" value="' . $do . '">' . ($id !== '' ? '<input type="hidden" name="id" value="' . hubH($id) . '">' : '');
-    $o = hubIntro('Health plan outreach', 'Leads for health plans, Medi-Cal programs and counties, each with a checked contact, the reason it’s a good fit, and an email draft that links to <a href="/health-plans/" target="_blank" rel="noopener">playchirp.com/health-plans</a>. Nothing here sends email. You export drafts, edit them and send them yourself.', '<a class="btn ghost sm" href="/admin?view=payers&amp;csv=1">⬇ Spreadsheet (CSV)</a>');
+    $o = hubIntro('Health plan outreach', 'Leads for health plans, plan-funded programs and counties, each with a checked contact, the reason it’s a good fit, and an email draft that links to <a href="/health-plans/" target="_blank" rel="noopener">playchirp.com/health-plans</a>. Nothing here sends email. You export drafts, edit them and send them yourself.', '<a class="btn ghost sm" href="/admin?view=payers&amp;csv=1">⬇ Spreadsheet (CSV)</a>');
     if ($notice !== '') $o .= '<p class="pnote">' . hubH($notice) . '</p>';
     $tabs = ['drafts' => 'Drafts to send <b>' . count($drafts) . '</b>', 'talks' => 'Conversations <b>' . count($talks) . '</b>', 'add' => 'Add a lead', 'guide' => 'Pricing and talking points'];
     $o .= '<nav class="ptabs">';
