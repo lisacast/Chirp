@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Talk } from "@/lib/talk";
 import Mascot, { type Costume } from "./Mascot";
 import { CheckIcon, ClockIcon, CloseIcon, SparkIcon } from "./Icons";
@@ -46,6 +46,14 @@ export default function RolePlayPicker({ onClose, onStart, talk = "dbt" }: { onC
   const [ch, setCh] = useState<string>("busy");
   const s = SCENARIOS.find((x) => x.id === sc)!;
   const c = CHARACTERS.find((x) => x.id === ch)!;
+  // Screen readers and keyboards: move focus into the dialog, Escape closes it.
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    closeRef.current?.focus();
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [onClose]);
 
   const start = () =>
     onStart(
@@ -62,7 +70,7 @@ export default function RolePlayPicker({ onClose, onStart, talk = "dbt" }: { onC
               Choose a scenario
             </h2>
           </div>
-          <button onClick={onClose} aria-label="Close" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hair">
+          <button ref={closeRef} onClick={onClose} aria-label="Close" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hair">
             <CloseIcon className="h-5 w-5" />
           </button>
         </div>

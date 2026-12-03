@@ -284,7 +284,7 @@ function hubShell(string $view, string $content, string $nonce): string {
     foreach (HUB_VIEWS as $k => [$icon, $label, $hint]) {
         $nav .= '<a class="' . ($k === $view ? 'on' : '') . '" href="/admin?view=' . $k . '"><span class="ic">' . $icon . '</span><span><b>' . $label . '</b><small>' . $hint . '</small></span></a>';
     }
-    return '<div class="app"><aside class="side"><a class="brand" href="/admin"><img src="/mascot-128.png" alt="" width="40" height="40"><span><b>Chirp</b><small>Owner hub</small></span></a>'
+    return '<div class="app"><aside class="side"><a class="brand" href="/admin"><img src="/mascot-128.png" alt="" width="40" height="40"><span><b>Chirp</b><small>Admin dashboard</small></span></a>'
         . '<nav>' . $nav . '</nav><div class="out"><a href="/" target="_blank" rel="noopener">Open playchirp.com ↗</a><a href="/admin?logout=1">Sign out</a></div></aside>'
         . '<main>' . $content . '</main></div><div class="toast" id="toast" role="status" aria-live="polite"></div>' . hubScript($nonce);
 }
@@ -370,7 +370,7 @@ ol{margin:0;padding-left:22px}ol li{margin:6px 0}
 .field{width:100%;padding:12px;border:2px solid var(--hair);border-radius:12px;font:inherit;margin:6px 0 12px;background:var(--field)}
 .ranges{display:flex;gap:6px;flex-wrap:wrap}.ranges a{padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--hair);text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}.ranges a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 svg text{font:11px Figtree,system-ui;fill:var(--soft)}
-form.login{max-width:400px;margin:70px auto;padding:26px}
+form.login{max-width:400px;margin:max(16px,calc(50dvh - 300px)) auto 16px;padding:22px 24px}.login h1{margin:4px 0 6px;line-height:1.1}.login .sub{margin:0 0 10px;line-height:1.4}.login label{margin-top:8px}.login .field{margin:4px 0 6px}.login img{width:44px;height:44px}.login .btn{margin-top:6px}
 form.login .btn{width:100%;padding:13px;font-size:16px}
 @media (max-width:860px){
  .app{display:block}

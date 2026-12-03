@@ -23,8 +23,8 @@
   const TALK = BOOT.talk || { options: [], plain: {} };
   const skillName = (s) => (S.talk === "everyday" && TALK.plain[s.id]) || s.name;
   const talkSwitch = (full) => full
-    ? `<div class="talkopts" role="radiogroup" aria-label="How Chirp talks">${TALK.options.map((o) => `<button class="talkopt" role="radio" aria-checked="${S.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.desc)}</small><em>${esc(o.example)}</em></span></button>`).join("")}</div>`
-    : `<div class="talk" role="radiogroup" aria-label="How Chirp talks">${TALK.options.map((o) => `<button role="radio" aria-checked="${S.talk === o.id}" data-talk="${o.id}" title="${esc(o.desc)}">${o.id === "dbt" ? "DBT" : "Everyday"}</button>`).join("")}</div>`;
+    ? `<div class="talkopts" role="group" aria-label="How Chirp talks">${TALK.options.map((o) => `<button class="talkopt" aria-pressed="${S.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.desc)}</small><em>${esc(o.example)}</em></span></button>`).join("")}</div>`
+    : `<div class="talk" role="group" aria-label="How Chirp talks">${TALK.options.map((o) => `<button aria-pressed="${S.talk === o.id}" aria-label="${esc(o.label + ": " + o.desc)}" data-talk="${o.id}" title="${esc(o.desc)}">${o.id === "dbt" ? "DBT" : "Everyday"}</button>`).join("")}</div>`;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
   const phase = () => ORG.phases.find((p) => p.id === S.phase) || ORG.phases[0];
   const phaseIdx = () => ORG.phases.indexOf(phase());
@@ -123,7 +123,7 @@
   </aside>
   <div class="mainwrap"><div class="cols">
     <main id="main" tabindex="-1"></main>
-    <div class="aside" id="aside"></div>
+    <aside class="aside" id="aside" aria-label="More help"></aside>
   </div></div>
 </div>
 <div class="tabspace" aria-hidden="true"></div>
@@ -501,10 +501,10 @@ ${crisisBar()}`;
     const html = `
 <div class="chathead"><span class="av">${bird(40)}</span><div><b>Chirp</b><small>Here for you · private, nothing saved</small></div>
   <div class="acts">${talkSwitch(false)}<button class="btn btn-outline btn-sm" data-act="begin">${ic("redo")}Begin again</button></div></div>
-<div class="thread" id="thread" aria-live="polite"></div>
+<h1 class="sr">Ask Chirp</h1><div class="sr" id="say" role="status" aria-live="polite" aria-atomic="true"></div><div class="thread" id="thread" role="log" aria-label="Conversation with Chirp"></div>
 <form class="composer" data-form="chat"><div id="tip"></div><div class="box"><textarea id="msg" rows="1" maxlength="500" placeholder="Tell Chirp anything" aria-label="Message to Chirp"></textarea><button class="sendbtn" id="send" aria-label="Send">${ic("send")}</button></div>
 <p class="hint">Press Enter to send, Shift + Enter for a new line. Chirp is an AI guide, not a counselor. In crisis, call or text 988.</p></form>`;
-    const aside = `<div class="card" style="padding:18px"><h3 style="font-size:1.15rem">How Chirp works</h3><ol class="steps" style="--mc:var(--org)"><li><span>Tell Chirp what's happening, in your own words.</span></li><li><span>Chirp listens, asks one question at a time, and suggests a skill.</span></li><li><span>Tap a skill to see its steps. Ask for your people any time.</span></li></ol>
+    const aside = `<div class="card" style="padding:18px"><h3 style="font-size:1.15rem">How Chirp works</h3><ol class="steps" style="--mc:var(--org)"><li><span>Tell Chirp what's happening, in your own words.</span></li><li><span>Chirp listens, asks one question at a time, and suggests a skill.</span></li><li><span>Tap a skill to see its steps. Ask for your people any time.</span></li><li><span>Use the Everyday / DBT switch at the top to choose plain words or DBT skill names.</span></li></ol>
       <p class="kicker" style="margin-top:14px">Things you can say</p><div class="quicks" style="margin-top:8px">${["I need my sponsor", "Call my case manager", "Explain that more simply", "Let's practice it together"].map((q) => `<button class="chip" data-send="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>` + defaultAside().split('<div class="card" style="padding:18px;background')[0];
     return { html, aside, title: "Ask Chirp", after: (m) => { drawThread(); const ta = $("#msg", m); autoGrow(ta); if (pending) { ta.value = pending; pending = ""; } ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } };
   }
@@ -517,12 +517,15 @@ ${crisisBar()}`;
       glue(th); return;
     }
     th.innerHTML = chat.map((c, i) => c.role === "user"
-      ? `<div class="msg me"><div class="bubble">${esc(c.content)}</div></div>`
-      : `<div class="msg bot"><span class="bav">${bird(28)}</span><div class="bubble">${md(c.content)}</div></div>${extrasHtml(c.extras, i === chat.length - 1)}`).join("")
-      + (busy ? `<div class="msg bot"><span class="bav">${bird(28)}</span><span class="typing" aria-label="Chirp is typing"><i></i><i></i><i></i></span></div>` : "")
+      ? `<div class="msg me"><div class="bubble"><span class="sr">You said: </span>${esc(c.content)}</div></div>`
+      : `<div class="msg bot"><span class="bav">${bird(28)}</span><div class="bubble"><span class="sr">Chirp said: </span>${md(c.content)}</div></div>${extrasHtml(c.extras, i === chat.length - 1)}`).join("")
+      + (busy ? `<div class="msg bot" aria-hidden="true"><span class="bav">${bird(28)}</span><span class="typing"><i></i><i></i><i></i></span></div>` : "")
       + (lastError ? `<div class="err" role="alert"><span>${esc(lastError)}</span><button class="btn btn-dark btn-sm" data-act="retry">Try again</button></div>` : "");
     glue(th);
     th.scrollTop = th.scrollHeight;
+    // One short announcement for screen readers (VoiceOver, TalkBack) instead of re-reading the thread.
+    const say = $("#say"), lastMsg = chat[chat.length - 1];
+    if (say) say.textContent = busy ? "Chirp is typing." : lastError ? lastError : lastMsg && lastMsg.role === "assistant" ? "Chirp says: " + lastMsg.content.replace(/\*\*/g, "") : "";
   }
   function extrasHtml(x, last) {
     if (!x) return "";

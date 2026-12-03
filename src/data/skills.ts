@@ -273,7 +273,7 @@ export const SKILLS: Skill[] = [
       "What happened just before the feeling?",
       "What do you notice in your body?",
       "What do you want to do or say?",
-      "Pick a name: sad, angry, scared, ashamed, jealous, happy, love...",
+      "Pick a name: sad, angry, scared, ashamed, guilty, jealous, happy, love...",
     ],
   },
   {

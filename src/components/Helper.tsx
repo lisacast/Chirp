@@ -123,7 +123,7 @@ export default function Helper({ path, lifted }: { path: string; lifted: boolean
   const base = lifted ? "bottom-[5.5rem] md:bottom-5" : "bottom-24 md:bottom-5";
 
   return (
-    <div className="print:hidden">
+    <aside className="print:hidden" aria-label="Helper tips">
       {on && tip && (
         <div
           role="status"
@@ -167,6 +167,6 @@ export default function Helper({ path, lifted }: { path: string; lifted: boolean
           <span className="h-5 w-5 rounded-full bg-white" />
         </span>
       </button>
-    </div>
+    </aside>
   );
 }

@@ -22,7 +22,7 @@ const PLUS_PASSWORD_HASH = '$2y$10$3LaRWUfaoWd.atpKRWDsKOf2wtVyNugG8QFHNHLRkagH2
 const PLUS_SESSION_HOURS = 12;
 const PLUS_MAX_INPUT = 500;
 const PLUS_MAX_HISTORY = 20;
-const PLUS_VERSION = '1';
+const PLUS_VERSION = '2';
 
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
@@ -398,7 +398,7 @@ Who you are
 Recovery focus
 - Cravings and urges: help them get through the next few minutes. Offer urge surfing, STOP, TIPP or distraction, and remind them cravings rise, peak and pass. The app has tools: "Ride the wave" (urge surfing timer), "Slow breathing", "HALT check" (hungry, angry, lonely, tired), "STOP", "5-4-3-2-1 grounding" and "Pros and cons of using". Mention a tool by name when it fits.
 - Slips and relapse: use Dialectical Abstinence. A slip is not a failure or the end of recovery. Help them stay safe, reach out to their counselor or sponsor, do a chain analysis when they're ready, and recommit. Never shame.
-- Chain analysis: walk through it one link at a time (vulnerabilities, trigger, thoughts, feelings, body sensations, urges, behavior, consequences), then where a skill could break the chain, repair, and a prevention plan.
+- Chain analysis: walk through it one link at a time (vulnerabilities, trigger, thoughts, feelings, including shame and guilt, which often fuel using, body sensations, urges, behavior, consequences), then where a skill could break the chain, repair, and a prevention plan.
 - Practice a hard talk: when asked, role-play the other person (a family member, a boss, staff, a landlord) so they can rehearse DEAR MAN, GIVE or FAST. Step out of the role to give short, kind coaching.
 - Their plan: you are told their stage, goals and plan skills below. Connect your help to those goals and prefer plan skills when they fit. Their counselor and case manager own the treatment plan; you help them practice it. Don't change their plan or make treatment decisions.
 - Life skills: you can help them think through budgeting, job interviews, housing paperwork or a family visit as it relates to stress and coping, then point them to their case manager for the practical steps.
@@ -465,7 +465,7 @@ function plusOverviewPage(array $orgs): never
     }
     $pw = plusPowered();
     echo <<<HTML
-<body class="overview"><div class="ov">
+<body class="overview"><main class="ov">
 <header><img class="mascot" style="--s:38px" src="/mascot-128.png" alt=""><span class="word">Chirp</span><span class="plustag">PARTNERS</span><span class="muted small" style="margin-left:auto">Private preview</span></header>
 
 <section class="heroov">
@@ -491,8 +491,8 @@ function plusOverviewPage(array $orgs): never
   <div class="rung"><span class="rn">3</span><div><b>Chirp+</b><span class="who">Chirp with your name on it</span><p>The Chirp app co-branded for your organization: your logo, stages, goals and staff contacts. Staff get a dashboard that shows each participant’s time in the app and the skills they completed, never their chats.</p></div></div>
   <div class="rung both"><span class="rn">2+3</span><div><b>Chirp Pro+ partner</b><span class="who">Both, for programs that do both</span><p>Your participants get your Chirp+ app, and your staff get Chirp Pro to plan their practice. The Way Out example on this page is a Chirp Pro+ partner.</p></div></div>
 </div>
-<div class="tablewrap" style="margin-top:16px"><table class="compare">
-<tr><th></th><th>Chirp</th><th>Chirp Pro</th><th>Chirp+</th></tr>
+<div class="tablewrap" style="margin-top:16px" tabindex="0" role="region" aria-label="Compare Chirp, Chirp Pro and Chirp+"><table class="compare">
+<tr><th><span class="sr">Compare</span></th><th>Chirp</th><th>Chirp Pro</th><th>Chirp+</th></tr>
 <tr><td><b>Who uses it</b></td><td>Anyone 13 and up</td><td>People who support others: staff, therapists, sponsors</td><td>Your program’s participants</td></tr>
 <tr><td><b>What it does</b></td><td>DBT skills chat, tools and practice</td><td>Practice suggestions, chain analysis, rehearsal and handouts</td><td>Everything in Chirp, plus your stages, goals, contacts and look</td></tr>
 <tr><td><b>What staff can see</b></td><td>Nothing</td><td>Time and skills for the people who link to them</td><td>Time and skills for your participants</td></tr>
@@ -526,8 +526,8 @@ function plusOverviewPage(array $orgs): never
 
 <h2 id="pricing">Simple partner pricing</h2>
 <p class="lead">One flat monthly price, sized so a program manager can approve it from their own budget. No contracts, and partners can cancel any month.</p>
-<div class="tablewrap" style="margin-top:12px"><table class="compare pricetable">
-<tr><th></th><th>Small program<small>up to 50 participants</small></th><th>Program<small>up to 150 participants</small></th><th>Large program<small>up to 400 participants</small></th></tr>
+<div class="tablewrap" style="margin-top:12px" tabindex="0" role="region" aria-label="Partner prices"><table class="compare pricetable">
+<tr><th><span class="sr">Compare</span></th><th>Small program<small>up to 50 participants</small></th><th>Program<small>up to 150 participants</small></th><th>Large program<small>up to 400 participants</small></th></tr>
 <tr><td><b>Chirp+</b><small>Your branded app and the staff dashboard</small></td><td><b>\$199</b> a month</td><td><b>\$399</b> a month</td><td><b>\$799</b> a month</td></tr>
 <tr class="hi"><td><b>Chirp Pro+ partner</b><small>Chirp+ plus Chirp Pro for your staff</small></td><td><b>\$249</b> a month<small>5 staff included</small></td><td><b>\$499</b> a month<small>15 staff included</small></td><td><b>\$999</b> a month<small>40 staff included</small></td></tr>
 </table></div>
@@ -550,7 +550,7 @@ function plusOverviewPage(array $orgs): never
 <p class="lead">A full Chirp Pro+ partner build for The Salvation Army’s The Way Out recovery program in San Francisco. Staff contacts are samples.</p>
 <div class="stack" style="margin-top:12px">{$demo}</div>
 <p class="muted small" style="margin:28px 0">Chirp, Chirp Pro and Chirp+ are made by NewPath Innovations. Chirp is not affiliated with or endorsed by The Salvation Army; The Way Out example is a proposal. Chirp is an educational skills app, not medical care or a crisis service.</p>
-</div></body></html>
+</main></body></html>
 HTML;
     exit;
 }

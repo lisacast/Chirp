@@ -256,7 +256,7 @@ h2 {
   .prose-chirp p,
   .prose-chirp li {
     font-size: 1.0625rem;
-    line-height: 1.7;
+    line-height: 1.55;
     color: var(--ink);
   }
   .prose-chirp p + p {
@@ -282,7 +282,7 @@ h2 {
     list-style: decimal;
   }
   .prose-chirp li + li {
-    margin-top: 0.4rem;
+    margin-top: 0.3rem;
   }
   .prose-chirp a {
     color: var(--purple);

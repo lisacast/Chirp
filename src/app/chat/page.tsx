@@ -255,12 +255,12 @@ export default function ChatPage() {
   return (
     <Shell fill aside={aside}>
       <div className="flex items-center gap-3 border-b border-hair pb-3">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-p-yellow">
-          <Mascot size={40} />
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-p-yellow sm:h-12 sm:w-12">
+          <Mascot size={34} />
         </span>
         <div className="min-w-0 flex-1">
           <h1 className="font-display text-xl font-extrabold leading-tight">Chirp</h1>
-          <p className="text-xs font-semibold text-soft">{busy ? "thinking…" : "New chat every visit · nothing is saved"}</p>
+          <p className="hidden text-xs font-semibold text-soft sm:block">{busy ? "thinking…" : "New chat every visit · nothing is saved"}</p>
         </div>
         {roleplay && (
           <button onClick={() => setPicker(true)} className="chip hidden h-9 border border-hair bg-white px-3.5 text-sm sm:inline-flex">
@@ -282,7 +282,10 @@ export default function ChatPage() {
         </div>
       )}
 
-      <div className="flex-1 space-y-4 overflow-y-auto py-4" aria-live="polite">
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {busy ? "Chirp is typing." : last?.role === "assistant" && messages.length > 1 ? `Chirp says: ${last.content}` : ""}
+      </div>
+      <div className="flex-1 space-y-4 overflow-y-auto py-4" role="log" aria-label="Conversation with Chirp">
         {fresh && (
           <div className="pb-2 pt-2 text-center" data-help="chat-start">
             <span className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-p-lilac">
@@ -342,11 +345,11 @@ export default function ChatPage() {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-p-yellow">
                   <Mascot size={28} />
                 </span>
-                <div className="max-w-[85%] whitespace-pre-wrap rounded-[20px] rounded-bl-md bg-[#F2F1ED] px-4 py-3">{m.content}</div>
+                <div className="max-w-[85%] whitespace-pre-wrap rounded-[20px] rounded-bl-md bg-[#F2F1ED] px-4 py-3"><span className="sr-only">Chirp said: </span>{m.content}</div>
               </div>
             ) : (
               <div className="flex justify-end">
-                <div className="max-w-[85%] whitespace-pre-wrap rounded-[20px] rounded-br-md bg-[#FFF1B3] px-4 py-3">{m.content}</div>
+                <div className="max-w-[85%] whitespace-pre-wrap rounded-[20px] rounded-br-md bg-[#FFF1B3] px-4 py-3"><span className="sr-only">You said: </span>{m.content}</div>
               </div>
             )}
 
@@ -376,7 +379,7 @@ export default function ChatPage() {
         ))}
 
         {busy && (
-          <div className="flex items-end gap-2" aria-label="Chirp is typing">
+          <div className="flex items-end gap-2" aria-hidden="true">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-p-yellow">
               <Mascot size={28} />
             </span>
@@ -385,7 +388,7 @@ export default function ChatPage() {
         )}
 
         {!busy && last?.role === "assistant" && last.quickReplies && last.quickReplies.length > 0 && (
-          <div className="flex flex-wrap justify-end gap-2">
+          <div className="flex flex-wrap justify-end gap-2" role="group" aria-label="Quick replies">
             {last.quickReplies.map((q) => (
               <button key={q} onClick={() => send(q)} className="chip h-10 border border-purple bg-white px-4 text-sm text-purple hover:bg-p-lilac">
                 {q}
@@ -435,7 +438,7 @@ export default function ChatPage() {
       )}
 
       {card && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/50 p-4" role="dialog" aria-modal="true" aria-label={card.name}>
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/50 p-4" role="dialog" aria-modal="true" aria-label={card.name} onKeyDown={(e) => e.key === "Escape" && closeCard()}>
           <div className="w-full max-w-md">
             <Flashcard skill={card} onBack={closeCard} onNext={nextCard} talk={talk} />
           </div>

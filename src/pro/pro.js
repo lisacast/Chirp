@@ -100,8 +100,8 @@
     $$("[data-talkgroup]").forEach((g) => {
       const full = g.dataset.talkgroup === "full";
       g.innerHTML = state.talkOptions.map((o) => full
-        ? `<button type="button" class="talkopt" role="radio" aria-checked="${state.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.id === "dbt" ? "Skill names like TIPP and DEAR MAN, so your client learns the language of DBT." : "Plain, friendly wording with no therapy terms.")}</small><em>${esc(o.example)}</em></span></button>`
-        : `<button type="button" role="radio" aria-checked="${state.talk === o.id}" data-talk="${o.id}" title="Words for this client: ${esc(o.label)}">${o.id === "dbt" ? "DBT" : "Everyday"}</button>`).join("");
+        ? `<button type="button" class="talkopt" aria-pressed="${state.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.id === "dbt" ? "Skill names like TIPP and DEAR MAN, so your client learns the language of DBT." : "Plain, friendly wording with no therapy terms.")}</small><em>${esc(o.example)}</em></span></button>`
+        : `<button type="button" aria-pressed="${state.talk === o.id}" data-talk="${o.id}" aria-label="Words for this client: ${esc(o.label)}" title="Words for this client: ${esc(o.label)}">${o.id === "dbt" ? "DBT" : "Everyday"}</button>`).join("");
     });
   }
   document.addEventListener("click", (e) => {
@@ -261,7 +261,7 @@
       return;
     }
     th.innerHTML = state.messages.map((m, i) => {
-      if (m.role === "user") return `<div class="msg me"><div class="bubble">${esc(m.shown || m.content)}</div></div>`;
+      if (m.role === "user") return `<div class="msg me"><div class="bubble"><span class="sr-only">You said: </span>${esc(m.shown || m.content)}</div></div>`;
       const meta = m.meta || {};
       const last = i === state.messages.length - 1;
       return `<div class="msg-block"><div class="msg ai"><span class="av">${meta.mode === "rehearse" ? "🎭" : '<img src="/mascot-128.png" alt="" width="28" height="28">'}</span>
@@ -272,9 +272,12 @@
         ${meta.skillIds && meta.skillIds.length ? `<div class="skill-pills">${meta.skillIds.map(pill).join("")}</div>` : ""}
         ${last && meta.nextSteps && meta.nextSteps.length ? `<div class="nexts"><p class="lbl">Ideas for your next message (tap to copy, then edit and send):</p><div class="row">${meta.nextSteps.map((s) => `<button type="button" data-ex="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>` : ""}
         </div></div>`;
-    }).join("") + (state.busy ? `<div class="msg ai" aria-label="Chirp is thinking"><span class="av"><img src="/mascot-128.png" alt="" width="28" height="28"></span><div class="bubble typing">• • •</div></div>` : "");
+    }).join("") + (state.busy ? `<div class="msg ai" aria-hidden="true"><span class="av"><img src="/mascot-128.png" alt="" width="28" height="28"></span><div class="bubble typing">• • •</div></div>` : "");
     glue(th);
     th.lastElementChild?.scrollIntoView({ block: "end", behavior: "smooth" });
+    // One short announcement for screen readers (VoiceOver, TalkBack) instead of re-reading the thread.
+    const last = state.messages[state.messages.length - 1];
+    $("say").textContent = state.busy ? "Chirp is thinking." : last && last.role !== "user" ? (last.meta?.mode === "rehearse" ? "Your client says: " : "Chirp Pro says: ") + String(last.content).replace(/\*\*/g, "") : "";
   }
 
   // ---------- consult notes (copied to the clinician's clipboard; we never keep them)

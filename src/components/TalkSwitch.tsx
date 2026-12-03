@@ -36,12 +36,12 @@ export default function TalkSwitch({ variant = "full", onChange }: { variant?: "
 
   if (variant === "compact") {
     return (
-      <div role="radiogroup" aria-label="How Chirp talks" className="flex h-9 shrink-0 items-center rounded-full border border-hair bg-white p-0.5 text-[0.8rem] font-extrabold" data-help="chat-talk">
+      <div role="group" aria-label="How Chirp talks" className="flex h-9 shrink-0 items-center rounded-full border border-hair bg-white p-0.5 text-[0.8rem] font-extrabold" data-help="chat-talk">
         {TALK_OPTIONS.map((o) => (
           <button
             key={o.id}
-            role="radio"
-            aria-checked={talk === o.id}
+            aria-pressed={talk === o.id}
+            aria-label={`${o.label}: ${o.desc}`}
             title={o.desc}
             onClick={() => pick(o.id)}
             className={`h-full rounded-full px-2.5 ${talk === o.id ? "bg-ink text-white" : "text-soft hover:text-ink"}`}
@@ -54,14 +54,13 @@ export default function TalkSwitch({ variant = "full", onChange }: { variant?: "
   }
 
   return (
-    <div role="radiogroup" aria-label="How Chirp talks" className="grid gap-2 sm:grid-cols-2">
+    <div role="group" aria-label="How Chirp talks" className="grid gap-2 sm:grid-cols-2">
       {TALK_OPTIONS.map((o) => {
         const on = talk === o.id;
         return (
           <button
             key={o.id}
-            role="radio"
-            aria-checked={on}
+            aria-pressed={on}
             onClick={() => pick(o.id)}
             className={`flex items-start gap-3 rounded-[18px] border-2 p-3.5 text-left ${on ? "border-purple bg-p-lilac" : "border-hair bg-white hover:border-[#d9d6ce]"}`}
           >

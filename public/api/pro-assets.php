@@ -210,7 +210,7 @@ textarea.field { resize: vertical; min-height: 6rem; line-height: 1.45; }
 .how-card .top { display: flex; justify-content: space-between; align-items: flex-start; }
 .how-card .num { font-family: var(--display); font-size: 0.85rem; font-weight: 800; background: #fff; border-radius: 999px; padding: 0.1rem 0.6rem; }
 .how-card .emo { font-size: 2.2rem; line-height: 1; }
-.how-card h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 800; margin-top: 0.4rem; }
+.how-card h2, .how-card h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 800; margin-top: 0.4rem; }
 .how-card p { font-size: 0.88rem; color: var(--soft); }
 .scen-grid { display: grid; gap: 0.6rem; }
 @media (min-width: 560px) { .scen-grid { grid-template-columns: 1fr 1fr; } }
@@ -452,14 +452,14 @@ legend { padding: 0; }
 /* ---------- Words for this client (everyday words / DBT terms) */
 .talk { display: inline-flex; align-items: center; height: 2.25rem; padding: 2px; border: 1px solid var(--hair); border-radius: 999px; background: #fff; flex: none; }
 .talk button { height: 100%; padding: 0 0.65rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800; color: var(--soft); background: none; border: 0; cursor: pointer; }
-.talk button[aria-checked="true"] { background: var(--ink); color: #fff; }
+.talk button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .talkopts { display: grid; gap: 0.5rem; margin-top: 0.15rem; }
 @media (min-width: 640px) { .talkopts { grid-template-columns: 1fr 1fr; } }
 .talkopt { display: flex; gap: 0.6rem; align-items: flex-start; text-align: left; padding: 0.7rem 0.85rem; border: 2px solid var(--hair); border-radius: 16px; background: #fff; cursor: pointer; font: inherit; color: inherit; }
-.talkopt[aria-checked="true"] { border-color: var(--accent); background: var(--p-mint); }
+.talkopt[aria-pressed="true"] { border-color: var(--accent); background: var(--p-mint); }
 .talkopt .dot { width: 1.1rem; height: 1.1rem; margin-top: 0.1rem; border-radius: 999px; border: 2px solid #c3cbc8; flex: none; display: flex; align-items: center; justify-content: center; }
-.talkopt[aria-checked="true"] .dot { border-color: var(--accent); }
-.talkopt[aria-checked="true"] .dot::after { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--accent); }
+.talkopt[aria-pressed="true"] .dot { border-color: var(--accent); }
+.talkopt[aria-pressed="true"] .dot::after { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--accent); }
 .talkopt b { display: block; font-weight: 800; line-height: 1.2; }
 .talkopt small { display: block; color: var(--soft); font-size: 0.85rem; line-height: 1.35; margin-top: 0.1rem; }
 .talkopt em { display: block; font-size: 0.85rem; line-height: 1.35; margin-top: 0.15rem; }
@@ -611,8 +611,8 @@ CHIRP_PRO_END,
     $$("[data-talkgroup]").forEach((g) => {
       const full = g.dataset.talkgroup === "full";
       g.innerHTML = state.talkOptions.map((o) => full
-        ? `<button type="button" class="talkopt" role="radio" aria-checked="${state.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.id === "dbt" ? "Skill names like TIPP and DEAR MAN, so your client learns the language of DBT." : "Plain, friendly wording with no therapy terms.")}</small><em>${esc(o.example)}</em></span></button>`
-        : `<button type="button" role="radio" aria-checked="${state.talk === o.id}" data-talk="${o.id}" title="Words for this client: ${esc(o.label)}">${o.id === "dbt" ? "DBT" : "Everyday"}</button>`).join("");
+        ? `<button type="button" class="talkopt" aria-pressed="${state.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.id === "dbt" ? "Skill names like TIPP and DEAR MAN, so your client learns the language of DBT." : "Plain, friendly wording with no therapy terms.")}</small><em>${esc(o.example)}</em></span></button>`
+        : `<button type="button" aria-pressed="${state.talk === o.id}" data-talk="${o.id}" aria-label="Words for this client: ${esc(o.label)}" title="Words for this client: ${esc(o.label)}">${o.id === "dbt" ? "DBT" : "Everyday"}</button>`).join("");
     });
   }
   document.addEventListener("click", (e) => {
@@ -772,7 +772,7 @@ CHIRP_PRO_END,
       return;
     }
     th.innerHTML = state.messages.map((m, i) => {
-      if (m.role === "user") return `<div class="msg me"><div class="bubble">${esc(m.shown || m.content)}</div></div>`;
+      if (m.role === "user") return `<div class="msg me"><div class="bubble"><span class="sr-only">You said: </span>${esc(m.shown || m.content)}</div></div>`;
       const meta = m.meta || {};
       const last = i === state.messages.length - 1;
       return `<div class="msg-block"><div class="msg ai"><span class="av">${meta.mode === "rehearse" ? "🎭" : '<img src="/mascot-128.png" alt="" width="28" height="28">'}</span>
@@ -783,9 +783,12 @@ CHIRP_PRO_END,
         ${meta.skillIds && meta.skillIds.length ? `<div class="skill-pills">${meta.skillIds.map(pill).join("")}</div>` : ""}
         ${last && meta.nextSteps && meta.nextSteps.length ? `<div class="nexts"><p class="lbl">Ideas for your next message (tap to copy, then edit and send):</p><div class="row">${meta.nextSteps.map((s) => `<button type="button" data-ex="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>` : ""}
         </div></div>`;
-    }).join("") + (state.busy ? `<div class="msg ai" aria-label="Chirp is thinking"><span class="av"><img src="/mascot-128.png" alt="" width="28" height="28"></span><div class="bubble typing">• • •</div></div>` : "");
+    }).join("") + (state.busy ? `<div class="msg ai" aria-hidden="true"><span class="av"><img src="/mascot-128.png" alt="" width="28" height="28"></span><div class="bubble typing">• • •</div></div>` : "");
     glue(th);
     th.lastElementChild?.scrollIntoView({ block: "end", behavior: "smooth" });
+    // One short announcement for screen readers (VoiceOver, TalkBack) instead of re-reading the thread.
+    const last = state.messages[state.messages.length - 1];
+    $("say").textContent = state.busy ? "Chirp is thinking." : last && last.role !== "user" ? (last.meta?.mode === "rehearse" ? "Your client says: " : "Chirp Pro says: ") + String(last.content).replace(/\*\*/g, "") : "";
   }
 
   // ---------- consult notes (copied to the clinician's clipboard; we never keep them)
@@ -1516,7 +1519,7 @@ CHIRP_PRO_END,
     "What happened just before the feeling?",
     "What do you notice in your body?",
     "What do you want to do or say?",
-    "Pick a name: sad, angry, scared, ashamed, jealous, happy, love..."
+    "Pick a name: sad, angry, scared, ashamed, guilty, jealous, happy, love..."
    ]
   },
   {
@@ -1947,7 +1950,9 @@ CHIRP_PRO_END,
     const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
     if (el.getBoundingClientRect().height < lh * 1.6) return done.set(el, sig), undefined;
     let m = measure(el, toks);
-    if (bad(m) && m .total <= 40 && !/balance/.test(wrapStyle(el))) {
+    // Balance only two-line or centered text; balancing a longer left-aligned paragraph makes it look narrow.
+    const centered = getComputedStyle(el).textAlign === "center";
+    if (bad(m) && m .total <= 40 && (m .lines === 2 || centered) && !/balance/.test(wrapStyle(el))) {
       el.style.setProperty("text-wrap", "balance");
       m = measure(el, toks);
       if (bad(m)) el.style.removeProperty("text-wrap");

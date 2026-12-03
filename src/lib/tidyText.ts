@@ -141,7 +141,9 @@ export function installTidyText(): void {
     const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
     if (el.getBoundingClientRect().height < lh * 1.6) return done.set(el, sig), undefined;
     let m = measure(el, toks);
-    if (bad(m) && m!.total <= 40 && !/balance/.test(wrapStyle(el))) {
+    // Balance only two-line or centered text; balancing a longer left-aligned paragraph makes it look narrow.
+    const centered = getComputedStyle(el).textAlign === "center";
+    if (bad(m) && m!.total <= 40 && (m!.lines === 2 || centered) && !/balance/.test(wrapStyle(el))) {
       el.style.setProperty("text-wrap", "balance");
       m = measure(el, toks);
       if (bad(m)) el.style.removeProperty("text-wrap");
