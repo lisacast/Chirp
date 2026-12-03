@@ -19,6 +19,7 @@ import {
 } from "./Icons";
 import Mascot from "./Mascot";
 import Helper from "./Helper";
+import SiteFooter from "./SiteFooter";
 import { hasAgreed, loadProfile, streak, TERMS_VERSION, updateProfile, type Profile } from "@/lib/profile";
 import { getAccount } from "@/lib/account";
 import { isOn } from "@/lib/features";
@@ -143,7 +144,7 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
         <main id="main" className={`mx-auto flex w-full flex-1 flex-col px-4 pb-10 pt-2 ${width === "wide" ? "max-w-[1100px]" : "max-w-2xl"}`}>
           {ready ? children : null}
         </main>
-        <Footer />
+        <SiteFooter />
       </div>
     );
 
@@ -248,7 +249,7 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
             </main>
             {aside && ready && <div className={`print:hidden w-full shrink-0 flex-col gap-4 px-4 md:px-0 wide:w-[300px] ${fill ? "hidden wide:flex wide:overflow-y-auto" : "flex"}`}>{aside}</div>}
           </div>
-          {!fill && <Footer app />}
+          {!fill && <SiteFooter app />}
         </div>
       </div>
 
@@ -319,44 +320,5 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
 
       {ready && <Helper path={path} lifted={!fill} />}
     </div>
-  );
-}
-
-function Footer({ app = false }: { app?: boolean }) {
-  return (
-    <footer className={`print:hidden ${app ? "px-4 pt-4 md:px-1" : "border-t border-hair bg-white"}`}>
-      <div className={`mx-auto w-full ${app ? "" : "max-w-[1100px] px-4 py-6"}`}>
-        <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-[#ffc2d1] bg-p-blush px-4 py-3 text-center">
-          <p className="text-sm font-bold">
-            In crisis? Call or text <a href="tel:988" className="text-coral-ink underline">988</a>
-            <span className="hidden sm:inline">, or call 911 in an emergency</span>.
-          </p>
-          <Link href="/help" className="chip h-9 bg-white px-4 text-sm text-coral-ink">
-            Get help
-          </Link>
-        </div>
-        <nav aria-label="Footer" className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2 px-1 text-center text-sm font-semibold text-soft">
-          {[
-            ["/about", "About"],
-            ["/guide", "User guide"],
-            ["/faq", "FAQ"],
-            ["/gift", "Gift Chirp"],
-            ["/practice", "Tips"],
-            ["/terms", "Terms of Use"],
-            ["/privacy", "Privacy Policy"],
-          ].map(([href, label]) => (
-            <Link key={href} href={href} className="hover:text-ink hover:underline">
-              {label}
-            </Link>
-          ))}
-          {/* PHP pages, so plain links (not client-side routes) */}
-          <a href="/pro" className="hover:text-ink hover:underline">Chirp Pro</a>
-          <a href="/plus" className="hover:text-ink hover:underline">For organizations</a>
-          <span className="w-full text-xs">
-            <span className="font-bold text-ink">Chirp</span> · Ages 13+ · An educational skills app, not a medical service. © {new Date().getFullYear()} Chirp.
-          </span>
-        </nav>
-      </div>
-    </footer>
   );
 }

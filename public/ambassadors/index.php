@@ -110,7 +110,7 @@ $dont = ''; foreach ($kit['guidelines_dont'] ?? [] as $g) $dont .= '<li>' . $h($
 :root{--ink:#14121f;--soft:#5d5a69;--page:#f7f6f2;--hair:#ebe9e3;--purple:#7b3ff2;--purple-deep:#6a2fe0;--yellow:#ffcd05;--lilac:#f1eaff;--sky:#e8f1ff;--mint:#e6f7ee;--blush:#ffeaf1;--cream:#fff8dc;--field:#faf9f6}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}
 body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased}
-p,li{text-wrap:pretty}h1,h2,h3,.lead,.sub,.fact span,figcaption b,.print p,.rules li,footer p,.thanks p{text-wrap:balance}
+p,li{text-wrap:pretty}h1,h2,h3,.lead,.sub,.fact span,figcaption b,.print p,.rules li,.thanks p{text-wrap:balance}
 a{color:var(--purple-deep)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 header.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
@@ -142,7 +142,7 @@ pre{margin:0;white-space:pre-wrap;word-wrap:break-word;font:15px/1.5 system-ui,s
 .rules{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.rules h3{margin:0 0 6px;font-size:18px}.rules ul{margin:0;padding-left:20px}.rules li{margin-bottom:5px}
 .do{background:var(--mint);border:0}.dont{background:var(--blush);border:0}
 .thanks{display:flex;gap:16px;align-items:center;background:var(--cream);border:0;margin-top:34px}.thanks img{width:64px;height:64px}.thanks p{margin:0}
-footer{margin-top:28px;border-top:1px solid var(--hair);padding:16px 0 36px;font-size:13.5px;color:var(--soft)}footer p{margin:3px 0}
+
 @media (max-width:820px){.top-grid{grid-template-columns:1fr}.print{grid-template-columns:110px 1fr}}
 </style></head><body>
 <div class="wrap">
@@ -170,7 +170,7 @@ footer{margin-top:28px;border-top:1px solid var(--hair);padding:16px 0 36px;font
 
 <div class="card thanks"><img src="/mascot-128.png" alt="" width="64" height="64"><p><b>Thank you for sharing Chirp.</b> Questions, or want a free account to try it yourself first? Email <a href="mailto:support@playchirp.com">support@playchirp.com</a> and a real person will get back to you.</p></div>
 
-<footer><p>Chirp is an educational skills app, not a medical service. If you’re in crisis, call or text 988 in the US, or text HOME to 741741.</p><p>© <?= date('Y') ?> Chirp · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p></footer>
 </div>
 <script nonce="<?= $h($nonce) ?>">document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var t=document.getElementById(b.dataset.copy).textContent,o=b.textContent;function d(){b.textContent="Copied ✓";b.classList.add("ok");setTimeout(function(){b.textContent=o;b.classList.remove("ok")},1600)}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(d,d);else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}a.remove();d()}})</script>
+<?php require_once __DIR__ . '/../api/site-footer.php'; echo chirpSiteFooter('inline'); ?>
 </body></html>

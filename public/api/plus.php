@@ -679,6 +679,8 @@ function plusOverviewPage(array $orgs, string $err = '', array $in = []): never
 <p class="muted small" style="margin:28px 0">Questions about Chirp, Chirp Pro or Chirp+? Write to <a href="mailto:partners@playchirp.com">partners@playchirp.com</a>. Chirp is an educational skills app, not medical care, therapy or a crisis service. In a crisis, call or text 988.</p>
 </main><script src="/plus?asset=ov-js&amp;v={$v4}"></script>
 HTML;
+    require_once __DIR__ . '/site-footer.php';
+    echo chirpSiteFooter('inline');
     echo plusTidyScript('/plus') . '</body></html>';
     exit;
 }

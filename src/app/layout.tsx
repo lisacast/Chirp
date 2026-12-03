@@ -2,6 +2,8 @@ import TidyText from "@/components/TidyText";
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Figtree } from "next/font/google";
 import "./globals.css";
+import "../../public/site-footer.css";
+import { RSC_GUARD } from "@/lib/rscGuard";
 import { KEYWORDS, ldJson, OG_IMAGE, SITE_DESCRIPTION, SITE_GRAPH, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const baloo = Baloo_2({ variable: "--font-baloo", subsets: ["latin"], weight: ["600", "700", "800"] });
@@ -44,6 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: RSC_GUARD }} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="Chirp for AI assistants" />
         <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(SITE_GRAPH)} />
       </head>

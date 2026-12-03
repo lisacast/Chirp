@@ -6,6 +6,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/metrics-lib.php';
 require_once __DIR__ . '/auth-lib.php';
+require_once __DIR__ . '/site-footer.php';
 
 const SUPPORT_STATUS = ['new' => 'New', 'progress' => 'In progress', 'done' => 'Done'];
 const SUPPORT_TOPICS = [
@@ -273,6 +274,6 @@ function supportContactPage(): never
         . '<a class="top" href="/"><img src="/mascot-128.png" width="34" height="34" alt="">Chirp</a>'
         . '<h1>Contact us</h1><p class="lead">Questions about your account, billing, a gift or group code, or the app? Send a message and a real person will reply by email.</p>'
         . '<div class="card">' . $body . '</div>'
-        . '<p class="links">Quick answers: <a href="/faq/">FAQ</a><a href="/guide/">How to use Chirp</a><a href="/help/">Help right now</a></p></main></body></html>';
+        . '<p class="links">Quick answers: <a href="/faq/">FAQ</a><a href="/guide/">How to use Chirp</a><a href="/help/">Help right now</a></p></main>' . chirpSiteFooter('inline') . '</body></html>';
     exit;
 }

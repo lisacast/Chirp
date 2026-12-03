@@ -86,7 +86,7 @@ section{margin:30px 0 0}.sh{max-width:800px;margin-bottom:12px}.sh h2{font-size:
 .contact h2{font-size:24px}.contact p{margin:4px 0 0;color:#dfe7f2}.contact .who{display:flex;gap:12px;align-items:center}.contact img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--sun)}
 .refs{font-size:13.5px;color:var(--soft);padding-left:22px;margin:0}.refs li{margin:5px 0}.refs a{word-break:break-word}
 .cite{font-size:11px;font-weight:800;margin-left:1px}.cite a{text-decoration:none}
-footer{margin-top:26px;border-top:1px solid var(--hair);padding:14px 0 34px;font-size:13.5px;color:var(--soft)}footer p{margin:3px 0}
+
 @media (max-width:860px){.hero{grid-template-columns:1fr}.pay .row{grid-template-columns:1fr;gap:2px}.bar nav{display:none}.bar .btn{margin-left:auto}}
 @media print{.bar,.cta{display:none}body{background:#fff}}
 </style></head><body>
@@ -176,6 +176,6 @@ footer{margin-top:26px;border-top:1px solid var(--hair);padding:14px 0 34px;font
 <?php foreach ($refs as $i => [$t, $u]): ?><li id="ref<?= $i ?>"><?= $h($t) ?> <a href="<?= $h($u) ?>" rel="noopener" target="_blank"><?= $h(preg_replace('#^https?://(www\.)?#', '', $u)) ?></a></li>
 <?php endforeach; ?></ol></section>
 
-<footer><p>Chirp is an educational skills app. It is not therapy, not a medical device and not a replacement for professional care. In a crisis, call or text 988 in the US, or text HOME to 741741.</p><p>© <?= date('Y') ?> Chirp · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p></footer>
 </main>
+<?php require_once __DIR__ . '/../api/site-footer.php'; echo chirpSiteFooter('inline'); ?>
 </body></html>
