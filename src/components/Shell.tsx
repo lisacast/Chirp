@@ -350,6 +350,7 @@ function Footer({ app = false }: { app?: boolean }) {
         <nav aria-label="Footer" className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2 px-1 text-center text-sm font-semibold text-soft">
           {[
             ["/about", "About"],
+            ["/guide", "User guide"],
             ["/faq", "FAQ"],
             ["/practice", "Tips"],
             ["/terms", "Terms of Use"],

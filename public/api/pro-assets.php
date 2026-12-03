@@ -3,242 +3,498 @@
 defined('CHIRP_PRO') || exit;
 return [
   'css' => <<<'CHIRP_PRO_END'
-/* Chirp Pro: a calmer, clinical look that is clearly different from member Chirp.
-   Deep ink chrome, cool grey workspace, teal actions, gold PRO mark, serif headings. */
+/*
+ * Chirp Pro. Same layout, type and components as the Chirp member app
+ * (side menu, white main panel, pastel tiles, pill buttons, phone tab bar).
+ * Only the colors differ: deep teal for selection and actions, gold PRO tag,
+ * cool pastels. Fonts are Chirp's own (Baloo 2 + Figtree), self-hosted.
+ */
+@font-face { font-family: "Baloo 2"; src: url("/fonts/baloo2.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
 :root {
-  --ink: #0E1A24;
-  --ink-2: #182A38;
-  --ink-line: #2A3F50;
-  --bg: #ECF0F3;
-  --panel: #FFFFFF;
-  --line: #D5DDE3;
-  --text: #16232E;
-  --muted: #52606B;
-  --teal: #0F766E;
-  --teal-dark: #0B5953;
-  --teal-soft: #E1F2F0;
-  --gold: #F2B84B;
-  --risk: #9F1D1D;
-  --risk-soft: #FDECEC;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --r: 10px;
+  --ink: #14121f;
+  --soft: #5f6470;
+  --page: #f4f6f5;
+  --surface: #fff;
+  --hair: #e4e8e6;
+  --hair-2: #d3d9d6;
+  --accent: #0b7a75;
+  --accent-deep: #075e5a;
+  --accent-2: #12928b;
+  --gold: #f2b84b;
+  --coral-ink: #c81e4a;
+  --p-mint: #e1f3f0;
+  --p-sky: #e7effa;
+  --p-sand: #fbf1de;
+  --p-sage: #ebf3e4;
+  --p-lav: #efedf8;
+  --p-blush: #ffeaf1;
+  --field: #f8faf9;
+  --bubble-ai: #eef2f1;
+  --bubble-me: #d9f0ec;
+  --display: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body { font: 16px/1.5 var(--sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--ink); }
+body { font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+h1, h2, .display { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+p { margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
-h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; line-height: 1.2; margin: 0; }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.btn-primary { background: var(--teal); color: #fff; border: 0; border-radius: 8px; padding: 11px 18px; font-weight: 650; }
-.btn-primary:hover { background: var(--teal-dark); }
-.btn-primary:disabled { opacity: .55; cursor: wait; }
-.btn-ghost { background: transparent; border: 1.5px solid var(--line); border-radius: 8px; padding: 9px 14px; font-weight: 600; color: var(--text); }
-.fine { font-size: 13px; color: var(--muted); }
-.center { text-align: center; }
-.hint { color: var(--muted); font-size: 14px; margin: 6px 0 14px; }
+/* ---------- shared components (same shapes as Chirp) */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.875rem; padding: 0.625rem 1.35rem; border-radius: 999px; border: 0; font-weight: 800; font-size: 1rem; line-height: 1.25; text-align: center; text-decoration: none; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-deep); }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-secondary { background: #fff; color: var(--ink); border: 1px solid var(--hair-2); }
+.btn-secondary:hover { background: var(--page); }
+.btn-sm { min-height: 2.5rem; padding: 0.4rem 1rem; font-size: 0.9rem; }
+.btn-block { width: 100%; }
+.card { background: #fff; border: 1px solid var(--hair); border-radius: 1.25rem; }
+.chip { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.78rem; font-weight: 700; line-height: 1.3; background: #fff; border: 1px solid var(--hair); }
+.kicker { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.02em; color: var(--accent); }
+.soft { color: var(--soft); }
+.small { font-size: 0.875rem; }
+.xs { font-size: 0.75rem; }
+.pro-tag { display: inline-flex; align-items: center; height: 1.3rem; padding: 0 0.45rem; border-radius: 0.4rem; background: var(--gold); color: var(--ink); font: 800 0.72rem/1 var(--sans); letter-spacing: 0.08em; }
+.word { font-family: var(--display); font-size: 1.65rem; font-weight: 800; line-height: 1; letter-spacing: -0.01em; }
+.brand { display: flex; align-items: center; gap: 0.4rem; color: var(--ink); text-decoration: none; }
+.brand img { display: block; }
+.tile { display: flex; align-items: center; justify-content: center; flex: none; border-radius: 18px; font-size: 1.8rem; line-height: 1; }
+.t-mint { background: var(--p-mint); } .t-sky { background: var(--p-sky); } .t-sand { background: var(--p-sand); } .t-sage { background: var(--p-sage); } .t-lav { background: var(--p-lav); } .t-blush { background: var(--p-blush); }
+.note { display: flex; gap: 0.6rem; align-items: flex-start; border-radius: 16px; padding: 0.7rem 0.9rem; font-size: 0.9rem; }
+.note b { font-weight: 800; }
 
-/* brand */
-.brand { display: flex; align-items: center; gap: 8px; color: #fff; }
-.brand img { border-radius: 50%; background: #fff; padding: 2px; }
-.brand .word { font-family: var(--serif); font-size: 22px; font-weight: 700; letter-spacing: .2px; }
-.pro-tag { background: var(--gold); color: var(--ink); font: 800 11px/1 var(--sans); letter-spacing: 1.6px; padding: 5px 7px 4px; border-radius: 4px; }
-.brand-lg .word { font-size: 34px; }
-.brand-lg .pro-tag { font-size: 13px; }
+/* ---------- sign-in page */
+body.lock { min-height: 100dvh; display: flex; flex-direction: column; }
+.lock-top { height: 4rem; display: flex; align-items: center; padding: 0 1rem; max-width: 1100px; width: 100%; margin: 0 auto; }
+.lock-main { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 1rem 1rem 3rem; }
+.lock-card { width: 100%; max-width: 30rem; background: #fff; border: 1px solid var(--hair); border-radius: 26px; padding: 2rem 1.5rem; }
+.lock-card .hero { display: flex; justify-content: center; margin-bottom: 1rem; }
+.lock-card .hero span { width: 6rem; height: 6rem; border-radius: 999px; background: var(--p-mint); display: flex; align-items: center; justify-content: center; }
+.lock-card h1 { font-size: 1.75rem; text-align: center; }
+.lock-card .lead { text-align: center; color: var(--soft); margin-top: 0.5rem; }
+.lock-card form { margin-top: 1.25rem; display: grid; gap: 0.75rem; }
+.lock-card .err { margin-top: 1rem; background: var(--p-blush); color: var(--coral-ink); border-radius: 14px; padding: 0.7rem 0.9rem; font-weight: 700; font-size: 0.9rem; }
+.lock-steps { margin: 1.25rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+.lock-steps li { display: flex; gap: 0.6rem; align-items: center; font-size: 0.92rem; }
+.lock-steps li span { width: 2rem; height: 2rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex: none; }
 
-/* sign-in */
-body.lock { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(1200px 600px at 20% -10%, #1F3B4D 0%, var(--ink) 60%); }
-.lock-card { width: 100%; max-width: 440px; background: var(--ink-2); border: 1px solid var(--ink-line); border-radius: 16px; padding: 32px 28px; color: #E6EEF3; }
-.lock-card h1 { font-size: 24px; margin: 22px 0 8px; color: #fff; }
-.lock-card .lead { color: #B8C7D2; margin: 0 0 20px; }
-.lock-card label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
-.lock-card input { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1.5px solid var(--ink-line); background: var(--ink); color: #fff; margin-bottom: 14px; }
-.lock-card .btn-primary { width: 100%; padding: 13px; background: #14A396; color: var(--ink); font-weight: 750; }
-.lock-card .btn-primary:hover { background: #2DD4BF; }
-.lock-card .err { background: #3B1D22; color: #FFC9C9; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
-.lock-card .fine { color: #8FA3B2; margin: 18px 0 0; }
+/* ---------- form fields */
+.label { display: block; font-weight: 800; margin-bottom: 0.35rem; }
+.help { display: block; font-size: 0.85rem; color: var(--soft); margin: -0.15rem 0 0.45rem; }
+.field { width: 100%; border-radius: 0.75rem; border: 1px solid #d6dcd9; background: var(--field); padding: 0.75rem 0.9rem; color: var(--ink); }
+.field:focus { border-color: var(--accent); outline: 3px solid var(--accent); outline-offset: 0; }
+textarea.field { resize: vertical; min-height: 6rem; line-height: 1.45; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.pick { position: relative; }
+.pick input { position: absolute; opacity: 0; pointer-events: none; }
+.pick span { display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid var(--hair-2); background: #fff; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+.pick input:checked + span { background: var(--p-mint); border-color: var(--accent); color: var(--accent-deep); }
+.pick input:checked + span::before { content: "✓"; margin-right: 0.35rem; }
+.pick input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-/* app chrome */
-.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 10px 16px; padding-top: max(10px, env(safe-area-inset-top)); background: var(--ink); border-bottom: 1px solid var(--ink-line); }
-.preview-pill { color: #B8C7D2; font-size: 12px; border: 1px solid var(--ink-line); border-radius: 999px; padding: 3px 10px; }
-.top-actions { margin-left: auto; display: flex; gap: 8px; }
-.topbar .btn-ghost { color: #E6EEF3; border-color: var(--ink-line); padding: 7px 12px; font-size: 14px; }
-.btn-signout { background: #fff; color: var(--ink); border: 0; border-radius: 8px; padding: 7px 12px; font-weight: 700; font-size: 14px; }
+/* ---------- app layout */
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 0.5rem; top: 0.5rem; z-index: 90; background: var(--gold); padding: 0.5rem 1rem; border-radius: 999px; font-weight: 800; }
+.phone-top { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--hair); padding-top: env(safe-area-inset-top); }
+.phone-top .row { height: 3.5rem; display: flex; align-items: center; gap: 0.5rem; padding: 0 1rem; }
+.phone-top .row .acts { margin-left: auto; display: flex; gap: 0.4rem; }
+.round { display: inline-flex; align-items: center; justify-content: center; height: 2.5rem; min-width: 2.5rem; padding: 0 0.75rem; gap: 0.35rem; border-radius: 999px; border: 1px solid var(--hair); background: #fff; font-size: 0.85rem; font-weight: 800; }
+.frame { display: flex; gap: 1rem; max-width: 1440px; margin: 0 auto; width: 100%; }
+.side { display: none; }
+.main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.main-row { flex: 1; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+#main { flex: 1; min-width: 0; padding: 1rem 1rem 1.5rem; }
+.inner { max-width: 48rem; margin: 0 auto; width: 100%; }
+.aside { display: flex; flex-direction: column; gap: 1rem; padding: 0 1rem; }
+.tabbar-space { height: 6rem; }
+.tabbar { position: fixed; inset: auto 0 0 0; z-index: 40; background: #fff; border-top: 1px solid var(--hair); padding-bottom: env(safe-area-inset-bottom); }
+.tabbar ul { list-style: none; margin: 0 auto; padding: 0 0.25rem; max-width: 32rem; height: 4rem; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; }
+.tabbar li { display: flex; justify-content: center; }
+.tabbar button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; width: 4rem; height: 3rem; border-radius: 0.75rem; font-size: 0.7rem; font-weight: 700; color: var(--soft); }
+.tabbar button[aria-current="page"] { background: var(--p-mint); color: var(--accent); }
+.tabbar button.ask { height: auto; color: var(--ink); font-weight: 800; }
+.tabbar button.ask .bub { width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+.tabbar button.ask[aria-current="page"] { background: none; color: var(--accent); }
+.tabbar .count, .nav .count { display: inline-flex; min-width: 1.2rem; height: 1.2rem; padding: 0 0.3rem; align-items: center; justify-content: center; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.68rem; font-weight: 800; }
+.tabbar .count { position: absolute; transform: translate(14px, -10px); }
+.tabbar .count[data-n="0"], .nav .count[data-n="0"] { display: none; }
 
-.tabs { position: sticky; top: 53px; z-index: 19; display: flex; background: var(--ink-2); border-bottom: 1px solid var(--ink-line); padding: 0 8px; overflow-x: auto; }
-.tabs button { flex: 1; background: none; border: 0; color: #B8C7D2; padding: 12px 10px; font-weight: 650; font-size: 15px; border-bottom: 3px solid transparent; white-space: nowrap; }
-.tabs button[aria-selected="true"] { color: #fff; border-bottom-color: var(--gold); }
-.count { display: inline-block; min-width: 20px; padding: 1px 6px; border-radius: 999px; background: var(--ink-line); color: #fff; font-size: 12px; margin-left: 4px; }
+.sheet { position: fixed; inset: 0; z-index: 60; background: rgba(20, 18, 31, 0.4); display: flex; flex-direction: column; justify-content: flex-end; }
+.sheet > div { background: var(--page); border-radius: 26px 26px 0 0; padding: 1rem 1rem max(env(safe-area-inset-bottom), 1rem); }
+.sheet .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
 
-.workspace { padding: 16px; max-width: 1480px; margin: 0 auto; }
-.pane { display: none; }
-body[data-tab="case"] .pane-case, body[data-tab="consult"] .pane-consult, body[data-tab="plan"] .pane-plan, body[data-tab="library"] .pane-library { display: block; }
-.pane-case, .pane-plan { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
-.pane h2 { font-size: 20px; }
+.nav { display: flex; flex-direction: column; gap: 0.25rem; }
+.nav button { display: flex; align-items: center; gap: 0.75rem; height: 2.75rem; padding: 0 0.75rem; border-radius: 0.75rem; border: 0; background: none; font-weight: 700; text-align: left; width: 100%; color: var(--ink); }
+.nav button:hover { background: var(--page); }
+.nav button[aria-current="page"] { background: var(--p-mint); color: var(--accent-deep); }
+.nav button .ic { width: 1.75rem; height: 1.75rem; display: flex; align-items: center; justify-content: center; border-radius: 999px; }
+.nav button.ask .ic { background: var(--accent); color: #fff; }
+.nav button.ask[aria-current="page"] .ic { background: #fff; color: var(--accent); }
+.nav button .count { margin-left: auto; }
+.nav .step { margin-left: auto; font-size: 0.7rem; font-weight: 800; color: var(--soft); }
+.nav-label { font-size: 0.72rem; font-weight: 800; color: var(--soft); letter-spacing: 0.04em; text-transform: uppercase; padding: 0.75rem 0.75rem 0.25rem; }
+.sheet .nav button { border: 1px solid var(--hair); background: #fff; min-height: 3rem; height: auto; }
+.nav button.danger { color: var(--coral-ink); }
 
-/* client sketch */
-#caseForm label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 12px; }
-#caseForm select, #caseForm textarea, .plan-goal textarea, #libSearch { display: block; width: 100%; margin-top: 5px; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; font-weight: 400; }
-fieldset { border: 0; padding: 0; margin: 0 0 12px; }
-legend { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip input { position: absolute; opacity: 0; pointer-events: none; }
-.chip span { display: inline-block; padding: 6px 11px; border: 1.5px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 550; background: #fff; }
-.chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
-.chip input:focus-visible + span { outline: 3px solid var(--gold); }
-.privacy-note { font-size: 13px; background: var(--teal-soft); color: var(--teal-dark); border-radius: 8px; padding: 10px 12px; margin: 6px 0 0; }
+.status-card { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.status-card .who { display: flex; align-items: center; gap: 0.6rem; }
+.status-card .who > span:first-child { width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--p-mint); display: flex; align-items: center; justify-content: center; flex: none; }
+.status-card b { display: block; font-weight: 800; line-height: 1.2; }
 
-/* consult */
-.modes { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
-.modes button { flex: none; border: 1.5px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 13px; font-weight: 650; font-size: 14px; }
-.modes button[aria-checked="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
-.thread { min-height: 40vh; display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px; }
-.empty { background: var(--panel); border: 1px dashed #B9C6CF; border-radius: var(--r); padding: 22px 20px; }
-.empty h2 { font-size: 22px; margin-bottom: 6px; }
-.empty p { margin: 0 0 10px; color: var(--muted); }
-.empty .small { font-size: 14px; }
-.linkish { background: none; border: 0; padding: 0; color: var(--teal); font-weight: 650; text-decoration: underline; }
-.starter, .nexts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.next { text-align: left; border: 1.5px solid #9FD3CD; background: var(--teal-soft); color: var(--teal-dark); border-radius: 8px; padding: 8px 12px; font-size: 14px; font-weight: 600; }
-.msg { display: flex; flex-direction: column; max-width: 860px; }
-.msg.me { align-self: flex-end; align-items: flex-end; max-width: 88%; }
-.msg.me .bubble { background: var(--ink); color: #fff; border-radius: 12px 12px 2px 12px; padding: 10px 14px; }
-.msg.ai .who { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); margin: 0 0 4px 2px; }
-.msg.ai .bubble { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 4px 12px 12px 12px; padding: 12px 16px; }
-.bubble p { margin: 0 0 10px; } .bubble p:last-child { margin-bottom: 0; }
-.bubble h4 { font-size: 17px; margin: 12px 0 6px; } .bubble h4:first-child { margin-top: 0; }
-.bubble ul, .bubble ol { margin: 0 0 10px; padding-left: 22px; } .bubble li { margin-bottom: 4px; }
-.risk { background: var(--risk-soft); color: var(--risk); border: 1px solid #F3C1C1; border-radius: 8px; padding: 9px 12px; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
-.coach { margin-top: 8px; background: #FFF6E0; border: 1px solid #F2D58F; border-radius: 8px; padding: 9px 12px; font-size: 14px; }
-.typing { display: flex; gap: 5px; width: 70px; }
-.typing span { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); opacity: .35; animation: blink 1.2s infinite; }
-.typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
-@keyframes blink { 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .typing span { animation: none; opacity: .7; } }
-.phi-warn { background: #FFF1D6; border: 1px solid #F2C86A; border-radius: 8px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin: 8px 0; }
-.composer { position: sticky; bottom: 0; display: flex; gap: 8px; align-items: flex-end; background: var(--bg); padding: 10px 0 max(10px, env(safe-area-inset-bottom)); }
-.composer textarea { flex: 1; resize: vertical; min-height: 52px; max-height: 40vh; padding: 11px 13px; border: 1.5px solid #B9C6CF; border-radius: 10px; background: #fff; }
-.composer textarea:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px var(--teal-soft); }
+@media (min-width: 820px) {
+  .phone-top, .tabbar, .tabbar-space { display: none; }
+  .frame { padding: 1rem; }
+  .side { display: flex; flex-direction: column; width: 230px; flex: none; position: sticky; top: 1rem; height: calc(100dvh - 2rem); overflow-y: auto; }
+  .side > .brand { padding: 0.25rem 0.5rem 1rem; }
+  #main { background: #fff; border: 1px solid var(--hair); border-radius: 26px; padding: 1.5rem; }
+  .aside { padding: 0; }
+}
+@media (min-width: 1024px) { #main { padding: 2rem; } }
+@media (min-width: 1150px) {
+  .main-row { flex-direction: row; }
+  .aside { width: 300px; flex: none; }
+}
+.side-foot { margin-top: auto; padding-top: 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
 
-/* practice scenarios */
-.scenarios { margin-top: 14px; }
-.scenarios h3 { font-size: 18px; margin-bottom: 4px; }
-.scenarios .small { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
-.scen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
-.scen { text-align: left; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
-.scen:hover { border-left-color: var(--teal); background: #FAFCFD; }
-.scen strong { font-family: var(--serif); font-size: 16px; }
-.scen span { font-size: 13px; color: var(--muted); }
-.scen .scen-mode { font-size: 11px; font-weight: 750; letter-spacing: .5px; text-transform: uppercase; color: var(--teal); }
-.consult-tools { display: flex; justify-content: flex-end; }
-.small-btn { padding: 6px 12px; font-size: 13px; }
+/* ---------- page header (same as Chirp's PageHeader) */
+.ph { margin-bottom: 1.5rem; }
+.ph .row { display: flex; align-items: center; gap: 0.9rem; }
+.ph .tile { width: 3.5rem; height: 3.5rem; }
+.ph h1 { font-size: 1.65rem; line-height: 1.1; }
+.ph .sub { margin-top: 0.15rem; font-size: 0.875rem; font-weight: 600; color: var(--soft); }
+.ph .dek { margin-top: 0.75rem; color: var(--soft); max-width: 42rem; }
+@media (min-width: 640px) { .ph h1 { font-size: 1.9rem; } }
+.sh { display: flex; align-items: center; gap: 0.75rem; margin: 1.75rem 0 0.75rem; }
+.sh .tile { width: 2.5rem; height: 2.5rem; border-radius: 14px; font-size: 1.2rem; }
+.sh h2 { font-size: 1.25rem; line-height: 1.2; }
+.sh p { font-size: 0.875rem; color: var(--soft); }
 
-/* skill cards */
-.skill-row { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; padding-bottom: 4px; }
-.skill-card { position: relative; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--mod); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; }
-.skill-card.compact { flex: none; width: 220px; }
-.sc-mod { font-size: 11px; font-weight: 750; letter-spacing: .5px; text-transform: uppercase; color: var(--mod); }
-.sc-name { font-family: var(--serif); font-weight: 700; font-size: 17px; margin: 2px 0; }
-.sc-tag { font-size: 13px; color: var(--muted); }
-.sc-what { font-size: 14px; margin: 8px 0 6px; }
-.sc-steps { font-size: 13px; padding-left: 18px; margin: 0 0 10px; color: #2E3C47; }
-.sc-add { margin-top: auto; align-self: flex-start; margin-top: 10px; border: 1.5px solid var(--teal); color: var(--teal); background: #fff; border-radius: 7px; padding: 5px 10px; font-size: 13px; font-weight: 700; }
-.sc-add[aria-pressed="true"] { background: var(--teal); color: #fff; }
+/* Step tracker shown at the top of each work view */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-bottom: 1.25rem; list-style: none; padding: 0; }
+.steps button { width: 100%; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.6rem; border-radius: 14px; border: 1px solid var(--hair); background: #fff; font-size: 0.8rem; font-weight: 800; text-align: left; line-height: 1.2; }
+.steps button .n { width: 1.6rem; height: 1.6rem; border-radius: 999px; background: var(--page); display: flex; align-items: center; justify-content: center; flex: none; }
+.steps button[aria-current="step"] { border-color: var(--accent); background: var(--p-mint); color: var(--accent-deep); }
+.steps button[aria-current="step"] .n { background: var(--accent); color: #fff; }
+.steps button.done .n { background: var(--p-mint); color: var(--accent); }
+.steps .lbl-long { display: none; }
+@media (min-width: 560px) { .steps .lbl-long { display: inline; } .steps .lbl-short { display: none; } }
 
-[data-mod] { --mod: var(--teal); }
-[data-mod="mindfulness"] { --mod: #2563EB; }
-[data-mod="distress-tolerance"] { --mod: #C81E4A; }
-[data-mod="emotion-regulation"] { --mod: #7B3FF2; }
-[data-mod="interpersonal"] { --mod: #0F7A47; }
+/* ---------- Start view */
+.how { display: grid; gap: 0.75rem; }
+@media (min-width: 640px) { .how { grid-template-columns: repeat(3, 1fr); } }
+.how-card { border: 0; border-radius: 22px; padding: 1rem; text-align: left; display: flex; flex-direction: column; gap: 0.25rem; }
+.how-card:hover { box-shadow: 0 0 0 2px var(--accent); }
+.how-card .top { display: flex; justify-content: space-between; align-items: flex-start; }
+.how-card .num { font-family: var(--display); font-size: 0.85rem; font-weight: 800; background: #fff; border-radius: 999px; padding: 0.1rem 0.6rem; }
+.how-card .emo { font-size: 2.2rem; line-height: 1; }
+.how-card h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 800; margin-top: 0.4rem; }
+.how-card p { font-size: 0.88rem; color: var(--soft); }
+.scen-grid { display: grid; gap: 0.6rem; }
+@media (min-width: 560px) { .scen-grid { grid-template-columns: 1fr 1fr; } }
+.scen { border: 1px solid var(--hair); background: #fff; border-radius: 18px; padding: 0.8rem 0.9rem; text-align: left; display: flex; gap: 0.7rem; align-items: flex-start; }
+.scen:hover { border-color: var(--accent); }
+.scen .tile { width: 2.5rem; height: 2.5rem; border-radius: 14px; font-size: 1.25rem; }
+.scen strong { display: block; font-weight: 800; line-height: 1.25; }
+.scen .meta { display: block; font-size: 0.8rem; color: var(--soft); }
+.scen .mode { display: inline-block; margin-top: 0.3rem; font-size: 0.72rem; font-weight: 800; color: var(--accent-deep); background: var(--p-mint); border-radius: 999px; padding: 0.05rem 0.55rem; }
 
-/* plan */
-.plan-list { list-style: none; padding: 0; margin: 12px 0; counter-reset: p; }
-.plan-list li { counter-increment: p; display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.plan-list li > div:first-child::before { content: counter(p); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; margin-right: 8px; float: left; }
-.plan-list strong { display: block; } .plan-list span { display: block; font-size: 13px; color: var(--muted); margin-left: 30px; }
-.pl-btns { display: flex; gap: 4px; flex: none; }
-.pl-btns button { width: 30px; height: 30px; border: 1px solid var(--line); background: #fff; border-radius: 6px; }
-.plan-goal { display: block; font-weight: 600; font-size: 14px; margin-bottom: 12px; }
-.plan-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* ---------- Client view */
+.form-grid { display: grid; gap: 1.1rem; }
+@media (min-width: 640px) { .form-grid .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } }
+.form-grid .two { display: grid; gap: 1.1rem; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; }
+.next-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--hair); }
+.next-bar .btn-primary { flex: 1 1 14rem; }
 
-/* library */
-.lib-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.lib-head h2 { font-size: 24px; }
-#libSearch { max-width: 320px; margin: 0; }
-#libGrid h3 { font-size: 18px; margin: 18px 0 8px; padding-left: 10px; border-left: 4px solid var(--mod); }
-.lib-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+/* ---------- Consult view */
+#view-consult.on { display: flex; flex-direction: column; }
+.c-head { display: flex; align-items: center; gap: 0.75rem; border-bottom: 1px solid var(--hair); padding-bottom: 0.75rem; }
+.c-head .av { width: 3rem; height: 3rem; border-radius: 999px; background: var(--p-mint); display: flex; align-items: center; justify-content: center; flex: none; }
+.c-head h1 { font-size: 1.25rem; line-height: 1.15; display: flex; align-items: center; gap: 0.4rem; }
+.c-head .stat { font-size: 0.75rem; font-weight: 600; color: var(--soft); }
+.c-head .acts { margin-left: auto; display: flex; gap: 0.4rem; }
+.tailored { margin-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; border-radius: 16px; background: var(--p-sky); padding: 0.6rem 0.75rem; font-size: 0.85rem; }
+.tailored b { font-weight: 800; }
+.tailored .chip { background: #fff; border: 0; }
+.tailored button { margin-left: auto; border: 0; background: #fff; border-radius: 999px; padding: 0.3rem 0.8rem; font-weight: 800; font-size: 0.8rem; color: var(--accent-deep); }
+.tailored.empty { background: var(--p-sand); }
+.mode-q { margin-top: 1rem; font-weight: 800; }
+.modes { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.4rem 0.1rem 0.5rem; scrollbar-width: none; }
+.modes::-webkit-scrollbar { display: none; }
+.modes button { flex: none; display: flex; align-items: center; gap: 0.45rem; border: 1px solid var(--hair); background: #fff; border-radius: 999px; min-height: 2.6rem; padding: 0.3rem 0.95rem 0.3rem 0.6rem; font-weight: 800; font-size: 0.9rem; }
+.modes button .e { font-size: 1.15rem; }
+.modes button[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mode-hint { font-size: 0.88rem; color: var(--soft); }
+.thread { flex: 1; padding: 1rem 0; display: flex; flex-direction: column; gap: 1rem; }
+.empty-state { text-align: center; padding: 0.5rem 0; }
+.empty-state .av { width: 5.5rem; height: 5.5rem; margin: 0 auto; border-radius: 999px; background: var(--p-mint); display: flex; align-items: center; justify-content: center; }
+.empty-state h2 { font-size: 1.45rem; margin-top: 0.75rem; }
+.empty-state > p { color: var(--soft); font-size: 0.92rem; max-width: 34rem; margin: 0.25rem auto 0; }
+.examples { margin-top: 1rem; text-align: left; display: grid; gap: 0.5rem; }
+.examples .lbl { font-size: 0.8rem; font-weight: 800; color: var(--soft); }
+.ex { border: 1px dashed var(--accent-2); background: #fff; border-radius: 16px; padding: 0.7rem 0.9rem; text-align: left; font-size: 0.92rem; display: flex; gap: 0.6rem; align-items: flex-start; }
+.ex:hover { background: var(--p-mint); border-style: solid; }
+.ex .cp { flex: none; font-size: 0.72rem; font-weight: 800; background: var(--p-mint); color: var(--accent-deep); border-radius: 999px; padding: 0.1rem 0.5rem; margin-top: 0.1rem; }
+.ex mark { background: var(--p-sand); border-radius: 4px; padding: 0 0.15rem; color: inherit; }
+.msg { display: flex; gap: 0.5rem; align-items: flex-end; }
+.msg .av { width: 2.25rem; height: 2.25rem; border-radius: 999px; background: var(--p-mint); display: flex; align-items: center; justify-content: center; flex: none; font-size: 1.1rem; }
+.msg .bubble { max-width: 88%; border-radius: 20px; padding: 0.75rem 1rem; }
+.msg.ai .bubble { background: var(--bubble-ai); border-bottom-left-radius: 6px; }
+.msg.me { justify-content: flex-end; }
+.msg.me .bubble { background: var(--bubble-me); border-bottom-right-radius: 6px; white-space: pre-wrap; }
+.msg .who { font-size: 0.72rem; font-weight: 800; color: var(--soft); margin-bottom: 0.2rem; }
+.bubble p + p, .bubble p + ul, .bubble ul + p, .bubble p + ol, .bubble ol + p { margin-top: 0.6rem; }
+.bubble ul, .bubble ol { margin: 0.4rem 0; padding-left: 1.2rem; }
+.bubble li + li { margin-top: 0.25rem; }
+.bubble h4 { font-family: var(--display); font-size: 1.05rem; font-weight: 800; margin: 0.6rem 0 0.2rem; }
+.bubble strong { font-weight: 800; }
+.under { padding-left: 2.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.risk { border-radius: 16px; background: var(--coral-ink); color: #fff; padding: 0.7rem 0.9rem; font-size: 0.88rem; font-weight: 700; }
+.risk a { color: #fff; }
+.coach { border-radius: 16px; background: var(--p-sand); padding: 0.65rem 0.9rem; font-size: 0.88rem; }
+.skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.spill { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--hair); background: #fff; border-radius: 999px; padding: 0.3rem 0.4rem 0.3rem 0.35rem; font-size: 0.85rem; font-weight: 800; }
+.spill .dot { width: 1.4rem; height: 1.4rem; border-radius: 999px; flex: none; }
+.spill .add { border: 0; border-radius: 999px; background: var(--p-mint); color: var(--accent-deep); font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; }
+.spill .add[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.spill .open { border: 0; background: none; font-weight: 800; padding: 0; }
+.nexts .lbl { font-size: 0.75rem; font-weight: 800; color: var(--soft); margin-bottom: 0.3rem; }
+.nexts .row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.nexts button { border: 1px solid var(--accent); color: var(--accent-deep); background: #fff; border-radius: 999px; min-height: 2.4rem; padding: 0.3rem 0.9rem; font-size: 0.86rem; font-weight: 800; text-align: left; }
+.nexts button:hover { background: var(--p-mint); }
+.typing { letter-spacing: 0.3em; font-weight: 800; color: var(--soft); }
+.composer-wrap { position: sticky; bottom: 0; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 0.75rem); padding-top: 0.75rem; }
+.compose-help { display: flex; gap: 0.5rem; align-items: center; font-size: 0.8rem; font-weight: 700; color: var(--accent-deep); margin-bottom: 0.4rem; }
+.compose-help .n { background: var(--accent); color: #fff; border-radius: 999px; width: 1.3rem; height: 1.3rem; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; flex: none; }
+.composer { display: flex; align-items: flex-end; gap: 0.5rem; border-radius: 20px; border: 1px solid var(--hair-2); background: var(--field); padding: 0.4rem 0.4rem 0.4rem 1rem; }
+.composer.flash { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(11, 122, 117, 0.25); }
+.composer textarea { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; resize: none; padding: 0.6rem 0; min-height: 2.75rem; max-height: 14rem; line-height: 1.45; }
+.composer textarea::placeholder { color: var(--soft); }
+.send { width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 0; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+.send:disabled { opacity: 0.4; }
+.phi-warn { margin-bottom: 0.5rem; border-radius: 14px; background: var(--p-blush); color: var(--coral-ink); padding: 0.55rem 0.8rem; font-size: 0.85rem; font-weight: 700; }
+.foot-note { text-align: center; font-size: 0.75rem; color: var(--soft); padding: 0.5rem 0 max(env(safe-area-inset-bottom), 0.25rem); }
+.tools-row { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 0.5rem; }
 
-.toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; z-index: 50; max-width: calc(100% - 32px); box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+/* ---------- Plan view */
+.plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.plan-list li { display: flex; align-items: center; gap: 0.75rem; border-radius: 18px; padding: 0.75rem; background: #fff; border: 1px solid var(--hair); }
+.plan-list .dot { width: 2.4rem; height: 2.4rem; border-radius: 14px; flex: none; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; }
+.plan-list strong { display: block; font-weight: 800; }
+.plan-list .tag { display: block; font-size: 0.85rem; color: var(--soft); }
+.plan-list .b { margin-left: auto; display: flex; gap: 0.3rem; }
+.plan-list .b button { width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 1px solid var(--hair); background: #fff; font-weight: 800; }
+.empty-box { border: 2px dashed var(--hair-2); border-radius: 20px; padding: 1.25rem; text-align: center; color: var(--soft); }
+.empty-box .btn { margin-top: 0.75rem; }
+.opts { display: grid; gap: 0.5rem; }
+.opt { display: flex; gap: 0.6rem; align-items: flex-start; border: 1px solid var(--hair); background: #fff; border-radius: 16px; padding: 0.7rem 0.85rem; cursor: pointer; }
+.opt input { width: 1.2rem; height: 1.2rem; margin-top: 0.15rem; accent-color: var(--accent); flex: none; }
+.opt b { font-weight: 800; display: block; }
+.opt span span { display: block; font-size: 0.82rem; color: var(--soft); }
+.share { display: grid; gap: 0.5rem; }
+@media (min-width: 560px) { .share { grid-template-columns: repeat(3, 1fr); } }
+.share .btn { width: 100%; }
+
+/* ---------- Skills view */
+.search { display: flex; align-items: center; gap: 0.5rem; border: 1px solid var(--hair-2); background: var(--field); border-radius: 999px; padding: 0 1rem; height: 2.9rem; }
+.search input { flex: 1; border: 0; background: transparent; outline: none; }
+.mod-tabs { display: flex; gap: 0.4rem; overflow-x: auto; margin: 0.75rem 0; scrollbar-width: none; }
+.mod-tabs button { flex: none; border: 1px solid var(--hair); background: #fff; border-radius: 999px; min-height: 2.4rem; padding: 0.3rem 0.9rem; font-weight: 800; font-size: 0.86rem; display: inline-flex; gap: 0.4rem; align-items: center; }
+.mod-tabs button .dot { width: 0.65rem; height: 0.65rem; border-radius: 999px; }
+.mod-tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.lib { display: grid; gap: 0.75rem; }
+@media (min-width: 640px) { .lib { grid-template-columns: 1fr 1fr; } }
+.sk { border-radius: 22px; padding: 1rem; display: flex; flex-direction: column; gap: 0.35rem; border: 1px solid var(--hair); background: #fff; }
+.sk .band { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 800; }
+.sk .band .dot { width: 0.7rem; height: 0.7rem; border-radius: 999px; }
+.sk h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 800; }
+.sk .tag { font-size: 0.9rem; color: var(--soft); }
+.sk details { margin-top: 0.25rem; font-size: 0.9rem; }
+.sk summary { cursor: pointer; font-weight: 800; color: var(--accent-deep); }
+.sk ol { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.sk .acts { margin-top: auto; padding-top: 0.5rem; display: flex; gap: 0.4rem; }
+.sk .add { border: 1px solid var(--accent); background: #fff; color: var(--accent-deep); border-radius: 999px; min-height: 2.4rem; padding: 0.3rem 0.95rem; font-weight: 800; font-size: 0.86rem; }
+.sk .add[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.sk .ask { border: 1px solid var(--hair-2); background: #fff; border-radius: 999px; min-height: 2.4rem; padding: 0.3rem 0.95rem; font-weight: 800; font-size: 0.86rem; }
+[data-mod="mindfulness"] { --mod: #2563eb; --mod-bg: #e8f0ff; }
+[data-mod="distress-tolerance"] { --mod: #c81e4a; --mod-bg: #ffeaf1; }
+[data-mod="emotion-regulation"] { --mod: #7b3ff2; --mod-bg: #f1eaff; }
+[data-mod="interpersonal"] { --mod: #0f7a47; --mod-bg: #e6f7ee; }
+.sk .band, .spill .dot, .plan-list .dot { color: var(--mod); }
+.sk .band .dot, .spill .dot, .plan-list .dot, .mod-tabs .dot { background: var(--mod); }
+.plan-list .dot { color: #fff; }
+
+/* ---------- Resources view */
+.orgs { display: grid; gap: 0.6rem; }
+@media (min-width: 640px) { .orgs { grid-template-columns: 1fr 1fr; } }
+.org { display: flex; gap: 0.8rem; align-items: center; border: 1px solid var(--hair); background: #fff; border-radius: 18px; padding: 0.75rem; text-decoration: none; color: var(--ink); }
+.org:hover { border-color: var(--accent); }
+.org .logo { width: 3.25rem; height: 3.25rem; border-radius: 14px; background: #fff; border: 1px solid var(--hair); display: flex; align-items: center; justify-content: center; overflow: hidden; flex: none; font-weight: 800; font-size: 0.8rem; color: var(--accent-deep); }
+.org .logo img { max-width: 88%; max-height: 88%; object-fit: contain; }
+.org b { display: block; font-weight: 800; line-height: 1.25; }
+.org span span { display: block; font-size: 0.85rem; color: var(--soft); }
+.crisis-box { border-radius: 20px; border: 1px solid #ffc2d1; background: var(--p-blush); padding: 1.1rem; }
+.crisis-box b { font-weight: 800; }
+.crisis-box .row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+
+/* ---------- Guide view */
+.guide-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.guide-nav a { text-decoration: none; color: var(--ink); }
+.prose p, .prose li { font-size: 1.02rem; line-height: 1.7; }
+.prose p + p { margin-top: 0.9rem; }
+.prose h2 { font-size: 1.4rem; margin: 2rem 0 0.6rem; scroll-margin-top: 5rem; }
+.prose h3 { font-family: var(--display); font-size: 1.1rem; font-weight: 800; margin: 1.25rem 0 0.4rem; }
+.prose ul, .prose ol { margin: 0.6rem 0 1rem; padding-left: 1.25rem; }
+.prose li + li { margin-top: 0.35rem; }
+.prose b { font-weight: 800; }
+.is-isnt { display: grid; gap: 0.75rem; margin: 0.75rem 0 1rem; }
+@media (min-width: 640px) { .is-isnt { grid-template-columns: 1fr 1fr; } }
+.is-isnt > div { border-radius: 20px; padding: 1rem 1.1rem; }
+.is-isnt h3 { margin-top: 0; }
+.is-isnt ul { margin-bottom: 0; }
+
+/* ---------- Aside cards */
+.a-card { background: #fff; border: 1px solid var(--hair); border-radius: 20px; padding: 1.1rem; }
+.a-card h2 { font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; }
+.a-card .list { margin: 0.6rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; font-size: 0.88rem; }
+.a-card .list li { display: flex; gap: 0.5rem; }
+.a-card .list li b { font-weight: 800; flex: none; min-width: 5.5rem; }
+.a-card .btn { width: 100%; margin-top: 0.75rem; }
+.a-card .mini { margin: 0.5rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+/* ---------- skill detail dialog */
+.modal { position: fixed; inset: 0; z-index: 70; background: rgba(20, 18, 31, 0.5); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal > div { width: 100%; max-width: 30rem; max-height: 90dvh; overflow-y: auto; background: #fff; border-radius: 26px; padding: 1.25rem; }
+.modal .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+.modal h2 { font-size: 1.5rem; }
+.modal .viz { margin: 0.75rem 0; border-radius: 18px; background: var(--mod-bg); padding: 0.5rem; }
+.modal .viz svg { width: 100%; height: auto; display: block; }
+.modal ol { padding-left: 1.2rem; }
+.modal .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1rem; }
+
+.toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 80; background: var(--ink); color: #fff; padding: 0.7rem 1.1rem; border-radius: 16px; font-weight: 700; font-size: 0.9rem; max-width: calc(100% - 2rem); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+@media (min-width: 820px) { .toast { bottom: 2rem; } }
+
+/* views */
+.view { display: none; }
+.view.on { display: block; }
+
+/* ---------- print handout */
 .print-sheet { display: none; }
-
-/* desktop: three columns, client sketch | consult | plan */
-@media (min-width: 1100px) {
-  .tabs { top: 53px; justify-content: center; }
-  .tabs button { flex: none; padding: 10px 22px; }
-  .tabs [data-tab="case"], .tabs [data-tab="plan"] { display: none; }
-  .workspace { display: grid; grid-template-columns: 300px minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
-  body .pane-case, body .pane-plan { display: block; position: sticky; top: 112px; max-height: calc(100vh - 128px); overflow: auto; }
-  .pane-case { grid-column: 1; } .pane-plan { grid-column: 3; }
-  body .pane-consult, body .pane-library { grid-column: 2; grid-row: 1; }
-  body[data-tab="library"] .pane-consult { display: none; }
-  body:not([data-tab="library"]) .pane-consult { display: block; }
-  .lib-cards { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-}
-@media (max-width: 520px) {
-  .toast { bottom: auto; top: 116px; }
-  .preview-pill { display: none; }
-  .topbar .long { display: none; }
-  .topbar .btn-ghost, .btn-signout { padding: 7px 10px; }
-  .brand .word { font-size: 20px; }
-  .tabs { top: 51px; }
-}
-
-/* printed client handout */
 @media print {
-  @page { margin: 16mm; }
+  @page { size: letter; margin: 0.5in; }
   body { background: #fff; }
-  .topbar, .tabs, .workspace, .toast { display: none !important; }
-  .print-sheet { display: block; color: #000; font: 12pt/1.45 var(--sans); }
-  .print-sheet h1 { font-size: 22pt; margin-bottom: 6pt; }
-  .print-sheet h2 { font-size: 14pt; margin: 14pt 0 2pt; }
-  .print-sheet section { break-inside: avoid; }
-  .print-sheet .ps-tag { margin: 0 0 4pt; font-style: italic; }
-  .print-sheet table { width: 100%; border-collapse: collapse; margin-top: 6pt; }
-  .print-sheet th, .print-sheet td { border: 1px solid #555; padding: 6pt; text-align: left; height: 26pt; }
-  .print-sheet .ps-key, .print-sheet .ps-foot { font-size: 10pt; color: #333; }
+  body > *:not(.print-sheet) { display: none !important; }
+  .print-sheet { display: block; color: #000; font-family: var(--sans); }
 }
+.ps-page { break-after: page; }
+.ps-page:last-child { break-after: auto; }
+.ps-head { display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #14121f; padding-bottom: 8px; margin-bottom: 14px; }
+.ps-head .t { font-family: var(--display); font-weight: 800; font-size: 22pt; line-height: 1.1; }
+.ps-head .r { margin-left: auto; font-size: 9pt; text-align: right; color: #444; }
+.ps-line { display: flex; gap: 8px; align-items: flex-end; font-size: 10.5pt; margin: 6px 0; }
+.ps-line .u { flex: 1; border-bottom: 1px solid #777; height: 18pt; }
+.ps-skill { border: 1.5px solid #14121f; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; break-inside: avoid; }
+.ps-skill .mod { font-size: 8.5pt; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mod); }
+.ps-skill h2 { font-family: var(--display); font-size: 17pt; margin: 2px 0 0; }
+.ps-skill .tag { font-size: 10pt; color: #333; }
+.ps-viz { margin: 8px 0; }
+.ps-viz svg { width: 100%; height: auto; display: block; }
+.ps-q { font-size: 10pt; font-weight: 800; margin-top: 8px; }
+.ps-box { border: 1px solid #888; border-radius: 8px; margin-top: 4px; background: repeating-linear-gradient(to bottom, transparent 0, transparent 21pt, #ddd 21pt, #ddd 22pt); }
+.ps-box.h2 { height: 46pt; } .ps-box.h3 { height: 68pt; } .ps-box.h4 { height: 90pt; } .ps-box.h6 { height: 134pt; }
+.ps-check { list-style: none; padding: 0; margin: 6px 0 0; font-size: 10.5pt; }
+.ps-check li { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; }
+.ps-check li::before { content: ""; width: 11pt; height: 11pt; border: 1.5px solid #14121f; border-radius: 3px; flex: none; margin-top: 2pt; }
+.ps-log { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 6px; }
+.ps-log th, .ps-log td { border: 1px solid #666; vertical-align: top; }
+.ps-log th { font-size: 9.5pt; padding: 4px; background: #f1f1f1; }
+.ps-log td { height: 62pt; padding: 3px 4px; font-size: 7.5pt; color: #777; }
+.ps-log td:first-child { font-size: 10pt; font-weight: 800; color: #000; width: 22%; }
+.ps-log .yn { display: block; }
+.ps-scale { display: flex; gap: 3px; margin-top: 4px; font-size: 8pt; text-align: center; }
+.ps-scale span { flex: 1; border: 1px solid #888; border-radius: 4px; padding: 2px 0; }
+.ps-foot { margin-top: 12px; font-size: 8.5pt; color: #444; border-top: 1px solid #bbb; padding-top: 6px; }
+.ps-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mt1 { margin-top: 1rem; }
+.mt06 { margin-top: 0.6rem; }
+.mt15 { margin-top: 1.5rem; }
+.next-bar.bare { border: 0; padding-top: 0; }
+.sheet-title { font-size: 1.5rem; }
+.ps-viz svg { max-height: 1.35in; width: auto; max-width: 100%; margin: 0 auto; }
+@media (max-width: 819px) { .composer-wrap { bottom: calc(4rem + env(safe-area-inset-bottom)); } }
+@media (max-width: 1149px) { .aside { display: none; } }
 
 CHIRP_PRO_END,
   'js' => <<<'CHIRP_PRO_END'
 // Chirp Pro workspace. Everything lives in memory in this tab only: no localStorage,
-// no cookies besides the sign-in cookie. Sign out, New case or closing the tab clears it.
+// no cookies besides the sign-in cookie. Begin again, Sign out, 30 minutes idle or
+// closing the tab clears it.
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
   const MODES = [
-    { id: "recommend", label: "Recommend skills", hint: "Describe a situation your client keeps running into, and I’ll suggest skills to practice." },
-    { id: "chain", label: "Walk a chain", hint: "Describe the problem behavior and what happened before it. We’ll map the chain and find where skills fit." },
-    { id: "rehearse", label: "Rehearse", hint: "Tell me which skill you want to teach or coach. I’ll play your client so you can practice." },
-    { id: "plan", label: "Practice plan", hint: "Name the skills you picked, or say “use my plan”, and I’ll build a realistic week of practice." },
-    { id: "explain", label: "Explain it simply", hint: "Name a skill and I’ll give you plain words and an example that fit this person." },
+    { id: "recommend", emoji: "🧭", label: "Recommend skills", hint: "Describe a situation your client keeps running into. Chirp suggests skills to practice, ranked, with why each one fits." },
+    { id: "chain", emoji: "🔗", label: "Walk a chain", hint: "Describe the problem behavior and what happened before it. Chirp maps the chain with you, a link or two at a time." },
+    { id: "rehearse", emoji: "🎭", label: "Rehearse", hint: "Name the skill you want to teach or coach. Chirp plays your client so you can practice, with coach notes along the way." },
+    { id: "plan", emoji: "🗓️", label: "Practice plan", hint: "Chirp turns the skills in your plan into a realistic week of practice, with cues and a way to track it." },
+    { id: "explain", emoji: "💡", label: "Explain it simply", hint: "Name a skill. Chirp writes plain words and an example that fit this person’s age and world." },
   ];
+  // Examples copy into the message box. [Bracketed] parts are the bits to change.
+  const EXAMPLES = {
+    recommend: [
+      "My [15-year-old] client gets flooded after [arguments with a parent], then [shuts down and texts friends until 2 AM]. Which skills should they practice this week?",
+      "My client has strong [urges to self-harm] at [night], and knows [TIPP] but forgets it in the moment. What should we practice?",
+      "Which skills fit someone who [avoids work] after [a hard message from their manager]?",
+    ],
+    chain: [
+      "Walk a chain with me: my client [got a short text from their manager], [replayed it all evening], [slept badly] and [called in sick the next day].",
+      "Help me map a chain for a client who [binged after a family dinner]. Start with vulnerabilities.",
+    ],
+    rehearse: [
+      "Play a [skeptical 15-year-old] in my skills group while I teach [TIPP]. Push back like a real teen would.",
+      "Play my client’s [parent] while I coach my client to use [DEAR MAN] to ask for [a later weekend curfew].",
+    ],
+    plan: [
+      "Use the skills in my plan and make a one-week practice schedule for [a college student with exams this week].",
+      "Turn my plan into [three short practices a day] that fit [a busy parent working night shifts].",
+    ],
+    explain: [
+      "Explain [Radical Acceptance] to a [14-year-old] in words that won’t feel preachy.",
+      "How do I explain [Check the Facts] without it feeling invalidating to [a client who feels dismissed]?",
+    ],
+  };
   const TARGETS = ["Emotional flooding", "Self-harm urges", "Suicidal thoughts", "Anger outbursts", "Conflict at home", "Relationship conflict", "Substance use", "Disordered eating", "Panic and worry", "Avoidance of school or work", "Impulsive spending", "Emptiness or numbness", "Shame and self-criticism", "Sleep problems", "Grief or loss"];
 
   // Ready-made practice scenarios (fictional, no real people) for trying Chirp Pro or training staff.
   const SCENARIOS = [
-    { title: "Flooded after family fights", age: "13 to 17", setting: "Individual therapy", stage: "Learning skills, practicing sometimes", targets: ["Emotional flooding", "Conflict at home"], mode: "recommend", text: "A 15-year-old gets flooded after arguments with a parent, slams doors, then locks themselves in their room and texts friends until 2 AM. They say skills feel fake in the moment. What should they practice this week?" },
-    { title: "Urges after a breakup", age: "18 to 25", setting: "Individual therapy", stage: "Knows skills, struggles to use them in the moment", targets: ["Self-harm urges", "Emptiness or numbness"], mode: "recommend", text: "A college student had a breakup two weeks ago. Urges to self-harm spike at night when they look at old photos. They know TIPP and STOP but forget them when urges hit. Help me plan what to practice." },
-    { title: "Skipped work after a text", age: "26 to 64", setting: "Individual therapy", stage: "Learning skills, practicing sometimes", targets: ["Avoidance of school or work", "Shame and self-criticism"], mode: "chain", text: "Walk a chain with me: my client got a short text from their manager, spent the evening replaying it, slept badly, and called in sick the next day. They feel ashamed and are worried about their job." },
-    { title: "Teen who hates DBT homework", age: "13 to 17", setting: "Skills group", stage: "New to DBT skills", targets: ["Anger outbursts"], mode: "rehearse", text: "Play a 14-year-old in my skills group who rolls their eyes at homework and says breathing exercises are stupid. I want to practice orienting them to Opposite Action." },
-    { title: "Asking a parent for something", age: "13 to 17", setting: "Family or multifamily group", stage: "Learning skills, practicing sometimes", targets: ["Conflict at home"], mode: "rehearse", text: "Play my client's parent while I coach my 16-year-old client to use DEAR MAN to ask for a later curfew on weekends." },
-    { title: "Drinking to cope after shifts", age: "26 to 64", setting: "Intensive outpatient or partial hospital", stage: "Knows skills, struggles to use them in the moment", targets: ["Substance use", "Sleep problems"], mode: "recommend", text: "A nurse in our IOP drinks most nights after long shifts to come down and sleep. They want to cut back. Which skills fit, and how do we build them into the end of a shift?" },
-    { title: "Panic before exams", age: "18 to 25", setting: "School or college counseling", stage: "New to DBT skills", targets: ["Panic and worry"], mode: "explain", text: "Explain paced breathing and Cope Ahead to a first-year student who panics before exams, in words that won't feel babyish." },
-    { title: "Grief and pulling away", age: "65 and older", setting: "Individual therapy", stage: "New to DBT skills", targets: ["Grief or loss", "Emptiness or numbness"], mode: "recommend", text: "A recently widowed client in their seventies has stopped seeing friends and says there's no point in plans anymore. Which skills could gently help, and how do I introduce them?" },
+    { emoji: "🌊", tint: "t-sky", title: "Flooded after family fights", age: "13 to 17", setting: "Individual therapy", stage: "Learning skills, practicing sometimes", targets: ["Emotional flooding", "Conflict at home"], mode: "recommend", text: "A 15-year-old gets flooded after arguments with a parent, slams doors, then locks themselves in their room and texts friends until 2 AM. They say skills feel fake in the moment. What should they practice this week?" },
+    { emoji: "🌙", tint: "t-lav", title: "Urges after a breakup", age: "18 to 25", setting: "Individual therapy", stage: "Knows skills, struggles to use them in the moment", targets: ["Self-harm urges", "Emptiness or numbness"], mode: "recommend", text: "A college student had a breakup two weeks ago. Urges to self-harm spike at night when they look at old photos. They know TIPP and STOP but forget them when urges hit. Help me plan what to practice." },
+    { emoji: "📱", tint: "t-sand", title: "Skipped work after a text", age: "26 to 64", setting: "Individual therapy", stage: "Learning skills, practicing sometimes", targets: ["Avoidance of school or work", "Shame and self-criticism"], mode: "chain", text: "Walk a chain with me: my client got a short text from their manager, spent the evening replaying it, slept badly, and called in sick the next day. They feel ashamed and are worried about their job." },
+    { emoji: "🙄", tint: "t-mint", title: "Teen who hates DBT homework", age: "13 to 17", setting: "Skills group", stage: "New to DBT skills", targets: ["Anger outbursts"], mode: "rehearse", text: "Play a 14-year-old in my skills group who rolls their eyes at homework and says breathing exercises are stupid. I want to practice orienting them to Opposite Action." },
+    { emoji: "🗣️", tint: "t-sage", title: "Asking a parent for something", age: "13 to 17", setting: "Family or multifamily group", stage: "Learning skills, practicing sometimes", targets: ["Conflict at home"], mode: "rehearse", text: "Play my client's parent while I coach my 16-year-old client to use DEAR MAN to ask for a later curfew on weekends." },
+    { emoji: "🏥", tint: "t-sky", title: "Drinking to cope after shifts", age: "26 to 64", setting: "Intensive outpatient or partial hospital", stage: "Knows skills, struggles to use them in the moment", targets: ["Substance use", "Sleep problems"], mode: "recommend", text: "A nurse in our IOP drinks most nights after long shifts to come down and sleep. They want to cut back. Which skills fit, and how do we build them into the end of a shift?" },
+    { emoji: "📚", tint: "t-sand", title: "Panic before exams", age: "18 to 25", setting: "School or college counseling", stage: "New to DBT skills", targets: ["Panic and worry"], mode: "explain", text: "Explain paced breathing and Cope Ahead to a first-year student who panics before exams, in words that won't feel babyish." },
+    { emoji: "🕊️", tint: "t-lav", title: "Grief and pulling away", age: "65 and older", setting: "Individual therapy", stage: "New to DBT skills", targets: ["Grief or loss", "Emptiness or numbness"], mode: "recommend", text: "A recently widowed client in their seventies has stopped seeing friends and says there's no point in plans anymore. Which skills could gently help, and how do I introduce them?" },
   ];
 
-  const state = { mode: "recommend", messages: [], plan: [], busy: false, skills: [], modules: [], byId: {} };
+  const state = { view: "start", mode: "recommend", messages: [], plan: [], busy: false, skills: [], modules: [], orgs: [], byId: {}, modFilter: "" };
 
   // ---------- helpers
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -261,117 +517,213 @@ CHIRP_PRO_END,
     close();
     return html;
   }
-  function toast(msg) {
+  function toast(msg, ms = 3200) {
     const t = $("toast");
     t.textContent = msg;
     t.hidden = false;
     clearTimeout(toast.t);
-    toast.t = setTimeout(() => (t.hidden = true), 2600);
+    toast.t = setTimeout(() => (t.hidden = true), ms);
+  }
+  // Owner's rule: no paragraph ends with a lonely one to three words. Glue the last four.
+  function glue(root) {
+    $$("p, li", root).forEach((el) => {
+      if (el.dataset.glued || (el.textContent || "").trim().split(/\s+/).length < 8) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      let need = 3;
+      for (let i = nodes.length - 1; i >= 0 && need > 0; i--) {
+        const t = nodes[i];
+        let s = t.data.replace(/\s+$/, "");
+        const trail = t.data.slice(s.length);
+        let out = "";
+        while (need > 0) {
+          const k = s.lastIndexOf(" ");
+          if (k < 0) break;
+          out = " " + s.slice(k + 1) + out;
+          s = s.slice(0, k);
+          need--;
+        }
+        t.data = s + out + trail;
+        if (need > 0 && i > 0) break;
+      }
+      el.dataset.glued = "1";
+    });
   }
   // Rough check for identifying details, before anything is sent.
   const PHI = [/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, /\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/, /\b\d{3}-\d{2}-\d{4}\b/, /\b\d{1,2}[\/.-]\d{1,2}[\/.-](19|20)?\d{2}\b/, /\bname is\s+[A-Z][a-z]+/, /\b(DOB|date of birth|born on)\b/i, /\b\d{1,5}\s+\w+\s+(street|st|avenue|ave|road|rd|drive|dr|lane|ln)\b/i];
   const looksIdentifying = (s) => PHI.some((r) => r.test(s));
-
-  // ---------- tabs
-  function setTab(tab) {
-    document.body.dataset.tab = tab;
-    document.querySelectorAll(".tabs [role=tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
-    $("pane-library").hidden = tab !== "library";
-    if (tab === "consult") $("msg").focus({ preventScroll: true });
+  function checkPhi() {
+    const bad = looksIdentifying($("caseForm").notes.value) || looksIdentifying($("msg").value);
+    $$("[data-phi]").forEach((el) => (el.hidden = !bad));
+    return bad;
   }
-  document.querySelectorAll(".tabs [role=tab]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  const mod = (id) => state.modules.find((m) => m.id === id) || {};
+  const skillName = (id) => state.byId[id]?.name || "";
+
+  // ---------- views
+  function go(view) {
+    state.view = view;
+    document.body.dataset.view = view;
+    $$(".view").forEach((v) => v.classList.toggle("on", v.dataset.view === view));
+    $$("[data-go]").forEach((b) => {
+      if (b.closest(".view")) return;
+      if (b.dataset.go === view) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+    $("menuSheet").hidden = true;
+    $("menuBtn").setAttribute("aria-expanded", "false");
+    renderSteps();
+    renderAside();
+    if (view === "consult") { renderTailored(); renderThread(); }
+    if (view === "plan") renderPlan();
+    window.scrollTo({ top: 0 });
+    $("main").focus?.({ preventScroll: true });
+    glue($("main"));
+    glue($("aside"));
+  }
+  function renderSteps() {
+    const sk = sketchFilled();
+    const items = [
+      { v: "client", s: "Client", l: "Client sketch", done: sk },
+      { v: "consult", s: "Consult", l: "Consult with Chirp", done: state.messages.length > 0 },
+      { v: "plan", s: "Plan", l: "Share a plan", done: state.plan.length > 0 },
+    ];
+    const html = items.map((x, i) => `<li><button type="button" data-go="${x.v}" class="${x.done ? "done" : ""}"${state.view === x.v ? ' aria-current="step"' : ""}><span class="n">${x.done && state.view !== x.v ? "✓" : i + 1}</span><span class="lbl-short">${x.s}</span><span class="lbl-long">${x.l}</span></button></li>`).join("");
+    $$("[data-steps]").forEach((el) => (el.innerHTML = html));
+  }
 
   // ---------- client sketch
   function chips(el, items, name) {
-    el.innerHTML = items.map((t) => `<label class="chip"><input type="checkbox" name="${name}" value="${esc(t)}"><span>${esc(t)}</span></label>`).join("");
+    el.innerHTML = items.map((t) => `<label class="pick"><input type="checkbox" name="${name}" value="${esc(t)}"><span>${esc(t)}</span></label>`).join("");
   }
   chips($("targetChips"), TARGETS, "targets");
   function sketch() {
     const f = $("caseForm");
-    const pick = (n) => [...f.querySelectorAll(`input[name=${n}]:checked`)].map((i) => i.value);
+    const pick = (n) => $$(`input[name=${n}]:checked`, f).map((i) => i.value);
     return { age: f.age.value, setting: f.setting.value, stage: f.stage.value, targets: pick("targets"), known: pick("known"), notes: f.notes.value };
   }
-  $("caseForm").notes.addEventListener("input", (e) => $("phiWarn").hidden = !looksIdentifying(e.target.value) && !looksIdentifying($("msg").value));
-
-  // ---------- modes
-  $("modes").innerHTML = MODES.map((m) => `<button type="button" role="radio" data-mode="${m.id}" aria-checked="${m.id === state.mode}">${esc(m.label)}</button>`).join("");
-  $("modes").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-mode]");
-    if (!b) return;
-    state.mode = b.dataset.mode;
-    $("modes").querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
-    $("msg").placeholder = MODES.find((m) => m.id === state.mode).hint;
-    if (!state.messages.length) renderThread();
-    $("msg").focus();
-  });
-
-  // ---------- thread
-  function skillCard(id, compact) {
-    const s = state.byId[id];
-    if (!s) return "";
-    const mod = state.modules.find((m) => m.id === s.module) || {};
-    const inPlan = state.plan.includes(id);
-    return `<div class="skill-card${compact ? " compact" : ""}" data-mod="${esc(s.module)}">
-      <div class="sc-mod">${esc(mod.name || "")}</div><div class="sc-name">${esc(s.name)}</div><div class="sc-tag">${esc(s.tagline)}</div>
-      ${compact ? "" : `<p class="sc-what">${esc(s.what)}</p><ol class="sc-steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`}
-      <button type="button" class="sc-add" data-add="${esc(id)}" aria-pressed="${inPlan}">${inPlan ? "In plan ✓" : "Add to plan"}</button></div>`;
+  function sketchFilled() {
+    const s = sketch();
+    return !!(s.age || s.setting || s.stage || s.targets.length || s.known.length || s.notes.trim());
   }
-  function renderThread() {
-    const th = $("thread");
-    $("copyNotes").hidden = !state.messages.length;
-    if (!state.messages.length) {
-      const m = MODES.find((x) => x.id === state.mode);
-      th.innerHTML = `<div class="empty"><h2>${esc(m.label)}</h2><p>${esc(m.hint)}</p>
-        <p class="small">Filling in <button type="button" class="linkish" data-go="case">who you’re helping</button> first makes suggestions more specific. Use general terms only, with no names.</p>
-        <div class="starter">${starters().map((s) => `<button type="button" class="next" data-say="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>
-        <div class="scenarios"><h3>Or try a practice scenario</h3><p class="small">Made-up clients for trying Chirp Pro or training staff. Picking one fills in the client sketch for you.</p>
-        <div class="scen-grid">${SCENARIOS.map((sc, i) => `<button type="button" class="scen" data-scen="${i}"><span class="scen-mode">${esc(MODES.find((m) => m.id === sc.mode).label)}</span><strong>${esc(sc.title)}</strong><span>${esc(sc.age)} · ${esc(sc.setting)}</span></button>`).join("")}</div></div>`;
-      return;
-    }
-    th.innerHTML = state.messages.map((m, i) => {
-      if (m.role === "user") return `<div class="msg me"><div class="bubble">${esc(m.content).replace(/\n/g, "<br>")}</div></div>`;
-      const meta = m.meta || {};
-      return `<div class="msg ai"><div class="who">${meta.mode === "rehearse" ? "Client (role-play)" : "Chirp Pro"}</div>
-        ${meta.risk ? `<div class="risk">Risk mentioned. Follow your risk assessment and safety planning procedures, and consult your team. If danger is imminent, call 911 or 988.</div>` : ""}
-        <div class="bubble">${md(m.content)}</div>
-        ${meta.coachNote ? `<div class="coach"><strong>Coach note:</strong> ${esc(meta.coachNote)}</div>` : ""}
-        ${meta.skillIds && meta.skillIds.length ? `<div class="skill-row">${meta.skillIds.map((id) => skillCard(id, true)).join("")}</div>` : ""}
-        ${i === state.messages.length - 1 && meta.nextSteps && meta.nextSteps.length ? `<div class="nexts">${meta.nextSteps.map((s) => `<button type="button" class="next" data-say="${esc(s)}">${esc(s)}</button>`).join("")}</div>` : ""}
-      </div>`;
-    }).join("") + (state.busy ? `<div class="msg ai"><div class="who">Chirp Pro</div><div class="bubble typing"><span></span><span></span><span></span></div></div>` : "");
-    th.lastElementChild?.scrollIntoView({ block: "end", behavior: "smooth" });
-  }
-  function starters() {
-    return {
-      recommend: ["My teen client gets flooded after family arguments and shuts down", "Which skills fit someone with strong urges at night?"],
-      chain: ["Help me map a chain for a client who skipped work after a hard text", "Start a chain analysis with me"],
-      rehearse: ["Play a skeptical 15-year-old while I teach TIPP", "Play my client while I coach DEAR MAN for asking a parent"],
-      plan: ["Use my plan and make it a one-week practice schedule"],
-      explain: ["Explain Radical Acceptance to a 14-year-old", "How do I explain Check the Facts without it feeling invalidating?"],
-    }[state.mode];
-  }
-  document.addEventListener("click", (e) => {
-    const say = e.target.closest("[data-say]");
-    if (say) { $("msg").value = say.dataset.say; send(); return; }
-    const add = e.target.closest("[data-add]");
-    if (add) { togglePlan(add.dataset.add); return; }
-    const scen = e.target.closest("[data-scen]");
-    if (scen) { loadScenario(SCENARIOS[+scen.dataset.scen]); return; }
-    const go = e.target.closest("[data-go]");
-    if (go) setTab(go.dataset.go);
-  });
+  $("caseForm").addEventListener("input", () => { checkPhi(); renderSteps(); renderAside(); });
+  $("caseForm").addEventListener("change", () => { renderSteps(); renderAside(); });
 
+  function sketchBits() {
+    const s = sketch();
+    const age = s.age ? `Age ${s.age}` : "";
+    return [age, s.setting, s.stage, ...s.targets].filter(Boolean);
+  }
+  function renderTailored() {
+    const bits = sketchBits();
+    const el = $("tailored");
+    el.classList.toggle("empty", !bits.length);
+    el.innerHTML = bits.length
+      ? `<b>Tailored to:</b>${bits.slice(0, 6).map((b) => `<span class="chip">${esc(b)}</span>`).join("")}${bits.length > 6 ? `<span class="chip">+${bits.length - 6} more</span>` : ""}<button type="button" data-go="client">Edit</button>`
+      : `<span><b>No client sketch yet,</b> so ideas will be general. Adding one takes a minute.</span><button type="button" data-go="client">Add a sketch</button>`;
+  }
+  function renderAside() {
+    const s = sketch();
+    const rows = [["Age group", s.age], ["Setting", s.setting], ["DBT stage", s.stage], ["Working on", s.targets.join(", ")], ["Modules taught", s.known.join(", ")], ["Notes", s.notes.trim() ? "Added" : ""]].filter((r) => r[1]);
+    $("asideSketch").innerHTML = rows.length ? rows.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join("") : `<li class="soft">Nothing yet. Chirp gives general ideas until you add a sketch, and reads it with every message.</li>`;
+    $("asidePlan").innerHTML = state.plan.length ? state.plan.map((id) => `<li class="chip" data-mod="${esc(state.byId[id].module)}">${esc(skillName(id))}</li>`).join("") : `<li class="small soft">No skills yet. Tap “Add to plan” on any skill.</li>`;
+    glue($("aside"));
+    $$("[data-plan-count]").forEach((c) => { c.textContent = state.plan.length; c.dataset.n = state.plan.length; });
+  }
+
+  // ---------- scenarios
+  $("scenGrid").innerHTML = SCENARIOS.map((sc, i) => `<button type="button" class="scen" data-scen="${i}"><span class="tile ${sc.tint}" aria-hidden="true">${sc.emoji}</span><span><strong>${esc(sc.title)}</strong><span class="meta">${esc(sc.age)} · ${esc(sc.setting)}</span><span class="mode">${esc(MODES.find((m) => m.id === sc.mode).label)}</span></span></button>`).join("");
   function loadScenario(sc) {
     const f = $("caseForm");
     f.reset();
     f.age.value = sc.age;
     f.setting.value = sc.setting;
     f.stage.value = sc.stage;
-    f.querySelectorAll("input[name=targets]").forEach((i) => (i.checked = sc.targets.includes(i.value)));
+    $$("input[name=targets]", f).forEach((i) => (i.checked = sc.targets.includes(i.value)));
     f.notes.value = "Practice scenario (fictional): " + sc.title;
-    $("modes").querySelector(`[data-mode="${sc.mode}"]`).click();
-    $("msg").value = sc.text;
-    send();
+    setMode(sc.mode);
+    go("consult");
+    putInBox(sc.text, false);
+    toast("Scenario loaded. Steps 1 and 2 are filled in. Read the message, edit it if you like, then press Send.", 5000);
+  }
+
+  // ---------- modes
+  $("modes").innerHTML = MODES.map((m) => `<button type="button" role="radio" data-mode="${m.id}" aria-checked="${m.id === state.mode}"><span class="e" aria-hidden="true">${m.emoji}</span>${esc(m.label)}</button>`).join("");
+  function setMode(id) {
+    state.mode = id;
+    $$("[data-mode]", $("modes")).forEach((x) => x.setAttribute("aria-checked", String(x.dataset.mode === id)));
+    $("modeHint").textContent = MODES.find((m) => m.id === id).hint;
+    $("modeHint").hidden = !state.messages.length;
+    if (!state.messages.length) renderThread();
+  }
+  $("modes").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-mode]");
+    if (!b) return;
+    setMode(b.dataset.mode);
+    if (state.messages.length) toast(`Switched to ${MODES.find((m) => m.id === state.mode).label}. Your next message uses this mode.`);
+  });
+
+  // ---------- message box
+  const msg = $("msg");
+  function grow() { msg.style.height = "auto"; msg.style.height = Math.min(msg.scrollHeight, 224) + "px"; }
+  // CSP blocks inline style attributes but allows setting style from script.
+  function putInBox(text, selectFirst = true) {
+    const first = text.match(/\[([^\]]+)\]/);
+    const start = first ? text.indexOf(first[0]) : -1;
+    const clean = text.replace(/\[([^\]]+)\]/g, "$1");
+    msg.value = clean;
+    grow();
+    $("composeHelp").hidden = false;
+    $("composer").classList.add("flash");
+    setTimeout(() => $("composer").classList.remove("flash"), 1600);
+    msg.focus({ preventScroll: true });
+    if (selectFirst && first) msg.setSelectionRange(start, start + first[1].length);
+    else msg.setSelectionRange(clean.length, clean.length);
+    $("composer").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    checkPhi();
+  }
+  msg.addEventListener("input", () => { grow(); checkPhi(); if (!msg.value) $("composeHelp").hidden = true; });
+  msg.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(min-width: 820px)").matches) { e.preventDefault(); send(); } });
+  $("composer").addEventListener("submit", (e) => { e.preventDefault(); send(); });
+
+  // ---------- thread
+  function pill(id) {
+    const s = state.byId[id];
+    if (!s) return "";
+    const inPlan = state.plan.includes(id);
+    return `<span class="spill" data-mod="${esc(s.module)}"><span class="dot" aria-hidden="true"></span><button type="button" class="open" data-skill="${esc(id)}">${esc(s.name)}</button><button type="button" class="add" data-add="${esc(id)}" aria-pressed="${inPlan}" aria-label="${inPlan ? "Remove " + esc(s.name) + " from plan" : "Add " + esc(s.name) + " to plan"}">${inPlan ? "In plan ✓" : "+ Plan"}</button></span>`;
+  }
+  function renderThread() {
+    const th = $("thread");
+    $("copyNotes").hidden = !state.messages.length;
+    $("modeHint").hidden = !state.messages.length;
+    $("cStat").textContent = state.busy ? "Chirp is thinking…" : state.messages.length ? "Step 2 of 3 · this conversation clears when you leave" : "Step 2 of 3 · nothing is saved";
+    if (!state.messages.length) {
+      const m = MODES.find((x) => x.id === state.mode);
+      th.innerHTML = `<div class="empty-state"><span class="av"><img src="/mascot-128.png" alt="" width="72" height="72"></span>
+        <h2>${esc(m.emoji)} ${esc(m.label)}</h2><p>${esc(m.hint)}</p>
+        <div class="examples"><p class="lbl">Tap an example to copy it into the box. Change the highlighted words to fit your client, then press Send.</p>
+        ${EXAMPLES[state.mode].map((x) => `<button type="button" class="ex" data-ex="${esc(x)}"><span class="cp">Copy</span><span>${esc(x).replace(/\[([^\]]+)\]/g, "<mark>$1</mark>")}</span></button>`).join("")}</div></div>`;
+      glue(th);
+      return;
+    }
+    th.innerHTML = state.messages.map((m, i) => {
+      if (m.role === "user") return `<div class="msg me"><div class="bubble">${esc(m.shown || m.content)}</div></div>`;
+      const meta = m.meta || {};
+      const last = i === state.messages.length - 1;
+      return `<div class="msg-block"><div class="msg ai"><span class="av">${meta.mode === "rehearse" ? "🎭" : '<img src="/mascot-128.png" alt="" width="28" height="28">'}</span>
+        <div class="bubble"><p class="who">${meta.mode === "rehearse" ? "Your client (role-play)" : "Chirp Pro"}</p>${md(m.content)}</div></div>
+        <div class="under">
+        ${meta.risk ? `<div class="risk" role="alert">Risk mentioned. Follow your risk assessment and safety planning procedures and consult your team. If danger is imminent, call <a href="tel:911">911</a> or <a href="tel:988">988</a>.</div>` : ""}
+        ${meta.coachNote ? `<div class="coach"><b>Coach note:</b> ${esc(meta.coachNote)}</div>` : ""}
+        ${meta.skillIds && meta.skillIds.length ? `<div class="skill-pills">${meta.skillIds.map(pill).join("")}</div>` : ""}
+        ${last && meta.nextSteps && meta.nextSteps.length ? `<div class="nexts"><p class="lbl">Ideas for your next message (tap to copy, then edit and send):</p><div class="row">${meta.nextSteps.map((s) => `<button type="button" data-ex="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>` : ""}
+        </div></div>`;
+    }).join("") + (state.busy ? `<div class="msg ai" aria-label="Chirp is thinking"><span class="av"><img src="/mascot-128.png" alt="" width="28" height="28"></span><div class="bubble typing">• • •</div></div>` : "");
+    glue(th);
+    th.lastElementChild?.scrollIntoView({ block: "end", behavior: "smooth" });
   }
 
   // ---------- consult notes (copied to the clinician's clipboard; we never keep them)
@@ -383,33 +735,43 @@ CHIRP_PRO_END,
     if (sk.targets.length) lines.push("Working on: " + sk.targets.join(", "));
     lines.push("");
     for (const m of state.messages) {
-      lines.push((m.role === "user" ? "Me: " : m.meta && m.meta.mode === "rehearse" ? "Client (role-play): " : "Chirp Pro: ") + m.content.replace(/\*\*/g, "").replace(/^#{1,4}\s+/gm, ""));
+      lines.push((m.role === "user" ? "Me: " : m.meta && m.meta.mode === "rehearse" ? "Client (role-play): " : "Chirp Pro: ") + (m.shown || m.content).replace(/\*\*/g, "").replace(/^#{1,4}\s+/gm, ""));
       if (m.meta && m.meta.coachNote) lines.push("Coach note: " + m.meta.coachNote);
       lines.push("");
     }
-    if (state.plan.length) lines.push("Practice plan: " + state.plan.map((id) => state.byId[id]?.name).filter(Boolean).join(", "));
+    if (state.plan.length) lines.push("Practice plan: " + state.plan.map(skillName).filter(Boolean).join(", "));
     return lines.join("\n").trim();
   }
-  $("copyNotes").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(notesText()); toast("Consult notes copied. Paste them into your own records."); }
-    catch { toast("Your browser blocked copying. Select the text and copy it instead."); }
-  });
+  async function copy(text, ok) {
+    try { await navigator.clipboard.writeText(text); toast(ok); }
+    catch { toast("Your browser blocked copying. Try Print or Email instead."); }
+  }
+  $("copyNotes").addEventListener("click", () => copy(notesText(), "Consult notes copied. Paste them into your own records."));
 
   // ---------- send
+  const ERRORS = {
+    slow: "That was a lot of messages in a minute. Please wait a moment, then press Send again.",
+    offline: "Chirp Pro can’t reach the AI right now. Your message is still in the box. Please try again in a few minutes.",
+    auth: "Chirp Pro’s connection to Claude needs attention, so replies are paused. Your message is still in the box. The site owner can fix this on the admin page.",
+    slow_ai: "Chirp took too long to answer. Your message is still in the box, so you can press Send again, or ask for a shorter answer.",
+  };
   async function send() {
-    const text = $("msg").value.trim();
+    const text = msg.value.trim();
     if (!text || state.busy) return;
-    if (looksIdentifying(text)) { $("phiWarn").hidden = false; $("msg").focus(); return; }
-    $("phiWarn").hidden = true;
+    if (checkPhi()) { msg.focus(); return; }
     let content = text;
-    if (state.mode === "plan" && state.plan.length && /plan/i.test(text)) {
-      content += `\n\n(Skills in my plan: ${state.plan.map((id) => state.byId[id]?.name).filter(Boolean).join(", ")}${$("planGoal").value.trim() ? `. Practice focus: ${$("planGoal").value.trim()}` : ""})`;
+    if (state.mode === "plan" && state.plan.length) {
+      const goal = $("planGoal").value.trim();
+      content += `\n\n(Skills in my plan: ${state.plan.map(skillName).filter(Boolean).join(", ")}${goal ? `. Practice focus: ${goal}` : ""})`;
     }
-    state.messages.push({ role: "user", content });
-    $("msg").value = "";
+    state.messages.push({ role: "user", content, shown: text });
+    msg.value = "";
+    grow();
+    $("composeHelp").hidden = true;
     state.busy = true;
     $("sendBtn").disabled = true;
     renderThread();
+    renderSteps();
     try {
       const r = await fetch("/pro?do=chat", {
         method: "POST",
@@ -420,47 +782,129 @@ CHIRP_PRO_END,
       if (r.status === 401) { wipeAndLeave(); return; }
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.reply) {
-        const msg = d.error === "slow" ? "That was a lot of messages in a minute. Please wait a moment and send again." : d.error === "offline" ? "Chirp Pro can’t reach the AI right now. Please try again in a few minutes." : "Something went wrong on our side. Your message is still in the box, so you can send it again.";
         state.messages.pop();
-        $("msg").value = text;
-        toast(msg);
+        msg.value = text;
+        grow();
+        toast(ERRORS[d.error] || "Chirp couldn’t answer just now. Your message is still in the box, so you can press Send again.", 6000);
       } else {
         state.messages.push({ role: "assistant", content: d.reply, meta: { mode: state.mode, skillIds: d.skillIds, coachNote: d.coachNote, nextSteps: d.nextSteps, risk: d.risk } });
         if (d.redacted) toast("We removed something that looked like contact details or a date before sending.");
       }
     } catch {
       state.messages.pop();
-      $("msg").value = text;
+      msg.value = text;
+      grow();
       toast("You seem to be offline. Your message is still in the box.");
     } finally {
       state.busy = false;
       $("sendBtn").disabled = false;
       renderThread();
+      renderSteps();
     }
   }
-  $("composer").addEventListener("submit", (e) => { e.preventDefault(); send(); });
-  $("msg").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(min-width: 760px)").matches) { e.preventDefault(); send(); } });
-  $("msg").addEventListener("input", () => { if (!$("phiWarn").hidden && !looksIdentifying($("msg").value)) $("phiWarn").hidden = true; });
+
+  // ---------- skill pictures (simple SVG diagrams, also used on the handout)
+  function wrap(text, max) {
+    const words = text.split(/\s+/), out = [];
+    let line = "";
+    for (const w of words) {
+      if ((line + " " + w).trim().length > max && line) { out.push(line); line = w; }
+      else line = (line + " " + w).trim();
+    }
+    if (line) out.push(line);
+    return out;
+  }
+  const svgText = (x, y, lines, size, weight = 600, anchor = "middle") => `<text x="${x}" y="${y}" font-family="Figtree, sans-serif" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" fill="#14121f">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? size * 1.25 : 0}">${esc(l)}</tspan>`).join("")}</text>`;
+  function acronym(s) {
+    const m = s.name.match(/\b([A-Z]{3,})\b/);
+    if (!m || m[1].length !== s.steps.length) return null;
+    return m[1].split("").map((ch, i) => {
+      const st = s.steps[i];
+      const k = st.indexOf(":");
+      const STOPW = /^(a|an|the|with|of|to|and|or|what|is|for|in|on|your|you|it)$/i;
+      let label = k > 0 && k < 28 ? st.slice(0, k) : st.split(/[,.;(]/)[0].split(/\s+/).slice(0, 3).join(" ");
+      const ws = label.split(" ");
+      while (ws.length > 1 && STOPW.test(ws[ws.length - 1])) ws.pop();
+      label = ws.join(" ");
+      return { ch, label: label.replace(/^[A-Z]\s*[-=–]\s*/, "") };
+    });
+  }
+  function skillViz(s) {
+    const color = mod(s.module).color || "#0b7a75";
+    if (s.id === "wise-mind") {
+      return `<svg viewBox="0 0 600 230" role="img" aria-label="Wise Mind is where Emotion Mind and Reasonable Mind overlap">
+        <circle cx="235" cy="115" r="100" fill="${color}" fill-opacity=".16" stroke="${color}" stroke-width="3"/>
+        <circle cx="365" cy="115" r="100" fill="${color}" fill-opacity=".16" stroke="${color}" stroke-width="3"/>
+        ${svgText(185, 110, ["Emotion", "Mind"], 20, 800)}${svgText(415, 110, ["Reasonable", "Mind"], 20, 800)}
+        ${svgText(300, 108, ["Wise", "Mind"], 22, 800)}
+        ${svgText(185, 165, ["feelings, urges"], 13)}${svgText(415, 165, ["facts, logic"], 13)}</svg>`;
+    }
+    const ac = acronym(s);
+    if (ac) {
+      const per = Math.min(ac.length, 4), rows = Math.ceil(ac.length / per), w = 600 / per, h = 104;
+      return `<svg viewBox="0 0 600 ${rows * h}" role="img" aria-label="${esc(s.name)}: ${esc(ac.map((a) => a.ch + " " + a.label).join(", "))}">${ac.map((a, i) => {
+        const x = (i % per) * w, y = Math.floor(i / per) * h;
+        return `<rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${h - 12}" rx="18" fill="#fff" stroke="${color}" stroke-width="2.5"/>
+          <text x="${x + w / 2}" y="${y + 52}" font-family="'Baloo 2', sans-serif" font-size="44" font-weight="800" text-anchor="middle" fill="${color}">${esc(a.ch)}</text>
+          ${svgText(x + w / 2, y + 76, wrap(a.label, Math.floor(w / 10.5)).slice(0, 2), 17, 700)}`;
+      }).join("")}</svg>`;
+    }
+    // Steps path: numbered circles on a line, short step text underneath.
+    const n = s.steps.length, per = Math.min(n, 4), rows = Math.ceil(n / per), w = 600 / per, h = 170;
+    let out = `<svg viewBox="0 0 600 ${rows * h}" role="img" aria-label="${esc(s.name)} steps">`;
+    for (let r = 0; r < rows; r++) {
+      const count = Math.min(per, n - r * per), y = r * h + 36;
+      if (count > 1) out += `<line x1="${w / 2}" y1="${y}" x2="${w * (count - 0.5)}" y2="${y}" stroke="${color}" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+      for (let c = 0; c < count; c++) {
+        const i = r * per + c, x = w * (c + 0.5);
+        const short = s.steps[i].replace(/\s*\(.*?\)\s*/g, " ").replace(/\.$/, "");
+        out += `<circle cx="${x}" cy="${y}" r="26" fill="${color}"/><text x="${x}" y="${y + 9}" font-family="'Baloo 2', sans-serif" font-size="26" font-weight="800" text-anchor="middle" fill="#fff">${i + 1}</text>`;
+        out += svgText(x, y + 56, wrap(short, Math.floor(w / 8.2)).slice(0, 5), 13.5, 600);
+      }
+    }
+    return out + "</svg>";
+  }
+
+  // ---------- skill detail dialog
+  function openSkill(id) {
+    const s = state.byId[id];
+    if (!s) return;
+    const inPlan = state.plan.includes(id);
+    const body = $("skillBody");
+    body.dataset.mod = s.module;
+    body.innerHTML = `<div class="top"><div><p class="kicker">${esc(mod(s.module).name || "")}</p><h2 id="skTitle">${esc(s.name)}</h2><p class="soft">${esc(s.tagline)}</p></div>
+      <button type="button" class="round" data-close aria-label="Close">✕</button></div>
+      <div class="viz">${skillViz(s)}</div><p>${esc(s.what)}</p><ol>${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+      <div class="acts"><button type="button" class="btn btn-primary btn-sm" data-add="${esc(id)}" aria-pressed="${inPlan}">${inPlan ? "In plan ✓" : "Add to plan"}</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-teach="${esc(id)}">Ask how to teach it</button></div>`;
+    $("skillModal").hidden = false;
+    glue(body);
+    body.querySelector("[data-close]").focus();
+  }
+  const closeSkill = () => ($("skillModal").hidden = true);
+  $("skillModal").addEventListener("click", (e) => { if (e.target === $("skillModal") || e.target.closest("[data-close]")) closeSkill(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeSkill(); $("menuSheet").hidden = true; } });
 
   // ---------- plan
   function togglePlan(id) {
     const i = state.plan.indexOf(id);
     if (i >= 0) state.plan.splice(i, 1);
-    else { state.plan.push(id); toast(`${state.byId[id]?.name || "Skill"} added to the plan`); }
+    else { state.plan.push(id); toast(`${skillName(id) || "Skill"} added to your practice plan (step 3).`); }
     renderPlan();
-    renderThread();
-    renderLibrary();
+    renderAside();
+    renderSteps();
+    if (state.view === "consult") renderThread();
+    if (state.view === "skills") renderLibrary();
+    if (!$("skillModal").hidden) openSkill(id);
   }
   function renderPlan() {
     const has = state.plan.length > 0;
     $("planEmpty").hidden = has;
-    $("planGoalWrap").hidden = !has;
-    $("planActions").hidden = !has;
-    $("planCountTab").textContent = state.plan.length;
+    $("planMore").hidden = !has;
     $("planList").innerHTML = state.plan.map((id, i) => {
       const s = state.byId[id];
-      return `<li><div><strong>${esc(s.name)}</strong><span>${esc(s.tagline)}</span></div>
-        <div class="pl-btns">${i > 0 ? `<button type="button" data-up="${i}" aria-label="Move up">↑</button>` : ""}<button type="button" data-add="${esc(id)}" aria-label="Remove ${esc(s.name)}">✕</button></div></li>`;
+      return `<li data-mod="${esc(s.module)}"><span class="dot">${i + 1}</span><span><strong>${esc(s.name)}</strong><span class="tag">${esc(s.tagline)}</span></span>
+        <span class="b">${i > 0 ? `<button type="button" data-up="${i}" aria-label="Move ${esc(s.name)} up">↑</button>` : ""}<button type="button" data-skill="${esc(id)}" aria-label="See ${esc(s.name)}">i</button><button type="button" data-add="${esc(id)}" aria-label="Remove ${esc(s.name)}">✕</button></span></li>`;
     }).join("");
   }
   $("planList").addEventListener("click", (e) => {
@@ -469,61 +913,148 @@ CHIRP_PRO_END,
     const i = +up.dataset.up;
     [state.plan[i - 1], state.plan[i]] = [state.plan[i], state.plan[i - 1]];
     renderPlan();
+    renderAside();
   });
   function planText() {
     const goal = $("planGoal").value.trim();
-    return ["My skills practice plan", goal ? `This week’s focus: ${goal}` : "", "",
-      ...state.plan.map((id, i) => { const s = state.byId[id]; return `${i + 1}. ${s.name}: ${s.tagline}\n${s.steps.map((x) => `   - ${x}`).join("\n")}`; }),
-      "", "Track it: each day, note which skill you used, when, and how it went (0 to 10)."].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
+    const out = ["My skills practice plan", ""];
+    if (goal) out.push(`This week’s focus: ${goal}`, "");
+    state.plan.forEach((id, i) => {
+      const s = state.byId[id];
+      out.push(`${i + 1}. ${s.name}: ${s.tagline}`, ...s.steps.map((x) => `   - ${x}`), "   When I’ll use it: ______________________", "");
+    });
+    out.push("Each day, write which skill you used, when, and how much it helped (0 to 10). Bring this to your next session.", "", "DBT skills developed by Marsha M. Linehan. Plan made with Chirp.");
+    return out.join("\n");
   }
-  $("copyPlan").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(planText()); toast("Plan copied. Paste it wherever you keep notes."); }
-    catch { toast("Your browser blocked copying. Try Print instead."); }
+  $("copyPlan").addEventListener("click", () => copy(planText(), "Plan copied. Paste it wherever you keep notes."));
+  $("emailPlan").addEventListener("click", () => {
+    // Opens the clinician's own email app; nothing passes through Chirp.
+    const url = "mailto:?subject=" + encodeURIComponent("Your skills practice plan") + "&body=" + encodeURIComponent(planText());
+    window.location.href = url;
+    toast("Opening your email app with the plan filled in. Add the recipient there.", 4500);
   });
   $("printPlan").addEventListener("click", () => {
-    const goal = $("planGoal").value.trim();
-    const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-    $("printSheet").innerHTML = `<h1>My skills practice plan</h1>${goal ? `<p class="ps-goal"><strong>This week’s focus:</strong> ${esc(goal)}</p>` : ""}
-      ${state.plan.map((id) => { const s = state.byId[id]; return `<section><h2>${esc(s.name)}</h2><p class="ps-tag">${esc(s.tagline)}</p><ol>${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></section>`; }).join("")}
-      <h2>Practice log</h2><table><thead><tr><th>Skill</th>${days.map((d) => `<th>${d}</th>`).join("")}</tr></thead><tbody>${state.plan.map((id) => `<tr><td>${esc(state.byId[id].name)}</td>${days.map(() => "<td></td>").join("")}</tr>`).join("")}</tbody></table>
-      <p class="ps-key">In each box, write how much the skill helped, from 0 (not at all) to 10 (a lot). Bring this to your next session.</p>
-      <p class="ps-foot">DBT skills developed by Marsha M. Linehan. Practice plan made with Chirp.</p>`;
+    buildHandout();
     window.print();
   });
+  function lines(label, h) { return `<p class="ps-q">${esc(label)}</p><div class="ps-box ${h}"></div>`; }
+  function buildHandout() {
+    const goal = $("planGoal").value.trim();
+    const viz = $("optViz").checked, write = $("optWrite").checked, log = $("optLog").checked, review = $("optReview").checked;
+    const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const head = (title) => `<div class="ps-head"><img src="/mascot-128.png" alt="" width="40" height="40"><span class="t">${esc(title)}</span><span class="r">Week of ______________</span></div>`;
+    let html = `<div class="ps-page">${head("My skills practice plan")}`;
+    html += goal ? `<p class="ps-line"><b>This week’s focus:</b> ${esc(goal)}</p>` : `<div class="ps-line"><b>This week’s focus:</b><span class="u"></span></div><div class="ps-line"><span class="u"></span></div>`;
+    html += `<div class="ps-line"><b>Why this matters to me:</b><span class="u"></span></div><div class="ps-line"><span class="u"></span></div>`;
+    state.plan.forEach((id, i) => {
+      const s = state.byId[id];
+      html += `<section class="ps-skill" data-mod="${esc(s.module)}"><p class="mod">Skill ${i + 1} · ${esc(mod(s.module).name || "")}</p><h2>${esc(s.name)}</h2><p class="tag">${esc(s.tagline)}</p>
+        ${viz ? `<div class="ps-viz">${skillViz(s)}</div>` : ""}
+        <p class="ps-q">Steps (tick each one when you try it)</p><ul class="ps-check">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        ${write ? `<div class="ps-two"><div>${lines("When will I use it? (the moment, the place, the urge level)", "h3")}</div><div>${lines("What might get in the way, and what will I do then?", "h3")}</div></div>${lines("How will I remember to use it?", "h2")}` : ""}
+      </section>`;
+    });
+    html += `<p class="ps-foot">If you are in danger or thinking about suicide, call or text 988, or call 911. DBT skills developed by Marsha M. Linehan. Practice plan made with Chirp (playchirp.com).</p></div>`;
+    if (log) {
+      html += `<div class="ps-page">${head("My 7-day practice log")}
+        <p class="ps-line">In each box, circle Y if you used the skill that day, then write how much it helped from 0 (not at all) to 10 (a lot).</p>
+        <table class="ps-log"><thead><tr><th>Skill</th>${days.map((d) => `<th>${d}</th>`).join("")}</tr></thead><tbody>
+        ${state.plan.map((id) => `<tr><td>${esc(skillName(id))}</td>${days.map(() => `<td><span class="yn">Y / N</span>Helped: ___</td>`).join("")}</tr>`).join("")}
+        <tr><td>Strongest feeling today (0 to 10)</td>${days.map(() => "<td></td>").join("")}</tr></tbody></table>
+        <p class="ps-q">How much did it help? Use this scale:</p><div class="ps-scale">${Array.from({ length: 11 }, (_, i) => `<span>${i}${i === 0 ? "<br>not at all" : i === 10 ? "<br>a lot" : ""}</span>`).join("")}</div>
+        ${lines("Notes: what happened, what I noticed, what I want to remember", "h4")}
+        <p class="ps-foot">Bring this log to your next session. Made with Chirp (playchirp.com).</p></div>`;
+    }
+    if (review) {
+      html += `<div class="ps-page">${head("Next session review")}
+        ${lines("What worked this week?", "h4")}${lines("What got in the way?", "h4")}${lines("Which skill do I want more help with?", "h3")}${lines("Questions to bring to my next session", "h6")}
+        <p class="ps-foot">Made with Chirp (playchirp.com). DBT skills developed by Marsha M. Linehan.</p></div>`;
+    }
+    $("printSheet").innerHTML = html;
+  }
 
-  // ---------- library
+  // ---------- skills library
   function renderLibrary() {
-    const q = ($("libSearch").value || "").toLowerCase();
-    $("libGrid").innerHTML = state.modules.map((m) => {
-      const list = state.skills.filter((s) => s.module === m.id && (!q || (s.name + " " + s.tagline + " " + s.what).toLowerCase().includes(q)));
-      if (!list.length) return "";
-      return `<h3 data-mod="${esc(m.id)}">${esc(m.name)}</h3><div class="lib-cards">${list.map((s) => skillCard(s.id, false)).join("")}</div>`;
-    }).join("") || `<p class="hint">No skills match that search. Try a shorter word.</p>`;
+    const q = ($("libSearch").value || "").toLowerCase().trim();
+    const list = state.skills.filter((s) => (!state.modFilter || s.module === state.modFilter) && (!q || (s.name + " " + s.tagline + " " + s.what).toLowerCase().includes(q)));
+    $("libGrid").innerHTML = list.map((s) => {
+      const inPlan = state.plan.includes(s.id);
+      return `<article class="sk" data-mod="${esc(s.module)}"><p class="band"><span class="dot" aria-hidden="true"></span>${esc(mod(s.module).name || "")}</p>
+        <h3>${esc(s.name)}</h3><p class="tag">${esc(s.tagline)}</p>
+        <div class="acts"><button type="button" class="ask" data-skill="${esc(s.id)}">See steps and picture</button><button type="button" class="add" data-add="${esc(s.id)}" aria-pressed="${inPlan}">${inPlan ? "In plan ✓" : "+ Plan"}</button></div></article>`;
+    }).join("") || `<p class="soft">No skills match that search. Try a shorter word.</p>`;
   }
   $("libSearch").addEventListener("input", renderLibrary);
+  function renderModTabs() {
+    $("modTabs").innerHTML = [{ id: "", name: "All skills" }, ...state.modules].map((m) => `<button type="button" data-modf="${m.id}" ${m.id ? `data-mod="${m.id}"` : ""} aria-pressed="${state.modFilter === m.id}">${m.id ? '<span class="dot" aria-hidden="true"></span>' : ""}${esc(m.name)}</button>`).join("");
+  }
+  $("modTabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-modf]");
+    if (!b) return;
+    state.modFilter = b.dataset.modf;
+    renderModTabs();
+    renderLibrary();
+  });
+
+  // ---------- resources
+  function renderOrgs() {
+    $("orgs").innerHTML = state.orgs.map((o) => {
+      const initials = o.name.replace(/^The /, "").split(/\s+/).filter((w) => /^[A-Z0-9]/.test(w)).map((w) => w[0]).join("").slice(0, 3);
+      return `<a class="org" href="${esc(o.href)}" target="_blank" rel="noopener noreferrer"><span class="logo">${o.logo ? `<img src="${esc(o.logo)}" alt="" loading="lazy" data-ini="${esc(initials)}">` : esc(initials)}</span><span><b>${esc(o.name)}</b><span>${esc(o.detail)}</span></span></a>`;
+    }).join("");
+    $$("#orgs img").forEach((img) => img.addEventListener("error", () => { img.parentNode.textContent = img.dataset.ini; }));
+  }
+
+  // ---------- one click handler for the whole page
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    const goB = t.closest("[data-go]");
+    if (goB) { go(goB.dataset.go); return; }
+    const ex = t.closest("[data-ex]");
+    if (ex) { putInBox(ex.dataset.ex); return; }
+    const add = t.closest("[data-add]");
+    if (add) { togglePlan(add.dataset.add); return; }
+    const sk = t.closest("[data-skill]");
+    if (sk) { openSkill(sk.dataset.skill); return; }
+    const teach = t.closest("[data-teach]");
+    if (teach) { closeSkill(); setMode("explain"); go("consult"); putInBox(`Explain ${skillName(teach.dataset.teach)} to my client in words that fit [their age and world], with one example.`); return; }
+    const scen = t.closest("[data-scen]");
+    if (scen) { loadScenario(SCENARIOS[+scen.dataset.scen]); return; }
+    if (t.closest("[data-again]")) { beginAgain(); return; }
+    if (t.closest("[data-signout]")) { wipeAndLeave(); return; }
+  });
+  $("menuBtn").addEventListener("click", () => { $("menuSheet").hidden = false; $("menuBtn").setAttribute("aria-expanded", "true"); });
+  $("menuClose").addEventListener("click", () => { $("menuSheet").hidden = true; $("menuBtn").setAttribute("aria-expanded", "false"); });
+  $("menuSheet").addEventListener("click", (e) => { if (e.target === $("menuSheet")) $("menuSheet").hidden = true; });
 
   // ---------- clearing
   function wipe() {
     state.messages = [];
     state.plan = [];
     $("caseForm").reset();
-    $("msg").value = "";
+    msg.value = "";
+    grow();
     $("planGoal").value = "";
-    renderThread();
+    $("printSheet").innerHTML = "";
+    $("composeHelp").hidden = true;
+    $$("[data-phi]").forEach((el) => (el.hidden = true));
+    setMode("recommend");
     renderPlan();
     renderLibrary();
+    renderAside();
+  }
+  function beginAgain() {
+    const any = state.messages.length || state.plan.length || sketchFilled();
+    if (any && !confirm("Begin again? This clears the client sketch, the conversation and the plan.")) return;
+    wipe();
+    go("start");
+    toast("All cleared. Ready to begin again.");
   }
   async function wipeAndLeave() {
     wipe();
     try { await fetch("/pro?do=logout", { method: "POST", credentials: "same-origin" }); } catch {}
     location.replace("/pro");
   }
-  $("signOut").addEventListener("click", wipeAndLeave);
-  $("newCase").addEventListener("click", () => {
-    if (state.messages.length && !confirm("Start a new case? This clears the client sketch, the conversation and the plan.")) return;
-    wipe();
-    toast("Cleared. Ready for a new case.");
-  });
   // Sign out automatically after 30 minutes without activity.
   let idle;
   const resetIdle = () => { clearTimeout(idle); idle = setTimeout(wipeAndLeave, 30 * 60 * 1000); };
@@ -536,15 +1067,16 @@ CHIRP_PRO_END,
   fetch("/pro?asset=skills", { credentials: "same-origin" }).then((r) => r.json()).then((d) => {
     state.modules = d.modules;
     state.skills = d.skills;
+    state.orgs = d.orgs || [];
     d.skills.forEach((s) => (state.byId[s.id] = s));
     chips($("knownChips"), d.modules.map((m) => m.name), "known");
+    $("skillCount").textContent = `${d.skills.length} DBT skills across ${d.modules.length} modules`;
+    renderModTabs();
     renderLibrary();
-    renderThread();
+    renderOrgs();
   }).catch(() => toast("Couldn’t load the skills list. Please refresh the page."));
-  setTab("consult");
-  $("msg").placeholder = MODES[0].hint;
-  renderPlan();
-  renderThread();
+  setMode("recommend");
+  go("start");
 })();
 
 CHIRP_PRO_END,
@@ -574,6 +1106,108 @@ CHIRP_PRO_END,
    "name": "Interpersonal Effectiveness",
    "tagline": "Ask for what you need and keep your relationships strong.",
    "color": "#0F7A47"
+  }
+ ],
+ "orgs": [
+  {
+   "name": "Psychology Today",
+   "detail": "Find a therapist near you, including DBT therapists.",
+   "href": "https://www.psychologytoday.com/us/therapists/dialectical-dbt",
+   "logo": "/logos/psychology-today.webp"
+  },
+  {
+   "name": "Mental Health America",
+   "detail": "Free mental health screenings, tools and information.",
+   "href": "https://mhanational.org",
+   "logo": "/logos/mha.webp"
+  },
+  {
+   "name": "Anxiety & Depression Association of America",
+   "detail": "Learn about anxiety and depression and find support.",
+   "href": "https://adaa.org",
+   "logo": "/logos/adaa.webp"
+  },
+  {
+   "name": "NAMI Frontline Wellness",
+   "detail": "Mental health support for health care workers and first responders.",
+   "href": "https://www.nami.org/frontline-wellness/",
+   "logo": "/logos/nami-frontline.webp"
+  },
+  {
+   "name": "988 Suicide & Crisis Lifeline",
+   "detail": "Learn how 988 works and how to help someone you're worried about.",
+   "href": "https://988lifeline.org",
+   "logo": "/logos/988.webp"
+  },
+  {
+   "name": "Crisis Text Line",
+   "detail": "Tips and resources for getting through hard moments by text.",
+   "href": "https://www.crisistextline.org",
+   "logo": "/logos/crisis-text-line.svg"
+  },
+  {
+   "name": "Teen Line",
+   "detail": "Teens helping teens, with resources on stress, school and relationships.",
+   "href": "https://www.teenline.org",
+   "logo": "/logos/teen-line.webp"
+  },
+  {
+   "name": "The Trevor Project",
+   "detail": "Support, resources and community for LGBTQ+ young people.",
+   "href": "https://www.thetrevorproject.org",
+   "logo": "/logos/trevor.svg"
+  },
+  {
+   "name": "Trans Lifeline",
+   "detail": "Peer support and resources run by and for trans people.",
+   "href": "https://translifeline.org",
+   "logo": "/partner-logos/trans-lifeline.png"
+  },
+  {
+   "name": "SAMHSA",
+   "detail": "Find mental health and substance use treatment near you.",
+   "href": "https://findtreatment.gov",
+   "logo": "/logos/samhsa.svg"
+  },
+  {
+   "name": "National Domestic Violence Hotline",
+   "detail": "Learn the signs of abuse and make a plan to stay safe.",
+   "href": "https://www.thehotline.org",
+   "logo": "/logos/dv-hotline-wide.svg"
+  },
+  {
+   "name": "RAINN",
+   "detail": "Information and support for survivors of sexual violence and their loved ones.",
+   "href": "https://rainn.org",
+   "logo": "/logos/rainn.webp"
+  },
+  {
+   "name": "Childhelp",
+   "detail": "Help and resources for kids, teens and families facing abuse.",
+   "href": "https://www.childhelp.org",
+   "logo": "/partner-logos/childhelp.webp"
+  },
+  {
+   "name": "ANAD",
+   "detail": "Free support groups and resources for people affected by eating disorders.",
+   "href": "https://anad.org",
+   "logo": "/partner-logos/anad.png"
+  },
+  {
+   "name": "The Salvation Army",
+   "detail": "Recovery programs, shelter, food and family services in your community.",
+   "href": "https://www.salvationarmyusa.org",
+   "logo": "/logos/salvation-army.png"
+  },
+  {
+   "name": "Behavioral Tech",
+   "detail": "DBT training for clinicians and teams, from introductory to intensive.",
+   "href": "https://behavioraltech.org"
+  },
+  {
+   "name": "DBT-Linehan Board of Certification",
+   "detail": "Certification for DBT clinicians and programs, and a directory of certified providers.",
+   "href": "https://dbt-lbc.org"
   }
  ],
  "skills": [

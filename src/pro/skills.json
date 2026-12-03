@@ -25,6 +25,108 @@
    "color": "#0F7A47"
   }
  ],
+ "orgs": [
+  {
+   "name": "Psychology Today",
+   "detail": "Find a therapist near you, including DBT therapists.",
+   "href": "https://www.psychologytoday.com/us/therapists/dialectical-dbt",
+   "logo": "/logos/psychology-today.webp"
+  },
+  {
+   "name": "Mental Health America",
+   "detail": "Free mental health screenings, tools and information.",
+   "href": "https://mhanational.org",
+   "logo": "/logos/mha.webp"
+  },
+  {
+   "name": "Anxiety & Depression Association of America",
+   "detail": "Learn about anxiety and depression and find support.",
+   "href": "https://adaa.org",
+   "logo": "/logos/adaa.webp"
+  },
+  {
+   "name": "NAMI Frontline Wellness",
+   "detail": "Mental health support for health care workers and first responders.",
+   "href": "https://www.nami.org/frontline-wellness/",
+   "logo": "/logos/nami-frontline.webp"
+  },
+  {
+   "name": "988 Suicide & Crisis Lifeline",
+   "detail": "Learn how 988 works and how to help someone you're worried about.",
+   "href": "https://988lifeline.org",
+   "logo": "/logos/988.webp"
+  },
+  {
+   "name": "Crisis Text Line",
+   "detail": "Tips and resources for getting through hard moments by text.",
+   "href": "https://www.crisistextline.org",
+   "logo": "/logos/crisis-text-line.svg"
+  },
+  {
+   "name": "Teen Line",
+   "detail": "Teens helping teens, with resources on stress, school and relationships.",
+   "href": "https://www.teenline.org",
+   "logo": "/logos/teen-line.webp"
+  },
+  {
+   "name": "The Trevor Project",
+   "detail": "Support, resources and community for LGBTQ+ young people.",
+   "href": "https://www.thetrevorproject.org",
+   "logo": "/logos/trevor.svg"
+  },
+  {
+   "name": "Trans Lifeline",
+   "detail": "Peer support and resources run by and for trans people.",
+   "href": "https://translifeline.org",
+   "logo": "/partner-logos/trans-lifeline.png"
+  },
+  {
+   "name": "SAMHSA",
+   "detail": "Find mental health and substance use treatment near you.",
+   "href": "https://findtreatment.gov",
+   "logo": "/logos/samhsa.svg"
+  },
+  {
+   "name": "National Domestic Violence Hotline",
+   "detail": "Learn the signs of abuse and make a plan to stay safe.",
+   "href": "https://www.thehotline.org",
+   "logo": "/logos/dv-hotline-wide.svg"
+  },
+  {
+   "name": "RAINN",
+   "detail": "Information and support for survivors of sexual violence and their loved ones.",
+   "href": "https://rainn.org",
+   "logo": "/logos/rainn.webp"
+  },
+  {
+   "name": "Childhelp",
+   "detail": "Help and resources for kids, teens and families facing abuse.",
+   "href": "https://www.childhelp.org",
+   "logo": "/partner-logos/childhelp.webp"
+  },
+  {
+   "name": "ANAD",
+   "detail": "Free support groups and resources for people affected by eating disorders.",
+   "href": "https://anad.org",
+   "logo": "/partner-logos/anad.png"
+  },
+  {
+   "name": "The Salvation Army",
+   "detail": "Recovery programs, shelter, food and family services in your community.",
+   "href": "https://www.salvationarmyusa.org",
+   "logo": "/logos/salvation-army.png"
+  },
+  {
+   "name": "Behavioral Tech",
+   "detail": "DBT training for clinicians and teams, from introductory to intensive.",
+   "href": "https://behavioraltech.org"
+  },
+  {
+   "name": "DBT-Linehan Board of Certification",
+   "detail": "Certification for DBT clinicians and programs, and a directory of certified providers.",
+   "href": "https://dbt-lbc.org"
+  }
+ ],
  "skills": [
   {
    "id": "wise-mind",
