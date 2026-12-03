@@ -76,7 +76,7 @@ function hubPressView(string $notice = ''): string {
     $newCount = count(array_filter($requests, fn($r) => ($r['status'] ?? 'new') === 'new'));
     $tools = '<div class="row"><a class="btn" href="#requests">Requests' . ($newCount ? ' <b class="badge">' . $newCount . ' new</b>' : '') . '</a><a class="btn ghost" href="https://playchirp.com/press" target="_blank" rel="noopener">Public press page ↗</a></div>';
     $o = hubIntro('Press kit', 'Everything you need to share the Chirp story with journalists, bloggers and clinicians: ready-to-run articles, the facts, quotes, pitch emails and every image. Nothing here sends itself; copy or download what you like.', $tools);
-    $o .= '<div class="chips"><a class="chip" href="#articles">Articles <b>' . count($p['articles'] ?? []) . '</b></a><a class="chip" href="#requests">Exclusive requests <b>' . count($requests) . '</b></a><a class="chip" href="#facts">Facts and boilerplate</a><a class="chip" href="#messages">Key messages and quotes</a><a class="chip" href="#pitches">Pitch emails</a><a class="chip" href="#assets">Logos, photos and media</a></div>';
+    $o .= '<div class="chips"><a class="chip" href="#articles">Articles <b>' . count($p['articles'] ?? []) . '</b></a><a class="chip" href="#library">Media library <b>' . count(hubContent()['media_library'] ?? []) . '</b></a><a class="chip" href="#requests">Exclusive requests <b>' . count($requests) . '</b></a><a class="chip" href="#facts">Facts and boilerplate</a><a class="chip" href="#messages">Key messages and quotes</a><a class="chip" href="#pitches">Pitch emails</a><a class="chip" href="#assets">Logos, photos and media</a></div>';
 
     // Requests
     $o .= '<h2 id="requests">Exclusive article requests</h2><p class="sub">When someone fills in the form at <a href="https://playchirp.com/press" target="_blank" rel="noopener">playchirp.com/press</a>, a draft written just for them lands here and in your support@playchirp.com inbox. Open one to edit it, then copy it, download it or open an email to them.</p>';
@@ -99,6 +99,8 @@ function hubPressView(string $notice = ''): string {
         $o .= '<article class="card item wide tone-' . $tones[$i % 4] . '"><div class="top"><div><h3>' . hubH($a['title']) . '</h3><p class="sub">' . hubH($a['dek']) . '</p></div><span class="tag">' . hubH($a['audience']) . '</span></div>'
             . hubCopy($a['full'], 'Copy article', 'tall') . '<div class="row"><a class="btn sm ghost" href="/admin?pressart=' . hubH($a['slug']) . '">⬇ Download .txt</a></div></article>';
     }
+
+    if (function_exists('outreachMediaLibrary')) $o .= outreachMediaLibrary();
 
     // Facts
     $o .= '<h2 id="facts">Facts and boilerplate</h2><div class="cards"><article class="card"><h3>Fact sheet</h3>';
