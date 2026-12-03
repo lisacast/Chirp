@@ -7,6 +7,8 @@ export function glueLastWords(root: ParentNode = document, words = 4) {
   root.querySelectorAll<HTMLElement>("main p, main li, main summary, main span.block").forEach((el) => {
     if (el.dataset.glued) return;
     if ((el.textContent || "").trim().split(/\s+/).length < 8) return;
+    // Already glued (React can drop the data attribute on re-render): never glue twice.
+    if (/\u00a0\S+\u00a0\S+\s*$/.test(el.textContent || "")) return;
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const nodes: Text[] = [];
     let n: Node | null;

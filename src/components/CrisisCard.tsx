@@ -1,5 +1,5 @@
 import ResourceMark from "@/components/ResourceMark";
-import { resourcesFor, type CrisisTopic, type RiskLevel } from "@/lib/crisis";
+import { CRISIS_RESOURCES, resourcesFor, type CrisisTopic, type RiskLevel } from "@/lib/crisis";
 
 // Shown under Chirp's reply whenever a message is flagged. Urgent shows every
 // round-the-clock line plus the ones that fit what the person wrote.
@@ -7,14 +7,17 @@ export default function CrisisCard({
   risk,
   topics = [],
   compact = false,
+  all = false,
 }: {
   risk: RiskLevel;
   topics?: CrisisTopic[];
   compact?: boolean;
+  /** Show every help line (the Help page), with no "more" link. */
+  all?: boolean;
 }) {
   if (risk === "none") return null;
   const urgent = risk === "urgent";
-  const list = resourcesFor(risk, topics);
+  const list = all ? CRISIS_RESOURCES : resourcesFor(risk, topics);
 
   return (
     <div
@@ -43,14 +46,14 @@ export default function CrisisCard({
                 <span className="block text-muted">{r.detail}</span>
                 </span>
               </span>
-              <span className="ml-[76px] shrink-0 self-start rounded-full bg-coral-ink px-3 py-1 text-sm font-bold text-white sm:ml-0 sm:self-auto">
+              <span className="ml-[108px] shrink-0 self-start rounded-full bg-coral-ink px-3 py-1 text-sm font-bold text-white sm:ml-0 sm:self-auto">
                 {r.action}
               </span>
             </a>
           </li>
         ))}
       </ul>
-      {(compact || urgent) && (
+      {!all && (compact || urgent) && (
         <a href="/help" className="mt-3 block text-sm font-semibold text-oxford underline">
           More places to get help
         </a>
