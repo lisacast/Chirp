@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/about/", 0.8),
     page("/faq/", 0.8),
     page("/guide/", 0.7),
+    page("/pro", 0.8),
     page("/join/", 0.7),
     page("/gift/", 0.7),
     page("/groups/", 0.6),

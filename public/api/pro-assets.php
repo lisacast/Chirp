@@ -511,6 +511,12 @@ legend { padding: 0; }
 .cl-defaults h3 { font-size: 1rem; font-weight: 800; margin: 0 0 0.5rem; }
 .cl-defaults .help { margin-top: 0.6rem; }
 @media (min-width: 900px) { .cl-defaults .talkopts { grid-template-columns: repeat(3, 1fr); } }
+/* Trial and plan box on Start (launch) */
+.plan-box { padding: 1rem 1.1rem; margin: 0 0 1rem; display: grid; gap: 0.5rem; }
+.plan-box .grow { flex: 1; }
+.plan-box .lp-plan-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+.plan-box .lp-plan-btns form { margin: 0; }
+.plan-box .row-in { flex-wrap: wrap; }
 
 CHIRP_PRO_END,
   'js' => <<<'CHIRP_PRO_END'
@@ -2100,7 +2106,7 @@ CHIRP_PRO_END,
     const login = st.tab === "login";
     return `<div class="cl-auth card">
       <div class="seg" role="tablist"><button type="button" role="tab" data-ctab="login" aria-selected="${login}">Sign in</button><button type="button" role="tab" data-ctab="signup" aria-selected="${!login}">Create your clinician account</button></div>
-      <p class="small soft">Your own account keeps your client list separate from colleagues who share the preview password.</p>
+      <p class="small soft">Each clinician has their own login, so client lists stay separate.</p>
       <form id="clAuth" class="form-grid" autocomplete="on">
         ${login ? "" : `<div><label class="label" for="cl-name">Your name, as clients will see it</label><input class="field" id="cl-name" name="name" maxlength="80" placeholder="For example: Dr. Rivera" required></div>
         <div><label class="label" for="cl-org">Practice or program (optional)</label><input class="field" id="cl-org" name="org" maxlength="120" placeholder="For example: Riverside DBT Center"></div>`}
@@ -2190,7 +2196,7 @@ CHIRP_PRO_END,
       document.querySelector(`[data-deftalk="${talk}"]`)?.focus();
       return;
     }
-    if (t.closest("[data-cl-out]")) { await api({ act: "logout" }); st.me = null; st.clients = []; render(); }
+    if (t.closest("[data-cl-out]")) { await api({ act: "logout" }); location.href = "/pro"; }
   });
   root.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -2217,6 +2223,198 @@ CHIRP_PRO_END,
   api({ act: "me" }).then(() => { if (st.me && st.me.prefs) document.dispatchEvent(new CustomEvent("pro:defaults", { detail: st.me.prefs })); });
   new MutationObserver(watch).observe(document.body, { attributes: true, attributeFilter: ["data-view"] });
   watch();
+})();
+
+CHIRP_PRO_END,
+  'sitecss' => <<<'CHIRP_PRO_END'
+/* Chirp Pro public pages: sales page, sign-in, status, guide. Same tokens as pro.css. */
+body.lp { background: var(--page); }
+.lp-wrap { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+.lp-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1rem; padding: 0.6rem 1rem; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--hair); }
+.lp-top .brand { display: flex; align-items: center; gap: 0.4rem; text-decoration: none; color: var(--ink); }
+.lp-top .word { font-family: var(--display); font-weight: 800; font-size: 1.45rem; }
+.lp-nav { display: none; gap: 1.25rem; margin-left: 1rem; }
+.lp-nav a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+.lp-nav a:hover { color: var(--accent); }
+.lp-acts { margin-left: auto; display: flex; gap: 0.5rem; align-items: center; }
+.lp-acts form { margin: 0; }
+@media (min-width: 900px) { .lp-nav { display: flex; } }
+@media (max-width: 520px) { .hide-sm { display: none; } }
+
+.lp-hero { background: linear-gradient(180deg, #fff 0%, var(--p-mint) 100%); border-bottom: 1px solid var(--hair); }
+.lp-hero-in { display: grid; gap: 2rem; padding-top: 2.25rem; padding-bottom: 2.5rem; align-items: center; }
+.lp-hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.06; margin-top: 0.4rem; }
+.lp-hero .lead { font-size: 1.1rem; color: #33383f; margin-top: 0.9rem; max-width: 36rem; }
+.lp-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0 0.75rem; }
+@media (min-width: 900px) { .lp-hero-in { grid-template-columns: 1.15fr 1fr; padding-top: 3.5rem; padding-bottom: 3.5rem; } }
+
+.lp-mock { background: #fff; border: 1px solid var(--hair); border-radius: 26px; padding: 1.1rem; box-shadow: 0 20px 50px rgba(11,122,117,.14); display: grid; gap: 0.7rem; max-width: 30rem; margin: 0 auto; }
+.lp-mock-h { display: flex; align-items: center; gap: 0.5rem; }
+.lp-mock-h .dot { width: 0.7rem; height: 0.7rem; border-radius: 99px; background: var(--accent); }
+.lp-mock-h .pill { margin-left: auto; background: var(--p-mint); color: var(--accent-deep); border-radius: 99px; padding: 0.15rem 0.7rem; font-size: 0.8rem; font-weight: 800; }
+.lp-b { border-radius: 18px; padding: 0.7rem 0.9rem; font-size: 0.95rem; line-height: 1.4; }
+.lp-b.me { background: var(--bubble-me); margin-left: 2rem; border-bottom-right-radius: 6px; }
+.lp-b.ai { background: var(--bubble-ai); margin-right: 2rem; border-bottom-left-radius: 6px; }
+.lp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.lp-tags span { background: var(--p-lav); border-radius: 99px; padding: 0.2rem 0.7rem; font-weight: 800; font-size: 0.82rem; }
+.lp-tags .add { background: var(--accent); color: #fff; }
+.lp-mini { display: flex; align-items: flex-end; gap: 0.7rem; border-top: 1px solid var(--hair); padding-top: 0.7rem; font-size: 0.82rem; font-weight: 700; color: var(--soft); }
+.lp-mini > span:first-child { width: 2rem; height: 2rem; border-radius: 10px; background: var(--p-mint); color: var(--accent-deep); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.lp-mini .bars { display: flex; align-items: flex-end; gap: 3px; height: 2rem; }
+.lp-mini .bars i { width: 0.55rem; background: var(--accent); border-radius: 3px 3px 0 0; }
+.lp-mini .h1 { height: 15%; } .lp-mini .h2 { height: 30%; } .lp-mini .h3 { height: 45%; } .lp-mini .h4 { height: 60%; } .lp-mini .h5 { height: 80%; } .lp-mini .h6 { height: 100%; }
+
+.lp-sec { padding: 2.75rem 0; }
+.lp-sec h2 { font-size: clamp(1.5rem, 3.6vw, 2.2rem); }
+.lp-sub { color: var(--soft); margin-top: 0.4rem; max-width: 44rem; }
+.lp-note { margin-top: 1.25rem; color: var(--soft); }
+.lp-grid3, .lp-grid2 { display: grid; gap: 0.9rem; margin-top: 1.25rem; }
+@media (min-width: 760px) { .lp-grid3 { grid-template-columns: repeat(3, 1fr); } .lp-grid2 { grid-template-columns: repeat(2, 1fr); } }
+.lp-card { background: #fff; border: 1px solid var(--hair); border-radius: 22px; padding: 1.2rem; }
+.lp-card[class*="t-"] { border-color: transparent; }
+.lp-card .em { font-size: 1.8rem; }
+.lp-card h3 { font-family: var(--display); font-size: 1.2rem; margin: 0.3rem 0; }
+.lp-card ul { margin: 0.5rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+.lp-why { background: #fff; border-bottom: 1px solid var(--hair); }
+
+.lp-feats { display: grid; gap: 1rem; margin-top: 1.5rem; }
+@media (min-width: 640px) { .lp-feats { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .lp-feats { grid-template-columns: repeat(4, 1fr); } }
+.lp-feats > div { background: #fff; border: 1px solid var(--hair); border-radius: 22px; padding: 1.1rem; }
+.lp-feats .tile { width: 2.75rem; height: 2.75rem; font-size: 1.35rem; border-radius: 14px; }
+.lp-feats h3 { font-family: var(--display); font-size: 1.1rem; margin: 0.6rem 0 0.25rem; }
+.lp-feats p { font-size: 0.93rem; color: #3b4048; }
+.lp-who { background: #fff; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+
+.lp-plans { display: grid; gap: 0.9rem; margin-top: 1.5rem; }
+@media (min-width: 860px) { .lp-plans { grid-template-columns: repeat(3, 1fr); } }
+.lp-plan { background: #fff; border: 1px solid var(--hair); border-radius: 22px; padding: 1.25rem; }
+.lp-plan.hl { border: 2px solid var(--accent); }
+.lp-plan h3 { font-family: var(--display); font-size: 1.15rem; }
+.lp-plan .big, .lp-wiz-out .big { font-family: var(--display); font-weight: 800; font-size: 2.2rem; line-height: 1.1; margin-top: 0.4rem; }
+.lp-plan .big span { font-family: var(--sans); font-size: 0.95rem; font-weight: 700; color: var(--soft); }
+.lp-plan ul { margin: 0.8rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; font-size: 0.93rem; }
+.lp-plan li::before, .lp-checks li::before { content: "✓"; color: var(--accent); font-weight: 900; margin-right: 0.45rem; }
+
+.lp-wiz { margin-top: 1.25rem; display: grid; overflow: hidden; }
+@media (min-width: 860px) { .lp-wiz { grid-template-columns: 1.4fr 1fr; } }
+.lp-wiz-in { padding: 1.25rem; display: grid; gap: 1rem; }
+.lp-wiz-in h3 { font-family: var(--display); font-size: 1.35rem; }
+.lp-q { border: 0; padding: 0; margin: 0; display: grid; gap: 0.3rem; }
+.lp-step { display: flex; gap: 0.5rem; align-items: center; max-width: 16rem; }
+.lp-step .field { text-align: center; font-weight: 800; font-size: 1.1rem; }
+.lp-step .btn { width: 2.75rem; padding: 0; font-size: 1.3rem; flex: none; }
+.lp-wiz .seg { display: inline-flex; background: var(--page); border-radius: 999px; padding: 4px; gap: 4px; width: max-content; }
+.lp-wiz .seg label { position: relative; }
+.lp-wiz .seg input { position: absolute; opacity: 0; inset: 0; }
+.lp-wiz .seg span { display: block; padding: 0.45rem 1.1rem; border-radius: 999px; font-weight: 800; cursor: pointer; }
+.lp-wiz .seg input:checked + span { background: var(--accent); color: #fff; }
+.lp-wiz .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lp-wiz-out { background: var(--p-mint); padding: 1.25rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.lp-lines { list-style: none; margin: 0.6rem 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.93rem; }
+.lp-lines li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed rgba(11,122,117,.25); padding-bottom: 0.3rem; }
+.lp-wiz-out .btn { margin-top: auto; }
+#w-hint { margin: 0.3rem 0 0.8rem; }
+
+.lp-steps { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.8rem; }
+.lp-steps li { display: flex; gap: 0.9rem; align-items: flex-start; background: #fff; border: 1px solid var(--hair); border-radius: 20px; padding: 1rem; }
+.lp-steps .n { flex: none; width: 2.3rem; height: 2.3rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.lp-steps li.done .n { background: var(--p-mint); color: var(--accent-deep); }
+.lp-steps h3 { font-family: var(--display); font-size: 1.1rem; }
+.lp-steps p { color: #3b4048; font-size: 0.95rem; }
+.lp-steps.tight { margin-top: 1rem; }
+.lp-steps.tight li { border: 0; background: var(--page); }
+@media (min-width: 1000px) { #how .lp-steps { grid-template-columns: repeat(5, 1fr); } #how .lp-steps li { flex-direction: column; } }
+
+.lp-faq details { background: #fff; border: 1px solid var(--hair); border-radius: 18px; padding: 0.9rem 1.1rem; margin-top: 0.7rem; }
+.lp-faq summary { font-weight: 800; cursor: pointer; }
+.lp-faq details p { margin-top: 0.5rem; color: #3b4048; }
+
+.lp-req { background: #fff; border-top: 1px solid var(--hair); }
+.lp-req-in { display: grid; gap: 1.5rem; }
+@media (min-width: 900px) { .lp-req-in { grid-template-columns: 0.9fr 1.3fr; align-items: start; } }
+.lp-req-in > div > p { margin-top: 0.6rem; }
+.lp-checks { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.4rem; font-weight: 700; }
+.lp-form { padding: 1.25rem; display: grid; gap: 0.85rem; }
+.lp-form .two { display: grid; gap: 0.85rem; }
+@media (min-width: 640px) { .lp-form .two { grid-template-columns: 1fr 1fr; } }
+.lp-form textarea { resize: vertical; }
+.lp-agree { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.92rem; }
+.lp-agree input { width: 1.2rem; height: 1.2rem; margin-top: 0.15rem; accent-color: var(--accent); flex: none; }
+.lp-err { background: var(--p-blush); color: var(--coral-ink); border-radius: 14px; padding: 0.7rem 0.9rem; font-weight: 700; }
+
+.lp-foot { border-top: 1px solid var(--hair); background: #fff; padding: 1.75rem 0 2.5rem; font-size: 0.92rem; color: var(--soft); }
+.lp-foot p + p { margin-top: 0.5rem; }
+.lp-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; }
+
+.lp-status { max-width: 46rem; }
+.lp-stat-card { padding: 1.5rem; }
+.lp-stat-card .tile { width: 3.25rem; height: 3.25rem; font-size: 1.6rem; border-radius: 16px; }
+.lp-stat-card h1 { font-size: clamp(1.5rem, 4vw, 2rem); margin-top: 0.8rem; }
+.lp-stat-card .lead { color: #3b4048; margin-top: 0.5rem; }
+.lp-plan-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.lp-plan-btns form { margin: 0; }
+.lp-guide { max-width: 52rem; }
+.lp-guide .ph { margin-bottom: 1rem; }
+body.lp.lock { display: block; }
+body.lp.lock .lock-main { min-height: calc(100dvh - 4rem); }
+.lp-card.t-sky { background: var(--p-sky); } .lp-card.t-mint { background: var(--p-mint); } .lp-card.t-sand { background: var(--p-sand); }
+
+CHIRP_PRO_END,
+  'site' => <<<'CHIRP_PRO_END'
+// Chirp Pro public page: cost wizard. Prices approved by the owner (Dec 2026).
+(() => {
+  const n = document.getElementById("w-n");
+  if (!n) return;
+  const c = document.getElementById("w-c");
+  const money = (x) => "$" + x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v) || 0)));
+  function calc() {
+    const seats = clamp(n.value, 1, 500);
+    const clients = clamp(c.value, 0, 5000);
+    const yearly = document.querySelector('input[name="w-bill"]:checked')?.value === "year";
+    const clinic = seats >= 5;
+    const lines = [];
+    let pro;
+    if (clinic) {
+      pro = seats * 14.99 * (yearly ? 12 : 1);
+      lines.push([`${seats} clinicians × $14.99 a month`, money(pro)]);
+    } else {
+      pro = seats * (yearly ? 199 : 19.99);
+      lines.push([`${seats} clinician${seats > 1 ? "s" : ""} × ${yearly ? "$199 a year" : "$19.99 a month"}`, money(pro)]);
+    }
+    let cov = 0;
+    if (clients) {
+      cov = clients * (yearly ? 49.99 : 4.99);
+      lines.push([`${clients} covered client${clients > 1 ? "s" : ""} × ${yearly ? "$49.99 a year" : "$4.99 a month"}`, money(cov)]);
+    }
+    const total = pro + cov;
+    document.getElementById("w-total").textContent = money(total);
+    document.getElementById("w-per").textContent = yearly ? "a year, or about " + money(total / 12) + " a month" : "a month, or " + money(total * 12) + " a year";
+    const ul = document.getElementById("w-lines");
+    ul.replaceChildren(...lines.map(([a, b]) => { const li = document.createElement("li"); const s1 = document.createElement("span"); s1.textContent = a; const s2 = document.createElement("b"); s2.textContent = b; li.append(s1, s2); return li; }));
+    const hint = clinic
+      ? "Clinic pricing applies from 5 clinicians, billed by invoice. Yearly invoices are 12 months at the seat price."
+      : seats === 4
+        ? "Add one more clinician and every seat drops to $14.99 a month."
+        : yearly ? "Yearly saves about two months compared with paying monthly." : "Pay yearly to save about two months.";
+    document.getElementById("w-hint").textContent = hint + (clients ? " Covered clients are only billed once they join." : "") + " Nothing is charged until after setup and your 14-day trial.";
+    // Carry the answer into the request form.
+    const seatsField = document.getElementById("r-seats");
+    if (seatsField && !seatsField.dataset.touched) seatsField.value = String(seats);
+    const practice = document.getElementById("r-practice");
+    if (practice && !practice.dataset.touched) practice.value = seats >= 5 ? "clinic" : seats > 1 ? "group" : "solo";
+    const note = document.getElementById("r-note");
+    if (note && !note.dataset.touched) note.value = `Cost wizard: ${seats} clinician${seats > 1 ? "s" : ""}, ${yearly ? "yearly" : "monthly"}${clients ? `, covering about ${clients} client${clients > 1 ? "s" : ""}` : ""}.`;
+  }
+  document.querySelectorAll("[data-w]").forEach((b) => b.addEventListener("click", () => { n.value = String(clamp(Number(n.value) + Number(b.dataset.w), 1, 500)); calc(); }));
+  [n, c].forEach((el) => el.addEventListener("input", calc));
+  document.querySelectorAll('input[name="w-bill"]').forEach((r) => r.addEventListener("change", calc));
+  ["r-seats", "r-practice", "r-note"].forEach((id) => document.getElementById(id)?.addEventListener("input", (e) => (e.target.dataset.touched = "1")));
+  document.getElementById("r-practice")?.addEventListener("change", (e) => (e.target.dataset.touched = "1"));
+  // Keep the wizard from overwriting what someone already typed after a form error.
+  if (document.querySelector(".lp-err")) ["r-seats", "r-practice", "r-note"].forEach((id) => { const el = document.getElementById(id); if (el) el.dataset.touched = "1"; });
+  calc();
 })();
 
 CHIRP_PRO_END,

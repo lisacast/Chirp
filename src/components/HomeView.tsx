@@ -197,6 +197,26 @@ export default function Welcome() {
         </div>
       </section>
 
+      {/* For professionals: Chirp Pro (therapists) and Chirp for organizations (Pro+) */}
+      <section className="pb-14" aria-labelledby="for-pros">
+        <h2 id="for-pros" className="text-center text-[2rem] leading-tight sm:text-[2.6rem]">For therapists and organizations</h2>
+        <p className="mx-auto mt-2 max-w-2xl text-center text-soft">Chirp is the DBT skills foundation. These two plans help the people who help others.</p>
+        <div className="mx-auto mt-6 grid max-w-4xl gap-4 sm:grid-cols-2">
+          <a href="/pro" className="card flex flex-col gap-2 p-5 hover:border-[#d9d6ce]">
+            <span className="chip w-max bg-[#e1f3f0] text-[#075e5a]">Chirp Pro</span>
+            <span className="font-display text-xl font-extrabold">For therapists, DBT teams and clinics</span>
+            <span className="text-soft">Plan skills practice, print handouts, and see the minutes and skills clients practice between sessions. Never their chats.</span>
+            <span className="mt-auto pt-2 font-bold text-[#0b7a75]">See Chirp Pro and pricing →</span>
+          </a>
+          <a href="/plus" className="card flex flex-col gap-2 p-5 hover:border-[#d9d6ce]">
+            <span className="chip w-max bg-p-lilac text-purple">For organizations</span>
+            <span className="font-display text-xl font-extrabold">For programs, agencies and groups</span>
+            <span className="text-soft">Your own co-branded Chirp app, codes for the people you serve and a staff dashboard. Small groups welcome.</span>
+            <span className="mt-auto pt-2 font-bold text-purple">Partner with Chirp →</span>
+          </a>
+        </div>
+      </section>
+
       {/* Our story */}
       <section className="pb-14">
         <Link href="/about" className="card mx-auto flex max-w-3xl flex-col items-center gap-4 p-5 text-center hover:border-[#d9d6ce] sm:flex-row sm:text-left">

@@ -349,6 +349,9 @@ function Footer({ app = false }: { app?: boolean }) {
               {label}
             </Link>
           ))}
+          {/* PHP pages, so plain links (not client-side routes) */}
+          <a href="/pro" className="hover:text-ink hover:underline">Chirp Pro</a>
+          <a href="/plus" className="hover:text-ink hover:underline">For organizations</a>
           <span className="w-full text-xs">
             <span className="font-bold text-ink">Chirp</span> · Ages 13+ · An educational skills app, not a medical service. © {new Date().getFullYear()} NewPath.
           </span>

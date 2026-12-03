@@ -1,34 +1,34 @@
 <?php
-// Chirp Pro preview at playchirp.com/pro: a private workspace for therapists and DBT teams.
-// Clinicians describe the person they're helping (no names or identifying details) and
-// Claude helps them choose DBT skills to recommend, walk a chain, rehearse, and build a
-// practice plan. The workspace isn't connected to any member's Chirp account; the separate
-// "My clients" view shows time and skills for members who chose to share (pro-clients.php).
+// Chirp Pro at playchirp.com/pro: DBT skills planning for therapists, DBT teams and clinics.
+// Public sales page (pro-site.php) with cost wizard and setup request. Each clinician has their
+// own login (pro-account.php); Chirp Support sets every practice up and approves it before
+// anyone consults, links clients or pays. Launched Dec 2026 (the shared preview password is gone).
 //
-// Privacy, same as Chirp: nothing is saved. The conversation lives only in the open page;
-// the server passes it to Claude and keeps no copy. Signing out (or closing the tab) clears it.
-// Only anonymous daily counts are kept (no text, no IDs).
+// Clinicians describe the person they're helping (no names or identifying details) and Claude
+// helps them choose DBT skills, walk a chain, rehearse, and build a practice plan.
+// Privacy: consults are never saved. The conversation lives only in the open page; the server
+// passes it to Claude and keeps no copy. "My clients" shows time and skills for members who
+// chose to share (pro-clients.php). Per clinician we keep only a message count for support.
 //
-//   GET  /pro                -> sign-in page, or the workspace when signed in
-//   GET  /pro?asset=css|js|skills
-//   POST /pro  do=unlock     -> password check
-//   POST /pro?do=chat (JSON) -> Claude reply
-//   POST /pro?do=logout
+//   GET  /pro                    -> sales page; status page or workspace when signed in
+//   GET  /pro?page=signin|guide
+//   GET  /pro?asset=css|sitecss|site|tidy (public) | js|skills|clients (signed in)
+//   POST /pro  do=request|signin|signout|checkout|billing (forms)
+//   GET  /pro?do=paid&session_id=   (back from Stripe Checkout)
+//   POST /pro?do=chat (JSON) -> Claude reply;  POST /pro?do=clients (JSON);  POST /pro?do=logout
 declare(strict_types=1);
 require_once __DIR__ . '/metrics-lib.php';
 
-// Shared preview password, stored only as a hash (the code is public on GitHub).
-// To change it: php -r 'echo password_hash("NEW", PASSWORD_DEFAULT);' and paste the hash here,
-// or set 'pro_password_hash' in chirp-data/settings.php.
-const PRO_PASSWORD_HASH = '$2y$10$/znBp4hxnbHsiDVA3c.GR.RUabXTV3Frex2wZxyiH1ofNgOoncbaK';
-const PRO_SESSION_HOURS = 8;
 const PRO_MAX_INPUT = 4000;
 const PRO_MAX_HISTORY = 30;
-const PRO_VERSION = '4';
+const PRO_VERSION = '5';
+if (!defined('CHIRP_PRO')) define('CHIRP_PRO', true);
+require_once __DIR__ . '/pro-account.php';
+require_once __DIR__ . '/pro-site.php';
 
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
-header('Referrer-Policy: no-referrer');
+header('Referrer-Policy: same-origin'); // same-origin (not no-referrer) so form posts carry a real Origin header
 header('X-Robots-Tag: noindex, nofollow');
 
 $secure = !empty($_SERVER['HTTPS']) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
@@ -39,8 +39,8 @@ $do = (string) ($_GET['do'] ?? $_POST['do'] ?? '');
 // They live inside pro-assets.php because SiteGround serves plain .js/.css/.json files directly.
 if ($method === 'GET' && isset($_GET['asset'])) {
     $asset = (string) $_GET['asset'];
-    $types = ['css' => 'text/css', 'js' => 'application/javascript', 'skills' => 'application/json', 'tidy' => 'application/javascript', 'clients' => 'application/javascript']; // clients
-    if (!isset($types[$asset]) || (!in_array($asset, ['css', 'tidy'], true) && !proSignedIn())) {
+    $types = ['css' => 'text/css', 'sitecss' => 'text/css', 'site' => 'application/javascript', 'js' => 'application/javascript', 'skills' => 'application/json', 'tidy' => 'application/javascript', 'clients' => 'application/javascript'];
+    if (!isset($types[$asset]) || (!in_array($asset, ['css', 'sitecss', 'site', 'tidy'], true) && !proSignedIn())) {
         http_response_code(404);
         exit;
     }
@@ -52,24 +52,63 @@ if ($method === 'GET' && isset($_GET['asset'])) {
 
 header('Cache-Control: no-store');
 
-if ($method === 'POST' && $do === 'unlock') {
-    $pw = (string) ($_POST['pw'] ?? '');
-    $ok = !chirpThrottle('propw', 8) && password_verify(trim($pw), proPasswordHash());
-    if ($ok) {
-        proSetCookie(proIssueToken());
-        chirpCount(['pro_signin' => 1]);
-        header('Location: /pro', true, 303);
+// Forms and JSON posts must come from this site.
+if ($method === 'POST') {
+    $origin = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
+    if ($origin !== '' && parse_url($origin, PHP_URL_HOST) !== parse_url('//' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) {
+        http_response_code(403);
         exit;
     }
-    proLockPage(true);
 }
 
-if ($method === 'POST' && $do === 'logout') {
-    proSetCookie('', time() - 3600);
-    require_once __DIR__ . '/share-lib.php'; // clients
-    shareViewerSignOut(); // clients
+if ($method === 'POST' && $do === 'request') {
+    if (empty($_POST['agree'])) proPublicPage('Please tick the box to agree to the Terms and Privacy Policy.', $_POST);
+    if (chirpThrottle('proreq', 4)) proPublicPage('Too many requests from here. Please wait a minute and try again.', $_POST);
+    try {
+        [$v, $err] = proAcctRequest($_POST);
+    } catch (\Throwable $e) {
+        error_log('Chirp Pro request: ' . $e->getMessage());
+        [$v, $err] = [null, 'Something went wrong on our side. Please try again, or email support@playchirp.com.'];
+    }
+    if (!$v) proPublicPage($err, $_POST);
+    chirpCount(['pro_request' => 1]);
+    shareViewerSignIn((int) $v['id']);
+    header('Location: /pro', true, 303);
+    exit;
+}
+
+if ($method === 'POST' && $do === 'signin') {
+    $email = (string) ($_POST['email'] ?? '');
+    if (chirpThrottle('prosignin', 8)) proSignInPage('Too many tries. Please wait a minute.', $email);
+    proAcctDb();
+    $v = shareViewerLogin('pro', $email, (string) ($_POST['password'] ?? ''));
+    if (!$v) proSignInPage('That email and password don’t match. Please try again.', $email);
+    shareViewerSignIn((int) $v['id']);
+    chirpCount(['pro_signin' => 1]);
+    header('Location: /pro', true, 303);
+    exit;
+}
+
+if ($method === 'POST' && ($do === 'logout' || $do === 'signout')) {
+    shareViewerSignOut();
+    if ($do === 'signout') { header('Location: /pro', true, 303); exit; }
     header('Content-Type: application/json');
     echo '{"ok":true}';
+    exit;
+}
+
+// Plans and billing: only after Chirp Support has approved the account.
+if (($method === 'POST' && in_array($do, ['checkout', 'billing'], true)) || ($method === 'GET' && $do === 'paid')) {
+    $v = proAcctCurrent();
+    if (!$v || $v['status'] !== 'approved') { header('Location: /pro', true, 303); exit; }
+    try {
+        if ($do === 'checkout' && $v['billing'] === 'card') { header('Location: ' . proAcctCheckout($v, (string) ($_POST['plan'] ?? 'monthly')), true, 303); exit; }
+        if ($do === 'billing' && ($u = proAcctPortal($v)) !== '') { header('Location: ' . $u, true, 303); exit; }
+        if ($do === 'paid') { header('Location: /pro?plan=' . (proAcctPaid($v, (string) ($_GET['session_id'] ?? '')) ? 'ok' : 'check'), true, 303); exit; }
+    } catch (\Throwable $e) {
+        error_log('Chirp Pro billing: ' . $e->getMessage());
+    }
+    header('Location: /pro?plan=error', true, 303);
     exit;
 }
 
@@ -89,6 +128,7 @@ if ($method === 'GET' && $do === 'selftest') {
 if ($method === 'POST' && $do === 'chat') {
     header('Content-Type: application/json; charset=utf-8');
     if (!proSignedIn()) proJson(['error' => 'signin'], 401);
+    proAcctCountMessage((int) proSignedIn()['id']);
     proChat();
 }
 
@@ -101,63 +141,38 @@ if ($method === 'POST' && $do === 'clients') {
     proClientsApi();
 }
 
-if (!proSignedIn()) proLockPage(false);
+$page = (string) ($_GET['page'] ?? '');
+if ($method === 'GET' && $page === 'guide') proPublicGuide();
+$me = proAcctCurrent();
+if (!$me) {
+    if ($page === 'signin') proSignInPage();
+    proPublicPage();
+}
+if (!proAcctCanWork($me)) proStatusPage($me);
 proAppPage();
 
 // ===========================================================================
 
-function proPasswordHash(): string
+/** The signed-in clinician who may use the workspace (approved, in trial or paid), or null. */
+function proSignedIn(): ?array
 {
-    $f = chirpDataDir() . '/settings.php';
-    if (is_file($f)) {
-        $s = require $f;
-        if (is_array($s) && !empty($s['pro_password_hash']) && is_string($s['pro_password_hash'])) return $s['pro_password_hash'];
+    static $v = false;
+    if ($v === false) {
+        try {
+            $v = proAcctCurrent();
+        } catch (\Throwable $e) {
+            error_log('Chirp Pro account: ' . $e->getMessage());
+            $v = null;
+        }
+        if ($v && !proAcctCanWork($v)) $v = null;
     }
-    return PRO_PASSWORD_HASH;
-}
-
-function proSecret(): string
-{
-    $f = chirpDataDir() . '/pro-secret.txt';
-    $s = is_file($f) ? trim((string) @file_get_contents($f)) : '';
-    if (strlen($s) < 32) {
-        $s = bin2hex(random_bytes(32));
-        @file_put_contents($f, $s, LOCK_EX);
-        @chmod($f, 0600);
-    }
-    // Changing the password signs everyone out.
-    return $s . '|' . proPasswordHash();
-}
-
-function proIssueToken(): string
-{
-    $exp = time() + PRO_SESSION_HOURS * 3600;
-    $nonce = bin2hex(random_bytes(8));
-    $data = $exp . '.' . $nonce;
-    return $data . '.' . hash_hmac('sha256', $data, proSecret());
-}
-
-function proSignedIn(): bool
-{
-    $t = (string) ($_COOKIE['chirp_pro'] ?? '');
-    $parts = explode('.', $t);
-    if (count($parts) !== 3) return false;
-    [$exp, $nonce, $sig] = $parts;
-    if (!ctype_digit($exp) || (int) $exp < time()) return false;
-    return hash_equals(hash_hmac('sha256', $exp . '.' . $nonce, proSecret()), $sig);
-}
-
-function proSetCookie(string $value, int $expires = 0): void
-{
-    global $secure;
-    // Session cookie: it also ends when the browser closes.
-    setcookie('chirp_pro', $value, ['expires' => $expires, 'path' => '/', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Strict']);
+    return $v;
 }
 
 function proHead(string $title): string
 {
     $v = PRO_VERSION;
-    header("Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; frame-ancestors 'none'");
+    header("Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' mailto: https://checkout.stripe.com https://billing.stripe.com; base-uri 'none'; frame-ancestors 'none'");
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
         . '<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff">'
         . '<title>' . htmlspecialchars($title) . '</title><link rel="icon" href="/icon-192.png?v=3">'
@@ -197,26 +212,21 @@ function proIcon(string $name): string
     return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' . $p . '</svg>';
 }
 
-function proLockPage(bool $wrong): never
+/** Trial, plan and billing box at the top of Start. */
+function proAppPlanBox(array $v): string
 {
-    header('Content-Type: text/html; charset=utf-8');
-    echo proHead('Chirp Pro');
-    echo '<body class="lock"><header class="lock-top"><span class="brand"><img src="/mascot-128.png" alt="" width="34" height="34"><span class="word">Chirp</span><span class="pro-tag">PRO</span></span></header>'
-        . '<main class="lock-main"><div class="lock-card"><div class="intro">'
-        . '<div class="hero"><span><img src="/mascot-128.png" alt="" width="76" height="76"></span></div>'
-        . '<h1>Skills planning for therapists and DBT teams</h1>'
-        . '<p class="lead">Chirp Pro helps you choose DBT skills for the people you support, then hands you a plan to print or email.</p>'
-        . '<ul class="lock-steps">'
-        . '<li><span class="t-sky">👤</span>Describe who you’re helping, in general terms only</li>'
-        . '<li><span class="t-mint">💬</span>Talk it through: skills, chains, role-plays and scripts</li>'
-        . '<li><span class="t-sand">📝</span>Print or email a handout with room to write</li></ul></div><div class="act">'
-        . ($wrong ? '<p class="err" role="alert">That password didn’t work. Please check the spelling and capital letters, then try again.</p>' : '')
-        . '<form method="post" action="/pro" autocomplete="off"><input type="hidden" name="do" value="unlock">'
-        . '<div><label class="label" for="pw">Preview password</label><input class="field" id="pw" name="pw" type="password" required autofocus></div>'
-        . '<button type="submit" class="btn btn-primary btn-block">Open Chirp Pro</button></form>'
-        . '<p class="note t-mint mt1"><span aria-hidden="true">🔒</span><span><b>Nothing is saved.</b> Your session clears when you sign out, tap Begin again, close the tab or step away for 30 minutes.</span></p>'
-        . '</div></div></main>' . proTidyScript() . '</body></html>';
-    exit;
+    if (!$v) return '';
+    $state = proAcctState($v);
+    $msg = ['ok' => 'Thank you! Your plan is set up.', 'canceled' => 'No plan was chosen. You can pick one any time before your trial ends.', 'check' => 'We couldn’t confirm the payment yet. If you were charged, email support@playchirp.com.', 'error' => 'Billing isn’t available right now. Please try again, or email support@playchirp.com.'][(string) ($_GET['plan'] ?? '')] ?? '';
+    $flash = $msg !== '' ? '<p class="note t-sand" role="status">' . htmlspecialchars($msg) . '</p>' : '';
+    if ($state === 'trial') {
+        $d = proAcctTrialDays($v);
+        return '<div class="card plan-box">' . $flash . '<p><b>Free trial: ' . $d . ' day' . ($d === 1 ? '' : 's') . ' left.</b> Choose a plan whenever you’re ready.</p>' . proPlanButtons($v) . '</div>';
+    }
+    if ($state === 'active' && $v['billing'] === 'card' && !empty($v['customer'])) {
+        return '<div class="card plan-box">' . $flash . '<form method="post" action="/pro" class="row-in"><input type="hidden" name="do" value="billing"><p class="grow">Your Chirp Pro plan is active.</p><button class="btn btn-secondary btn-sm" type="submit">Manage billing</button></form></div>';
+    }
+    return $flash !== '' ? '<div class="card plan-box">' . $flash . '</div>' : '';
 }
 
 function proAppPage(): never
@@ -225,6 +235,9 @@ function proAppPage(): never
     $v = PRO_VERSION;
     $i = fn(string $n) => proIcon($n);
     $guide = proGuideHtml();
+    $me = proSignedIn();
+    $meName = htmlspecialchars((string) ($me['name'] ?? ''));
+    $plan = proAppPlanBox($me ?? []);
     echo proHead('Chirp Pro');
     echo <<<HTML
 <body data-view="start">
@@ -244,7 +257,7 @@ function proAppPage(): never
   <aside class="side" aria-label="Chirp Pro menu">
     <span class="brand"><img src="/mascot-128.png" alt="" width="34" height="34"><span class="word">Chirp</span><span class="pro-tag">PRO</span></span>
     <div class="card status-card">
-      <div class="who"><span><img src="/mascot-128.png" alt="" width="30" height="30"></span><span><b>Private preview</b><span class="xs soft">Nothing you type is saved</span></span></div>
+      <div class="who"><span><img src="/mascot-128.png" alt="" width="30" height="30"></span><span><b>{$meName}</b><span class="xs soft">Nothing you type is saved</span></span></div>
     </div>
     <nav class="nav mt1" aria-label="Main">
       <button type="button" data-go="start">{$i('home')}<span>Start here</span></button>
@@ -277,6 +290,7 @@ function proAppPage(): never
       <div><h1 id="h-start">Welcome to Chirp Pro</h1><p class="sub">For therapists, counselors and DBT teams</p></div></div>
     <p class="dek">Plan DBT skills practice for the people you support. Describe them in general terms, talk it through with Chirp, then print or email a practice plan.</p>
   </header>
+  {$plan}
   <div class="how">
     <button type="button" class="how-card t-sky" data-go="client"><span class="top"><span class="emo" aria-hidden="true">👤</span><span class="num">Step 1</span></span><h2>Sketch your client</h2><p>Age group, setting, what you’re working on. No names or details that could identify them.</p></button>
     <button type="button" class="how-card t-mint" data-go="consult"><span class="top"><span class="emo" aria-hidden="true">💬</span><span class="num">Step 2</span></span><h2>Consult with Chirp</h2><p>Pick what you want to do, start from an example, edit it to fit, then press Send.</p></button>
@@ -535,7 +549,7 @@ function proGuideHtml(): string
 <p>Clients who use Chirp can choose to share their practice with you. You see how many minutes they spent in Chirp each day and which skills they completed, so you can open the next session with what actually happened. You never see their chats with Chirp, moods, diary cards, notes or anything they type.</p>
 <h3>How to link a client</h3>
 <ol>
-  <li>Open <b>My clients</b> and create your own clinician account with your name, email and a password. This is separate from the Chirp Pro preview password, so each clinician sees only their own clients.</li>
+  <li>Sign in to Chirp Pro with your own account and open <b>My clients</b>. Each clinician has their own login, so you see only your own clients.</li>
   <li>Your client opens Chirp, goes to <b>Settings</b>, then <b>Share my progress</b>, and taps <b>Get a sharing code</b>. They read you the six-letter code in session or send it to you.</li>
   <li>Type the code into <b>Add a client</b> with a private label, such as their initials. Codes work once and expire after 24 hours.</li>
 </ol>
@@ -581,6 +595,7 @@ function proGuideHtml(): string
   <li><b>Nothing is saved.</b> The sketch, the conversation and the plan live only in this browser tab. They clear when you tap Begin again, sign out, close the tab or are idle for 30 minutes.</li>
   <li><b>Keep it anonymous.</b> Don’t enter names, birthdays, schools, addresses, phone numbers, emails or record numbers. Chirp checks for these and removes obvious contact details, but you are the first line of protection.</li>
   <li><b>How replies are made.</b> Your message and sketch are sent to Claude, the AI made by Anthropic, to write the reply. Chirp’s server passes them along without keeping a copy. Chirp keeps only anonymous daily counts, such as how many messages were sent.</li>
+  <li><b>Your account.</b> Chirp keeps your name, practice, email, password (stored scrambled), plan and a simple count of how many consult messages you send, so Chirp Support can help you. Never what you type.</li>
   <li><b>Client progress, only by choice.</b> Your conversations in Chirp Pro are never linked to a client. A client’s minutes and completed skills appear under My clients only after they give you a sharing code, and disappear for you when either of you stops sharing.</li>
 </ul>
 
@@ -592,7 +607,7 @@ function proGuideHtml(): string
   <li>Use <b>Copy notes</b> to paste a summary into your own records, following your agency’s documentation rules.</li>
   <li>Use the practice scenarios on the Start page to train new staff without touching real client information.</li>
 </ul>
-<p class="small soft mt15">Chirp Pro is a private preview from NewPath Innovations. Questions or ideas: support@playchirp.com.</p>
+<p class="small soft mt15">Chirp Pro is made by NewPath Innovations. Questions or ideas: support@playchirp.com.</p>
 </div>
 HTML;
 }

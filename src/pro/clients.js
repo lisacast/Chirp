@@ -80,7 +80,7 @@
     const login = st.tab === "login";
     return `<div class="cl-auth card">
       <div class="seg" role="tablist"><button type="button" role="tab" data-ctab="login" aria-selected="${login}">Sign in</button><button type="button" role="tab" data-ctab="signup" aria-selected="${!login}">Create your clinician account</button></div>
-      <p class="small soft">Your own account keeps your client list separate from colleagues who share the preview password.</p>
+      <p class="small soft">Each clinician has their own login, so client lists stay separate.</p>
       <form id="clAuth" class="form-grid" autocomplete="on">
         ${login ? "" : `<div><label class="label" for="cl-name">Your name, as clients will see it</label><input class="field" id="cl-name" name="name" maxlength="80" placeholder="For example: Dr. Rivera" required></div>
         <div><label class="label" for="cl-org">Practice or program (optional)</label><input class="field" id="cl-org" name="org" maxlength="120" placeholder="For example: Riverside DBT Center"></div>`}
@@ -170,7 +170,7 @@
       document.querySelector(`[data-deftalk="${talk}"]`)?.focus();
       return;
     }
-    if (t.closest("[data-cl-out]")) { await api({ act: "logout" }); st.me = null; st.clients = []; render(); }
+    if (t.closest("[data-cl-out]")) { await api({ act: "logout" }); location.href = "/pro"; }
   });
   root.addEventListener("submit", async (e) => {
     e.preventDefault();

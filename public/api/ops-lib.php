@@ -443,6 +443,31 @@ function opsPost(): string
         chirpSaveLocalSettings($s);
         return 'Made a new secret key. Copy it and paste it into the Setup tab of your spreadsheet; the old key no longer works.';
     }
+    if (in_array($do, ['ops_pro_approve', 'ops_pro_pause', 'ops_pro_resume', 'ops_pro_setup', 'ops_pro_trial'], true)) {
+        require_once __DIR__ . '/pro-account.php';
+        $id = (int) ($_POST['viewer'] ?? 0);
+        $v = proAcctGet($id);
+        if (!$v) return 'That clinician wasn’t found.';
+        switch ($do) {
+            case 'ops_pro_approve':
+                return proAcctApprove($id, (string) ($_POST['billing'] ?? 'card'));
+            case 'ops_pro_pause':
+                proAcctSet($id, ['status' => 'paused']);
+                return "Paused {$v['name']}. They can sign in but can’t consult or see clients until you resume.";
+            case 'ops_pro_resume':
+                proAcctSet($id, ['status' => 'approved']);
+                return "{$v['name']} is back on.";
+            case 'ops_pro_trial':
+                $end = max(time(), (int) $v['trial_end']) + 14 * 86400;
+                proAcctSet($id, ['trial_end' => $end]);
+                return "Added 14 days to {$v['name']}’s trial. It now ends " . opsDate($end, 'M j') . '.';
+            case 'ops_pro_setup':
+                $set = [];
+                foreach (['call', 'walk', 'billing'] as $k) if (!empty($_POST['s_' . $k])) $set[$k] = 1;
+                proAcctSet($id, ['setup' => json_encode($set), 'admin_note' => mb_substr(trim((string) ($_POST['admin_note'] ?? '')), 0, 2000)]);
+                return "Saved setup notes for {$v['name']}.";
+        }
+    }
     if ($do === 'ops_pro_remove') {
         if (!$sure) return 'Tick “Yes, I’m sure” first.';
         require_once __DIR__ . '/share-lib.php';
@@ -569,6 +594,11 @@ function opsHome(): string
         if ($sc['urgent']) $todo[] = ['urgent', $sc['urgent'] . ' support ' . ($sc['urgent'] === 1 ? 'request mentions' : 'requests mention') . ' safety.', 'Reply first with the crisis answer: 988, HOME to 741741, or 911.', 'inbox'];
         elseif ($sc['new']) $todo[] = ['warn', $sc['new'] . ' new support ' . ($sc['new'] === 1 ? 'request' : 'requests') . ' to answer.', 'Open each one, pick a ready answer or write your own, and send.', 'inbox'];
     }
+    if (is_file(__DIR__ . '/pro-account.php')) {
+        require_once __DIR__ . '/pro-account.php';
+        $pp = proPendingCount();
+        if ($pp) $todo[] = ['warn', $pp . ' Chirp Pro ' . ($pp === 1 ? 'clinician is' : 'clinicians are') . ' waiting for setup.', 'Email or call them, walk them through Chirp Pro, then press Approve.', 'pro'];
+    }
     if (!$st['ok']) $todo[] = ['urgent', 'Stripe isn’t connected.', 'Sign-ups and payments need it. Paste your Stripe key in Settings and keys.', 'settings'];
     $failed = opsCount($m, 'Payment failed');
     if ($failed) $todo[] = ['warn', $failed . ' member' . ($failed === 1 ? '’s' : 's’') . ' payment failed.', 'Stripe retries for you. If someone writes in, send the “update your card” answer from Support answers.', 'members'];
@@ -676,17 +706,49 @@ function opsMoneyView(): string
 
 function opsProView(): string
 {
-    $c = opsClinicians();
-    $o = hubIntro('Chirp Pro clinicians', 'Therapists and counselors with a Chirp Pro account. They link clients with a sharing code the client makes in Chirp, then see each client’s time spent and skills practiced, never chats.', '<div class="row"><a class="btn sm" href="/pro" target="_blank" rel="noopener">Open Chirp Pro ↗</a><a class="btn ghost sm" href="/pro?do=selftest" target="_blank" rel="noopener">Check Pro is working ↗</a></div>');
+    require_once __DIR__ . '/pro-account.php';
+    $all = proAcctList();
+    $waiting = array_values(array_filter($all, fn($v) => $v['status'] === 'requested'));
+    $working = array_values(array_filter($all, fn($v) => $v['status'] !== 'requested'));
+    $o = hubIntro('Chirp Pro clinicians', 'Therapists, counselors and clinics using Chirp Pro. You set up each one before they consult, link clients or pay.', '<div class="row"><a class="btn sm" href="/pro" target="_blank" rel="noopener">Open the Chirp Pro page ↗</a><a class="btn ghost sm" href="/pro?do=selftest" target="_blank" rel="noopener">Check Pro is working ↗</a></div>');
     $o .= opsNotice();
-    $o .= '<div class="card tone-yellow" style="margin:16px 0"><h3>Where Chirp Pro stands</h3><p>Chirp Pro is a private preview at playchirp.com/pro. It isn’t linked from the site, and people get in with the shared preview password you give them. Approved pricing for launch: $19.99 a month or $199 a year per clinician with a 14-day trial; centers with 5 or more seats pay $14.99 a seat a month.</p></div>';
-    $o .= '<div class="tablewrap"><table><thead><tr><th>Name</th><th>Organization</th><th>Email</th><th>Type</th><th>Since</th><th>Clients</th><th>Active this week</th><th></th></tr></thead><tbody>';
-    foreach ($c as $v) {
-        $o .= '<tr><td>' . opsH($v['name']) . '</td><td>' . opsH($v['org']) . '</td><td>' . opsH($v['email']) . '</td><td>' . ($v['kind'] === 'plus' ? 'Partner staff' : 'Chirp Pro') . '</td><td>' . opsDate((int) $v['created_at'], 'M j, Y') . '</td><td>' . (int) $v['clients'] . '</td><td>' . (int) $v['active7'] . '</td><td>'
-            . opsForm('ops_pro_remove', 'Remove', '<input type="hidden" name="viewer" value="' . (int) $v['id'] . '">', 'btn sm danger', true) . '</td></tr>';
-    }
-    if (!$c) $o .= '<tr><td colspan="8">No clinician accounts yet. Clinicians make their own under My clients in Chirp Pro.</td></tr>';
-    return $o . '</tbody></table></div>';
+    $trials = count(array_filter($working, fn($v) => proAcctState($v) === 'trial'));
+    $paying = count(array_filter($working, fn($v) => proAcctState($v) === 'active' && $v['billing'] !== 'comp'));
+    $o .= '<div class="grid">' . opsTile('Waiting for setup', count($waiting), 'New requests', count($waiting) ? 'blush' : '') . opsTile('In free trial', $trials) . opsTile('Paying', $paying, 'Card or invoice') . opsTile('Linked clients', array_sum(array_map(fn($v) => (int) $v['clients'], $all))) . '</div>';
+    $o .= '<div class="card tone-yellow" style="margin:16px 0"><h3>How onboarding works</h3><ol><li>A clinician requests setup on playchirp.com/pro. You get an email, and they get a “we’ll be in touch” email.</li><li>Book a short setup call and walk them through Chirp Pro. Tick the steps below as you go.</li><li>Press <b>Approve</b> and choose how they pay. Their 14-day trial starts and the welcome email goes out.</li><li>Card: they choose monthly or yearly inside Chirp Pro and aren’t charged until the trial ends. Invoice (5+ clinicians): you send the invoice. Free: no billing.</li></ol></div>';
+    $pr = PRO_PRACTICE_LABELS;
+    $card = function (array $v) use ($pr): string {
+        $state = proAcctState($v);
+        $setup = json_decode((string) $v['setup'], true) ?: [];
+        $hid = '<input type="hidden" name="viewer" value="' . (int) $v['id'] . '">';
+        $tag = ['requested' => 'Waiting for setup', 'paused' => 'Paused', 'trial' => 'Trial, ' . proAcctTrialDays($v) . ' days left', 'active' => $v['billing'] === 'comp' ? 'Free' : ($v['billing'] === 'invoice' ? 'Invoice' : 'Paying by card'), 'ended' => 'Trial ended, no plan'][$state];
+        $tone = ['requested' => 'blush', 'paused' => 'yellow', 'trial' => 'sky', 'active' => 'mint', 'ended' => 'yellow'][$state];
+        $o = '<article class="card tone-' . $tone . '" style="margin:12px 0"><div class="top"><h3>' . opsH($v['name']) . '</h3><span class="tag">' . opsH($tag) . '</span></div>';
+        $o .= '<p class="sub">' . opsH(implode(' · ', array_filter([$v['role'], $v['org'], $pr[$v['practice']] ?? '', (int) $v['seats'] . ' clinician' . ((int) $v['seats'] === 1 ? '' : 's')]))) . '</p>';
+        $o .= '<p><a href="mailto:' . opsH($v['email']) . '?subject=' . rawurlencode('Setting up Chirp Pro') . '">' . opsH($v['email']) . '</a>' . ($v['phone'] ? ' · <a href="tel:' . opsH(preg_replace('/[^0-9+]/', '', $v['phone'])) . '">' . opsH($v['phone']) . '</a>' : '') . ' · requested ' . opsDate((int) $v['created_at'], 'M j') . '</p>';
+        if ($v['note'] !== '') $o .= '<p class="sub">“' . opsH($v['note']) . '”</p>';
+        if ($state !== 'requested') $o .= '<p class="sub">Clients linked: <b>' . (int) $v['clients'] . '</b> · practicing this week: <b>' . (int) $v['active7'] . '</b> · consult messages: <b>' . (int) $v['msgs'] . '</b> · last signed in: <b>' . ($v['last_seen'] ? opsDate((int) $v['last_seen'], 'M j') : 'not yet') . '</b></p>';
+        $chk = fn($k, $l) => '<label class="sure"><input type="checkbox" name="s_' . $k . '" value="1"' . (!empty($setup[$k]) ? ' checked' : '') . '> ' . $l . '</label>';
+        $o .= '<details><summary><b>Setup checklist and notes</b></summary><form method="post" class="opsf" style="display:grid;gap:6px;margin-top:8px"><input type="hidden" name="csrf" value="' . opsH($_SESSION['csrf'] ?? '') . '"><input type="hidden" name="do" value="ops_pro_setup">' . $hid
+            . $chk('call', 'Setup call done') . $chk('walk', 'Walked through consult, plan and My clients') . $chk('billing', 'Billing agreed')
+            . '<span class="sure">' . ((int) $v['clients'] > 0 ? '✓ First client linked' : '○ First client not linked yet') . '</span>'
+            . '<textarea class="field" name="admin_note" rows="2" placeholder="Private notes, only you see these">' . opsH($v['admin_note']) . '</textarea><button class="btn sm ghost">Save</button></form></details>';
+        $o .= '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">';
+        if ($state === 'requested' || $state === 'paused') {
+            $sel = '<select class="field" name="billing" style="width:auto"><option value="card"' . ($v['billing'] === 'card' ? ' selected' : '') . '>Pays by card</option><option value="invoice"' . ($v['billing'] === 'invoice' ? ' selected' : '') . '>Invoice (clinic)</option><option value="comp"' . ($v['billing'] === 'comp' ? ' selected' : '') . '>Free</option></select>';
+            $o .= $state === 'requested' ? opsForm('ops_pro_approve', 'Approve and start trial', $hid . $sel, 'btn sm') : opsForm('ops_pro_resume', 'Resume', $hid, 'btn sm');
+        } else {
+            $o .= opsForm('ops_pro_pause', 'Pause', $hid);
+            if (in_array($state, ['trial', 'ended'], true)) $o .= opsForm('ops_pro_trial', 'Add 14 trial days', $hid);
+        }
+        $o .= opsForm('ops_pro_remove', 'Remove', $hid, 'btn sm danger', true) . '</div></article>';
+        return $o;
+    };
+    $o .= '<h2>Waiting for setup</h2>';
+    $o .= $waiting ? implode('', array_map($card, $waiting)) : '<p class="sub">No new requests right now.</p>';
+    $o .= '<h2>Clinicians</h2>';
+    $o .= $working ? implode('', array_map($card, $working)) : '<p class="sub">No approved clinicians yet.</p>';
+    return $o;
 }
 
 function opsPartnersView(): string
