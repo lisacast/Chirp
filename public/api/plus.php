@@ -92,6 +92,18 @@ if ($method === 'POST' && $do === 'chat') {
 plusPartnerRoutes($org, $base, $method, $do);
 
 if (!plusSignedIn()) plusLockPage($org, $base, '');
+// Partner documents (PDF), for people signed in to the preview.
+if ($method === 'GET' && !$org && isset($_GET['doc'])) {
+    $docs = ['onboarding' => 'chirp-partner-onboarding-guide.pdf', 'agreement' => 'chirp-partner-agreement-draft.pdf'];
+    $f = $docs[(string) $_GET['doc']] ?? null;
+    $path = __DIR__ . '/plus-doc-' . $_GET['doc'] . '.pdf';
+    if ($f === null || !is_file($path)) { http_response_code(404); exit; }
+    header('Content-Type: application/pdf');
+    header('Content-Disposition: attachment; filename="' . $f . '"');
+    header('Cache-Control: private, max-age=300');
+    readfile($path);
+    exit;
+}
 $org ? plusAppPage($org, $base) : plusOverviewPage($orgs);
 
 // ===========================================================================
@@ -468,7 +480,7 @@ function plusOverviewPage(array $orgs): never
     <p class="kicker" style="color:var(--purple)">For clinics, programs and agencies</p>
     <h1>Give your clients their own Chirp, with your name on it.</h1>
     <p>Chirp+ is the Chirp app, co-branded for your organization. Your logo sits on top, your staff are one tap away inside the chat, and every plan follows your program’s own stages and goals.</p>
-    <div class="row wrap" style="margin-top:16px"><a class="btn btn-primary" href="#example">See a live example</a><a class="btn btn-outline" href="#partner">How partnering works</a><a class="btn btn-outline" href="#pricing">Pricing</a></div>
+    <div class="row wrap" style="margin-top:16px"><a class="btn btn-primary" href="#example">See a live example</a><a class="btn btn-outline" href="#partner">How partnering works</a><a class="btn btn-outline" href="#pricing">Pricing</a><a class="btn btn-outline" href="#start">Getting started</a></div>
   </div>
   <div class="phoneframe"><div class="mini">
     <div class="row" style="justify-content:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--hair)"><span style="width:34px;height:34px;border-radius:9px;background:#D7192D"></span><span><b style="font-family:var(--disp)">Your program</b><br>{$pw}</span></div>
@@ -520,7 +532,7 @@ function plusOverviewPage(array $orgs): never
 </div>
 
 <h2 id="pricing">Simple partner pricing</h2>
-<p class="lead">One flat monthly price, sized so a program manager can approve it from their own budget. No contracts, and partners can cancel any month.</p>
+<p class="lead">One flat monthly price, sized so a program manager can approve it from their own budget. No long-term contract: every partner signs a short partner agreement and can cancel any month.</p>
 <div class="tablewrap" style="margin-top:12px"><table class="compare pricetable">
 <tr><th></th><th>Small program<small>up to 50 participants</small></th><th>Program<small>up to 150 participants</small></th><th>Large program<small>up to 400 participants</small></th></tr>
 <tr><td><b>Chirp+</b><small>Your branded app and the staff dashboard</small></td><td><b>\$199</b> a month</td><td><b>\$399</b> a month</td><td><b>\$799</b> a month</td></tr>
@@ -533,6 +545,47 @@ function plusOverviewPage(array $orgs): never
   <li>Email support, with replies within two business days</li>
 </ul></div>
 <p class="muted small" style="margin-top:10px">One-time setup of \$500 covers building and onboarding, and it’s waived when a partner pays for a year up front. Paying yearly also gets two months free. Extra Chirp Pro staff are \$14.99 a month each. A participant counts when they open the app that month. More than 400 participants? We’ll set a price together. A single clinician can get Chirp Pro on its own for \$19.99 a month.</p>
+
+<h2 id="start">Getting started</h2>
+<p class="lead">Every partner relationship, whether Chirp Pro, Chirp+ or Chirp Pro+, starts with a signed partner agreement. Here is what happens after that.</p>
+<div class="grid2" style="margin-top:12px">
+  <div class="card" style="padding:18px"><p class="kicker" style="color:var(--purple)">Chirp Pro, for therapists and staff</p><ol class="small" style="padding-left:1.1rem;margin:6px 0 0">
+    <li>Sign the partner agreement and choose monthly or yearly seats.</li>
+    <li>Each clinician creates a Chirp Pro account with their work email, then reads the short Chirp Pro guide inside the app.</li>
+    <li>Clients join Chirp themselves at playchirp.com, on their own membership, and must be 13 or older.</li>
+    <li>To link, the client opens Settings, taps Share my progress and reads out a six-letter code that lasts 24 hours.</li>
+    <li>The clinician types the code under My clients with a private label, such as initials, never a full name.</li>
+  </ol></div>
+  <div class="card" style="padding:18px"><p class="kicker" style="color:var(--purple)">Chirp+ and Chirp Pro+, for programs</p><ol class="small" style="padding-left:1.1rem;margin:6px 0 0">
+    <li>A short call to agree size and plan, then sign the partner agreement and order form.</li>
+    <li>Send your logo, color, program stages and goals, staff contacts and hours, and the resources you recommend.</li>
+    <li>We build and test your app in about two weeks, and you check it before launch.</li>
+    <li>Your staff take a one-hour video training and get the staff guide and a participant handout.</li>
+    <li>Staff add each participant on the dashboard and hand them a personal code, with nothing to download.</li>
+  </ol></div>
+</div>
+
+<h2>What Chirp does, and what it does not</h2>
+<div class="grid2" style="margin-top:12px">
+  <div class="card seebox yes"><b>Chirp does</b><ul><li>Teach and coach DBT skills, any time of day</li><li>Guide tools like urge surfing, paced breathing and chain analysis</li><li>Point people to your staff and to crisis lines when they need a person</li><li>Show staff time spent and skills practiced, when a person chooses to share</li></ul></div>
+  <div class="card seebox no"><b>Chirp does not</b><ul><li>Provide therapy, counseling or a one-to-one program</li><li>Diagnose, treat or monitor anyone, or replace your clinicians</li><li>Watch for risk or alert anyone in a crisis</li><li>Run your program, your records or your relationship with your people</li></ul></div>
+</div>
+
+<h2>Private and secure by design</h2>
+<div class="grid3" style="margin-top:12px">
+  <div class="feature c-mint"><span class="emo">🔒</span><b>Chats are never saved</b><p>Each chat starts fresh and is never stored on our servers, so no one, including us and your staff, can read it later.</p></div>
+  <div class="feature c-sky"><span class="emo">🧒</span><b>COPPA compliant</b><p>Chirp is for ages 13 and up. Everyone confirms their age first, and anyone under 13 is stopped on that device.</p></div>
+  <div class="feature c-lilac"><span class="emo">🛡️</span><b>Only what’s needed</b><p>Shared progress is minutes and skills only, kept no more than 120 days. Encrypted connections, hashed passwords, no ads, no trackers, and we never sell data.</p></div>
+</div>
+
+<h2>Your people are your responsibility</h2>
+<div class="card" style="padding:18px;margin-top:12px"><p>The relationship between your organization, your staff and representatives, and the people in your care belongs to you. Chirp has no part in it. You are responsible for your own care, consent, supervision, crisis procedures and records, and for who on your team can see the dashboard. Chirp provides the app and keeps it private and secure.</p></div>
+
+<h2 id="docs">Documents to download</h2>
+<div class="stack" style="margin-top:12px">
+  <a class="bigcard card" href="/plus?doc=onboarding"><span class="emo" style="font-size:2rem">📘</span><span><b>Partner onboarding guide (PDF)</b><small>Step by step for Chirp Pro, Chirp+ and Chirp Pro+, plus pricing, terms and privacy.</small></span><span class="go">↓</span></a>
+  <a class="bigcard card" href="/plus?doc=agreement"><span class="emo" style="font-size:2rem">✍️</span><span><b>Partner agreement, draft (PDF)</b><small>Signed by every partner before setup. This draft is waiting for legal review.</small></span><span class="go">↓</span></a>
+</div>
 
 <h2 id="demo">Demo pass</h2>
 <p class="lead">See The Way Out example two ways: as a participant, and as a manager.</p>
