@@ -46,3 +46,6 @@ next-env.d.ts
 /php/vendor
 /playchirp-config.php
 __pycache__/
+
+# server data (secrets, metrics, usage)
+/chirp-data/

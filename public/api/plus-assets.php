@@ -430,6 +430,28 @@ body.mgr { background: var(--page); }
 .refs li.flash { background: var(--p-yellow); }
 .refs a { font-weight: 800; color: var(--org-deep); }
 
+/* Partner with Chirp (overview) */
+.ladder { display: grid; gap: 10px; }
+.rung { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--hair); border-radius: 18px; padding: 14px 16px; }
+.rung .rn { flex: none; min-width: 44px; height: 44px; padding: 0 8px; border-radius: 14px; background: var(--p-lilac); color: var(--purple-deep); font-family: var(--disp); font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+.rung b { font-family: var(--disp); font-size: 1.25rem; display: block; line-height: 1.1; }
+.rung .who { display: block; color: var(--purple-deep); font-weight: 800; font-size: .9rem; margin-top: 2px; }
+.rung p { margin: 4px 0 0; font-size: .95rem; }
+.rung.both { background: var(--p-yellow); border-color: #f6e7a6; }
+.rung.both .rn { background: var(--yellow); color: var(--ink); }
+.seebox { padding: 16px 18px; }
+.seebox b { font-family: var(--disp); font-size: 1.15rem; }
+.seebox ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; font-size: .95rem; }
+.seebox li::before { font-weight: 800; display: inline-block; width: 1.4em; }
+.seebox.yes { border-top: 4px solid var(--green); }
+.seebox.yes li::before { content: "✓"; color: var(--green-ink); }
+.seebox.no { border-top: 4px solid var(--coral); }
+.seebox.no li::before { content: "✕"; color: var(--coral-ink); }
+.pricetable th small, .pricetable td small { display: block; color: var(--soft); font-weight: 600; font-size: .82rem; }
+.pricetable td b { font-family: var(--disp); font-size: 1.35rem; }
+.pricetable td:first-child b { font-size: 1.05rem; }
+.pricetable tr.hi td { background: var(--p-yellow); }
+
 CHIRP_PLUS_END,
   'js' => <<<'CHIRP_PLUS_END'
 // Chirp Pro+ : the client-facing Chirp app, co-branded for an organization.
