@@ -173,7 +173,7 @@ export default function Sponsor() {
             <h1 className="text-[1.8rem] leading-tight sm:text-[2.3rem]">{title}</h1>
             <p className="text-soft">
               {d.kind === "gift"
-                ? `${price.label} ${price.per} after their 14 free days. Billing contact: ${d.email}.`
+                ? `${price.label} ${price.per}, starting the day they open it. Billing contact: ${d.email}.`
                 : d.kind === "invoice"
                   ? `${joined} of ${d.seats.length} codes in use. Billing contact: ${d.email}.`
                   : `${joined} of ${d.seats.length} codes in use, so ${joined ? `$${(joined * price.amount).toFixed(2)} ${price.per}` : "nothing yet"}. Billing contact: ${d.email}.`}
@@ -183,7 +183,7 @@ export default function Sponsor() {
 
         <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
           <p className="rounded-[16px] bg-p-sky px-4 py-3 text-sm">
-            <b>Billing:</b> {d.kind === "gift" && d.billing === "waiting" ? "Not started yet. Billing begins when they open the gift, after their 14 free days." : (BILLING[d.billing] ?? d.billing)}
+            <b>Billing:</b> {d.kind === "gift" && d.billing === "waiting" ? "Not started yet. Billing begins the day they open the gift." : (BILLING[d.billing] ?? d.billing)}
           </p>
           {d.canPortal && (
             <button

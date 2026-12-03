@@ -14,13 +14,13 @@ type Plan = "monthly" | "yearly";
 const STEPS = [
   { n: "1", tint: "bg-p-yellow", title: "Pick a plan and save your card", text: "Nothing is charged today. You're the billing contact, so every receipt comes to you." },
   { n: "2", tint: "bg-p-lilac", title: "Send it or print it", text: "We can email the gift with your note, or you can hand over a printed gift card." },
-  { n: "3", tint: "bg-p-mint", title: "They open it and start practicing", text: "They get 14 days free from the day they open it, then you're billed. They never see a bill." },
+  { n: "3", tint: "bg-p-mint", title: "They open it and start practicing", text: "Billing starts the day they open it, and it goes to you. They never see a bill." },
 ];
 
 const FAQ = [
   { q: "Who gets the billing emails?", a: "You do. Receipts, card reminders and renewal notices go only to the person who pays. The person using Chirp only hears from Chirp about the app itself." },
   { q: "Will I see what they write or practice?", a: "No. Chats start fresh every time and are never saved, and Chirp never shows a gift giver or group anyone's chats, moods or progress." },
-  { q: "When am I charged?", a: "Not when you buy. A gift starts when it's opened, with 14 days free and then your chosen plan. A group pays only for people who have joined with a code." },
+  { q: "When am I charged?", a: "Not when you buy. A gift is billed from the day it's opened, at the plan you chose. A group pays only for people who have joined with a code, from the day they join." },
   { q: "Can I stop paying later?", a: "Yes. Your private gift or group page has a Billing button where you can change your card or cancel anytime. They keep Chirp until the end of the period you paid for." },
   { q: "Who can receive Chirp?", a: "Anyone 13 or older. Chirp is not for children under 13, and everyone confirms their age when they open a code. Chirp is a skills app, not therapy or a crisis service." },
   { q: "Are you a program or partner that pays by invoice?", a: "Email partners@playchirp.com. We can set up codes for your group and bill you by invoice instead of by card." },
@@ -308,7 +308,7 @@ export default function Gift() {
           </button>
           <p className="text-center text-xs text-soft">
             {kind === "gift"
-              ? `Nothing is charged today. When they open the gift they get 14 days free, then you pay ${price.label} ${price.per} until you cancel. Cards are handled securely by Stripe.`
+              ? `Nothing is charged today. Your first ${price.label} payment is the day they open the gift, then ${price.per === "a year" ? "yearly" : "monthly"} until you cancel. Cards are handled securely by Stripe.`
               : `Nothing is charged today. You pay ${price.label} ${price.per} for each person who joins with a code, starting the day they join. Cards are handled securely by Stripe.`}
           </p>
         </form>

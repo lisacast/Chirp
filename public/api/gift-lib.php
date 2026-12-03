@@ -12,8 +12,9 @@
 // Chirp about the app itself.
 //
 // Money flow: at checkout the sponsor only saves a card (no charge). Billing starts
-// when a code is redeemed: a gift gets the usual 14-day free trial from that day,
-// a group pays per person who has joined (quantity = joined seats), with no trial.
+// when a code is redeemed. A gift is billed from the day it is opened (no free trial,
+// owner 2026-12-03: a trial on a gift confused people). A group pays per person who
+// has joined (quantity = joined seats), also with no trial.
 //
 // Sponsors manage everything from a private link (/sponsor/#k=TOKEN). We store only
 // a hash of that token. Sponsors see each seat's own label and join date, never the
@@ -175,7 +176,6 @@ function giftBillOneMore(array $s): array
         'payment_behavior' => 'allow_incomplete',
     ];
     if ($s['payment_method']) $params['default_payment_method'] = $s['payment_method'];
-    if ($s['kind'] === 'gift') $params['trial_period_days'] = CHIRP_TRIAL_DAYS;
     return giftSaveSub((int) $s['id'], chirpStripe('POST', 'subscriptions', $params));
 }
 
@@ -257,7 +257,7 @@ function giftMailSponsor(array $s, string $token): void
         $code = $seats[0]['code'] ?? '';
         $who = $s['recipient_name'] ? $s['recipient_name'] : 'the person you\'re giving it to';
         $body = "Hi {$s['name']},\n\nThank you for giving Chirp. Your gift is ready.\n\nGift code: {$code}\nRedeem link: " . giftRedeemUrl($code) . "\n\n"
-            . "How billing works\nYou're the billing contact, so receipts and any billing emails come to you, not to {$who}. Your card isn't charged until the gift is redeemed. From that day they get 14 days free, then it's {$plan} until you cancel.\n\n"
+            . "How billing works\nYou're the billing contact, so receipts and any billing emails come to you, not to {$who}. Your card isn't charged until the gift is opened. From that day it's {$plan} until you cancel.\n\n"
             . "Your private gift page\nSend or print the gift, change your card, or cancel anytime here. Please keep this link to yourself:\n" . giftManageUrl($token) . "\n\n"
             . "You'll never see their chats, moods or progress. Chirp keeps that private.\n\nQuestions? Just reply to this email.\n\nChirp\nhttps://playchirp.com";
         giftMail($s['email'], 'Your Chirp gift is ready', $body);
@@ -340,4 +340,61 @@ function giftAdminView(string $notice): string
         . '<label>How many codes<input class="field" type="number" name="seats" min="1" max="' . GIFT_MAX_SEATS . '" value="25" required></label>'
         . '<button class="btn">Make codes and a private link</button></form></div>';
     return $o;
+}
+
+// ----- Chirp Internal: the Gift Chirp campaign (December 2026) -----
+
+const GIFT_CAMPAIGN_POSTS = [
+    'Facebook' => [
+        ['Dec 8', 'chirp-gift-facebook-portrait.png', 'Feed post (tall image fills more of the screen)', "Looking for a gift that helps all year? 🎁\n\nWith Gift Chirp, you pay for someone's Chirp and they simply use it. Chirp is a friendly guide for practicing DBT skills for stress, big feelings and relationships.\n\nNothing is charged until they open it. Every bill and receipt comes to you, never to them, and their chats stay private.\n\nFor anyone 13 and up: playchirp.com/gift"],
+        ['Dec 11', 'chirp-gift-square-02.png', 'Feed post', "How a Chirp gift works:\n1. Save your card. Nothing is charged today.\n2. Email it or print a gift card with your own note.\n3. They open it and start practicing. Billing starts that day and always goes to you.\n\nplaychirp.com/gift"],
+        ['Dec 15', 'chirp-gift-square-03.png', 'Feed post', "Print it and tuck it in a card, or email it on the day you choose. Your private gift page makes a printable gift card with their code, so it's easy to give in person. 🐦🎁\n\nplaychirp.com/gift"],
+        ['Dec 18', 'chirp-gift-square-04.png', 'Feed post', "Paying for Chirp never lets you see someone's chats, moods or progress. Chats start fresh every time and are never saved, so their practice stays theirs.\n\nYou cover the bill. They get a private place to practice skills.\n\nplaychirp.com/gift"],
+        ['Dec 21', 'chirp-gift-square-01.png', 'Feed post', "Still need a gift for the person who feels everything? Give them Chirp: skills for big feelings, any time, with nothing for them to pay.\n\nplaychirp.com/gift"],
+        ['Dec 22 to 24', 'chirp-gift-story.png', 'Story (also works on Instagram Stories)', "Last-minute gift idea: Chirp, a friendly guide for DBT skills. Nothing is charged until they open it. Add a link sticker to playchirp.com/gift."],
+    ],
+    'LinkedIn' => [
+        ['Dec 9', 'chirp-gift-linkedin.png', 'Post for counselors, clinics and programs', "Clinicians and program leaders: you can now cover Chirp for the people you serve.\n\nBuy codes and hand one to each person who signs up. You handle billing, and they practice DBT skills between sessions with no bills of their own. You pay only for people who join, and you can free up a seat anytime.\n\nPrivacy stays intact: you see whether a code has been used and when, never anyone's chats, moods or progress.\n\nChirp is an educational skills app for ages 13 and up, not therapy or a crisis service.\n\nplaychirp.com/gift\n\n#DBT #MentalHealth #Counseling #BehavioralHealth #DigitalHealth"],
+        ['Dec 16', 'chirp-gift-square-04.png', 'Post for your own network', "This December we added Gift Chirp: someone can pay for another person's Chirp, and the person using it never sees a bill.\n\nWe built it around one rule. Paying for Chirp never buys a view into someone's practice. The giver is the billing contact, the member gets app messages only, and chats are never saved.\n\nIf there's someone in your life who could use a few more skills for big feelings this season: playchirp.com/gift\n\n#DigitalHealth #MentalHealth #DBT"],
+    ],
+    'Instagram' => [
+        ['Any day', 'chirp-gift-square-01.png', 'Square post (reuse any of the five squares)', "Give someone skills for big feelings. 🎁 You pay, they practice, and every bill comes to you. Link in bio: playchirp.com/gift\n\n#GiftIdeas #MentalHealthMatters #DBTSkills #CopingSkills #SelfCare"],
+    ],
+];
+
+function giftCampaignView(): string
+{
+    $o = hubIntro('Gift Chirp campaign', 'December 2026 posts for Facebook, LinkedIn and Instagram, each with its image. Tap Copy, paste into your post, and download the matching image. Everything points to playchirp.com/gift.');
+    $o .= '<div class="card tone-yellow"><h3>The rules every post keeps</h3><ul><li>Gifts are billed from the day they are opened. There is no free trial on gifts.</li><li>Bills and receipts go only to the person who pays. The person using Chirp never sees a bill.</li><li>Payers never see chats, moods or progress. Chirp is for ages 13 and up and is not therapy or a crisis service.</li><li>The homepage banner switches itself off on January 1, 2027. The /gift page stays up all year.</li></ul></div>';
+    $o .= '<div class="chips">';
+    foreach (array_keys(GIFT_CAMPAIGN_POSTS) as $g) $o .= '<a class="chip" href="#' . strtolower($g) . '">' . hubH($g) . ' <b>' . count(GIFT_CAMPAIGN_POSTS[$g]) . '</b></a>';
+    $o .= '<a class="chip" href="#all-images">All images</a></div>';
+    $tones = ['lilac', 'sky', 'mint', 'blush', 'yellow'];
+    $i = 0;
+    foreach (GIFT_CAMPAIGN_POSTS as $g => $posts) {
+        $o .= '<h2 id="' . strtolower($g) . '">' . hubH($g) . '</h2><div class="cards">';
+        foreach ($posts as [$when, $img, $what, $text]) {
+            $jpg = preg_replace('/\.png$/', '.jpg', $img);
+            $o .= '<article class="card item tone-' . $tones[$i++ % 5] . '"><div class="top"><h3>' . hubH($when) . '</h3><span class="tag">' . hubH($what) . '</span></div>'
+                . hubCopy($text, 'Copy post')
+                . '<a class="pair" href="' . hubFileUrl($img, true) . '" title="Download the matching image"><img src="' . hubFileUrl($jpg) . '" alt="" loading="lazy" style="object-fit:cover"><span>Matching image ⬇</span></a></article>';
+        }
+        $o .= '</div>';
+    }
+    $sizes = [
+        'chirp-gift-facebook-portrait.png' => 'Facebook and Instagram feed, 1080 x 1350',
+        'chirp-gift-linkedin.png' => 'LinkedIn, 1200 x 627',
+        'chirp-gift-story.png' => 'Stories, 1080 x 1920',
+        'chirp-gift-square-01.png' => 'Square 1, 1080 x 1080',
+        'chirp-gift-square-02.png' => 'Square 2, how a gift works',
+        'chirp-gift-square-03.png' => 'Square 3, printable gift card',
+        'chirp-gift-square-04.png' => 'Square 4, privacy promise',
+        'chirp-gift-square-05.png' => 'Square 5, for counselors and programs',
+    ];
+    $o .= '<h2 id="all-images">All images</h2><div class="media imgs">';
+    foreach ($sizes as $img => $title) {
+        $jpg = preg_replace('/\.png$/', '.jpg', $img);
+        $o .= '<article class="card item"><a href="' . hubFileUrl($img) . '" target="_blank" rel="noopener"><img src="' . hubFileUrl($jpg) . '" alt="' . hubH($title) . '" loading="lazy"></a><div class="top"><h3>' . hubH($title) . '</h3><a class="btn sm" href="' . hubFileUrl($img, true) . '">⬇ Download</a></div></article>';
+    }
+    return $o . '</div>';
 }

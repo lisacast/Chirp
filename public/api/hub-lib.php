@@ -8,6 +8,7 @@ declare(strict_types=1);
 const HUB_VIEWS = [
     'numbers'  => ['📊', 'Numbers', 'Visits, chats and memberships'],
     'social'   => ['💬', 'Social posts', 'Ready-to-post captions'],
+    'giftcampaign' => ['🎁', 'Gift Chirp campaign', 'December posts and images'],
     'media'    => ['🖼️', 'Images and videos', 'Squares and Reels to download'],
     'email'    => ['✉️', 'Newsletters', 'Emails for members'],
     'articles' => ['📰', 'Articles', 'Facebook and LinkedIn'],
@@ -15,7 +16,7 @@ const HUB_VIEWS = [
     'snippets' => ['🎙️', 'Snippets and audio', 'Quick replies and podcast clips'],
     'ambassadors' => ['🤝', 'Ambassador kit', 'For community sharers'],
     'support'  => ['🛟', 'Support answers', 'Replies and fixes'],
-    'gifts'    => ['🎁', 'Gifts and groups', 'Who pays for whom'],
+    'gifts'    => ['🎟️', 'Gifts and groups', 'Who pays for whom'],
     'leads'    => ['🔎', 'Leads', 'People asking for a DBT app'],
     'facebook' => ['📣', 'Facebook Page', 'Set it up and post weekly'],
 ];
@@ -213,6 +214,9 @@ function hubView(string $view): string {
                 $o .= '</div>';
             }
             return $o;
+
+        case 'giftcampaign':
+            return giftCampaignView();
 
         case 'gifts':
             return giftAdminView((string) ($GLOBALS['hubNotice'] ?? ''));

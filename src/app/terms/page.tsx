@@ -194,7 +194,7 @@ const SECTIONS: LegalSection[] = [
         <UL
           items={[
             "The billing contact must be 18 or older and is responsible for all payments. Receipts, renewal notices and other billing messages go only to the billing contact. Members get messages about the app only and are never billed for a sponsored membership.",
-            "A gift is charged to the billing contact starting the day it is opened, after a 14-day free trial, and renews at the chosen plan until the billing contact cancels. Group codes are charged per member who has joined, from the day they join, with no free trial, and charges are prorated when members join or leave.",
+            "A gift is charged to the billing contact starting the day it is opened, with no free trial, and renews at the chosen plan until the billing contact cancels. Group codes are charged per member who has joined, from the day they join, with no free trial, and charges are prorated when members join or leave.",
             "Every member must be 13 or older and agree to these Terms when they open a code. A billing contact must not give a code to anyone under 13.",
             "A sponsor sees only whether each code has been used, the date it was used, and any label the sponsor added. Sponsors never see a member's email, chats, moods or progress through Chirp. A member may separately choose to share progress with someone using the Share my progress feature.",
             "A billing contact can cancel or free up a seat at any time. The member then loses the sponsored access at the end of the paid period, or right away when a group seat is freed, and can start a membership of their own.",
