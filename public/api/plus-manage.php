@@ -180,6 +180,7 @@ function plusPartnerRoutes(?array $org, string $base, string $method, string $do
     }
     if ($method === 'GET' && $view === 'manage') {
         if (!plusManagerSignedIn($org)) plusManagerLogin($org, $base, '');
+        if (!empty($org['demo']) && is_file(__DIR__ . '/partners-lib.php')) { require_once __DIR__ . '/partners-lib.php'; pipeActivity($org['id'], 'Staff dashboard opened'); }
         plusManagerPage($org, $base);
     }
 }

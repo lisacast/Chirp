@@ -755,7 +755,8 @@ function opsPartnersView(): string
 {
     $p = opsPartners();
     $inv = array_filter(opsSponsors(), fn($s) => $s['kind'] === 'invoice');
-    $o = hubIntro('Partners', 'Organizations that bring Chirp to their people. Chirp+ is the app with the partner’s logo and contacts. A Chirp Pro+ partner also gets Chirp Pro for their staff, who see each participant’s time and skills, never chats.', '<div class="row"><a class="btn sm" href="/plus" target="_blank" rel="noopener">Partner overview page ↗</a><a class="btn ghost sm" href="/admin?view=gifts">Group codes →</a></div>');
+    $o = hubIntro('Partners', 'Organizations that bring Chirp to their people. Chirp+ is the app with the partner’s logo and contacts. A Chirp Pro+ partner also gets Chirp Pro for their staff, who see each participant’s time and skills, never chats.', (function_exists('opsNotice') ? '' : '') . '<div class="row"><a class="btn sm" href="/plus" target="_blank" rel="noopener">Partner overview page ↗</a><a class="btn ghost sm" href="/admin?view=gifts">Group codes →</a></div>');
+    if (is_file(__DIR__ . '/partners-lib.php')) { require_once __DIR__ . '/partners-lib.php'; $o .= pipeView(); }
     $o .= '<h2>Partner apps</h2><div class="cards">';
     foreach ($p as $x) {
         $o .= '<article class="card tone-blush"><div class="top"><h3>' . opsH($x['name']) . '</h3><span class="tag">' . ($x['demo'] ? 'Preview example' : 'Live partner') . '</span></div><p class="sub">' . opsH(trim($x['parent'] . ', ' . $x['place'], ', ')) . '</p>'
