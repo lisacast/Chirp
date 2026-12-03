@@ -6,20 +6,34 @@
 declare(strict_types=1);
 
 const HUB_VIEWS = [
-    'numbers'  => ['📊', 'Numbers', 'Visits, chats and memberships'],
+    'home'     => ['🏠', 'Overview', 'Today at a glance'],
+    'members'  => ['👥', 'Members', 'Accounts, cancels, refunds'],
+    'money'    => ['💵', 'Money', 'Payments from Stripe'],
+    'gifts'    => ['🎟️', 'Gifts and group codes', 'Who pays for whom'],
+    'partners' => ['🏛️', 'Partners', 'Chirp+ and Pro+ apps'],
+    'pro'      => ['🩺', 'Chirp Pro clinicians', 'Therapist accounts'],
+    'numbers'  => ['📊', 'Numbers', 'Visits, chats and skills'],
+    'sheet'    => ['📗', 'Business spreadsheet', 'Your auto-updating sheet'],
+    'inbox'    => ['📥', 'Support inbox', 'Requests to answer'],
+    'support'  => ['🛟', 'Support answers', 'Replies and fixes'],
+    'press'    => ['🗞️', 'Press kit', 'For journalists and clinicians'],
     'social'   => ['💬', 'Social posts', 'Ready-to-post captions'],
     'giftcampaign' => ['🎁', 'Gift Chirp campaign', 'December posts and images'],
     'media'    => ['🖼️', 'Images and videos', 'Squares and Reels to download'],
     'email'    => ['✉️', 'Newsletters', 'Emails for members'],
     'articles' => ['📰', 'Articles', 'Facebook and LinkedIn'],
-    'press'    => ['🗞️', 'Press kit', 'For journalists and clinicians'],
     'snippets' => ['🎙️', 'Snippets and audio', 'Quick replies and podcast clips'],
     'ambassadors' => ['🤝', 'Ambassador kit', 'For community sharers'],
-    'support'  => ['🛟', 'Support answers', 'Replies and fixes'],
-    'gifts'    => ['🎟️', 'Gifts and group codes', 'Who pays for whom'],
-    'leads'    => ['🔎', 'Leads', 'People asking for a DBT app'],
     'facebook' => ['📣', 'Facebook Page', 'Set it up and post weekly'],
+    'leads'    => ['🔎', 'Leads', 'People asking for a DBT app'],
+    'settings' => ['🔑', 'Settings and keys', 'Claude, Stripe, testers'],
+    'manual'   => ['📘', 'Operations manual', 'Read online or print'],
+    'welcome'  => ['💌', 'Welcome emails', 'What new people get from you'],
+    'links'    => ['🧭', 'Where things live', 'Every login and link'],
 ];
+// Headings shown above these menu items.
+const HUB_SECTIONS = ['home' => 'Run the business', 'inbox' => 'Help people', 'social' => 'Marketing', 'settings' => 'Setup'];
+
 
 function hubDir(): string { return __DIR__ . '/hub-files'; }
 
@@ -72,7 +86,7 @@ function hubServeFile(string $name, bool $download): never {
 
 /** Zips every square image or every video into one download. */
 function hubServeZip(string $kind): never {
-    $pattern = ['videos' => '/chirp-video-*.mp4', 'press' => '/press-*.{png,jpg}'][$kind] ?? '/chirp-square-*.png';
+    $pattern = ['videos' => '/chirp-video-*.mp4', 'press' => '/press-*.{png,jpg}'][$kind] ?? '/{chirp-square-*,chirp-fb-post-*}.png';
     $files = glob(hubDir() . $pattern, GLOB_BRACE) ?: [];
     if (!$files || !class_exists('ZipArchive')) { http_response_code(404); exit('Not available'); }
     $tmp = tempnam(sys_get_temp_dir(), 'chirp');
@@ -127,6 +141,9 @@ function hubImageFor(string $pair): string {
 
 function hubView(string $view): string {
     $c = hubContent();
+    if (function_exists('opsView') && in_array($view, ['home', 'members', 'money', 'partners', 'pro', 'sheet', 'settings', 'links', 'manual'], true)) return opsView($view);
+    if ($view === 'inbox') { require_once __DIR__ . '/support-lib.php'; return supportAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
+    if ($view === 'welcome') { require_once __DIR__ . '/welcome-lib.php'; return welcomeAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     switch ($view) {
         case 'social':
             $o = hubIntro('Social posts', 'Captions written for Facebook, Instagram, Threads and LinkedIn. Tap Copy, paste it into your post, and add the matching image.', hubSearch('Search posts'));
@@ -151,15 +168,15 @@ function hubView(string $view): string {
             return $o . '</div>';
 
         case 'media':
-            $tools = '<div class="row"><a class="btn" href="/admin?zip=images">⬇ All 9 images</a><a class="btn ghost" href="/admin?zip=videos">⬇ All 4 videos</a></div>';
-            $o = hubIntro('Images and videos', 'Square images (1080 × 1080) for feeds and vertical videos (1080 × 1920) for Reels and Stories. Each one has a caption ready to copy.', class_exists('ZipArchive') ? $tools : '');
-            $o .= '<h2>Vertical videos for Reels and Stories</h2><p class="sub">Silent, 15 to 20 seconds each. All the words are on screen, so they work with the sound off.</p><div class="media vids">';
+            $tools = '<div class="row"><a class="btn" href="/admin?zip=images">⬇ All ' . count($c['images'] ?? []) . ' images</a><a class="btn ghost" href="/admin?zip=videos">⬇ All ' . count($c['videos'] ?? []) . ' videos</a></div>';
+            $o = hubIntro('Images and videos', 'Feed images (square 1080 × 1080 and tall 1080 × 1350) and vertical videos (1080 × 1920) for Reels and Stories. The newest are at the top, and each one has a caption ready to copy.', class_exists('ZipArchive') ? $tools : '');
+            $o .= '<h2>Vertical videos for Reels and Stories</h2><p class="sub">Silent, 12 to 25 seconds each. All the words are on screen, so they work with the sound off.</p><div class="media vids">';
             foreach ($c['videos'] ?? [] as $v) {
                 $poster = preg_replace('/\.mp4$/', '.jpg', $v['file']);
                 $o .= '<article class="card item"><video controls playsinline preload="none" poster="' . hubFileUrl($poster) . '" src="' . hubFileUrl($v['file']) . '"></video>'
                     . '<div class="top"><h3>' . hubH($v['title']) . '</h3><a class="btn sm" href="' . hubFileUrl($v['file'], true) . '">⬇ Download</a></div>' . hubCopy($v['caption'], 'Copy caption') . '</article>';
             }
-            $o .= '</div><h2>Square images for feeds</h2><div class="media imgs">';
+            $o .= '</div><h2>Images for feeds</h2><div class="media imgs">';
             foreach ($c['images'] ?? [] as $im) {
                 $jpg = preg_replace('/\.png$/', '.jpg', $im['file']);
                 $o .= '<article class="card item"><a href="' . hubFileUrl($im['file']) . '" target="_blank" rel="noopener"><img src="' . hubFileUrl($jpg) . '" alt="' . hubH($im['title']) . '" loading="lazy"></a>'
@@ -176,7 +193,7 @@ function hubView(string $view): string {
             return $o;
 
         case 'articles':
-            $o = hubIntro('Articles', 'Longer posts for a Facebook Page and for LinkedIn. The LinkedIn pieces are written in your voice as Chirp\'s founder.');
+            $o = hubIntro('Articles', 'Longer posts for a Facebook Page and for LinkedIn. The LinkedIn pieces are written in your voice as Chirp\'s creator.');
             foreach (['Facebook', 'LinkedIn'] as $plat) {
                 $o .= '<h2>' . $plat . '</h2>';
                 foreach ($c['articles'] ?? [] as $a) {
@@ -298,6 +315,7 @@ function hubMarkdown(string $md): string {
 function hubShell(string $view, string $content, string $nonce): string {
     $nav = '';
     foreach (HUB_VIEWS as $k => [$icon, $label, $hint]) {
+        if (isset(HUB_SECTIONS[$k])) $nav .= '<div class="navh">' . HUB_SECTIONS[$k] . '</div>';
         $nav .= '<a class="' . ($k === $view ? 'on' : '') . '" href="/admin?view=' . $k . '"><span class="ic">' . $icon . '</span><span><b>' . $label . '</b><small>' . $hint . '</small></span></a>';
     }
     return '<div class="app"><aside class="side"><a class="brand" href="/admin"><img src="/mascot-128.png" alt="" width="40" height="40"><span><b>Chirp</b><small>Internal</small></span></a>'
@@ -329,7 +347,7 @@ function hubScript(string $nonce): string {
 }
 
 function hubCss(): string {
-    return (function_exists('hubPressCss') ? hubPressCss() : '') . (function_exists('outreachCss') ? outreachCss() : '') . '@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/admin?file=baloo.woff2) format("woff2")}
+    return (function_exists('hubPressCss') ? hubPressCss() : '') . (function_exists('outreachCss') ? outreachCss() : '') . (function_exists('opsCss') ? opsCss() : '') . '@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/admin?file=baloo.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:400 800;font-display:swap;src:url(/admin?file=figtree.woff2) format("woff2")}
 :root{--ink:#14121f;--soft:#625f6e;--page:#f7f6f2;--hair:#ebe9e3;--purple:#7b3ff2;--purple-deep:#6a2fe0;--yellow:#ffcd05;--green:#1fb26b;--green-ink:#0f7a47;--coral-ink:#c81e4a;--p-yellow:#fff8dc;--p-lilac:#f1eaff;--p-blush:#ffeaf1;--p-sky:#e8f1ff;--p-mint:#e6f7ee;--field:#faf9f6}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:16px}

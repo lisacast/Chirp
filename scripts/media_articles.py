@@ -796,5 +796,6 @@ def media_articles(boilerplate, contact, plain):
         note = STATUS_NOTE[a["status"]]
         full = (note + "\n\n" if note else "") + a["title"] + "\n\n" + a["dek"] + "\n\n" + plain(body) + ("\n\nSources\n" + src if src else "") + "\n\n" + boilerplate + "\n\n" + contact
         out.append({"slug": a["slug"], "group": a["group"], "status": a["status"], "note": note,
-                    "title": a["title"], "dek": a["dek"], "words": len(body.split()), "full": full})
+                    "title": a["title"], "dek": a["dek"], "words": len(body.split()), "full": full,
+                    **({"body": body, "sources": a["sources"]} if a["status"] == "ready" else {})})
     return out

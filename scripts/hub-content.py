@@ -65,6 +65,18 @@ social = [
 
 # ------------------------------------------------- Images and videos (captions)
 images = [
+    ("chirp-fb-post-ask-chirp.png", "Ask Chirp: speaks fluent idk (Dec 3 post)",
+     "You don't need the perfect words. 💬\n\nType \"idk, I'm just off\" and Chirp takes it from there. It asks a gentle question or two, then walks you through a DBT skill that fits the moment you're actually having.\n\nEvery chat starts fresh and is never saved, so you can say it messy.\n\nTry every part of Chirp free for 14 days at playchirp.com"),
+    ("chirp-fb-post-cue-cards.png", "Printable cue cards (Dec 3 post)",
+     "Pocket-sized DBT. ✂️\n\nPrint a cue card for any of Chirp's 26 skills, four to a page. Keep STOP in your wallet, TIPP in your locker and DEAR MAN on the fridge for the next family negotiation.\n\nplaychirp.com"),
+    ("chirp-fb-post-daily-reflection.png", "Daily reflection (Dec 3 post)",
+     "Some days you don't need a whole lesson. You need one sentence that lands. 💭\n\nToday's, from Chirp: \"A feeling is information, not an instruction. Anger can tell you a line was crossed without telling you to cross one back.\"\n\nSave this one for the next time someone cuts in line at the coffee shop. ☕\n\nEvery day, Chirp's Today page gives you a short reflection like this, plus a quick tool to try right after reading it. There are 50 of them, all written by us.\n\nTry every part of Chirp free for 14 days at playchirp.com"),
+    ("chirp-fb-post-tools-menu.png", "Quick tools menu (Dec 3 post)",
+     "Table for one? 🍽️ Chirp's menu has 100+ quick tools, most ready in a few minutes. No reservation needed, and the kitchen never closes.\n\nplaychirp.com"),
+    ("chirp-fb-post-mindful-timers.png", "Mindful timers (Dec 3 post)",
+     "Love the idea of mindfulness, but secretly worried you'll be sitting there forever? 😅\n\nChirp's mindful exercises come with a timer: 2 minutes to distract, 3 minutes to ground yourself, or 5 minutes to find your Wise Mind. Simple steps on screen and a finish line you can see.\n\nTry every part of Chirp free for 14 days at playchirp.com"),
+    ("chirp-fb-post-gift-socks.png", "Gift Chirp vs socks (Dec 3 post)",
+     "Socks: worn twice, lost in the dryer by February. 🧦\nChirp: skills for big feelings they can use all year. 🐦\n\nWith Gift Chirp, you pay and they simply use it: 26 DBT skills, 100+ quick tools and a Joy finder for the blah days. Nothing is charged until they open it, every bill comes to you, and you never see their chats.\n\nFor anyone 13 and up: playchirp.com/gift"),
     ("chirp-square-01-how-it-works.png", "How it works in 3 steps",
      "Big feeling? Here's how Chirp helps you through it: check in, practice a skill that fits, and keep growing one small win at a time. 🐦\n\nTry it free for 14 days at playchirp.com"),
     ("chirp-square-02-left-on-read.png", "Left on read",
@@ -85,14 +97,30 @@ images = [
      "Try every part of Chirp free for 14 days. Then pick the plan that suits you: $4.99 a month or $49.99 a year, and cancel anytime from your account. 🐦\n\nplaychirp.com"),
 ]
 videos = [
+    ("chirp-video-16-everyday-words.mp4", "No DBT needed: the words switch (Reel, 18s)",
+     "Never heard of DBT? Perfect. Start anyway. 🐦\n\nChirp talks in everyday words by default, like \"let's cool your body down fast.\" Curious about the real skill names, like TIPP and Wise Mind? Flip the switch to DBT terms, and flip it back whenever you like. Same skills either way.\n\nYou don't need to know DBT, or study it, to feel the difference.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#DBTskills #MentalHealthSkills #CopingSkills #SelfCare #Chirp"),
+    ("chirp-video-11-joy-finder.mp4", "Joy finder (Reel, 12s)",
+     "Your brain at 9pm: \"one more scroll.\" 📱 Chirp's Joy finder: \"how about a blanket fort?\" 🏰\n\n150+ small ideas for a better ten minutes, one tap away.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#JoyFinder #SelfCare #DBTskills #MentalHealthSkills #Chirp"),
+    ("chirp-video-12-never-saved.mp4", "Chats never saved (Reel, 15s)",
+     "Your group chat screenshots everything. The internet never forgets. Your mom definitely remembers 7th grade. 📸\n\nChirp doesn't. Every chat starts fresh and is never saved, so you can say the messy thing, practice a skill and get on with your day. 🔒 No ads. Ages 13+.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#Privacy #DBT #DBTskills #MentalHealthSkills #Chirp"),
+    ("chirp-video-13-read-meditation.mp4", "Meditation you can read (Reel, 19s)",
+     "No headphones? No problem. 🤫\n\nChirp's 9 guided meditations are written, not spoken, so you can read them at your own pace on the bus, in a waiting room, or at 2am without waking anyone. Pick from 3 to 10 minutes, from Arrive to Sleep wind-down.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#Meditation #Mindfulness #DBTskills #CalmDown #Chirp"),
+    ("chirp-video-14-skills-bingo.mp4", "Skills bingo (Reel, 20s)",
+     "Bingo night, but every square is a skill you actually used in real life. 🎯\n\nPaused before replying to that text? Stamp. Ate a real meal and got some sleep? Stamp. Said no without five \"sorry\"s? Stamp, and BINGO.\n\nChirp's skills bingo card has 24 DBT skills, and every line you finish is proof you're getting stronger at this.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#SkillsBingo #DBT #DBTskills #SmallWins #Chirp"),
+    ("chirp-video-15-practice-boundary.mp4", "Practice a hard talk (Reel, 25s)",
+     "Your sister \"borrowed\" your hoodie. Again. 🙄\n\nBefore the real talk, rehearse it with Chirp. Pick the situation, pick how tough they'll be (easygoing, busy, or pushes back), and practice until the words come out the way you mean them. Chirp coaches you with DBT skills like DEAR MAN, GIVE and FAST.\n\nThe bird can take it. Your relationship will thank you. 🐦\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#DEARMAN #Boundaries #DBTskills #HealthyRelationships #Chirp"),
     ("chirp-video-1-left-on-read.mp4", "Left on read (Reel)",
      "Left on read all day? 😩 Watch Chirp walk through Check the Facts, and see the worry drop from a 7 to a 3.\n\nTry it free for 14 days at playchirp.com\n\n#DBT #DBTskills #CheckTheFacts #EmotionRegulation #MentalHealthSkills"),
     ("chirp-video-2-calm-down.mp4", "Calm down (Reel)",
      "Breathe along with us for 15 seconds. 🌬️ This is one of more than 100 quick calming tools in Chirp.\n\nFree for 14 days at playchirp.com\n\n#BoxBreathing #DistressTolerance #DBTskills #CalmDown #SelfCare"),
     ("chirp-video-3-chain-analysis.mp4", "Chain analysis (Reel)",
      "A bad night, broken down link by link. 🔗 Chirp's chain analysis helps you see what led to it and plan a different next time.\n\nplaychirp.com\n\n#ChainAnalysis #DBT #DBTskills #SelfReflection #MentalHealthSkills"),
-    ("chirp-video-5-how-it-works.mp4", "How it works (Reel)",
-     "Check in, try a skill, watch your streak grow. 🔥 That's Chirp: DBT skills practice that fits in your day.\n\nTry it free for 14 days at playchirp.com\n\n#DBT #DBTskills #EmotionalWellness #HabitBuilding #MentalHealthSkills"),
+    ("chirp-video-5-how-it-works.mp4", "How it works, with the words switch (Reel, 23s)",
+     "Check in, try a skill, watch your streak grow. 🔥 That's Chirp: DBT skills practice that fits in your day, in everyday words. No DBT know-how needed.\n\nTry it free for 14 days at playchirp.com\n\n#DBT #DBTskills #EmotionalWellness #HabitBuilding #MentalHealthSkills"),
+    ("chirp-video-pro-how-it-works.mp4", "Chirp Pro: how it works (for therapists, 32s)",
+     "Plan skills practice in three steps: sketch your client (no names needed), make an example fit, then print or email a plan with room to write. 🩺\n\nNew: choose DBT terms or everyday words for each client. Your clients don't need to learn DBT words to practice the skills.\n\nChirp Pro is coming soon. playchirp.com\n\n#DBT #Therapists #MentalHealthTech #BetweenSessions"),
+    ("chirp-video-plus-how-it-works.mp4", "Chirp+: how it works (for partners, 27s)",
+     "Your program. Your clients' Chirp. 🐦 Chirp+ carries your logo, your stages and your goals, and every chat is never saved.\n\nNo DBT background needed: Chirp talks in everyday words, or DBT terms if your team prefers. Same skills either way.\n\nTo become a Chirp partner, email partners@playchirp.com\n\n#DBT #RecoverySupport #MentalHealthSkills #Chirp"),
 ]
 
 hashtags = [
@@ -276,7 +304,7 @@ Chirp is an educational skills app, not a medical service. If you're in crisis, 
         "title": "Why skills need to show up in the hard moment",
         "body": """Why skills need to show up in the hard moment
 
-By Lisa Davis, creator of Chirp
+By Lisa Davis, Creator of Chirp
 
 DBT skills are some of the most practical tools I know for handling big emotions. But there's a catch that anyone who has learned them will recognize: the moment you need a skill most is the moment it's hardest to remember.
 
@@ -304,14 +332,14 @@ If you work with teens or adults who are learning DBT, or you're learning it you
 
 playchirp.com
 
-#DBT #MentalHealthTech #DigitalHealth #EmotionRegulation #WomenInTech"""
+#DBT #MentalHealthTech #DigitalHealth #EmotionRegulation #Founder"""
     },
     {
         "platform": "LinkedIn",
         "title": "What people say they want from a DBT app",
         "body": """What people say they want from a DBT app
 
-By Lisa Davis, creator of Chirp
+By Lisa Davis, Creator of Chirp
 
 I spend a lot of time reading what people say publicly about DBT apps: in app store reviews, in online communities, and in threads where therapists ask what to recommend to clients. A few themes came up again and again.
 

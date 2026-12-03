@@ -9,13 +9,18 @@ require_once __DIR__ . '/hub-lib.php';
 require_once __DIR__ . '/hub-press.php';
 require_once __DIR__ . '/gift-lib.php';
 require_once __DIR__ . '/outreach-lib.php';
+require_once __DIR__ . '/ops-lib.php';
+require_once __DIR__ . '/support-lib.php';
 
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex, nofollow');
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 $cspNonce = base64_encode(random_bytes(12));
-header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self' 'nonce-$cspNonce'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: https://playchirp.com; media-src 'self'; font-src 'self'; script-src 'self' 'nonce-$cspNonce'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+
+// Business spreadsheet feed: Google Sheets reads these with IMPORTDATA and a secret key (no sign-in).
+if (isset($_GET['sheet'])) opsServeSheet((string) $_GET['sheet'], (string) ($_GET['k'] ?? ''));
 
 session_name('chirp_admin');
 session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https', 'httponly' => true, 'samesite' => 'Strict']);
@@ -47,13 +52,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_SESSION['admin']) && ($_PO
             elseif (chirpCheckAnthropicKey($ak) === 'rejected') $notice = 'Claude rejected that key. Copy it again from the Claude Console and paste it here.';
             else $new['anthropic_api_key'] = $ak;
         }
+        $exp = trim((string) ($_POST['anthropic_key_expires'] ?? ''));
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $exp)) $new['anthropic_key_expires'] = $exp;
+        if (isset($_POST['sheet_url'])) {
+            $su = trim((string) $_POST['sheet_url']);
+            if ($su === '' || preg_match('~^https://docs\.google\.com/~', $su)) $new['sheet_url'] = $su;
+            elseif ($notice === '') $notice = 'The spreadsheet address should start with https://docs.google.com/.';
+        }
         if (isset($_POST['comp_emails'])) {
             $emails = preg_split('/[\s,;]+/', strtolower((string) $_POST['comp_emails']), -1, PREG_SPLIT_NO_EMPTY);
             $new['comp_emails'] = array_values(array_unique(array_filter($emails, fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL))));
         }
         if ($notice === '') {
             chirpSaveLocalSettings($new);
-            header('Location: /admin?saved=1', true, 303);
+            header('Location: /admin?view=settings&saved=1', true, 303);
             exit;
         }
     }
@@ -113,14 +125,38 @@ if (isset($_GET['mediaart'])) outreachMediaDownload((string) $_GET['mediaart']);
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'press_')) {
     $GLOBALS['hubNotice'] = $csrfOk() ? hubPressPost() : 'Your session expired. Please try again.';
 }
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'pipe_')) {
+    require_once __DIR__ . '/partners-lib.php';
+    $GLOBALS['hubNotice'] = $csrfOk() ? pipePost() : 'Your session expired. Please try again.';
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'gift_')) {
     $GLOBALS['hubNotice'] = $csrfOk() ? giftAdminPost() : 'Your session expired. Please try again.';
 }
+if (isset($_GET['sheetzip']) && class_exists('ZipArchive')) opsSheetZip();
+if (isset($_GET['manual'])) opsServeManual((string) $_GET['manual']);
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['do'] ?? '') === 'manual_upload') {
+    $GLOBALS['hubNotice'] = $csrfOk() ? opsManualUpload() : 'Your session expired. Please try again.';
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'support_')) {
+    $GLOBALS['hubNotice'] = $csrfOk() ? supportAdminPost() : 'Your session expired. Please try again.';
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['do'] ?? '') === 'welcome_test') {
+    require_once __DIR__ . '/welcome-lib.php';
+    $GLOBALS['hubNotice'] = $csrfOk() ? welcomeAdminPost() : 'Your session expired. Please try again.';
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'ops_')) {
+    $_SESSION['ops_notice'] = $csrfOk() ? opsPost() : 'Your session expired. Please try again.';
+    $back = (string) ($_GET['view'] ?? 'home');
+    header('Location: /admin?view=' . (isset(HUB_VIEWS[$back]) ? $back : 'home'), true, 303);
+    exit;
+}
+if (!empty($_SESSION['ops_notice'])) { $GLOBALS['hubNotice'] = $_SESSION['ops_notice']; unset($_SESSION['ops_notice']); }
+if ($notice !== '') { $GLOBALS['settingsNotice'] = $notice; $_GET['view'] = 'settings'; }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array((string) ($_POST['do'] ?? ''), ['audio_upload', 'audio_remove'], true)) {
     $GLOBALS['hubNotice'] = $csrfOk() ? outreachAudioPost() : 'Your session expired. Please try again.';
 }
-$view = (string) ($_GET['view'] ?? 'numbers');
-if (!isset(HUB_VIEWS[$view])) $view = 'numbers';
+$view = (string) ($_GET['view'] ?? 'home');
+if (!isset(HUB_VIEWS[$view])) $view = 'home';
 if ($view !== 'numbers') page(HUB_VIEWS[$view][1] . ' · Chirp Internal', hubShell($view, hubView($view), $cspNonce));
 
 // ---------- Dashboard ----------
@@ -230,32 +266,9 @@ foreach ([7 => '7 days', 30 => '30 days', 90 => '90 days', 365 => '1 year'] as $
 $nav .= '<a href="?days=' . $range . '&csv=1">⬇ CSV</a>';
 
 $body = '<div class="intro"><div><div class="k">' . $h($from) . ' to ' . $h($to) . ' · Pacific time</div><h1>How Chirp is doing</h1><p class="sub">Counts are anonymous totals. They never include names, emails, IP addresses or chat messages.</p></div><nav class="ranges">' . $nav . '</nav></div>';
-// Membership settings card
-$ls = chirpLocalSettings();
-$stripeState = 'Not connected yet';
-$stripeOk = false;
-try {
-    chirpStripe('GET', 'products/' . CHIRP_PRODUCT);
-    $stripeState = 'Connected';
-    $stripeOk = true;
-} catch (\Throwable $e) {
-    if ($e->getMessage() === 'stripe_error') $stripeState = 'Key saved, but Stripe rejected it. Paste a new key.';
-}
-$members = ['trialing' => 0, 'active' => 0, 'pending' => 0];
-try {
-    foreach (chirpDb()->query('SELECT status, COUNT(*) n FROM users GROUP BY status') as $r) $members[$r['status']] = (int) $r['n'];
-} catch (\Throwable $e) {}
-$body .= '<div class="card" style="margin:16px 0;border:2px solid ' . ($stripeOk ? '#1fb26b' : '#c8321e') . '"><h2>Memberships</h2>';
-if (($_GET['saved'] ?? '') === '1') $body .= '<p style="background:#e6f7ee;padding:10px;border-radius:10px;font-weight:700">Saved.</p>';
-if ($notice) $body .= '<div class="err">' . $h($notice) . '</div>';
-$body .= '<p><b>Stripe:</b> ' . ($stripeOk ? '<span style="color:#0f7a47;font-weight:800">✓ ' : '<span style="color:#c8321e;font-weight:800">') . $h($stripeState) . '</span> &nbsp; <span class="sub">Trialing: ' . $members['trialing'] . ' · Paying: ' . $members['active'] . ' · Started sign-up: ' . $members['pending'] . '</span></p>';
-$body .= '<form method="post"><input type="hidden" name="csrf" value="' . $h($_SESSION['csrf']) . '"><input type="hidden" name="do" value="settings">';
-$body .= '<label><b>Paste your Stripe secret key</b> <span class="sub">(starts with sk_live_ or rk_live_' . ($stripeOk ? '; leave empty to keep the current one' : '') . ')</span><input class="field" type="password" name="stripe_key" autocomplete="off" placeholder="rk_live_…"></label>';
+// Keys and payments now live on Settings and keys; show a one-line status here.
 $aiState = chirpCheckAnthropicKey(chirpAnthropicKey());
-$body .= '<p><b>Claude (chat, Chirp Pro, press drafts):</b> ' . ($aiState === 'ok' ? '<span style="color:#0f7a47;font-weight:800">✓ Key works</span>' : ($aiState === 'rejected' ? '<span style="color:#c8321e;font-weight:800">✗ Claude is rejecting the current key, so chats can’t answer. Paste a new key below.</span>' : '<span style="color:#8a5a00;font-weight:800">Couldn’t check the key right now.</span>')) . '</p>';
-$body .= '<label><b>Paste a new Claude API key</b> <span class="sub">(from console.anthropic.com, starts with sk-ant-; leave empty to keep the current one)</span><input class="field" type="password" name="anthropic_key" autocomplete="off" placeholder="sk-ant-…"></label>';
-$body .= '<label><b>Free access for these emails</b> <span class="sub">(testers; one per line)</span><textarea class="field" name="comp_emails" rows="4">' . $h(implode("\n", (array) ($ls['comp_emails'] ?? []))) . '</textarea></label>';
-$body .= '<button class="btn">Save</button></form></div>';
+$body .= '<div class="card" style="margin:16px 0"><p><b>Chat:</b> ' . ($aiState === 'ok' ? '<span style="color:#0f7a47;font-weight:800">✓ Claude key works</span>' : '<span style="color:#c8321e;font-weight:800">✗ Claude key needs attention</span>') . ' &nbsp; <a href="/admin?view=settings">Settings and keys →</a> &nbsp; <a href="/admin?view=members">Members →</a></p></div>';
 $body .= '<div class="grid">';
 foreach ($kpis as [$l, $v, $s]) $body .= '<div class="card"><div class="k">' . $h($l) . '</div><div class="big">' . $h($v) . '</div><div class="sub">' . $h($s) . '</div></div>';
 $body .= '</div>';

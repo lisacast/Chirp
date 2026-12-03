@@ -90,7 +90,7 @@ function pressGenerate(array $r): array {
         $samples .= "<sample_article>\n" . $a['title'] . "\n" . $a['dek'] . "\n\n" . $a['body'] . "\n</sample_article>\n\n";
     }
 
-    $system = "You write exclusive, ready-to-publish articles about Chirp for journalists, bloggers and clinicians who asked for an original piece. The founder, Lisa Davis, reviews and edits every draft before she sends it, so write a polished, complete article she can send as is.\n\n"
+    $system = "You write exclusive, ready-to-publish articles about Chirp for journalists, bloggers and clinicians who asked for an original piece. Chirp’s creator, Lisa Davis, reviews and edits every draft before she sends it, so write a polished, complete article she can send as is.\n\n"
         . "Each article must be unique to the outlet that asked: a fresh headline, a fresh structure and an angle shaped for their audience. Never copy sentences from the sample articles; they show voice and the rules in action only.\n\n"
         . "<rules>\n$rules\n</rules>\n\n<fact_sheet>\n$facts\n</fact_sheet>\n\n<founder_bio>\n" . ($p['bio_long'] ?? '') . "\n</founder_bio>\n\n"
         . "<approved_quotes>\n$quotes\n</approved_quotes>\n\n<story_angles>\n$angles\n</story_angles>\n\n$samples"
@@ -143,7 +143,7 @@ function pressFullText(array $r): string {
     $p = pressContent();
     $a = $r['article'] ?? null;
     if (!$a) return '';
-    $parts = [$a['title'], $a['dek'], 'By Lisa Davis, founder of Chirp · Written exclusively for ' . $r['outlet'], $a['body'], $p['boilerplate'] ?? '', $p['contact'] ?? ''];
+    $parts = [$a['title'], $a['dek'], 'By Lisa Davis, creator of Chirp · Written exclusively for ' . $r['outlet'], $a['body'], $p['boilerplate'] ?? '', $p['contact'] ?? ''];
     return implode("\n\n", array_filter(array_map('trim', $parts), fn($x) => $x !== ''));
 }
 
@@ -185,7 +185,7 @@ function pressProcess(array $r): array {
         $lines[] = $r['error'];
     }
     $subject = ($r['type'] === 'article' ? 'Exclusive article request: ' : 'Press request: ') . $r['outlet'];
-    $headers = "From: Chirp <support@playchirp.com>\r\nReply-To: " . str_replace(["\r", "\n"], '', $r['email']) . "\r\nContent-Type: text/plain; charset=utf-8";
+    $headers = "From: Chirp Support <support@playchirp.com>\r\nReply-To: " . str_replace(["\r", "\n"], '', $r['email']) . "\r\nContent-Type: text/plain; charset=utf-8";
     @mail('support@playchirp.com', '=?UTF-8?B?' . base64_encode($subject) . '?=', implode("\n", $lines), $headers);
     return $r;
 }

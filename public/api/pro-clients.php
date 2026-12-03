@@ -1,7 +1,8 @@
 <?php
 // Chirp Pro "My clients": a clinician's own account and the clients who shared their
 // progress with them (time spent and skills completed only). Called from pro.php
-// (POST /pro?do=clients) after the preview password check. See share-lib.php.
+// (POST /pro?do=clients) for a signed-in, approved clinician. Accounts are made by
+// requesting setup on the public page (pro-account.php), not here. See share-lib.php.
 declare(strict_types=1);
 defined('CHIRP_PRO') || exit;
 require_once __DIR__ . '/share-lib.php';
@@ -22,9 +23,12 @@ function proClientsApi(): never
 
     if ($act === 'signup' || $act === 'login') {
         if (chirpThrottle('proacct', 8)) proJson(['error' => 'Too many tries. Please wait a minute.'], 429);
-        if ($act === 'signup') {
+        if ($act === 'signup') proJson(['error' => 'New accounts start with Request setup at playchirp.com/pro.'], 400);
+        if (false) {
             [$v, $err] = shareViewerCreate('pro', (string) ($in['email'] ?? ''), (string) ($in['password'] ?? ''), (string) ($in['name'] ?? ''), (string) ($in['org'] ?? ''));
             if (!$v) proJson(['error' => $err], 400);
+            require_once __DIR__ . '/welcome-lib.php';
+            welcomeSend((string) $v['email'], 'pro', ['name' => (string) ($v['name'] ?? ''), 'email' => (string) $v['email'], 'org' => (string) ($v['org'] ?? '')]);
         } else {
             $v = shareViewerLogin('pro', (string) ($in['email'] ?? ''), (string) ($in['password'] ?? ''));
             if (!$v) proJson(['error' => 'That email and password don’t match. Please try again.'], 400);

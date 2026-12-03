@@ -237,6 +237,7 @@ function giftPublicSponsor(array $s): array
         'kind' => $s['kind'] === 'gift' ? 'gift' : 'group',
         'from' => $s['kind'] === 'gift' ? $s['name'] : ($s['group_name'] ?: $s['name']),
         'active' => giftSponsorCovers($s),
+        'canShare' => $s['kind'] !== 'gift',
     ];
 }
 
@@ -244,30 +245,21 @@ function giftPublicSponsor(array $s): array
 
 function giftMail(string $to, string $subject, string $body): void
 {
-    $headers = "From: Chirp <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nContent-Type: text/plain; charset=utf-8";
+    $headers = "From: Chirp Support <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nContent-Type: text/plain; charset=utf-8";
     @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
 }
 
-/** To the sponsor: the billing contact. */
+/** To the sponsor: the billing contact. A welcome from Lisa with every detail they need. */
 function giftMailSponsor(array $s, string $token): void
 {
+    require_once __DIR__ . '/welcome-lib.php';
     $plan = $s['plan'] === 'yearly' ? '$49.99 a year' : '$4.99 a month';
     $seats = giftSeats((int) $s['id']);
     if ($s['kind'] === 'gift') {
         $code = $seats[0]['code'] ?? '';
-        $who = $s['recipient_name'] ? $s['recipient_name'] : 'the person you\'re giving it to';
-        $body = "Hi {$s['name']},\n\nThank you for giving Chirp. Your gift is ready.\n\nGift code: {$code}\nRedeem link: " . giftRedeemUrl($code) . "\n\n"
-            . "How billing works\nYou're the billing contact, so receipts and any billing emails come to you, not to {$who}. Your card isn't charged until the gift is opened. From that day it's {$plan} until you cancel.\n\n"
-            . "Your private gift page\nSend or print the gift, change your card, or cancel anytime here. Please keep this link to yourself:\n" . giftManageUrl($token) . "\n\n"
-            . "You'll never see their chats, moods or progress. Chirp keeps that private.\n\nQuestions? Just reply to this email.\n\nChirp\nhttps://playchirp.com";
-        giftMail($s['email'], 'Your Chirp gift is ready', $body);
+        welcomeSend($s['email'], 'gift_payer', ['name' => $s['name'], 'code' => $code, 'redeem' => giftRedeemUrl($code), 'manage' => giftManageUrl($token), 'price' => $plan]);
     } else {
-        $n = count($seats);
-        $body = "Hi {$s['name']},\n\nYour Chirp group" . ($s['group_name'] ? " for {$s['group_name']}" : '') . " is ready with {$n} codes.\n\n"
-            . "How billing works\nYou're the billing contact, so receipts and billing emails come to you. Your members never get a bill. You pay {$plan} for each person who has joined with a code, and nothing for codes nobody has used.\n\n"
-            . "Your private group page\nSee and print your codes, label them, add more, free up a seat or update billing here. Please keep this link to yourself:\n" . giftManageUrl($token) . "\n\n"
-            . "Chirp never shows you anyone's chats, moods, progress or email address.\n\nQuestions? Just reply to this email.\n\nChirp\nhttps://playchirp.com";
-        giftMail($s['email'], 'Your Chirp group is ready', $body);
+        welcomeSend($s['email'], 'group_payer', ['name' => $s['name'], 'group' => (string) $s['group_name'], 'codes' => (string) count($seats), 'manage' => giftManageUrl($token), 'price' => $plan . ' per person']);
     }
 }
 
@@ -302,6 +294,8 @@ function giftAdminPost(): string
         ->execute([mb_substr($name !== '' ? $name : $group, 0, 60), $email, mb_substr($group, 0, 60), $n, hash('sha256', $token), time()]);
     giftAddSeats((int) giftDb()->lastInsertId(), $n);
     $GLOBALS['giftNewLink'] = giftManageUrl($token);
+    require_once __DIR__ . '/welcome-lib.php';
+    $GLOBALS['giftWelcomeSent'] = welcomeSend($email, 'partner', ['name' => $name, 'group' => $group, 'codes' => (string) $n, 'manage' => $GLOBALS['giftNewLink']]);
     return '';
 }
 
@@ -310,7 +304,7 @@ function giftAdminView(string $notice): string
     $o = hubIntro('Gifts and group codes', 'Two separate ways someone else pays: a gift for one person, and group codes for counselors, programs and partners. The person who pays is the billing contact and gets every receipt. The people using Chirp never get a bill.');
     if ($notice !== '') $o .= '<div class="err">' . hubH($notice) . '</div>';
     if (!empty($GLOBALS['giftNewLink'])) {
-        $o .= '<div class="card tone-mint"><h3>Partner group made</h3><p>Send this private link to the partner’s contact. It shows their codes and who has joined, and it only appears once here, so copy it now.</p>' . hubCopy((string) $GLOBALS['giftNewLink'], 'Copy private link') . '</div>';
+        $o .= '<div class="card tone-mint"><h3>Partner group made</h3><p>' . (!empty($GLOBALS['giftWelcomeSent']) ? 'We emailed a welcome from you with this private link to the partner’s contact. ' : 'Send this private link to the partner’s contact. ') . 'It shows their codes and who has joined, and it only appears once here, so copy it now.</p>' . hubCopy((string) $GLOBALS['giftNewLink'], 'Copy private link') . '</div>';
     }
     try {
         $rows = giftDb()->query('SELECT s.*, (SELECT COUNT(*) FROM seats WHERE sponsor_id = s.id) AS codes, (SELECT COUNT(*) FROM seats WHERE sponsor_id = s.id AND user_id IS NOT NULL) AS joined FROM sponsors s WHERE s.status = "ready" ORDER BY s.id DESC LIMIT 300')->fetchAll();
@@ -410,4 +404,93 @@ function giftCampaignView(): string
         $o .= '<article class="card item"><a href="' . hubFileUrl($img) . '" target="_blank" rel="noopener"><img src="' . hubFileUrl($jpg) . '" alt="' . hubH($title) . '" loading="lazy"></a><div class="top"><h3>' . hubH($title) . '</h3><a class="btn sm" href="' . hubFileUrl($img, true) . '">⬇ Download</a></div></article>';
     }
     return $o . '</div>';
+}
+
+// ----- Group dashboard: progress sharing with the group's sponsor -----
+//
+// A member covered by a group or partner can choose to share the same two things
+// Chirp Pro clinicians see (active minutes per day, skills completed), never chats,
+// moods, notes or anything typed. It reuses Chirp Pro's sharing (share-lib.php): each
+// group gets a hidden "viewer" that can't sign in, and the member's link to it shows
+// in their Settings under Share my progress, where they can stop at any time.
+
+function giftShareViewer(array $s): int
+{
+    require_once __DIR__ . '/share-lib.php';
+    $db = shareDb();
+    $email = 'group-' . (int) $s['id'] . '@sponsor.playchirp.invalid';
+    $st = $db->prepare('SELECT id FROM share_viewers WHERE email = ?');
+    $st->execute([$email]);
+    $id = $st->fetchColumn();
+    if ($id) return (int) $id;
+    $db->prepare('INSERT INTO share_viewers (kind, email, pass, name, org, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+        ->execute(['group', $email, '!', mb_substr((string) ($s['group_name'] ?: $s['name']), 0, 60), '', time()]);
+    return (int) $db->lastInsertId();
+}
+
+function giftShareLinkId(array $s, int $userId): ?int
+{
+    require_once __DIR__ . '/share-lib.php';
+    $st = shareDb()->prepare('SELECT id FROM share_links WHERE member_id = ? AND viewer_id = ?');
+    $st->execute([$userId, giftShareViewer($s)]);
+    $id = $st->fetchColumn();
+    return $id ? (int) $id : null;
+}
+
+/** The member chose to share with their group. Only for groups, never gifts. */
+function giftShareStart(array $s, int $userId, string $label): void
+{
+    if ($s['kind'] === 'gift') return;
+    require_once __DIR__ . '/share-lib.php';
+    shareDb()->prepare('INSERT OR IGNORE INTO share_links (member_id, viewer_id, label, created_at) VALUES (?, ?, ?, ?)')
+        ->execute([$userId, giftShareViewer($s), mb_substr($label, 0, 40), time()]);
+}
+
+/** Seat freed or code ended: stop sharing with that group and delete what it could see. */
+function giftShareStop(array $s, int $userId): void
+{
+    require_once __DIR__ . '/share-lib.php';
+    shareDb()->prepare('DELETE FROM share_links WHERE member_id = ? AND viewer_id = ?')->execute([$userId, giftShareViewer($s)]);
+    shareCleanup($userId);
+}
+
+/**
+ * Usage for one joined seat, from the day sharing started, for the last 14 days:
+ * null when the member isn't sharing.
+ */
+function giftSeatUsage(array $s, int $userId): ?array
+{
+    require_once __DIR__ . '/share-lib.php';
+    $db = shareDb();
+    $st = $db->prepare('SELECT created_at FROM share_links WHERE member_id = ? AND viewer_id = ?');
+    $st->execute([$userId, giftShareViewer($s)]);
+    $since = $st->fetchColumn();
+    if ($since === false) return null;
+    $from = max(gmdate('Y-m-d', time() - 13 * 86400), gmdate('Y-m-d', (int) $since));
+    $u = $db->prepare('SELECT day, seconds, skills FROM share_usage WHERE member_id = ? AND day >= ? ORDER BY day');
+    $u->execute([$userId, $from]);
+    $byDay = [];
+    foreach ($u->fetchAll() as $r) $byDay[$r['day']] = $r;
+    $days = [];
+    $week = 0;
+    $skills = [];
+    $last = null;
+    for ($i = 13; $i >= 0; $i--) {
+        $d = gmdate('Y-m-d', time() - $i * 86400);
+        $secs = (int) ($byDay[$d]['seconds'] ?? 0);
+        $list = isset($byDay[$d]) ? (json_decode((string) $byDay[$d]['skills'], true) ?: []) : [];
+        $days[] = (int) round($secs / 60);
+        if ($i < 7) $week += $secs;
+        foreach ($list as $k) $skills[$k] = ($skills[$k] ?? 0) + 1;
+        if ($secs > 0 || $list) $last = $d;
+    }
+    arsort($skills);
+    return [
+        'since' => (int) $since,
+        'days' => $days,
+        'minutesWeek' => (int) round($week / 60),
+        'skillsDone' => array_sum($skills),
+        'skills' => array_slice(array_map(fn($k, $n) => ['id' => $k, 'n' => $n], array_keys($skills), $skills), 0, 6),
+        'lastActive' => $last,
+    ];
 }

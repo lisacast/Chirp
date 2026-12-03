@@ -12,9 +12,9 @@ Chirp is a mobile-friendly app for practicing Dialectical Behavior Therapy (DBT)
 
 BOILERPLATE_SHORT = "Chirp is a DBT skills app from NewPath Innovations that helps people ages 13 and up find and practice the right skill in the moment they need it. $4.99 a month or $49.99 a year, with a 14-day free trial, at playchirp.com."
 
-BIO_SHORT = "Lisa Davis is the creator of Chirp, a NewPath Innovations product, and leads NewPath Innovations, a digital therapeutics company in Sacramento, California. She began building Chirp in 2016, inspired by her own years of learning DBT skills and the moments she most needed them."
+BIO_SHORT = "Lisa Davis is the creator of Chirp, a NewPath product, and leads NewPath Innovations, a digital therapeutics company in Sacramento, California. She began building Chirp in 2016, inspired by her own years of learning DBT skills and the moments she most needed them."
 
-BIO_LONG = """Lisa Davis is the creator of Chirp, a NewPath Innovations product, and leads NewPath Innovations, a digital therapeutics company based in Sacramento, California.
+BIO_LONG = """Lisa Davis is the creator of Chirp, a NewPath product, and leads NewPath Innovations, a digital therapeutics company based in Sacramento, California.
 
 Lisa was six when she first went to therapy, and she spent years working with psychologists before one suggested Dialectical Behavior Therapy (DBT). She completed a yearlong DBT skills program and calls it some of the most valuable work she has ever done. Back in everyday life, she found the hardest part was remembering the right skill in the heat of the moment.
 
@@ -24,7 +24,7 @@ FACTS = [
     ("What it is", "A DBT skills app that guides people to the right skill in the moment and walks them through it"),
     ("Website", "playchirp.com (works in any phone or computer browser and can be added to the home screen)"),
     ("Made by", "NewPath Innovations, Sacramento, California"),
-    ("Creator", "Lisa Davis"),
+    ("Created by", "Lisa Davis"),
     ("In development since", "2016"),
     ("Who it's for", "Ages 13 and up: people learning DBT on their own, people in therapy who want to practice between sessions, and anyone who wants better tools for big emotions"),
     ("Core skill areas", "Emotion regulation, distress tolerance, mindfulness, interpersonal effectiveness, plus guided chain analysis"),
@@ -64,7 +64,7 @@ ANGLES = [
     ("Affordable mental health tools", "Consumer and money writers", "A full-featured skills app for $4.99 a month, built for people priced out of other support."),
     ("Thoughtful AI in mental health", "Tech reporters", "An AI guide that stays on DBT skills, keeps no chat history and steps aside for crisis lines when safety is at stake."),
     ("Practical skills for the holidays and hard seasons", "Lifestyle bloggers, newsletters", "Five DBT skills anyone can try in under five minutes, with a free 14-day trial for readers."),
-    ("Women-led digital health", "Business and startup press", "A creator building in digital therapeutics since 2016, and what she's learned about making tools people actually use."),
+    ("Women-led digital health", "Business and startup press", "A woman building in digital therapeutics since 2016, and what she's learned about making tools people actually use."),
 ]
 
 PITCHES = [
@@ -83,7 +83,7 @@ I'm happy to talk, share images, or write an exclusive piece just for [outlet]. 
 
 Warmly,
 Lisa Davis
-Creator of Chirp, a NewPath Innovations product · playchirp.com
+Creator of Chirp, a NewPath product · playchirp.com
 support@playchirp.com"""),
     ("Therapist, counselor or clinic", "A between-sessions tool for DBT skills practice", """Hi [Name],
 
@@ -97,7 +97,7 @@ If you'd like to explore it, I'll gladly set you up with a free account. And if 
 
 With gratitude,
 Lisa Davis
-Creator of Chirp, a NewPath Innovations product · playchirp.com"""),
+Creator of Chirp, a NewPath product · playchirp.com"""),
     ("Blogger, newsletter or podcast", "Something for your readers: 5 DBT skills in 5 minutes", """Hi [Name],
 
 I've been enjoying [their blog / newsletter / show], especially [a specific post or episode].
@@ -108,7 +108,7 @@ Your readers can try every part of Chirp free for 14 days at playchirp.com. I ca
 
 Thanks so much for considering it,
 Lisa Davis
-Creator of Chirp, a NewPath Innovations product · playchirp.com"""),
+Creator of Chirp, a NewPath product · playchirp.com"""),
     ("Friendly follow-up", "Re: Chirp", """Hi [Name],
 
 Just floating this back to the top of your inbox in case it's helpful. I'm glad to send a ready-to-run article, an exclusive piece for [outlet], images or a free account, whatever is easiest for you.
@@ -202,7 +202,7 @@ If you or someone you know is struggling, call or text 988 in the US, or text HO
 
 Practice between sessions is where skills become habits. It's also where support is thinnest.
 
-Chirp is a DBT skills app built for that in-between time. It was created by Lisa Davis of NewPath Innovations in Sacramento, California, who learned DBT herself and found the hardest part was using skills in the moment.
+Chirp is a DBT skills app built for that in-between time. It was created by Lisa Davis, who learned DBT herself and found the hardest part was using skills in the moment. Chirp is a NewPath product, made in Sacramento, California.
 
 "The skills I learned in DBT changed my life," Davis says. "The hard part was never learning them. It was remembering them at 2 a.m., or right after a hard conversation."
 
@@ -362,8 +362,7 @@ ASSETS = [
     ("press-chirp-bird.png", "Chirp bird", "The mascot on its own · 512 × 512 PNG"),
     ("press-chirp-banner.png", "Social banner", "Link preview image · 1200 × 630 PNG"),
     ("press-chirp-cover.png", "Cover image", "Wide header · 1640 × 624 PNG"),
-    ("press-linkedin-banner.png", "LinkedIn profile banner", "On /in/lisap since Dec 3, 2026, with a QR code to playchirp.com · 1584 × 396 PNG"),
-    ("press-lisa-davis-headshot.jpg", "Lisa Davis headshot", "Creator photo · 800 × 800 JPG"),
+    ("press-lisa-davis-headshot.jpg", "Lisa Davis headshot", "Lisa Davis photo · 800 × 800 JPG"),
 ]
 
 DECK_URL = "https://claude.ai/artifact/PHTwGoXTbJ7YfpWpU3Gtmi"

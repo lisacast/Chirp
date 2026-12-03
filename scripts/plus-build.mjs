@@ -46,6 +46,7 @@ const parts = {
   css: read("src/plus/plus.css") + "\n" + read("src/plus/manage.css"),
   js: read("src/plus/plus.js") + "\n" + read("src/plus/track.js"),
   "manage-js": read("src/plus/manage.js"),
+  "ov-js": read("src/plus/overview.js"),
   tidy: `(${installTidyText.toString()})();\n`,
   talk: JSON.stringify({ options: TALK_OPTIONS, prompts: TALK_PROMPT, plain: PLAIN_NAMES }),
   skills: JSON.stringify(skills),
