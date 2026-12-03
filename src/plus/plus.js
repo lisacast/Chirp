@@ -96,6 +96,7 @@
     { r: "tools", label: "Tools", icon: "wind" },
     { r: "skills", label: "Skills", icon: "cards" },
     { r: "people", label: "My people", icon: "people" },
+    ...(ORG.why ? [{ r: "why", label: "Why Chirp for recovery", icon: "heart" }] : []),
     { r: "about", label: "About " + ORG.name, icon: "info" },
   ];
   const TABS = ["today", "plan", "ask", "tools"];
@@ -146,7 +147,7 @@
 
   function render() {
     const [r, arg] = route();
-    const views = { today: vToday, ask: vAsk, plan: vPlan, tools: vTools, tool: vTool, skills: vSkills, people: vPeople, help: vHelp, about: vAbout };
+    const views = { today: vToday, ask: vAsk, plan: vPlan, tools: vTools, tool: vTool, skills: vSkills, people: vPeople, help: vHelp, about: vAbout, why: vWhy };
     const view = views[r] || vToday;
     document.body.classList.toggle("chatmode", r === "ask");
     document.querySelectorAll("[data-r]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.r === r || (r === "tool" && a.dataset.r === "tools")));
@@ -348,6 +349,20 @@ ${crisisBar()}`;
       <div class="stack">${ORG.resources.map((r) => `<div class="contact">${r.logo || r.badge ? mark(r.logo, r.badge, r.name) : `<span class="av">${ic("info")}</span>`}<div class="who"><b>${esc(r.name)}</b><small>${esc(r.detail)}</small></div>${r.href ? `<div class="acts"><a class="btn btn-outline btn-sm" href="${esc(r.href)}" ${r.href.startsWith("http") ? 'target="_blank" rel="noreferrer"' : ""}>${esc(r.action)}</a></div>` : ""}</div>`).join("")}</div></section>
       <p class="muted small" style="margin-top:18px">Chirp is a skills app, not a crisis service or medical care. ${esc(ORG.website.label)} has more about ${esc(ORG.name)}.</p>`;
     return { html, title: "Get help" };
+  }
+
+  // ---------------- Why Chirp for recovery (research, per org) ----------------
+  function vWhy() {
+    const W = ORG.why; if (!W) return vAbout();
+    const cite = (ns) => `<sup class="cite">[${ns.map((n) => `<a href="#why" data-ref="${n}">${n}</a>`).join(", ")}]</sup>`;
+    const text = (p) => esc(p).replace(/\s?\[(\d+(?:,\s*\d+)*)\]/g, (_, g) => "&#160;" + cite(g.split(/,\s*/)));
+    const ph = Object.fromEntries(ORG.phases.map((p, i) => [p.id, { ...p, n: i + 1 }]));
+    const html = `<div class="pagehead"><span class="ph-ic c-org">💛</span><div><h1>${esc(W.title)}</h1><p>${esc(W.lead)}</p></div></div>
+      <div class="stack why">${W.points.map((pt) => `<div class="card whycard"><h2><span aria-hidden="true">${pt.emo}</span> ${esc(pt.h)}</h2><p>${text(pt.p)}</p><p class="inchirp"><b>In Chirp:</b> ${esc(pt.chirp)}</p></div>`).join("")}</div>
+      <section class="section"><h2>${esc(W.stagesTitle)}</h2><div class="stack">${W.stages.map(([id, t]) => ph[id] ? `<div class="contact"><span class="av" style="background:${ph[id].color};color:#fff;font-weight:800">${ph[id].n}</span><div class="who"><b>${esc(ph[id].name)}</b><small>${esc(t)}</small></div></div>` : "").join("")}</div></section>
+      <section class="section"><h2>Research</h2><p class="sub">${esc(W.honest)}</p><ol class="refs">${W.refs.map((r, i) => `<li id="ref${i + 1}">${esc(r.t)}${r.u ? ` <a href="${esc(r.u)}" target="_blank" rel="noreferrer">Read it</a>` : ""}</li>`).join("")}</ol></section>
+      <p class="muted small" style="margin-top:14px">Chirp is an educational skills app. It is not treatment, medical care or a crisis service, and it works alongside ${esc(ORG.name)}.</p>`;
+    return { html, title: W.title, after: (m) => m.addEventListener("click", (e) => { const a = e.target.closest("[data-ref]"); if (!a) return; e.preventDefault(); const li = $("#ref" + a.dataset.ref, m); li.scrollIntoView({ behavior: "smooth", block: "center" }); li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 1600); }) };
   }
 
   // ---------------- About ----------------

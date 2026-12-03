@@ -198,14 +198,14 @@ function plusLockPage(?array $org, string $base, string $err): never
             . '</div></main>' . plusTidyScript($base) . '</body></html>';
         exit;
     }
-    echo plusHead('Chirp Pro+', $base, null);
+    echo plusHead('Partner with Chirp', $base, null);
     echo '<body class="gate"><main class="gatecard">'
-        . '<div class="brandrow"><img class="mascot" style="--s:44px" src="/mascot-128.png" alt=""><span class="word">Chirp</span><span class="plustag">PRO+</span></div>'
-        . '<h1>Chirp, branded for your organization</h1><p class="lead">This is a private preview. Enter the shared password to continue.</p>'
+        . '<div class="brandrow"><img class="mascot" style="--s:44px" src="/mascot-128.png" alt=""><span class="word">Chirp</span><span class="plustag">PARTNERS</span></div>'
+        . '<h1>Partner with Chirp</h1><p class="lead">This is a private preview. Enter the shared password to continue.</p>'
         . ($err ? '<p class="bad" role="alert">That password didn’t work. Check the spelling and capital letters, then try again.</p>' : '')
         . '<form method="post" action="/plus" autocomplete="off"><input type="hidden" name="do" value="unlock">'
         . '<div><label class="lbl" for="pw">Preview password</label><input class="field" id="pw" name="pw" type="password" required autofocus></div>'
-        . '<button class="btn btn-primary full" type="submit">Open the Pro+ preview</button></form></main>' . plusTidyScript($base) . '</body></html>';
+        . '<button class="btn btn-primary full" type="submit">Open the partner preview</button></form></main>' . plusTidyScript($base) . '</body></html>';
     exit;
 }
 
@@ -458,22 +458,22 @@ function plusJson(array $data, int $code = 200): never
 function plusOverviewPage(array $orgs): never
 {
     header('Content-Type: text/html; charset=utf-8');
-    echo plusHead('Chirp Pro+ for partners', '/plus', null);
+    echo plusHead('Partner with Chirp', '/plus', null);
     $demo = '';
     foreach ($orgs as $o) {
-        $demo .= '<a class="bigcard card" href="/plus/' . h($o['id']) . '"><img src="/plus/' . h($o['id']) . '?asset=' . h($o['logo']) . '" alt="" style="height:56px;width:auto"><span><b>' . h($o['name']) . '</b><small>' . h($o['parent']) . ' · ' . h($o['place']) . '. Example Pro+ build for a recovery program.</small></span><span class="go">→</span></a>';
+        $demo .= '<a class="bigcard card" href="/plus/' . h($o['id']) . '"><img src="/plus/' . h($o['id']) . '?asset=' . h($o['logo']) . '" alt="" style="height:56px;width:auto"><span><b>' . h($o['name']) . '</b><small>' . h($o['parent']) . ' · ' . h($o['place']) . '. Example Chirp Pro+ partner, a recovery program.</small></span><span class="go">→</span></a>';
     }
     $pw = plusPowered();
     echo <<<HTML
 <body class="overview"><div class="ov">
-<header><img class="mascot" style="--s:38px" src="/mascot-128.png" alt=""><span class="word">Chirp</span><span class="plustag">PRO+</span><span class="muted small" style="margin-left:auto">Private preview</span></header>
+<header><img class="mascot" style="--s:38px" src="/mascot-128.png" alt=""><span class="word">Chirp</span><span class="plustag">PARTNERS</span><span class="muted small" style="margin-left:auto">Private preview</span></header>
 
 <section class="heroov">
   <div>
     <p class="kicker" style="color:var(--purple)">For clinics, programs and agencies</p>
     <h1>Give your clients their own Chirp, with your name on it.</h1>
-    <p>Pro+ is the Chirp app your clients already love to use, co-branded for your organization. Your logo sits on top, your staff are one tap away inside the chat, and every plan follows your program’s own stages and goals.</p>
-    <div class="row wrap" style="margin-top:16px"><a class="btn btn-primary" href="#example">See a live example</a><a class="btn btn-outline" href="#pricing">Pricing</a></div>
+    <p>Chirp+ is the Chirp app, co-branded for your organization. Your logo sits on top, your staff are one tap away inside the chat, and every plan follows your program’s own stages and goals.</p>
+    <div class="row wrap" style="margin-top:16px"><a class="btn btn-primary" href="#example">See a live example</a><a class="btn btn-outline" href="#partner">How partnering works</a><a class="btn btn-outline" href="#pricing">Pricing</a></div>
   </div>
   <div class="phoneframe"><div class="mini">
     <div class="row" style="justify-content:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--hair)"><span style="width:34px;height:34px;border-radius:9px;background:#D7192D"></span><span><b style="font-family:var(--disp)">Your program</b><br>{$pw}</span></div>
@@ -483,53 +483,73 @@ function plusOverviewPage(array $orgs): never
   </div></div>
 </section>
 
-<h2>Chirp Pro and Chirp Pro+ are different</h2>
-<p class="lead">Pro is a workspace for clinicians. Pro+ is the client app itself, customized for a whole organization.</p>
-<div class="tablewrap" style="margin-top:12px"><table class="compare">
-<tr><th></th><th>Chirp</th><th>Chirp Pro</th><th>Chirp Pro+</th></tr>
-<tr><td><b>Who uses it</b></td><td>Anyone 13 and up</td><td>Therapists and DBT teams</td><td>An organization’s clients or patients</td></tr>
-<tr><td><b>What it does</b></td><td>DBT skills chat, tools and practice</td><td>Skills planning, chain analysis, rehearsal and client handouts</td><td>Everything in Chirp, plus the org’s plans, goals, contacts and look</td></tr>
+<h2 id="partner">Partner with Chirp</h2>
+<p class="lead">Chirp comes in three versions that build on each other. A partner can pick one, or combine them.</p>
+<div class="ladder" style="margin-top:12px">
+  <div class="rung"><span class="rn">1</span><div><b>Chirp</b><span class="who">The base: DBT skills for anyone 13 and up</span><p>The Chirp app itself. A skills chat, guided tools and practice for emotions, cravings, stress and relationships. Every other version is built on it.</p></div></div>
+  <div class="rung"><span class="rn">2</span><div><b>Chirp Pro</b><span class="who">Helps you help others</span><p>For counselors, case managers, therapists and sponsors. Type in what someone you support is working on, without names, and Chirp Pro suggests skills to practice, walks through a chain analysis and makes a printable practice plan.</p></div></div>
+  <div class="rung"><span class="rn">3</span><div><b>Chirp+</b><span class="who">Chirp with your name on it</span><p>The Chirp app co-branded for your organization: your logo, stages, goals and staff contacts. Staff get a dashboard that shows each participant’s time in the app and the skills they completed, never their chats.</p></div></div>
+  <div class="rung both"><span class="rn">2+3</span><div><b>Chirp Pro+ partner</b><span class="who">Both, for programs that do both</span><p>Your participants get your Chirp+ app, and your staff get Chirp Pro to plan their practice. The Way Out example on this page is a Chirp Pro+ partner.</p></div></div>
+</div>
+<div class="tablewrap" style="margin-top:16px"><table class="compare">
+<tr><th></th><th>Chirp</th><th>Chirp Pro</th><th>Chirp+</th></tr>
+<tr><td><b>Who uses it</b></td><td>Anyone 13 and up</td><td>People who support others: staff, therapists, sponsors</td><td>Your program’s participants</td></tr>
+<tr><td><b>What it does</b></td><td>DBT skills chat, tools and practice</td><td>Practice suggestions, chain analysis, rehearsal and handouts</td><td>Everything in Chirp, plus your stages, goals, contacts and look</td></tr>
+<tr><td><b>What staff can see</b></td><td>Nothing</td><td>Time and skills for the people who link to them</td><td>Time and skills for your participants</td></tr>
 <tr><td><b>Branding</b></td><td>Chirp</td><td>Chirp Pro</td><td>Your logo, “powered by Chirp”</td></tr>
-<tr><td><b>Where</b></td><td>playchirp.com</td><td>playchirp.com/pro</td><td>yourname.playchirp.com</td></tr>
-<tr><td><b>Who pays</b></td><td>Each member</td><td>Each clinician</td><td>The organization</td></tr>
+<tr><td><b>Who pays</b></td><td>Each member</td><td>Each staff member, or the program</td><td>The program</td></tr>
 </table></div>
 
+<h2>What staff see, and what they never see</h2>
+<div class="grid2" style="margin-top:12px">
+  <div class="card seebox yes"><b>Staff can see</b><ul><li>Each participant’s name or initials, as staff typed them</li><li>Minutes in the app each day, for the last 14 days</li><li>Which skills and tools they completed</li><li>Their stage and how many goals they ticked</li></ul></div>
+  <div class="card seebox no"><b>Staff never see</b><ul><li>Chats, which are never saved by anyone</li><li>Anything a participant typed</li><li>The people they saved in the app</li><li>Anything once they tap Stop sharing, which also deletes their history</li></ul></div>
+</div>
+
 <h2>What you can customize</h2>
-<p class="lead">Your clients always know it’s Chirp underneath. Pro+ never hides that it is powered by Chirp, and the same privacy rules apply.</p>
+<p class="lead">Your participants always know it’s Chirp underneath. Chirp+ never hides that it is powered by Chirp, and the same privacy rules apply.</p>
 <div class="grid3" style="margin-top:12px">
   <div class="feature c-lilac"><span class="emo">🏷️</span><b>Your logo and color</b><p>Your logo top center on every screen, your accent color for menus and buttons. The Chirp layout and bird stay the same.</p></div>
   <div class="feature c-yellow"><span class="emo">🤝</span><b>Your staff, inside the chat</b><p>When someone types “I need my case worker” or “call my sponsor”, Chirp shows the right number as a one-tap card.</p></div>
-  <div class="feature c-mint"><span class="emo">🧭</span><b>Your treatment stages and goals</b><p>Clients pick their stage of your program. Goals, skills and Chirp’s advice follow your plan for that stage.</p></div>
+  <div class="feature c-mint"><span class="emo">🧭</span><b>Your stages and goals</b><p>Participants pick their stage of your program. Goals, skills and Chirp’s advice follow your plan for that stage.</p></div>
   <div class="feature c-blush"><span class="emo">🛟</span><b>Your Help screen</b><p>Crisis lines, plus your front desk, intake and after-hours contacts, and the meetings and services you trust.</p></div>
   <div class="feature c-sky"><span class="emo">🧠</span><b>Your program’s voice</b><p>Chirp learns your setting, the people you serve and your values, including faith-based programs, so it speaks your language.</p></div>
-  <div class="feature card"><span class="emo">🔒</span><b>Same privacy as Chirp</b><p>Chats are never saved. Staff can’t read them. Ages 13 and up, COPPA compliant. Only anonymous counts are kept.</p></div>
+  <div class="feature card"><span class="emo">📚</span><b>Why Chirp, for your field</b><p>A page in your app that ties Chirp to your program’s goals, with the research behind each skill.</p></div>
 </div>
 
 <h2>How it works</h2>
 <div class="grid3" style="margin-top:12px">
   <div class="card" style="padding:18px"><p class="kicker" style="color:var(--purple)">Step 1</p><b style="font-family:var(--disp);font-size:1.15rem">Send us your details</b><p class="muted small">Logo, colors, program stages and goals, staff contacts and hours, and any resources you recommend.</p></div>
   <div class="card" style="padding:18px"><p class="kicker" style="color:var(--purple)">Step 2</p><b style="font-family:var(--disp);font-size:1.15rem">We build and test it</b><p class="muted small">Your own address like yourname.playchirp.com, ready in about two weeks, plus a training session for your staff.</p></div>
-  <div class="card" style="padding:18px"><p class="kicker" style="color:var(--purple)">Step 3</p><b style="font-family:var(--disp);font-size:1.15rem">Clients join with a code</b><p class="muted small">Staff hand out a program code. Clients open Chirp on any phone, with nothing to download.</p></div>
+  <div class="card" style="padding:18px"><p class="kicker" style="color:var(--purple)">Step 3</p><b style="font-family:var(--disp);font-size:1.15rem">Staff hand out codes</b><p class="muted small">Staff add a participant on the dashboard and give them a personal code. They open Chirp on any phone, with nothing to download.</p></div>
 </div>
 
 <h2 id="pricing">Simple partner pricing</h2>
 <p class="lead">One flat monthly price, sized so a program manager can approve it from their own budget. No contracts, and partners can cancel any month.</p>
-<div class="grid3" style="margin-top:12px">
-  <div class="price"><p class="kicker" style="color:var(--purple)">Small program</p><p class="amt">\$199 <small>a month</small></p><ul><li>Up to 50 active clients</li><li>About \$4 per client, less than a Chirp membership</li></ul></div>
-  <div class="price hi"><p class="kicker" style="color:var(--purple)">Program</p><p class="amt">\$399 <small>a month</small></p><ul><li>Up to 150 active clients</li><li>About \$2.70 per client at full use</li></ul></div>
-  <div class="price"><p class="kicker" style="color:var(--purple)">Large program</p><p class="amt">\$799 <small>a month</small></p><ul><li>Up to 400 active clients</li><li>More than 400? We’ll set a price together.</li></ul></div>
-</div>
+<div class="tablewrap" style="margin-top:12px"><table class="compare pricetable">
+<tr><th></th><th>Small program<small>up to 50 participants</small></th><th>Program<small>up to 150 participants</small></th><th>Large program<small>up to 400 participants</small></th></tr>
+<tr><td><b>Chirp+</b><small>Your branded app and the staff dashboard</small></td><td><b>\$199</b> a month</td><td><b>\$399</b> a month</td><td><b>\$799</b> a month</td></tr>
+<tr class="hi"><td><b>Chirp Pro+ partner</b><small>Chirp+ plus Chirp Pro for your staff</small></td><td><b>\$249</b> a month<small>5 staff included</small></td><td><b>\$499</b> a month<small>15 staff included</small></td><td><b>\$999</b> a month<small>40 staff included</small></td></tr>
+</table></div>
 <div class="card" style="padding:18px;margin-top:12px"><p class="kicker" style="color:var(--purple)">Every partner gets</p><ul class="small" style="padding-left:1.1rem;margin:6px 0 0">
   <li>Its own Chirp app with its logo and color, its stages and goals, and its staff contacts in chat and on Help</li>
-  <li>A one-hour staff training by video, the staff guide and a one-page client handout</li>
+  <li>The staff dashboard, with personal codes for participants</li>
+  <li>A one-hour staff training by video, the staff guide and a one-page participant handout</li>
   <li>Email support, with replies within two business days</li>
 </ul></div>
-<p class="muted small" style="margin-top:10px">One-time setup of \$500 covers building and onboarding, and it’s waived when a partner pays for a year up front. Paying yearly also gets two months free. An active client is anyone who opens the app that month. If a program grows past its size, it moves up a size the next month.</p>
+<p class="muted small" style="margin-top:10px">One-time setup of \$500 covers building and onboarding, and it’s waived when a partner pays for a year up front. Paying yearly also gets two months free. Extra Chirp Pro staff are \$14.99 a month each. A participant counts when they open the app that month. More than 400 participants? We’ll set a price together. A single clinician can get Chirp Pro on its own for \$19.99 a month.</p>
+
+<h2 id="demo">Demo pass</h2>
+<p class="lead">See The Way Out example two ways: as a participant, and as a manager.</p>
+<div class="grid2" style="margin-top:12px">
+  <div class="card" style="padding:18px"><p class="kicker" style="color:var(--purple)">1. Participant view</p><p>Open <a href="/plus/wayout">The Way Out app</a>, type the code <b>WAYOUT-DEMO</b> and tick the age box. Try a tool or tap I practiced this on a skill card.</p></div>
+  <div class="card" style="padding:18px"><p class="kicker" style="color:var(--purple)">2. Manager view</p><p>Open the <a href="/plus/wayout?view=manage">staff dashboard</a> with the staff password <b>WayOut-Manager-2026</b>. What you did as a participant shows up in the “Demo participant (you)” row.</p></div>
+</div>
 
 <h2 id="example">Live example</h2>
-<p class="lead">A full Pro+ build for The Salvation Army’s The Way Out recovery program in San Francisco. Staff contacts are samples.</p>
+<p class="lead">A full Chirp Pro+ partner build for The Salvation Army’s The Way Out recovery program in San Francisco. Staff contacts are samples.</p>
 <div class="stack" style="margin-top:12px">{$demo}</div>
-<p class="muted small" style="margin:28px 0">Chirp Pro+ is made by NewPath Innovations. Chirp is an educational skills app, not medical care or a crisis service.</p>
+<p class="muted small" style="margin:28px 0">Chirp, Chirp Pro and Chirp+ are made by NewPath Innovations. Chirp is not affiliated with or endorsed by The Salvation Army; The Way Out example is a proposal. Chirp is an educational skills app, not medical care or a crisis service.</p>
 </div></body></html>
 HTML;
     exit;
