@@ -601,7 +601,7 @@ function plusOverviewPage(array $orgs): never
 <div class="card" style="padding:18px;margin-top:12px"><p>The relationship between your organization, your staff and representatives, and the people in your care belongs to you. Chirp has no part in it. You are responsible for your own care, consent, supervision, crisis procedures and records, and for who on your team can see the dashboard. Chirp provides the app and keeps it private and secure.</p></div>
 
 <h2>Pay for your people, if you like</h2>
-<div class="card" style="padding:18px;margin-top:12px"><p>With Gift Chirp, a clinician or partner can pay for the people they support. You buy sponsored codes and hand one to each person. You are the billing contact and get every billing message, and each person just uses the app with only app messages, never a bill.</p></div>
+<div class="card" style="padding:18px;margin-top:12px"><p>With group codes, a counselor, program or partner can pay for the people they support. You buy codes and hand one to each person. You are the billing contact and get every billing message, and each person just uses the app with only app messages, never a bill.</p><p style="margin-top:12px"><a class="btn btn-primary" href="/groups/">See group codes and prices</a></p></div>
 
 <h2 id="docs">Documents to download</h2>
 <div class="stack" style="margin-top:12px">
