@@ -125,6 +125,10 @@ if (isset($_GET['mediaart'])) outreachMediaDownload((string) $_GET['mediaart']);
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'press_')) {
     $GLOBALS['hubNotice'] = $csrfOk() ? hubPressPost() : 'Your session expired. Please try again.';
 }
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'pipe_')) {
+    require_once __DIR__ . '/partners-lib.php';
+    $GLOBALS['hubNotice'] = $csrfOk() ? pipePost() : 'Your session expired. Please try again.';
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'gift_')) {
     $GLOBALS['hubNotice'] = $csrfOk() ? giftAdminPost() : 'Your session expired. Please try again.';
 }

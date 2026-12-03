@@ -383,3 +383,17 @@ body.overview { background: var(--page); }
 .talkstart .talkopt { padding: 10px 12px; border-radius: 14px; }
 .talkstart .talkopt em { color: var(--org-deep, var(--org)); font-style: normal; font-weight: 700; }
 .talkstart p { margin-top: 8px; }
+
+/* Partner overview (public) and demo team guide */
+.overview .steps li::before { background: var(--org, var(--purple)); }
+details.guide { padding: 14px 16px; }
+details.guide > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-family: var(--disp); font-size: 1.1rem; }
+details.guide > summary::-webkit-details-marker { display: none; }
+details.guide > summary::after { content: "+"; margin-left: auto; font-weight: 800; }
+details.guide[open] > summary::after { content: "−"; }
+details.guide > summary small { flex-basis: 100%; font-family: var(--body, inherit); font-size: .88rem; color: var(--muted, #5b5866); font-weight: 600; }
+details.guide ol, details.guide ul { padding-left: 1.1rem; margin: 8px 0; }
+details.guide li { margin: 3px 0; }
+#wizout .big { font-size: 1.6rem; font-family: var(--disp); margin: 4px 0; }
+@media (max-width: 720px) { #reqform .grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .ov header .hdrlinks .btn-outline { display: none; } .ov header .plustag { display: none; } }
