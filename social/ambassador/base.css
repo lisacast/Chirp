@@ -1,0 +1,14 @@
+@font-face{font-family:Baloo;font-weight:600 800;src:url(file:///home/user/chirp/public/api/hub-files/baloo.woff2)}
+@font-face{font-family:Figtree;font-weight:400 800;src:url(file:///home/user/chirp/public/api/hub-files/figtree.woff2)}
+@page{size:Letter;margin:0}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Figtree,sans-serif;color:#14121f;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;padding:.55in .6in;display:flex;flex-direction:column;background:#f7f6f2}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.head img{width:56px;height:56px}.head b{font:800 30px Baloo,sans-serif}.head span{margin-left:auto;font-weight:800;color:#6a2fe0}
+h1{font:800 36px/1.05 Baloo,sans-serif;margin:4px 0 6px}h1 em{font-style:normal;color:#7b3ff2}
+.lead{font-size:17px;color:#3c3948;margin:0 0 18px;text-wrap:balance}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1}
+.card{border-radius:18px;padding:16px 18px;border:2px solid rgba(0,0,0,.06)}
+.card h2{font:800 22px/1.1 Baloo,sans-serif;margin:0 0 2px}.card .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.card p,.card li,.lead,.foot div,.tip{text-wrap:balance}.tip{margin-top:auto;padding-top:10px;border-top:1px dashed rgba(0,0,0,.15);font-size:13.5px}.card{display:flex;flex-direction:column}.card ol,.card ul{margin:6px 0 0;padding-left:20px}.card li{margin-bottom:5px}.card p{margin:4px 0}
+.foot{margin-top:16px;display:flex;align-items:center;gap:14px;background:#14121f;color:#fff;border-radius:16px;padding:12px 18px;font-size:13px}
+.foot b{font-size:16px;color:#ffcd05}.foot .crisis{margin-left:auto;text-align:right;white-space:nowrap;text-wrap:nowrap}

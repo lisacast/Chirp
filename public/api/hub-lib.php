@@ -12,6 +12,8 @@ const HUB_VIEWS = [
     'email'    => ['✉️', 'Newsletters', 'Emails for members'],
     'articles' => ['📰', 'Articles', 'Facebook and LinkedIn'],
     'press'    => ['🗞️', 'Press kit', 'For journalists and clinicians'],
+    'snippets' => ['🎙️', 'Snippets and audio', 'Quick replies and podcast clips'],
+    'ambassadors' => ['🤝', 'Ambassador kit', 'For community sharers'],
     'support'  => ['🛟', 'Support answers', 'Replies and fixes'],
     'leads'    => ['🔎', 'Leads', 'People asking for a DBT app'],
     'facebook' => ['📣', 'Facebook Page', 'Set it up and post weekly'],
@@ -33,11 +35,11 @@ function hubFileUrl(string $name, bool $download = false): string {
 function hubServeFile(string $name, bool $download): never {
     $name = basename($name);
     $path = hubDir() . '/' . $name;
-    if (!preg_match('/^[a-z0-9][a-z0-9._-]*\.(png|jpg|mp4|md|woff2)$/', $name) || !is_file($path)) {
+    if (!preg_match('/^[a-z0-9][a-z0-9._-]*\.(png|jpg|mp4|md|woff2|pdf|mp3|m4a|wav|aac)$/', $name) || !is_file($path)) {
         http_response_code(404);
         exit('Not found');
     }
-    $types = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'mp4' => 'video/mp4', 'md' => 'text/markdown; charset=utf-8', 'woff2' => 'font/woff2'];
+    $types = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'mp4' => 'video/mp4', 'md' => 'text/markdown; charset=utf-8', 'woff2' => 'font/woff2', 'pdf' => 'application/pdf', 'mp3' => 'audio/mpeg', 'm4a' => 'audio/mp4', 'wav' => 'audio/wav', 'aac' => 'audio/aac'];
     $ext = pathinfo($name, PATHINFO_EXTENSION);
     $size = filesize($path);
     header_remove('Content-Security-Policy');
@@ -185,6 +187,12 @@ function hubView(string $view): string {
         case 'press':
             return hubPressView((string) ($GLOBALS['hubNotice'] ?? ''));
 
+        case 'snippets':
+            return outreachSnippetsView((string) ($GLOBALS['hubNotice'] ?? ''), (string) ($_SESSION['csrf'] ?? ''));
+
+        case 'ambassadors':
+            return outreachAmbassadorView();
+
         case 'support':
             $o = hubIntro('Support answers', 'Replies you can send from support@playchirp.com, plus the checks to do first. Search for a word like “cancel” or “password”.', hubSearch('Search answers'));
             $o .= '<div class="chips">';
@@ -313,7 +321,7 @@ function hubScript(string $nonce): string {
 }
 
 function hubCss(): string {
-    return (function_exists('hubPressCss') ? hubPressCss() : '') . '@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/admin?file=baloo.woff2) format("woff2")}
+    return (function_exists('hubPressCss') ? hubPressCss() : '') . (function_exists('outreachCss') ? outreachCss() : '') . '@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/admin?file=baloo.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:400 800;font-display:swap;src:url(/admin?file=figtree.woff2) format("woff2")}
 :root{--ink:#14121f;--soft:#625f6e;--page:#f7f6f2;--hair:#ebe9e3;--purple:#7b3ff2;--purple-deep:#6a2fe0;--yellow:#ffcd05;--green:#1fb26b;--green-ink:#0f7a47;--coral-ink:#c81e4a;--p-yellow:#fff8dc;--p-lilac:#f1eaff;--p-blush:#ffeaf1;--p-sky:#e8f1ff;--p-mint:#e6f7ee;--field:#faf9f6}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:16px}
