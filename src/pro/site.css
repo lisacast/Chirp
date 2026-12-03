@@ -130,3 +130,11 @@ body.lp { background: var(--page); }
 body.lp.lock { display: block; }
 body.lp.lock .lock-main { min-height: calc(100dvh - 4rem); }
 .lp-card.t-sky { background: var(--p-sky); } .lp-card.t-mint { background: var(--p-mint); } .lp-card.t-sand { background: var(--p-sand); }
+/* Owner rule: tight line spacing (Dec 3). Solid header so nothing shows through. */
+body.lp { line-height: 1.35; }
+.lp-top { background: #fff; }
+.lp-hero .lead { line-height: 1.4; }
+.lp-card p, .lp-feats p, .lp-steps p, .lp-faq details p, .lp-plan ul, .lp-card ul, .lp-sub, .lp-note, .lp-req-in p, .lp-stat-card .lead { line-height: 1.35; }
+.lp-feats h3, .lp-card h3, .lp-steps h3, .lp-plan h3 { line-height: 1.2; }
+.lp-card ul, .lp-plan ul { gap: 0.25rem; }
+.xs { line-height: 1.35; }

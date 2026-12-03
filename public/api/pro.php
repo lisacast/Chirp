@@ -21,7 +21,7 @@ require_once __DIR__ . '/metrics-lib.php';
 
 const PRO_MAX_INPUT = 4000;
 const PRO_MAX_HISTORY = 30;
-const PRO_VERSION = '5';
+const PRO_VERSION = '6';
 if (!defined('CHIRP_PRO')) define('CHIRP_PRO', true);
 require_once __DIR__ . '/pro-account.php';
 require_once __DIR__ . '/pro-site.php';

@@ -38,7 +38,7 @@ return [
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; background: var(--page); color: var(--ink); }
-body { font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
+body { font-family: var(--sans); font-size: 16px; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 h1, h2, .display { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
 p { margin: 0; }
@@ -2359,6 +2359,14 @@ body.lp { background: var(--page); }
 body.lp.lock { display: block; }
 body.lp.lock .lock-main { min-height: calc(100dvh - 4rem); }
 .lp-card.t-sky { background: var(--p-sky); } .lp-card.t-mint { background: var(--p-mint); } .lp-card.t-sand { background: var(--p-sand); }
+/* Owner rule: tight line spacing (Dec 3). Solid header so nothing shows through. */
+body.lp { line-height: 1.35; }
+.lp-top { background: #fff; }
+.lp-hero .lead { line-height: 1.4; }
+.lp-card p, .lp-feats p, .lp-steps p, .lp-faq details p, .lp-plan ul, .lp-card ul, .lp-sub, .lp-note, .lp-req-in p, .lp-stat-card .lead { line-height: 1.35; }
+.lp-feats h3, .lp-card h3, .lp-steps h3, .lp-plan h3 { line-height: 1.2; }
+.lp-card ul, .lp-plan ul { gap: 0.25rem; }
+.xs { line-height: 1.35; }
 
 CHIRP_PRO_END,
   'site' => <<<'CHIRP_PRO_END'
