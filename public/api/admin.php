@@ -1,5 +1,5 @@
 <?php
-// Chirp admin dashboard: private, aggregate-only usage metrics.
+// Chirp Internal: private, aggregate-only usage metrics.
 // First visit: choose an admin password (stored only as a hash in chirp-data/admin.json,
 // above public_html). To reset it, delete chirp-data/admin.json in SiteGround File Manager.
 declare(strict_types=1);
@@ -93,16 +93,16 @@ function page(string $title, string $body): never {
 
 if (empty($_SESSION['admin'])) {
     $setup = empty($auth['hash']);
-    $f = '<form class="login card" method="post"><img src="/mascot-128.png" alt="" width="56" height="56"><div class="k">Chirp admin dashboard</div><h1>' . ($setup ? 'Create your admin password' : 'Sign in') . '</h1>';
+    $f = '<form class="login card" method="post"><img src="/mascot-128.png" alt="" width="56" height="56"><div class="k">Chirp Internal</div><h1>' . ($setup ? 'Create your admin password' : 'Sign in') . '</h1>';
     if ($setup) $f .= '<p class="sub">This is the first visit. Choose a password only you know (10+ characters). It is saved as a secure hash on your server.</p>';
     if ($error) $f .= '<div class="err">' . $h($error) . '</div>';
     $f .= '<input type="hidden" name="csrf" value="' . $h($_SESSION['csrf']) . '"><label>Password<input class="field" type="password" name="password" autocomplete="' . ($setup ? 'new-password' : 'current-password') . '" required autofocus></label>';
     if ($setup) $f .= '<label>Type it again<input class="field" type="password" name="confirm" autocomplete="new-password" required></label>';
     $f .= '<button class="btn">' . ($setup ? 'Save and open dashboard' : 'Sign in') . '</button></form>';
-    page('Chirp admin dashboard', '<main>' . $f . '</main>');
+    page('Chirp Internal', '<main>' . $f . '</main>');
 }
 
-// ---------- Admin dashboard: files, zips and content pages ----------
+// ---------- Chirp Internal: files, zips and content pages ----------
 if (isset($_GET['file'])) hubServeFile((string) $_GET['file'], ($_GET['dl'] ?? '') === '1');
 if (isset($_GET['zip'])) hubServeZip((string) $_GET['zip']);
 if (isset($_GET['pressdl'])) hubPressDownload((string) $_GET['pressdl']);
@@ -112,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['d
 }
 $view = (string) ($_GET['view'] ?? 'numbers');
 if (!isset(HUB_VIEWS[$view])) $view = 'numbers';
-if ($view !== 'numbers') page(HUB_VIEWS[$view][1] . ' · Chirp admin dashboard', hubShell($view, hubView($view), $cspNonce));
+if ($view !== 'numbers') page(HUB_VIEWS[$view][1] . ' · Chirp Internal', hubShell($view, hubView($view), $cspNonce));
 
 // ---------- Dashboard ----------
 $range = (int) ($_GET['days'] ?? 30);
@@ -264,4 +264,4 @@ $body .= $table('Devices (first visit)', $prefix('device'));
 $body .= $table('Where new visitors came from', $prefix('ref'));
 $body .= $table('Time of day (visitor local time)', $hours, 24);
 $body .= '</div><p class="note">Metrics are counted on your own SiteGround server with no third-party tools and no added cost. Visitors whose browser sends Global Privacy Control are not counted. To reset the admin password, delete <code>chirp-data/admin.json</code> (in the folder above public_html) and visit this page again.</p></main>';
-page('Numbers · Chirp admin dashboard', hubShell('numbers', $body, $cspNonce));
+page('Numbers · Chirp Internal', hubShell('numbers', $body, $cspNonce));
