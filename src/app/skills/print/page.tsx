@@ -74,7 +74,7 @@ export default function PrintCards() {
               className="flex break-inside-avoid flex-col overflow-hidden rounded-xl border-2 bg-white text-ink print:h-[4.9in] print:rounded-none print:border-dashed print:border-[#999]"
             >
               <div className="px-4 py-2.5 text-white" style={{ background: m.color }}>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] opacity-90">{m.name}</p>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em]">{m.name}</p>
                 <h2 className="text-xl font-bold leading-tight">{s.name}</h2>
               </div>
               <div className="flex flex-1 flex-col px-4 py-3">

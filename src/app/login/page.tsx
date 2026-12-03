@@ -40,7 +40,7 @@ export default function Login() {
     else if (r.needsPayment && r.url) {
       setPayUrl(r.url);
       setMode("renew");
-    } else setError(r.error || "Something went wrong. Please try again.");
+    } else setError(r.error || "Something went wrong on our side. Please try again, or email support@playchirp.com and we’ll sort it out.");
   }
 
   async function forgot(e: React.FormEvent) {
@@ -62,7 +62,7 @@ export default function Login() {
       setPass("");
       setNote("Your password is updated. Please log in.");
       setMode("login");
-    } else setError(r.error || "Something went wrong. Please try again.");
+    } else setError(r.error || "Something went wrong on our side. Please try again, or email support@playchirp.com and we’ll sort it out.");
   }
 
   const title = { login: "Welcome back", forgot: "Reset your password", sent: "Check your email", reset: "Choose a new password", renew: "Restart your membership" }[mode];

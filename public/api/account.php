@@ -50,6 +50,53 @@ function findUser(string $email): ?array
     return $st->fetch() ?: null;
 }
 
+/** Plain-text email from support@playchirp.com. Returns false (and logs) if the server refused it. */
+function chirpMail(string $to, string $subject, string $body): bool
+{
+    $headers = "From: Chirp <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nContent-Type: text/plain; charset=utf-8";
+    $ok = @mail($to, $subject, $body, $headers, '-f support@playchirp.com') || @mail($to, $subject, $body, $headers);
+    if (!$ok) error_log('Chirp mail failed: ' . $subject);
+    return $ok;
+}
+
+/** Welcome + membership confirmation after checkout: plan, price, trial end date and how to cancel. */
+function chirpWelcomeEmail(array $u): bool
+{
+    $plan = ($u['plan'] ?? '') === 'yearly' ? 'yearly' : 'monthly';
+    $price = $plan === 'yearly' ? '$49.99 a year' : '$4.99 a month';
+    $host = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'playchirp.com');
+    $trialing = ($u['status'] ?? '') === 'trialing' && !empty($u['trial_end']);
+    $when = $trialing ? date('l, F j, Y', (int) $u['trial_end']) : '';
+    $lines = [
+        'Hi, and welcome to Chirp!',
+        '',
+        $trialing
+            ? "Your 14-day free trial has started. You won't be charged today. Your first payment of {$price} is on {$when}, unless you cancel before then."
+            : "Your Chirp membership is active at {$price}.",
+        '',
+        'Your plan: Chirp ' . ($plan === 'yearly' ? 'Yearly' : 'Monthly') . " ({$price}, renews automatically until you cancel)",
+        'Your login: ' . $u['email'],
+        '',
+        'To cancel or change your plan anytime: open Chirp, go to Settings, and tap "Manage plan, payment or cancel":',
+        $host . '/settings/',
+        $trialing ? "Cancel before {$when} and you won't pay anything." : 'When you cancel, you keep Chirp until the end of the time you paid for.',
+        '',
+        'Three good ways to start:',
+        '1. Tell Chirp what is going on, in your own words: ' . $host . '/chat/',
+        '2. Try a one-minute calm-down tool: ' . $host . '/tools/',
+        '3. Add Chirp to your home screen so it opens in one tap (Share, then Add to Home Screen on iPhone).',
+        '',
+        'Chirp is a skills app, not therapy or an emergency service. If you are ever in crisis, call or text 988, text HOME to 741741, or call 911.',
+        '',
+        'Questions? Just reply to this email.',
+        '',
+        'Chirp',
+        $host,
+        'NewPath Innovations, 8282 Calvine Road #1080, Sacramento, CA 95828',
+    ];
+    return chirpMail($u['email'], $trialing ? 'Welcome to Chirp: your free trial has started' : 'Welcome to Chirp: your membership is active', implode("\n", $lines));
+}
+
 switch ($action) {
     case 'me':
         $u = chirpCurrentUser();
@@ -111,8 +158,12 @@ switch ($action) {
             header('Location: /join/?canceled=1');
             exit;
         }
+        $firstTime = empty($u['subscription']) || $u['subscription'] !== ($s['subscription']['id'] ?? '');
         $u = chirpSaveSub($uid, $s['subscription']);
-        chirpCount(['signup_done' => 1]);
+        if ($firstTime) {
+            chirpCount(['signup_done' => 1]);
+            chirpWelcomeEmail($u);
+        }
         chirpStartSession($uid);
         header('Location: /lobby/?welcome=1');
         exit;
@@ -167,8 +218,8 @@ switch ($action) {
             chirpDb()->prepare('INSERT INTO resets (token, user_id, expires) VALUES (?, ?, ?)')
                 ->execute([hash('sha256', $token), $u['id'], time() + 3600]);
             $link = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'playchirp.com') . '/login/?reset=' . $token;
-            $body = "Hi,\n\nSomeone asked to reset the password for your Chirp account. To choose a new password, open this link within one hour:\n\n{$link}\n\nIf you didn't ask for this, you can ignore this email. Your password won't change.\n\nChirp\nhttps://playchirp.com";
-            @mail($u['email'], 'Reset your Chirp password', $body, "From: Chirp <support@playchirp.com>\r\nContent-Type: text/plain; charset=utf-8");
+            $body = "Hi,\n\nWe got a request to reset the password for your Chirp account. To choose a new one, open this link within the next hour:\n\n{$link}\n\nDidn't ask for this? You can ignore this email, and your password stays the same.\n\nNeed a hand? Just reply to this email.\n\nChirp\nhttps://playchirp.com";
+            chirpMail($u['email'], 'Reset your Chirp password', $body);
         }
         chirpJson(['ok' => true]);
 

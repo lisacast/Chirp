@@ -19,9 +19,9 @@ interface Scenario {
 }
 
 const SCENARIOS: Scenario[] = [
-  { id: "ask-parent", emoji: "🏠", tint: "#FFF8DC", title: "Ask a parent for something", text: "A later curfew, a ride, or more space.", role: "my parent", skill: "DEAR MAN", goal: "ask my parent for something I want" },
+  { id: "ask-parent", emoji: "🏠", tint: "#FFF8DC", title: "Ask family for something", text: "A ride, a favor, more space or help with a plan.", role: "my parent or family member", skill: "DEAR MAN", goal: "ask someone in my family for something I want" },
   { id: "say-no", emoji: "✋", tint: "#FFEAF1", title: "Say no to a friend", text: "Turn down a plan without losing the friendship.", role: "my friend", skill: "DEAR MAN + GIVE", goal: "say no to a friend's request and keep the friendship" },
-  { id: "teacher", emoji: "📝", tint: "#E8F1FF", title: "Talk to a teacher", text: "Ask about a grade or an extension.", role: "my teacher", skill: "DEAR MAN", goal: "ask my teacher about a grade or for more time on an assignment" },
+  { id: "teacher", emoji: "📝", tint: "#E8F1FF", title: "Talk to a teacher", text: "Ask about a grade, a deadline or extra help.", role: "my teacher or instructor", skill: "DEAR MAN", goal: "ask my teacher about a grade or for more time on an assignment" },
   { id: "boundary", emoji: "🧱", tint: "#E6F7EE", title: "Set a boundary", text: "With a sibling, roommate or classmate.", role: "my sibling", skill: "FAST", goal: "set a clear boundary with my sibling" },
   { id: "apologize", emoji: "💛", tint: "#F1EAFF", title: "Make a repair", text: "Apologize after a fight and reconnect.", role: "my friend", skill: "GIVE", goal: "apologize to a friend after a fight" },
   { id: "work", emoji: "💼", tint: "#FFF8DC", title: "Ask a boss or coach", text: "Ask for time off or a schedule change.", role: "my manager", skill: "DEAR MAN", goal: "ask my manager or coach for time off" },

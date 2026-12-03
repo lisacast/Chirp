@@ -165,6 +165,6 @@ export const RECOMMENDED_ORGS: RecommendedOrg[] = [
   { name: "SAMHSA", detail: "Find mental health and substance use treatment near you.", href: "https://findtreatment.gov", logo: "/logos/samhsa.svg" },
   { name: "National Domestic Violence Hotline", detail: "Learn the signs of abuse and make a plan to stay safe.", href: "https://www.thehotline.org", logo: "/logos/dv-hotline-wide.svg" },
   { name: "RAINN", detail: "Information and support for survivors of sexual violence and their loved ones.", href: "https://rainn.org", logo: "/logos/rainn.webp" },
-  { name: "Childhelp", detail: "Help and resources for kids, teens and families facing abuse.", href: "https://www.childhelp.org", logo: "/partner-logos/childhelp.webp" },
+  { name: "Childhelp", detail: "Help and resources for kids, teens and families facing abuse.", href: "https://childhelp.org", logo: "/partner-logos/childhelp.webp" },
   { name: "ANAD", detail: "Free support groups and resources for people affected by eating disorders.", href: "https://anad.org", logo: "/partner-logos/anad.png" },
 ];
