@@ -441,7 +441,7 @@ function opsPost(): string
         $s = chirpLocalSettings();
         $s['sheet_token'] = bin2hex(random_bytes(20));
         chirpSaveLocalSettings($s);
-        return 'Made a new secret link. Paste the new formulas into your spreadsheet; the old link no longer works.';
+        return 'Made a new secret key. Copy it and paste it into the Setup tab of your spreadsheet; the old key no longer works.';
     }
     if ($do === 'ops_pro_remove') {
         if (!$sure) return 'Tick “Yes, I’m sure” first.';
@@ -716,8 +716,9 @@ function opsSheetView(): string
     $sheet = (string) ($ls['sheet_url'] ?? '');
     $o = hubIntro('Business spreadsheet', 'Your Google Sheet pulls these numbers from playchirp.com by itself, about once an hour. Nothing to copy by hand, and no extra service to pay for.', '<div class="row">' . ($sheet ? '<a class="btn" href="' . opsH($sheet) . '" target="_blank" rel="noopener">Open my spreadsheet ↗</a>' : '') . (class_exists('ZipArchive') ? '<a class="btn ghost" href="/admin?sheetzip=1">⬇ Download all as CSV</a>' : '') . '</div>');
     $o .= opsNotice();
-    $o .= '<div class="card tone-yellow" style="margin:16px 0"><h3>How it works</h3><ol><li>Each tab of your Google Sheet has one formula in cell A1 that reads a private link on playchirp.com.</li><li>Google re-reads the link about every hour, so the sheet always shows the latest members, payments, gifts and partners.</li><li>The link has a secret key in it. Keep it private. If it ever leaks, press “Make a new secret link” below and paste the new formulas.</li></ol></div>';
-    $o .= '<h2>Formulas for each tab</h2><div class="cards">';
+    $o .= '<div class="card tone-yellow" style="margin:16px 0"><h3>How it works</h3><ol><li>Each tab of your Google Sheet has one formula in cell A1 that reads a private link on playchirp.com.</li><li>Google re-reads the link about every hour, so the sheet always shows the latest members, payments, gifts and partners.</li><li>The link has a secret key in it. Keep it private. If it ever leaks, press “Make a new secret link” below and paste the new key into the Setup tab.</li></ol></div>';
+    $o .= '<h2>Your secret key</h2><div class="card tone-mint"><p>Your Google Sheet has a <b>Setup</b> tab. Paste this key into its yellow box (cell B3) and every tab fills in by itself.</p>' . hubCopy($t, 'Copy key') . '</div>';
+    $o .= '<h2>Formulas for each tab</h2><p class="sub">Only needed if you build a new sheet from scratch: put one formula in cell A1 of an empty tab.</p><div class="cards">';
     foreach (OPS_SHEET_TABS as $tab => $name) {
         $o .= '<article class="card item"><div class="top"><h3>' . opsH($name) . '</h3><a class="tag" href="' . opsH(opsSheetUrl($tab, $t)) . '" target="_blank" rel="noopener">Preview ↗</a></div>' . hubCopy('=IMPORTDATA("' . opsSheetUrl($tab, $t) . '")', 'Copy formula') . '</article>';
     }
