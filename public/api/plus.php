@@ -215,6 +215,8 @@ function plusAppPage(array $org, string $base): never
     $cat = json_decode(plusAssets()['skills'], true);
     $crisis = json_decode(plusAssets()['crisis'], true);
     $boot = ['org' => $org, 'base' => rtrim($base, '/') === '' ? '/' : $base, 'skills' => $cat, 'urgent' => $crisis['urgent'], 'fallback' => $crisis['fallback'], 'participant' => plusParticipantBoot($org)];
+    $talk = json_decode(plusAssets()['talk'], true);
+    $boot['talk'] = ['options' => $talk['options'], 'plain' => $talk['plain']];
     $js = (rtrim($base, '/') === '' ? '/' : $base) . '?asset=js&amp;v=' . PLUS_VERSION;
     echo plusHead($org['name'] . ' · powered by Chirp', $base, $org);
     echo '<body><noscript>Chirp needs JavaScript turned on.</noscript>'
@@ -269,6 +271,9 @@ function plusChat(array $org): never
 
     $system = plusSystemPrompt($org, $cat);
     $context = plusContext($org, $phaseId, $people) . "\nToday's date: " . gmdate('l, F j, Y') . '.';
+    // How Chirp talks (the person's choice): everyday words (default) or DBT terms.
+    $talkPrompts = json_decode(plusAssets()['talk'], true)['prompts'];
+    $context .= "\n\n" . $talkPrompts[($body['talk'] ?? '') === 'dbt' ? 'dbt' : 'everyday'];
     $model = $settings['model'] ?? getenv('CHIRP_MODEL') ?: 'claude-opus-5-5';
     @set_time_limit(120);
 

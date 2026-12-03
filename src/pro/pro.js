@@ -51,7 +51,7 @@
     { emoji: "🕊️", tint: "t-lav", title: "Grief and pulling away", age: "65 and older", setting: "Individual therapy", stage: "New to DBT skills", targets: ["Grief or loss", "Emptiness or numbness"], mode: "recommend", text: "A recently widowed client in their seventies has stopped seeing friends and says there's no point in plans anymore. Which skills could gently help, and how do I introduce them?" },
   ];
 
-  const state = { view: "start", mode: "recommend", messages: [], plan: [], busy: false, skills: [], modules: [], orgs: [], byId: {}, modFilter: "" };
+  const state = { talk: "dbt", talkOptions: [], view: "start", mode: "recommend", messages: [], plan: [], busy: false, skills: [], modules: [], orgs: [], byId: {}, modFilter: "" };
 
   // ---------- helpers
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -94,6 +94,24 @@
   }
   const mod = (id) => state.modules.find((m) => m.id === id) || {};
   const skillName = (id) => state.byId[id]?.name || "";
+  // Words for this client: DBT terms (default) or everyday words. Shapes scripts and handouts.
+  const clientName = (s) => (state.talk === "everyday" && s.plain) || s.name;
+  function renderTalk() {
+    $$("[data-talkgroup]").forEach((g) => {
+      const full = g.dataset.talkgroup === "full";
+      g.innerHTML = state.talkOptions.map((o) => full
+        ? `<button type="button" class="talkopt" role="radio" aria-checked="${state.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.id === "dbt" ? "Skill names like TIPP and DEAR MAN, so your client learns the language of DBT." : "Plain, friendly wording with no therapy terms.")}</small><em>${esc(o.example)}</em></span></button>`
+        : `<button type="button" role="radio" aria-checked="${state.talk === o.id}" data-talk="${o.id}" title="Words for this client: ${esc(o.label)}">${o.id === "dbt" ? "DBT" : "Everyday"}</button>`).join("");
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-talk]");
+    if (!b || state.talk === b.dataset.talk) return;
+    state.talk = b.dataset.talk;
+    renderTalk();
+    renderAside();
+    toast(state.talk === "dbt" ? "Scripts and handouts will use DBT terms." : "Scripts and handouts will use everyday words.");
+  });
 
   // ---------- views
   function go(view) {
@@ -159,7 +177,7 @@
   }
   function renderAside() {
     const s = sketch();
-    const rows = [["Age group", s.age], ["Setting", s.setting], ["DBT stage", s.stage], ["Working on", s.targets.join(", ")], ["Modules taught", s.known.join(", ")], ["Notes", s.notes.trim() ? "Added" : ""]].filter((r) => r[1]);
+    const rows = [["Age group", s.age], ["Setting", s.setting], ["DBT stage", s.stage], ["Working on", s.targets.join(", ")], ["Modules taught", s.known.join(", ")], ["Notes", s.notes.trim() ? "Added" : ""], ["Client wording", state.talk === "everyday" ? "Everyday words" : ""]].filter((r) => r[1]);
     $("asideSketch").innerHTML = rows.length ? rows.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join("") : `<li class="soft">Nothing yet. Chirp gives general ideas until you add a sketch, and reads it with every message.</li>`;
     $("asidePlan").innerHTML = state.plan.length ? state.plan.map((id) => `<li class="chip" data-mod="${esc(state.byId[id].module)}">${esc(skillName(id))}</li>`).join("") : `<li class="small soft">No skills yet. Tap “Add to plan” on any skill.</li>`;
     glue($("aside"));
@@ -310,7 +328,7 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
-        body: JSON.stringify({ mode: state.mode, sketch: sketch(), messages: state.messages.map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ talk: state.talk, mode: state.mode, sketch: sketch(), messages: state.messages.map(({ role, content }) => ({ role, content })) }),
       });
       if (r.status === 401) { wipeAndLeave(); return; }
       const d = await r.json().catch(() => ({}));
@@ -481,7 +499,7 @@
     html += `<div class="ps-line"><b>Why this matters to me:</b><span class="u"></span></div><div class="ps-line"><span class="u"></span></div>`;
     state.plan.forEach((id, i) => {
       const s = state.byId[id];
-      html += `<section class="ps-skill" data-mod="${esc(s.module)}"><p class="mod">Skill ${i + 1} · ${esc(mod(s.module).name || "")}</p><h2>${esc(s.name)}</h2><p class="tag">${esc(s.tagline)}</p>
+      html += `<section class="ps-skill" data-mod="${esc(s.module)}"><p class="mod">Skill ${i + 1}${state.talk === "everyday" ? "" : " · " + esc(mod(s.module).name || "")}</p><h2>${esc(clientName(s))}</h2>${clientName(s) !== s.name ? `<p class="dbtname">Skill name: ${esc(s.name)}</p>` : ""}<p class="tag">${esc(s.tagline)}</p>
         ${viz ? `<div class="ps-viz">${skillViz(s)}</div>` : ""}
         <p class="ps-q">Steps (tick each one when you try it)</p><ul class="ps-check">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         ${write ? `<div class="ps-two"><div>${lines("When will I use it? (the moment, the place, the urge level)", "h3")}</div><div>${lines("What might get in the way, and what will I do then?", "h3")}</div></div>${lines("How will I remember to use it?", "h2")}` : ""}
@@ -492,7 +510,7 @@
       html += `<div class="ps-page">${head("My 7-day practice log")}
         <p class="ps-line">In each box, circle Y if you used the skill that day, then write how much it helped from 0 (not at all) to 10 (a lot).</p>
         <table class="ps-log"><thead><tr><th>Skill</th>${days.map((d) => `<th>${d}</th>`).join("")}</tr></thead><tbody>
-        ${state.plan.map((id) => `<tr><td>${esc(skillName(id))}</td>${days.map(() => `<td><span class="yn">Y / N</span>Helped: ___</td>`).join("")}</tr>`).join("")}
+        ${state.plan.map((id) => `<tr><td>${esc(clientName(state.byId[id]))}</td>${days.map(() => `<td><span class="yn">Y / N</span>Helped: ___</td>`).join("")}</tr>`).join("")}
         <tr><td>Strongest feeling today (0 to 10)</td>${days.map(() => "<td></td>").join("")}</tr></tbody></table>
         <p class="ps-q">How much did it help? Use this scale:</p><div class="ps-scale">${Array.from({ length: 11 }, (_, i) => `<span>${i}${i === 0 ? "<br>not at all" : i === 10 ? "<br>a lot" : ""}</span>`).join("")}</div>
         ${lines("Notes: what happened, what I noticed, what I want to remember", "h4")}
@@ -572,6 +590,8 @@
     $("composeHelp").hidden = true;
     $$("[data-phi]").forEach((el) => (el.hidden = true));
     setMode("recommend");
+    state.talk = "dbt";
+    renderTalk();
     renderPlan();
     renderLibrary();
     renderAside();
@@ -602,6 +622,8 @@
     state.skills = d.skills;
     state.orgs = d.orgs || [];
     d.skills.forEach((s) => (state.byId[s.id] = s));
+    state.talkOptions = (d.talk && d.talk.options) || [];
+    renderTalk();
     chips($("knownChips"), d.modules.map((m) => m.name), "known");
     $("skillCount").textContent = `${d.skills.length} DBT skills across ${d.modules.length} modules`;
     renderModTabs();

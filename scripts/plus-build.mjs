@@ -6,6 +6,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 // Shared runtime that fixes short last lines (owner's writing rule), same code as the main site.
 const { installTidyText } = await import("../src/lib/tidyText.ts");
+// "How Chirp talks" (everyday words or DBT terms): same wording and prompts as the main site.
+const { TALK_OPTIONS, TALK_PROMPT, PLAIN_NAMES } = await import("../src/lib/talk.ts");
 const { URGENT_PATTERNS, CONCERN_PATTERNS, URGENT_FALLBACK_REPLY } = await import("../src/lib/crisis.ts");
 
 const root = new URL("../", import.meta.url);
@@ -45,6 +47,7 @@ const parts = {
   js: read("src/plus/plus.js") + "\n" + read("src/plus/track.js"),
   "manage-js": read("src/plus/manage.js"),
   tidy: `(${installTidyText.toString()})();\n`,
+  talk: JSON.stringify({ options: TALK_OPTIONS, prompts: TALK_PROMPT, plain: PLAIN_NAMES }),
   skills: JSON.stringify(skills),
   crisis: JSON.stringify(crisis),
   orgs: JSON.stringify(orgs),

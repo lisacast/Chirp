@@ -449,6 +449,22 @@ legend { padding: 0; }
 @media (max-width: 819px) { .composer-wrap { bottom: calc(4rem + env(safe-area-inset-bottom)); } }
 @media (max-width: 1149px) { .aside { display: none; } }
 
+/* ---------- Words for this client (everyday words / DBT terms) */
+.talk { display: inline-flex; align-items: center; height: 2.25rem; padding: 2px; border: 1px solid var(--hair); border-radius: 999px; background: #fff; flex: none; }
+.talk button { height: 100%; padding: 0 0.65rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800; color: var(--soft); background: none; border: 0; cursor: pointer; }
+.talk button[aria-checked="true"] { background: var(--ink); color: #fff; }
+.talkopts { display: grid; gap: 0.5rem; margin-top: 0.15rem; }
+@media (min-width: 640px) { .talkopts { grid-template-columns: 1fr 1fr; } }
+.talkopt { display: flex; gap: 0.6rem; align-items: flex-start; text-align: left; padding: 0.7rem 0.85rem; border: 2px solid var(--hair); border-radius: 16px; background: #fff; cursor: pointer; font: inherit; color: inherit; }
+.talkopt[aria-checked="true"] { border-color: var(--accent); background: var(--p-mint); }
+.talkopt .dot { width: 1.1rem; height: 1.1rem; margin-top: 0.1rem; border-radius: 999px; border: 2px solid #c3cbc8; flex: none; display: flex; align-items: center; justify-content: center; }
+.talkopt[aria-checked="true"] .dot { border-color: var(--accent); }
+.talkopt[aria-checked="true"] .dot::after { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--accent); }
+.talkopt b { display: block; font-weight: 800; line-height: 1.2; }
+.talkopt small { display: block; color: var(--soft); font-size: 0.85rem; line-height: 1.35; margin-top: 0.1rem; }
+.talkopt em { display: block; font-size: 0.85rem; line-height: 1.35; margin-top: 0.15rem; }
+.ps-skill .dbtname { font-size: 0.8rem; color: #444; margin: -0.1rem 0 0.2rem; }
+
 CHIRP_PRO_END,
   'js' => <<<'CHIRP_PRO_END'
 // Chirp Pro workspace. Everything lives in memory in this tab only: no localStorage,
@@ -504,7 +520,7 @@ CHIRP_PRO_END,
     { emoji: "🕊️", tint: "t-lav", title: "Grief and pulling away", age: "65 and older", setting: "Individual therapy", stage: "New to DBT skills", targets: ["Grief or loss", "Emptiness or numbness"], mode: "recommend", text: "A recently widowed client in their seventies has stopped seeing friends and says there's no point in plans anymore. Which skills could gently help, and how do I introduce them?" },
   ];
 
-  const state = { view: "start", mode: "recommend", messages: [], plan: [], busy: false, skills: [], modules: [], orgs: [], byId: {}, modFilter: "" };
+  const state = { talk: "dbt", talkOptions: [], view: "start", mode: "recommend", messages: [], plan: [], busy: false, skills: [], modules: [], orgs: [], byId: {}, modFilter: "" };
 
   // ---------- helpers
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -547,6 +563,24 @@ CHIRP_PRO_END,
   }
   const mod = (id) => state.modules.find((m) => m.id === id) || {};
   const skillName = (id) => state.byId[id]?.name || "";
+  // Words for this client: DBT terms (default) or everyday words. Shapes scripts and handouts.
+  const clientName = (s) => (state.talk === "everyday" && s.plain) || s.name;
+  function renderTalk() {
+    $$("[data-talkgroup]").forEach((g) => {
+      const full = g.dataset.talkgroup === "full";
+      g.innerHTML = state.talkOptions.map((o) => full
+        ? `<button type="button" class="talkopt" role="radio" aria-checked="${state.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.id === "dbt" ? "Skill names like TIPP and DEAR MAN, so your client learns the language of DBT." : "Plain, friendly wording with no therapy terms.")}</small><em>${esc(o.example)}</em></span></button>`
+        : `<button type="button" role="radio" aria-checked="${state.talk === o.id}" data-talk="${o.id}" title="Words for this client: ${esc(o.label)}">${o.id === "dbt" ? "DBT" : "Everyday"}</button>`).join("");
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-talk]");
+    if (!b || state.talk === b.dataset.talk) return;
+    state.talk = b.dataset.talk;
+    renderTalk();
+    renderAside();
+    toast(state.talk === "dbt" ? "Scripts and handouts will use DBT terms." : "Scripts and handouts will use everyday words.");
+  });
 
   // ---------- views
   function go(view) {
@@ -612,7 +646,7 @@ CHIRP_PRO_END,
   }
   function renderAside() {
     const s = sketch();
-    const rows = [["Age group", s.age], ["Setting", s.setting], ["DBT stage", s.stage], ["Working on", s.targets.join(", ")], ["Modules taught", s.known.join(", ")], ["Notes", s.notes.trim() ? "Added" : ""]].filter((r) => r[1]);
+    const rows = [["Age group", s.age], ["Setting", s.setting], ["DBT stage", s.stage], ["Working on", s.targets.join(", ")], ["Modules taught", s.known.join(", ")], ["Notes", s.notes.trim() ? "Added" : ""], ["Client wording", state.talk === "everyday" ? "Everyday words" : ""]].filter((r) => r[1]);
     $("asideSketch").innerHTML = rows.length ? rows.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join("") : `<li class="soft">Nothing yet. Chirp gives general ideas until you add a sketch, and reads it with every message.</li>`;
     $("asidePlan").innerHTML = state.plan.length ? state.plan.map((id) => `<li class="chip" data-mod="${esc(state.byId[id].module)}">${esc(skillName(id))}</li>`).join("") : `<li class="small soft">No skills yet. Tap “Add to plan” on any skill.</li>`;
     glue($("aside"));
@@ -763,7 +797,7 @@ CHIRP_PRO_END,
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
-        body: JSON.stringify({ mode: state.mode, sketch: sketch(), messages: state.messages.map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ talk: state.talk, mode: state.mode, sketch: sketch(), messages: state.messages.map(({ role, content }) => ({ role, content })) }),
       });
       if (r.status === 401) { wipeAndLeave(); return; }
       const d = await r.json().catch(() => ({}));
@@ -934,7 +968,7 @@ CHIRP_PRO_END,
     html += `<div class="ps-line"><b>Why this matters to me:</b><span class="u"></span></div><div class="ps-line"><span class="u"></span></div>`;
     state.plan.forEach((id, i) => {
       const s = state.byId[id];
-      html += `<section class="ps-skill" data-mod="${esc(s.module)}"><p class="mod">Skill ${i + 1} · ${esc(mod(s.module).name || "")}</p><h2>${esc(s.name)}</h2><p class="tag">${esc(s.tagline)}</p>
+      html += `<section class="ps-skill" data-mod="${esc(s.module)}"><p class="mod">Skill ${i + 1}${state.talk === "everyday" ? "" : " · " + esc(mod(s.module).name || "")}</p><h2>${esc(clientName(s))}</h2>${clientName(s) !== s.name ? `<p class="dbtname">Skill name: ${esc(s.name)}</p>` : ""}<p class="tag">${esc(s.tagline)}</p>
         ${viz ? `<div class="ps-viz">${skillViz(s)}</div>` : ""}
         <p class="ps-q">Steps (tick each one when you try it)</p><ul class="ps-check">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         ${write ? `<div class="ps-two"><div>${lines("When will I use it? (the moment, the place, the urge level)", "h3")}</div><div>${lines("What might get in the way, and what will I do then?", "h3")}</div></div>${lines("How will I remember to use it?", "h2")}` : ""}
@@ -945,7 +979,7 @@ CHIRP_PRO_END,
       html += `<div class="ps-page">${head("My 7-day practice log")}
         <p class="ps-line">In each box, circle Y if you used the skill that day, then write how much it helped from 0 (not at all) to 10 (a lot).</p>
         <table class="ps-log"><thead><tr><th>Skill</th>${days.map((d) => `<th>${d}</th>`).join("")}</tr></thead><tbody>
-        ${state.plan.map((id) => `<tr><td>${esc(skillName(id))}</td>${days.map(() => `<td><span class="yn">Y / N</span>Helped: ___</td>`).join("")}</tr>`).join("")}
+        ${state.plan.map((id) => `<tr><td>${esc(clientName(state.byId[id]))}</td>${days.map(() => `<td><span class="yn">Y / N</span>Helped: ___</td>`).join("")}</tr>`).join("")}
         <tr><td>Strongest feeling today (0 to 10)</td>${days.map(() => "<td></td>").join("")}</tr></tbody></table>
         <p class="ps-q">How much did it help? Use this scale:</p><div class="ps-scale">${Array.from({ length: 11 }, (_, i) => `<span>${i}${i === 0 ? "<br>not at all" : i === 10 ? "<br>a lot" : ""}</span>`).join("")}</div>
         ${lines("Notes: what happened, what I noticed, what I want to remember", "h4")}
@@ -1025,6 +1059,8 @@ CHIRP_PRO_END,
     $("composeHelp").hidden = true;
     $$("[data-phi]").forEach((el) => (el.hidden = true));
     setMode("recommend");
+    state.talk = "dbt";
+    renderTalk();
     renderPlan();
     renderLibrary();
     renderAside();
@@ -1055,6 +1091,8 @@ CHIRP_PRO_END,
     state.skills = d.skills;
     state.orgs = d.orgs || [];
     d.skills.forEach((s) => (state.byId[s.id] = s));
+    state.talkOptions = (d.talk && d.talk.options) || [];
+    renderTalk();
     chips($("knownChips"), d.modules.map((m) => m.name), "known");
     $("skillCount").textContent = `${d.skills.length} DBT skills across ${d.modules.length} modules`;
     renderModTabs();
@@ -1207,6 +1245,7 @@ CHIRP_PRO_END,
    "id": "wise-mind",
    "module": "mindfulness",
    "name": "Wise Mind",
+   "plain": "Find your calm center",
    "tagline": "Where feeling and thinking meet.",
    "what": "Wise Mind is the part of you that hears both your emotions and your logic, and then knows what to do.",
    "steps": [
@@ -1220,6 +1259,7 @@ CHIRP_PRO_END,
    "id": "observe",
    "module": "mindfulness",
    "name": "Observe",
+   "plain": "Notice what’s around you",
    "tagline": "Notice the world, awaken your senses, live fully.",
    "what": "Just notice what is happening, inside and around you, without trying to change it.",
    "steps": [
@@ -1232,6 +1272,7 @@ CHIRP_PRO_END,
    "id": "describe",
    "module": "mindfulness",
    "name": "Describe",
+   "plain": "Put it into words",
    "tagline": "Clarify your experiences, foster understanding, build empathy.",
    "what": "Put words to what you noticed. Stick to the facts, not opinions.",
    "steps": [
@@ -1244,6 +1285,7 @@ CHIRP_PRO_END,
    "id": "participate",
    "module": "mindfulness",
    "name": "Participate",
+   "plain": "Throw yourself into it",
    "tagline": "Engage wholeheartedly, enhance joy, lessen life's pressures.",
    "what": "Throw yourself fully into what you're doing right now.",
    "steps": [
@@ -1256,6 +1298,7 @@ CHIRP_PRO_END,
    "id": "non-judgmental",
    "module": "mindfulness",
    "name": "Non-Judgmental Stance",
+   "plain": "Drop the judgments",
    "tagline": "Acceptance opens doors, fostering peace and understanding.",
    "what": "Notice without labeling things as good or bad, right or wrong.",
    "steps": [
@@ -1268,6 +1311,7 @@ CHIRP_PRO_END,
    "id": "one-mindfully",
    "module": "mindfulness",
    "name": "One-Mindfully",
+   "plain": "One thing at a time",
    "tagline": "Focus, embrace the moment, increase satisfaction.",
    "what": "Do one thing at a time, with your full attention.",
    "steps": [
@@ -1280,6 +1324,7 @@ CHIRP_PRO_END,
    "id": "effectively",
    "module": "mindfulness",
    "name": "Effectively",
+   "plain": "Do what works",
    "tagline": "Meet goals, create harmony, unlock potential.",
    "what": "Focus on what works, instead of what's \"fair\" or \"right.\"",
    "steps": [
@@ -1292,6 +1337,7 @@ CHIRP_PRO_END,
    "id": "accepts",
    "module": "distress-tolerance",
    "name": "Distract (ACCEPTS)",
+   "plain": "Take your mind off it",
    "tagline": "Create distance from intense emotions for relief.",
    "what": "Shift your attention for a while so a big feeling can cool down.",
    "steps": [
@@ -1308,6 +1354,7 @@ CHIRP_PRO_END,
    "id": "self-soothe",
    "module": "distress-tolerance",
    "name": "Self-Soothe with Five Senses",
+   "plain": "Comfort your five senses",
    "tagline": "Engage your senses to create calm and peace.",
    "what": "Be kind to yourself through sight, sound, smell, taste and touch.",
    "steps": [
@@ -1322,6 +1369,7 @@ CHIRP_PRO_END,
    "id": "improve",
    "module": "distress-tolerance",
    "name": "Improve the Moment (IMPROVE)",
+   "plain": "Make this moment better",
    "tagline": "Make a hard moment a little more bearable.",
    "what": "Small mental moves that make right now easier to get through.",
    "steps": [
@@ -1338,6 +1386,7 @@ CHIRP_PRO_END,
    "id": "pros-cons",
    "module": "distress-tolerance",
    "name": "Pros and Cons",
+   "plain": "Weigh it up first",
    "tagline": "Think it through before acting on an urge.",
    "what": "Compare what happens if you act on an urge versus if you ride it out.",
    "steps": [
@@ -1351,6 +1400,7 @@ CHIRP_PRO_END,
    "id": "comparisons",
    "module": "distress-tolerance",
    "name": "Comparisons",
+   "plain": "See it from a new angle",
    "tagline": "Find perspective in others' experiences.",
    "what": "Gain perspective by comparing now to harder times you've survived.",
    "steps": [
@@ -1363,6 +1413,7 @@ CHIRP_PRO_END,
    "id": "opposite-action-dt",
    "module": "distress-tolerance",
    "name": "Opposite Action",
+   "plain": "Do the opposite of the urge",
    "tagline": "Do the opposite of an urge that won't help.",
    "what": "When an emotion pushes you toward something unhelpful, act the opposite way.",
    "steps": [
@@ -1375,6 +1426,7 @@ CHIRP_PRO_END,
    "id": "radical-acceptance",
    "module": "distress-tolerance",
    "name": "Radical Acceptance",
+   "plain": "Accept what you can’t change",
    "tagline": "Fully accept reality to reduce suffering.",
    "what": "Accept what you can't change, completely. Accepting is not the same as approving.",
    "steps": [
@@ -1388,6 +1440,7 @@ CHIRP_PRO_END,
    "id": "turning-the-mind",
    "module": "distress-tolerance",
    "name": "Turning the Mind",
+   "plain": "Choose acceptance again",
    "tagline": "Choose acceptance again and again.",
    "what": "Acceptance is a choice you make over and over, like turning down a path.",
    "steps": [
@@ -1400,6 +1453,7 @@ CHIRP_PRO_END,
    "id": "willingness",
    "module": "distress-tolerance",
    "name": "Willingness",
+   "plain": "Stay open to the moment",
    "tagline": "Be open to the moment as it is.",
    "what": "Willingness means doing what the situation needs. Willfulness is refusing, sitting on your hands, or insisting.",
    "steps": [
@@ -1413,6 +1467,7 @@ CHIRP_PRO_END,
    "id": "name-emotions",
    "module": "emotion-regulation",
    "name": "Identify and Label Emotions",
+   "plain": "Name the feeling",
    "tagline": "Learn to identify and express feelings.",
    "what": "Naming a feeling helps tame it.",
    "steps": [
@@ -1426,6 +1481,7 @@ CHIRP_PRO_END,
    "id": "obstacles",
    "module": "emotion-regulation",
    "name": "Identify Obstacles to Changing Emotions",
+   "plain": "Spot what keeps you stuck",
    "tagline": "Recognize emotions as guides.",
    "what": "Emotions have jobs: they warn us, motivate us and communicate. Knowing why a feeling sticks around helps you change it.",
    "steps": [
@@ -1438,6 +1494,7 @@ CHIRP_PRO_END,
    "id": "please",
    "module": "emotion-regulation",
    "name": "Reduce Vulnerability (PLEASE)",
+   "plain": "Take care of your body",
    "tagline": "Care for your body to balance emotions.",
    "what": "Taking care of your body makes big emotions less likely to take over.",
    "steps": [
@@ -1453,6 +1510,7 @@ CHIRP_PRO_END,
    "id": "positive-events",
    "module": "emotion-regulation",
    "name": "Increase Positive Emotional Events",
+   "plain": "Add more good moments",
    "tagline": "Seek joy and fulfillment.",
    "what": "Add small pleasant moments every day, and work toward things you care about.",
    "steps": [
@@ -1465,6 +1523,7 @@ CHIRP_PRO_END,
    "id": "mindful-emotions",
    "module": "emotion-regulation",
    "name": "Mindfulness of Current Emotions",
+   "plain": "Ride the wave of a feeling",
    "tagline": "Observe emotions without judgment.",
    "what": "Let a feeling be there, like a wave, without pushing it away or holding on.",
    "steps": [
@@ -1478,6 +1537,7 @@ CHIRP_PRO_END,
    "id": "opposite-action-er",
    "module": "emotion-regulation",
    "name": "Take Opposite Action",
+   "plain": "Act opposite to the feeling",
    "tagline": "Challenge overpowering emotions with opposite actions.",
    "what": "If an emotion doesn't fit the facts, acting opposite to it can shrink it.",
    "steps": [
@@ -1491,6 +1551,7 @@ CHIRP_PRO_END,
    "id": "apply-dt",
    "module": "emotion-regulation",
    "name": "Apply Distress Tolerance",
+   "plain": "Get through the hardest moment",
    "tagline": "When it's too much, get through it first.",
    "what": "When an emotion is too intense to work on, use distress tolerance skills to get through the moment first.",
    "steps": [
@@ -1503,6 +1564,7 @@ CHIRP_PRO_END,
    "id": "dear-man",
    "module": "interpersonal",
    "name": "DEAR MAN",
+   "plain": "Ask for what you need",
    "tagline": "Clearly ask for what you need.",
    "what": "A script for asking for something or saying no, so you're more likely to get what you need.",
    "steps": [
@@ -1519,6 +1581,7 @@ CHIRP_PRO_END,
    "id": "give",
    "module": "interpersonal",
    "name": "GIVE",
+   "plain": "Keep things good with people",
    "tagline": "Keep the relationship strong.",
    "what": "How to talk so the other person feels respected and the relationship stays good.",
    "steps": [
@@ -1532,6 +1595,7 @@ CHIRP_PRO_END,
    "id": "fast",
    "module": "interpersonal",
    "name": "FAST",
+   "plain": "Stand up for yourself",
    "tagline": "Keep your self-respect.",
    "what": "How to stay true to yourself in a conversation.",
    "steps": [
@@ -1545,6 +1609,7 @@ CHIRP_PRO_END,
    "id": "stop",
    "module": "distress-tolerance",
    "name": "STOP",
+   "plain": "Pause before you act",
    "tagline": "Pause before acting on an urge.",
    "what": "A fast brake for moments when an urge is about to take over.",
    "steps": [
@@ -1558,6 +1623,7 @@ CHIRP_PRO_END,
    "id": "tipp",
    "module": "distress-tolerance",
    "name": "TIPP",
+   "plain": "Cool your body down fast",
    "tagline": "Change body chemistry to come down fast.",
    "what": "Body-based skills for very high arousal, when thinking skills can't get through yet.",
    "steps": [
@@ -1571,6 +1637,7 @@ CHIRP_PRO_END,
    "id": "check-the-facts",
    "module": "emotion-regulation",
    "name": "Check the Facts",
+   "plain": "Does the feeling fit the facts?",
    "tagline": "Does the emotion fit the facts?",
    "what": "Compares the emotion and its intensity with what actually happened, to decide whether to act on it or change it.",
    "steps": [
@@ -1584,6 +1651,7 @@ CHIRP_PRO_END,
    "id": "problem-solving",
    "module": "emotion-regulation",
    "name": "Problem Solving",
+   "plain": "Solve it step by step",
    "tagline": "When the emotion fits, change the situation.",
    "what": "A step-by-step way to change a situation when the emotion fits the facts.",
    "steps": [
@@ -1597,6 +1665,7 @@ CHIRP_PRO_END,
    "id": "abc",
    "module": "emotion-regulation",
    "name": "Accumulate Positives and Build Mastery",
+   "plain": "Build a life you enjoy",
    "tagline": "Build a life with more good in it.",
    "what": "Short-term pleasant events, long-term values-based goals and doing things that build competence, to lower emotional vulnerability.",
    "steps": [
@@ -1609,6 +1678,7 @@ CHIRP_PRO_END,
    "id": "cope-ahead",
    "module": "emotion-regulation",
    "name": "Cope Ahead",
+   "plain": "Practice for a hard moment",
    "tagline": "Rehearse a hard moment before it comes.",
    "what": "Plans and mentally rehearses coping for a situation that is likely to trigger strong emotions.",
    "steps": [
@@ -1622,6 +1692,7 @@ CHIRP_PRO_END,
    "id": "validation",
    "module": "interpersonal",
    "name": "Validation",
+   "plain": "Show you understand",
    "tagline": "Show others, and yourself, that feelings make sense.",
    "what": "Communicating that someone's feelings, thoughts and actions make sense in context, without having to agree.",
    "steps": [
@@ -1636,6 +1707,7 @@ CHIRP_PRO_END,
    "id": "dialectics",
    "module": "interpersonal",
    "name": "Walking the Middle Path",
+   "plain": "Find the middle ground",
    "tagline": "Hold two truths at once.",
    "what": "Dialectical thinking and balance between acceptance and change, especially useful in family conflict.",
    "steps": [
@@ -1649,6 +1721,7 @@ CHIRP_PRO_END,
    "id": "behavior-change",
    "module": "interpersonal",
    "name": "Changing Behavior with Reinforcement",
+   "plain": "Reward what you want more of",
    "tagline": "Reward what you want more of.",
    "what": "Using reinforcement, extinction and shaping to increase wanted behaviors in self or others.",
    "steps": [
@@ -1662,6 +1735,7 @@ CHIRP_PRO_END,
    "id": "self-validation",
    "module": "emotion-regulation",
    "name": "Self-Validation",
+   "plain": "Be kind to your own feelings",
    "tagline": "Treat your own feelings as making sense.",
    "what": "Acknowledging your own emotions and reactions as understandable, to reduce shame and secondary emotions.",
    "steps": [
@@ -1671,7 +1745,29 @@ CHIRP_PRO_END,
     "Choose a skill from a place of respect."
    ]
   }
- ]
+ ],
+ "talk": {
+  "options": [
+   {
+    "id": "everyday",
+    "label": "Everyday words",
+    "short": "Everyday",
+    "desc": "Plain, friendly talk with no therapy terms.",
+    "example": "“Let’s try something to calm your body down.”"
+   },
+   {
+    "id": "dbt",
+    "label": "DBT terms",
+    "short": "DBT terms",
+    "desc": "Uses skill names like TIPP and DEAR MAN, so you learn the language of DBT.",
+    "example": "“Let’s try TIPP, a distress tolerance skill.”"
+   }
+  ],
+  "prompts": {
+   "everyday": "Client wording: EVERYDAY WORDS (the clinician's choice for this client).\n- Keep talking to the clinician in normal DBT terms.\n- Anything written for the client to hear or read (scripts, examples, practice assignments, handout wording) uses plain everyday words with no DBT acronyms or jargon, because this client doesn't want it to feel like therapy training. For example \"Let's try something to calm your body down: cold water on your face\" rather than \"Let's use TIPP\".\n- When you role-play the client, the client talks in everyday words too.",
+   "dbt": "Client wording: DBT TERMS (the clinician's choice for this client).\n- The clinician wants this client to become familiar with DBT language.\n- In anything written for the client (scripts, examples, practice assignments, handout wording), name the skill and its module and briefly explain acronyms the first time, for example \"TIPP (Temperature, Intense exercise, Paced breathing, Paired muscle relaxation)\"."
+  }
+ }
 }
 
 CHIRP_PRO_END,
@@ -1801,6 +1897,11 @@ CHIRP_PRO_END,
     if (done.get(el) === sig) return;
     let toks = tokens(el);
     if (!toks || toks.length < 2) return done.set(el, sig), undefined;
+    // Never split a phone number at its hyphens (1-800-422-4453): use non-breaking hyphens.
+    for (const t of toks) {
+      const w = t.node.data.slice(t.s, t.e);
+      if (/^\(?\d[\d().]*-\d[\d-]*\d/.test(w) && /\d{3}/.test(w)) t.node.data = t.node.data.slice(0, t.s) + w.replace(/-/g, "\u2011") + t.node.data.slice(t.e);
+    }
     const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
     if (el.getBoundingClientRect().height < lh * 1.6) return done.set(el, sig), undefined;
     let m = measure(el, toks);

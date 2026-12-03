@@ -443,3 +443,19 @@ legend { padding: 0; }
 .ps-viz svg { max-height: 1.35in; width: auto; max-width: 100%; margin: 0 auto; }
 @media (max-width: 819px) { .composer-wrap { bottom: calc(4rem + env(safe-area-inset-bottom)); } }
 @media (max-width: 1149px) { .aside { display: none; } }
+
+/* ---------- Words for this client (everyday words / DBT terms) */
+.talk { display: inline-flex; align-items: center; height: 2.25rem; padding: 2px; border: 1px solid var(--hair); border-radius: 999px; background: #fff; flex: none; }
+.talk button { height: 100%; padding: 0 0.65rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800; color: var(--soft); background: none; border: 0; cursor: pointer; }
+.talk button[aria-checked="true"] { background: var(--ink); color: #fff; }
+.talkopts { display: grid; gap: 0.5rem; margin-top: 0.15rem; }
+@media (min-width: 640px) { .talkopts { grid-template-columns: 1fr 1fr; } }
+.talkopt { display: flex; gap: 0.6rem; align-items: flex-start; text-align: left; padding: 0.7rem 0.85rem; border: 2px solid var(--hair); border-radius: 16px; background: #fff; cursor: pointer; font: inherit; color: inherit; }
+.talkopt[aria-checked="true"] { border-color: var(--accent); background: var(--p-mint); }
+.talkopt .dot { width: 1.1rem; height: 1.1rem; margin-top: 0.1rem; border-radius: 999px; border: 2px solid #c3cbc8; flex: none; display: flex; align-items: center; justify-content: center; }
+.talkopt[aria-checked="true"] .dot { border-color: var(--accent); }
+.talkopt[aria-checked="true"] .dot::after { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--accent); }
+.talkopt b { display: block; font-weight: 800; line-height: 1.2; }
+.talkopt small { display: block; color: var(--soft); font-size: 0.85rem; line-height: 1.35; margin-top: 0.1rem; }
+.talkopt em { display: block; font-size: 0.85rem; line-height: 1.35; margin-top: 0.15rem; }
+.ps-skill .dbtname { font-size: 0.8rem; color: #444; margin: -0.1rem 0 0.2rem; }

@@ -11,6 +11,8 @@ import { getSkill, getModule, SKILLS } from "@/data/skills";
 import { checkMessage, crisisTopics, maxRisk, type CrisisTopic } from "@/lib/crisis";
 import { loadProfile, logToday, todaysMood } from "@/lib/profile";
 import { isOn } from "@/lib/features";
+import TalkSwitch, { useTalk } from "@/components/TalkSwitch";
+import { skillLabel, type Talk } from "@/lib/talk";
 import type { ChatMessage, ChatResponse } from "@/lib/types";
 
 const STORE = "playchirp.chat.v1";
@@ -44,6 +46,7 @@ export default function ChatPage() {
   const [roleplay, setRoleplay] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingQ = useRef<string | null>(null);
+  const [talk] = useTalk();
 
   useEffect(() => {
     let q = new URLSearchParams(location.search).get("q");
@@ -107,6 +110,7 @@ export default function ChatPage() {
         body: JSON.stringify({
           messages: next.map(({ role, content }) => ({ role, content })),
           mood: todaysMood(loadProfile()),
+          talk: loadProfile().talk === "dbt" ? "dbt" : "everyday",
         }),
       });
       if (res.status === 401 && localRisk !== "urgent") {
@@ -170,6 +174,18 @@ export default function ChatPage() {
     setOpenSkill({ id: mod[(j + 1) % mod.length].id, list });
   }
 
+  // Switching how Chirp talks mid-chat: say so, and the next reply follows the new style.
+  function talkChanged(t: Talk) {
+    if (!messages.some((m) => m.role === "user")) return;
+    setMessages((m) => [
+      ...m,
+      {
+        role: "assistant",
+        content: t === "dbt" ? "Got it! From now on I'll use DBT terms and skill names, so you can learn them as we go." : "Got it! From now on I'll keep it in everyday words, no therapy terms.",
+      },
+    ]);
+  }
+
   function clearChat() {
     try {
       sessionStorage.removeItem(STORE);
@@ -206,7 +222,7 @@ export default function ChatPage() {
                 <li key={id}>
                   <button onClick={() => setOpenSkill({ id, list: suggested })} className="flex w-full items-center gap-2 rounded-xl bg-p-lilac px-3 py-2.5 text-left text-sm font-bold hover:ring-2 hover:ring-purple">
                     <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: getModule(s.module).color }} />
-                    <span className="flex-1">{s.name}</span>
+                    <span className="flex-1">{skillLabel(s, talk)}</span>
                     <ArrowRightIcon className="h-4 w-4" />
                   </button>
                 </li>
@@ -251,7 +267,8 @@ export default function ChatPage() {
             🎭 Practice a talk
           </button>
         )}
-        <button onClick={clearChat} className="chip h-9 border border-hair bg-white px-3.5 text-sm">
+        <TalkSwitch variant="compact" onChange={talkChanged} />
+        <button onClick={clearChat} className="chip h-9 border border-hair bg-white px-3 text-sm">
           Start over
         </button>
       </div>
@@ -306,10 +323,10 @@ export default function ChatPage() {
                     </span>
                   </span>
                   <span className="mt-2 font-display text-lg font-extrabold">Practice a conversation</span>
-                  <span className="text-sm text-soft">Chirp plays the other person so you can rehearse with DBT skills.</span>
+                  <span className="text-sm text-soft">{talk === "dbt" ? "Chirp plays the other person so you can rehearse with DBT skills." : "Chirp plays the other person so you can rehearse what to say."}</span>
                   <span className="mt-2 flex flex-wrap gap-1.5">
                     <span className="chip bg-white">Role-play</span>
-                    <span className="chip bg-white">DEAR MAN</span>
+                    <span className="chip bg-white">{talk === "dbt" ? "DEAR MAN" : "Asking"}</span>
                     <span className="chip bg-white">Boundaries</span>
                   </span>
                 </button>
@@ -343,7 +360,7 @@ export default function ChatPage() {
                       <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs text-white" style={{ background: getModule(s.module).color }} aria-hidden>
                         🃏
                       </span>
-                      {s.name}
+                      {skillLabel(s, talk)}
                     </button>
                   );
                 })}
@@ -408,6 +425,7 @@ export default function ChatPage() {
 
       {picker && (
         <RolePlayPicker
+          talk={talk}
           onClose={() => setPicker(false)}
           onStart={(prompt) => {
             setPicker(false);
@@ -419,7 +437,7 @@ export default function ChatPage() {
       {card && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/50 p-4" role="dialog" aria-modal="true" aria-label={card.name}>
           <div className="w-full max-w-md">
-            <Flashcard skill={card} onBack={closeCard} onNext={nextCard} />
+            <Flashcard skill={card} onBack={closeCard} onNext={nextCard} talk={talk} />
           </div>
         </div>
       )}

@@ -20,6 +20,7 @@ export interface Profile {
   bingoLines?: number; // lines already celebrated
   off?: string[]; // optional features turned off on the "All features" screen
   helper?: boolean; // Helper tips switch
+  talk?: "everyday" | "dbt"; // How Chirp talks (settings + chat shortcut); default everyday
   log?: Record<string, string[]>; // YYYY-MM-DD -> kinds of things done that day (mood, tool, skill, meditate, read, chat)
 }
 

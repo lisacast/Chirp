@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { installTidyText } from "@/lib/tidyText";
 import {
   BookIcon,
   CardsIcon,
@@ -106,9 +105,6 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
     setMenu(false);
   }, [path]);
 
-  useEffect(() => {
-    installTidyText();
-  }, []);
 
   const signedIn = member;
   const showNav = !hideNav && signedIn;

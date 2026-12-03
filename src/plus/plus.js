@@ -18,7 +18,13 @@
 
   // ---------------- device storage (plan + my people only) ----------------
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
-  let S = Object.assign({ phase: ORG.phases[0].id, done: {}, people: {}, name: "" }, load());
+  let S = Object.assign({ phase: ORG.phases[0].id, done: {}, people: {}, name: "", talk: "everyday" }, load());
+  // How Chirp talks: everyday words (default) or DBT terms. Same wording as the main Chirp app.
+  const TALK = BOOT.talk || { options: [], plain: {} };
+  const skillName = (s) => (S.talk === "everyday" && TALK.plain[s.id]) || s.name;
+  const talkSwitch = (full) => full
+    ? `<div class="talkopts" role="radiogroup" aria-label="How Chirp talks">${TALK.options.map((o) => `<button class="talkopt" role="radio" aria-checked="${S.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.desc)}</small><em>${esc(o.example)}</em></span></button>`).join("")}</div>`
+    : `<div class="talk" role="radiogroup" aria-label="How Chirp talks">${TALK.options.map((o) => `<button role="radio" aria-checked="${S.talk === o.id}" data-talk="${o.id}" title="${esc(o.desc)}">${o.id === "dbt" ? "DBT" : "Everyday"}</button>`).join("")}</div>`;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
   const phase = () => ORG.phases.find((p) => p.id === S.phase) || ORG.phases[0];
   const phaseIdx = () => ORG.phases.indexOf(phase());
@@ -296,10 +302,10 @@ ${crisisBar()}`;
   function openSkill(id) {
     const s = SK[id]; if (!s) return;
     const m = MODS[s.module] || {};
-    modal(`<div style="--mc:${m.color}"><p class="kicker" style="color:${m.color}">${esc(m.name || "")}</p><h2 style="font-size:1.7rem;margin-top:2px">${esc(s.name)}</h2>
+    modal(`<div style="--mc:${m.color}"><p class="kicker" style="color:${m.color}">${esc(S.talk === "everyday" ? "Skill card" : m.name || "")}</p><h2 style="font-size:1.7rem;margin-top:2px">${esc(skillName(s))}</h2>${skillName(s) !== s.name ? `<p class="muted small" style="font-weight:700">Skill name: ${esc(s.name)}</p>` : ""}
       <p style="font-weight:700;margin-top:4px">${esc(s.tagline)}</p><p class="muted" style="margin-top:6px">${esc(s.what)}</p>
       <ol class="steps">${s.steps.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ol>
-      <div class="row wrap" style="margin-top:16px"><button class="btn btn-primary" data-fill="${esc("I'd like to practice " + s.name + " on something going on in my life.")}">Practice with Chirp</button><button class="btn btn-outline" data-practiced="${esc(s.id)}">I practiced this</button><button class="btn btn-outline" data-act="closemodal">Close</button></div></div>`);
+      <div class="row wrap" style="margin-top:16px"><button class="btn btn-primary" data-fill="${esc(S.talk === "everyday" ? "I'd like to try \u201c" + skillName(s) + "\u201d on something going on in my life." : "I'd like to practice " + s.name + " on something going on in my life.")}">Practice with Chirp</button><button class="btn btn-outline" data-practiced="${esc(s.id)}">I practiced this</button><button class="btn btn-outline" data-act="closemodal">Close</button></div></div>`);
   }
   function modal(inner, menu = false) {
     $("#layer").innerHTML = `<div class="sheet-bg ${menu ? "menu" : "modal"}" data-act="closebg"><div class="sheet" role="dialog" aria-modal="true">${inner}</div></div>`;
@@ -358,6 +364,7 @@ ${crisisBar()}`;
         <div class="card" style="padding:14px"><b>🩺 Not medical care</b><p class="muted small">Chirp is an AI skills guide, not a counselor, doctor or crisis line. It works alongside your program.</p></div>
       </div></section>
       <p class="muted small" style="margin-top:18px">For ages 13 and up. Made by NewPath Innovations. DBT was developed by Marsha M. Linehan. Learn more at <a href="${esc(ORG.website.href)}" target="_blank" rel="noreferrer">${esc(ORG.website.label)}</a>.</p>
+      <section class="section"><h2>How Chirp talks</h2><p class="sub">Pick the words Chirp uses in chat. You can switch any time, here or at the top of the chat.</p>${talkSwitch(true)}</section>
       <div id="sharecard"></div>
       <div class="row wrap" style="margin-top:14px"><button class="btn btn-outline" data-act="cleardevice">Clear everything on this device</button><button class="btn btn-outline" data-act="signout">Sign out</button></div>`;
     return { html, title: "About" };
@@ -478,7 +485,7 @@ ${crisisBar()}`;
   function vAsk() {
     const html = `
 <div class="chathead"><span class="av">${bird(40)}</span><div><b>Chirp</b><small>Here for you · private, nothing saved</small></div>
-  <div class="acts"><button class="btn btn-outline btn-sm" data-act="begin">${ic("redo")}Begin again</button></div></div>
+  <div class="acts">${talkSwitch(false)}<button class="btn btn-outline btn-sm" data-act="begin">${ic("redo")}Begin again</button></div></div>
 <div class="thread" id="thread" aria-live="polite"></div>
 <form class="composer" data-form="chat"><div id="tip"></div><div class="box"><textarea id="msg" rows="1" maxlength="500" placeholder="Tell Chirp anything" aria-label="Message to Chirp"></textarea><button class="sendbtn" id="send" aria-label="Send">${ic("send")}</button></div>
 <p class="hint">Press Enter to send, Shift + Enter for a new line. Chirp is an AI guide, not a counselor. In crisis, call or text 988.</p></form>`;
@@ -510,7 +517,7 @@ ${crisisBar()}`;
       const c = contactById(x.contact), pd = ORG.personal.find((p) => p.id === x.contact);
       if (c || pd) h += `<div class="contactcard"><p class="kicker" style="margin-bottom:6px">Reach out</p>${c ? contactRow(c, true) : personalRow(pd)}</div>`;
     }
-    if (x.skillIds && x.skillIds.length) h += `<div class="row">${x.skillIds.map((id) => SK[id] ? `<button class="skillpill" style="--mc:${(MODS[SK[id].module] || {}).color}" data-skill="${id}">🃏 ${esc(SK[id].name)}</button>` : "").join("")}</div>`;
+    if (x.skillIds && x.skillIds.length) h += `<div class="row">${x.skillIds.map((id) => SK[id] ? `<button class="skillpill" style="--mc:${(MODS[SK[id].module] || {}).color}" data-skill="${id}">🃏 ${esc(skillName(SK[id]))}</button>` : "").join("")}</div>`;
     if (last && x.quick && x.quick.length && !busy) h += `<div class="quicks">${x.quick.map((q) => `<button class="chip" data-send="${esc(q)}">${esc(q)}</button>`).join("")}</div>`;
     return h ? `<div class="extras">${h}</div>` : "";
   }
@@ -552,7 +559,7 @@ ${crisisBar()}`;
     busy = true; lastError = ""; drawThread();
     try {
       const res = await fetch(BASE + "?do=chat", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
-        body: JSON.stringify({ phase: S.phase, people: Object.fromEntries(ORG.personal.map((p) => [p.id, !!(S.people[p.id] && S.people[p.id].phone)])), messages: chat.map(({ role, content }) => ({ role, content })) }) });
+        body: JSON.stringify({ talk: S.talk, phase: S.phase, people: Object.fromEntries(ORG.personal.map((p) => [p.id, !!(S.people[p.id] && S.people[p.id].phone)])), messages: chat.map(({ role, content }) => ({ role, content })) }) });
       if (res.status === 401) { location.reload(); return; }
       const d = await res.json().catch(() => ({}));
       if (!res.ok || !d.reply) throw new Error(d.error || "x");
@@ -572,6 +579,15 @@ ${crisisBar()}`;
 
   // ---------------- events ----------------
   function onClick(e) {
+    const tk = e.target.closest("[data-talk]");
+    if (tk) {
+      if (S.talk === tk.dataset.talk) return;
+      S.talk = tk.dataset.talk; save();
+      if (chat.some((c) => c.role === "user")) chat.push({ role: "assistant", content: S.talk === "dbt" ? "Got it! From now on I'll use DBT terms and skill names, so you can learn them as we go." : "Got it! From now on I'll keep it in everyday words, no therapy terms." });
+      const scroll = window.scrollY; render(); window.scrollTo(0, scroll);
+      toast(S.talk === "dbt" ? "Chirp will use DBT terms." : "Chirp will use everyday words.");
+      return;
+    }
     const t = e.target.closest("[data-act],[data-send],[data-fill],[data-mode],[data-startmode],[data-skill],[data-phase],[data-filter],[data-goal]");
     if (!t) return;
     if (t.matches("[data-goal]")) { S.done[t.dataset.goal] = t.checked; save(); t.closest(".goal").classList.toggle("done", t.checked); usercard(); if (t.checked) toast("Nice work. Goal ticked off."); return; }
@@ -596,7 +612,7 @@ ${crisisBar()}`;
     else if (a === "printpage") window.print();
     else if (a === "emailplan") location.href = "mailto:?subject=" + encodeURIComponent("My recovery plan") + "&body=" + encodeURIComponent(planText());
     else if (a === "clearpeople") { S.people = {}; save(); render(); toast("Removed from this device."); }
-    else if (a === "cleardevice") { try { localStorage.removeItem(KEY); } catch {} S = { phase: ORG.phases[0].id, done: {}, people: {}, name: "" }; chat = []; render(); toast("Everything on this device was cleared."); }
+    else if (a === "cleardevice") { try { localStorage.removeItem(KEY); } catch {} S = { phase: ORG.phases[0].id, done: {}, people: {}, name: "", talk: "everyday" }; chat = []; render(); toast("Everything on this device was cleared."); }
     else if (a === "signout") { chat = []; fetch(BASE + "?do=logout", { method: "POST" }).finally(() => location.replace(BASE)); }
     else if (a === "beginyes") { chat = []; lastError = ""; $("#layer").innerHTML = ""; drawThread(); const ta = $("#msg"); ta && (ta.value = "", ta.focus()); toast("Fresh start. Nothing from that chat was kept."); }
   }

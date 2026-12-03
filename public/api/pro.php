@@ -292,6 +292,7 @@ function proAppPage(): never
     </div>
     <div><label class="label" for="f-stage">Where they are with DBT</label><span class="help">Helps Chirp decide between reviewing a known skill and teaching a new one.</span>
       <select class="field" id="f-stage" name="stage"><option value="">Not set</option><option>New to DBT skills</option><option>Learning skills, practicing sometimes</option><option>Knows skills, struggles to use them in the moment</option><option>Generalizing and maintaining</option></select></div>
+    <fieldset><legend class="label">Words for this client</legend><span class="help">How Chirp writes scripts, examples and handouts for them.</span><div class="talkopts" role="radiogroup" aria-label="Words for this client" data-talkgroup="full"></div></fieldset>
     <fieldset><legend class="label">What you’re working on</legend><span class="help">Tap all that apply.</span><div class="chips" id="targetChips"></div></fieldset>
     <fieldset><legend class="label">Modules already taught</legend><span class="help">Chirp will favor skills they already know when those fit.</span><div class="chips" id="knownChips"></div></fieldset>
     <div><label class="label" for="f-notes">Anything else that matters</label><span class="help">Patterns, strengths, what has or hasn’t worked. Keep it general.</span>
@@ -310,7 +311,7 @@ function proAppPage(): never
   <div class="c-head">
     <span class="av"><img src="/mascot-128.png" alt="" width="40" height="40"></span>
     <div><h1 id="h-consult">Consult</h1><p class="stat" id="cStat">Step 2 of 3 · nothing is saved</p></div>
-    <div class="acts"><button type="button" class="round" id="copyNotes" hidden>{$i('copy')}<span>Copy notes</span></button></div>
+    <div class="acts"><div class="talk" role="radiogroup" aria-label="Words for this client" data-talkgroup="compact"></div><button type="button" class="round" id="copyNotes" hidden>{$i('copy')}<span>Copy notes</span></button></div>
   </div>
   <div class="tailored" id="tailored"></div>
   <p class="mode-q" id="modeQ">What would you like to do?</p>
@@ -577,6 +578,9 @@ function proChat(): never
 
     $system = proSystemPrompt($catalog) . "\n\nToday's date: " . gmdate('l, F j, Y') . '.';
     $context = "Mode the clinician picked: " . proModeLabel($mode) . "\n" . proSketchText($sketch);
+    // Words for this client (the clinician's switch): DBT terms (default) or everyday words.
+    $talkPrompt = $catalog['talk']['prompts'][($body['talk'] ?? '') === 'everyday' ? 'everyday' : 'dbt'] ?? '';
+    if ($talkPrompt !== '') $context .= "\n\n" . $talkPrompt;
     $model = $settings['model'] ?? getenv('CHIRP_MODEL') ?: 'claude-opus-5-5';
     chirpCount(['pro_msg' => 1, 'pro_mode:' . $mode => 1]);
     @set_time_limit(180);

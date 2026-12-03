@@ -138,6 +138,7 @@
    "id": "wise-mind",
    "module": "mindfulness",
    "name": "Wise Mind",
+   "plain": "Find your calm center",
    "tagline": "Where feeling and thinking meet.",
    "what": "Wise Mind is the part of you that hears both your emotions and your logic, and then knows what to do.",
    "steps": [
@@ -151,6 +152,7 @@
    "id": "observe",
    "module": "mindfulness",
    "name": "Observe",
+   "plain": "Notice what’s around you",
    "tagline": "Notice the world, awaken your senses, live fully.",
    "what": "Just notice what is happening, inside and around you, without trying to change it.",
    "steps": [
@@ -163,6 +165,7 @@
    "id": "describe",
    "module": "mindfulness",
    "name": "Describe",
+   "plain": "Put it into words",
    "tagline": "Clarify your experiences, foster understanding, build empathy.",
    "what": "Put words to what you noticed. Stick to the facts, not opinions.",
    "steps": [
@@ -175,6 +178,7 @@
    "id": "participate",
    "module": "mindfulness",
    "name": "Participate",
+   "plain": "Throw yourself into it",
    "tagline": "Engage wholeheartedly, enhance joy, lessen life's pressures.",
    "what": "Throw yourself fully into what you're doing right now.",
    "steps": [
@@ -187,6 +191,7 @@
    "id": "non-judgmental",
    "module": "mindfulness",
    "name": "Non-Judgmental Stance",
+   "plain": "Drop the judgments",
    "tagline": "Acceptance opens doors, fostering peace and understanding.",
    "what": "Notice without labeling things as good or bad, right or wrong.",
    "steps": [
@@ -199,6 +204,7 @@
    "id": "one-mindfully",
    "module": "mindfulness",
    "name": "One-Mindfully",
+   "plain": "One thing at a time",
    "tagline": "Focus, embrace the moment, increase satisfaction.",
    "what": "Do one thing at a time, with your full attention.",
    "steps": [
@@ -211,6 +217,7 @@
    "id": "effectively",
    "module": "mindfulness",
    "name": "Effectively",
+   "plain": "Do what works",
    "tagline": "Meet goals, create harmony, unlock potential.",
    "what": "Focus on what works, instead of what's \"fair\" or \"right.\"",
    "steps": [
@@ -223,6 +230,7 @@
    "id": "accepts",
    "module": "distress-tolerance",
    "name": "Distract (ACCEPTS)",
+   "plain": "Take your mind off it",
    "tagline": "Create distance from intense emotions for relief.",
    "what": "Shift your attention for a while so a big feeling can cool down.",
    "steps": [
@@ -239,6 +247,7 @@
    "id": "self-soothe",
    "module": "distress-tolerance",
    "name": "Self-Soothe with Five Senses",
+   "plain": "Comfort your five senses",
    "tagline": "Engage your senses to create calm and peace.",
    "what": "Be kind to yourself through sight, sound, smell, taste and touch.",
    "steps": [
@@ -253,6 +262,7 @@
    "id": "improve",
    "module": "distress-tolerance",
    "name": "Improve the Moment (IMPROVE)",
+   "plain": "Make this moment better",
    "tagline": "Make a hard moment a little more bearable.",
    "what": "Small mental moves that make right now easier to get through.",
    "steps": [
@@ -269,6 +279,7 @@
    "id": "pros-cons",
    "module": "distress-tolerance",
    "name": "Pros and Cons",
+   "plain": "Weigh it up first",
    "tagline": "Think it through before acting on an urge.",
    "what": "Compare what happens if you act on an urge versus if you ride it out.",
    "steps": [
@@ -282,6 +293,7 @@
    "id": "comparisons",
    "module": "distress-tolerance",
    "name": "Comparisons",
+   "plain": "See it from a new angle",
    "tagline": "Find perspective in others' experiences.",
    "what": "Gain perspective by comparing now to harder times you've survived.",
    "steps": [
@@ -294,6 +306,7 @@
    "id": "opposite-action-dt",
    "module": "distress-tolerance",
    "name": "Opposite Action",
+   "plain": "Do the opposite of the urge",
    "tagline": "Do the opposite of an urge that won't help.",
    "what": "When an emotion pushes you toward something unhelpful, act the opposite way.",
    "steps": [
@@ -306,6 +319,7 @@
    "id": "radical-acceptance",
    "module": "distress-tolerance",
    "name": "Radical Acceptance",
+   "plain": "Accept what you can’t change",
    "tagline": "Fully accept reality to reduce suffering.",
    "what": "Accept what you can't change, completely. Accepting is not the same as approving.",
    "steps": [
@@ -319,6 +333,7 @@
    "id": "turning-the-mind",
    "module": "distress-tolerance",
    "name": "Turning the Mind",
+   "plain": "Choose acceptance again",
    "tagline": "Choose acceptance again and again.",
    "what": "Acceptance is a choice you make over and over, like turning down a path.",
    "steps": [
@@ -331,6 +346,7 @@
    "id": "willingness",
    "module": "distress-tolerance",
    "name": "Willingness",
+   "plain": "Stay open to the moment",
    "tagline": "Be open to the moment as it is.",
    "what": "Willingness means doing what the situation needs. Willfulness is refusing, sitting on your hands, or insisting.",
    "steps": [
@@ -344,6 +360,7 @@
    "id": "name-emotions",
    "module": "emotion-regulation",
    "name": "Identify and Label Emotions",
+   "plain": "Name the feeling",
    "tagline": "Learn to identify and express feelings.",
    "what": "Naming a feeling helps tame it.",
    "steps": [
@@ -357,6 +374,7 @@
    "id": "obstacles",
    "module": "emotion-regulation",
    "name": "Identify Obstacles to Changing Emotions",
+   "plain": "Spot what keeps you stuck",
    "tagline": "Recognize emotions as guides.",
    "what": "Emotions have jobs: they warn us, motivate us and communicate. Knowing why a feeling sticks around helps you change it.",
    "steps": [
@@ -369,6 +387,7 @@
    "id": "please",
    "module": "emotion-regulation",
    "name": "Reduce Vulnerability (PLEASE)",
+   "plain": "Take care of your body",
    "tagline": "Care for your body to balance emotions.",
    "what": "Taking care of your body makes big emotions less likely to take over.",
    "steps": [
@@ -384,6 +403,7 @@
    "id": "positive-events",
    "module": "emotion-regulation",
    "name": "Increase Positive Emotional Events",
+   "plain": "Add more good moments",
    "tagline": "Seek joy and fulfillment.",
    "what": "Add small pleasant moments every day, and work toward things you care about.",
    "steps": [
@@ -396,6 +416,7 @@
    "id": "mindful-emotions",
    "module": "emotion-regulation",
    "name": "Mindfulness of Current Emotions",
+   "plain": "Ride the wave of a feeling",
    "tagline": "Observe emotions without judgment.",
    "what": "Let a feeling be there, like a wave, without pushing it away or holding on.",
    "steps": [
@@ -409,6 +430,7 @@
    "id": "opposite-action-er",
    "module": "emotion-regulation",
    "name": "Take Opposite Action",
+   "plain": "Act opposite to the feeling",
    "tagline": "Challenge overpowering emotions with opposite actions.",
    "what": "If an emotion doesn't fit the facts, acting opposite to it can shrink it.",
    "steps": [
@@ -422,6 +444,7 @@
    "id": "apply-dt",
    "module": "emotion-regulation",
    "name": "Apply Distress Tolerance",
+   "plain": "Get through the hardest moment",
    "tagline": "When it's too much, get through it first.",
    "what": "When an emotion is too intense to work on, use distress tolerance skills to get through the moment first.",
    "steps": [
@@ -434,6 +457,7 @@
    "id": "dear-man",
    "module": "interpersonal",
    "name": "DEAR MAN",
+   "plain": "Ask for what you need",
    "tagline": "Clearly ask for what you need.",
    "what": "A script for asking for something or saying no, so you're more likely to get what you need.",
    "steps": [
@@ -450,6 +474,7 @@
    "id": "give",
    "module": "interpersonal",
    "name": "GIVE",
+   "plain": "Keep things good with people",
    "tagline": "Keep the relationship strong.",
    "what": "How to talk so the other person feels respected and the relationship stays good.",
    "steps": [
@@ -463,6 +488,7 @@
    "id": "fast",
    "module": "interpersonal",
    "name": "FAST",
+   "plain": "Stand up for yourself",
    "tagline": "Keep your self-respect.",
    "what": "How to stay true to yourself in a conversation.",
    "steps": [
@@ -476,6 +502,7 @@
    "id": "stop",
    "module": "distress-tolerance",
    "name": "STOP",
+   "plain": "Pause before you act",
    "tagline": "Pause before acting on an urge.",
    "what": "A fast brake for moments when an urge is about to take over.",
    "steps": [
@@ -489,6 +516,7 @@
    "id": "tipp",
    "module": "distress-tolerance",
    "name": "TIPP",
+   "plain": "Cool your body down fast",
    "tagline": "Change body chemistry to come down fast.",
    "what": "Body-based skills for very high arousal, when thinking skills can't get through yet.",
    "steps": [
@@ -502,6 +530,7 @@
    "id": "check-the-facts",
    "module": "emotion-regulation",
    "name": "Check the Facts",
+   "plain": "Does the feeling fit the facts?",
    "tagline": "Does the emotion fit the facts?",
    "what": "Compares the emotion and its intensity with what actually happened, to decide whether to act on it or change it.",
    "steps": [
@@ -515,6 +544,7 @@
    "id": "problem-solving",
    "module": "emotion-regulation",
    "name": "Problem Solving",
+   "plain": "Solve it step by step",
    "tagline": "When the emotion fits, change the situation.",
    "what": "A step-by-step way to change a situation when the emotion fits the facts.",
    "steps": [
@@ -528,6 +558,7 @@
    "id": "abc",
    "module": "emotion-regulation",
    "name": "Accumulate Positives and Build Mastery",
+   "plain": "Build a life you enjoy",
    "tagline": "Build a life with more good in it.",
    "what": "Short-term pleasant events, long-term values-based goals and doing things that build competence, to lower emotional vulnerability.",
    "steps": [
@@ -540,6 +571,7 @@
    "id": "cope-ahead",
    "module": "emotion-regulation",
    "name": "Cope Ahead",
+   "plain": "Practice for a hard moment",
    "tagline": "Rehearse a hard moment before it comes.",
    "what": "Plans and mentally rehearses coping for a situation that is likely to trigger strong emotions.",
    "steps": [
@@ -553,6 +585,7 @@
    "id": "validation",
    "module": "interpersonal",
    "name": "Validation",
+   "plain": "Show you understand",
    "tagline": "Show others, and yourself, that feelings make sense.",
    "what": "Communicating that someone's feelings, thoughts and actions make sense in context, without having to agree.",
    "steps": [
@@ -567,6 +600,7 @@
    "id": "dialectics",
    "module": "interpersonal",
    "name": "Walking the Middle Path",
+   "plain": "Find the middle ground",
    "tagline": "Hold two truths at once.",
    "what": "Dialectical thinking and balance between acceptance and change, especially useful in family conflict.",
    "steps": [
@@ -580,6 +614,7 @@
    "id": "behavior-change",
    "module": "interpersonal",
    "name": "Changing Behavior with Reinforcement",
+   "plain": "Reward what you want more of",
    "tagline": "Reward what you want more of.",
    "what": "Using reinforcement, extinction and shaping to increase wanted behaviors in self or others.",
    "steps": [
@@ -593,6 +628,7 @@
    "id": "self-validation",
    "module": "emotion-regulation",
    "name": "Self-Validation",
+   "plain": "Be kind to your own feelings",
    "tagline": "Treat your own feelings as making sense.",
    "what": "Acknowledging your own emotions and reactions as understandable, to reduce shame and secondary emotions.",
    "steps": [
@@ -602,5 +638,27 @@
     "Choose a skill from a place of respect."
    ]
   }
- ]
+ ],
+ "talk": {
+  "options": [
+   {
+    "id": "everyday",
+    "label": "Everyday words",
+    "short": "Everyday",
+    "desc": "Plain, friendly talk with no therapy terms.",
+    "example": "“Let’s try something to calm your body down.”"
+   },
+   {
+    "id": "dbt",
+    "label": "DBT terms",
+    "short": "DBT terms",
+    "desc": "Uses skill names like TIPP and DEAR MAN, so you learn the language of DBT.",
+    "example": "“Let’s try TIPP, a distress tolerance skill.”"
+   }
+  ],
+  "prompts": {
+   "everyday": "Client wording: EVERYDAY WORDS (the clinician's choice for this client).\n- Keep talking to the clinician in normal DBT terms.\n- Anything written for the client to hear or read (scripts, examples, practice assignments, handout wording) uses plain everyday words with no DBT acronyms or jargon, because this client doesn't want it to feel like therapy training. For example \"Let's try something to calm your body down: cold water on your face\" rather than \"Let's use TIPP\".\n- When you role-play the client, the client talks in everyday words too.",
+   "dbt": "Client wording: DBT TERMS (the clinician's choice for this client).\n- The clinician wants this client to become familiar with DBT language.\n- In anything written for the client (scripts, examples, practice assignments, handout wording), name the skill and its module and briefly explain acronyms the first time, for example \"TIPP (Temperature, Intense exercise, Paced breathing, Paired muscle relaxation)\"."
+  }
+ }
 }
