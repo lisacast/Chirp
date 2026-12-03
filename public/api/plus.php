@@ -16,6 +16,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/metrics-lib.php';
 define('CHIRP_PLUS_APP', true);
 require_once __DIR__ . '/plus-manage.php';
+require_once __DIR__ . '/og-lib.php';
 
 // Shared preview password, stored only as a hash (the code is public on GitHub).
 // To change it: php -r 'echo password_hash("NEW", PASSWORD_DEFAULT);' and paste the hash here,
@@ -507,7 +508,7 @@ function plusOverviewPage(array $orgs, string $err = '', array $in = []): never
     header('Content-Type: text/html; charset=utf-8');
     if ($err !== '') http_response_code(422);
     $head = plusHead('Chirp for clinics, programs and groups · Partner with Chirp', '/plus', null, true);
-    $head = str_replace('</head>', '<meta name="description" content="Chirp+ and Chirp Pro bring DBT skills practice to your clients, participants or group between sessions. Your logo, your program stages, a staff dashboard that never shows chats, and simple monthly pricing."><link rel="canonical" href="https://playchirp.com/plus"></head>', $head);
+    $head = str_replace('</head>', '<meta name="description" content="Chirp+ and Chirp Pro bring DBT skills practice to your clients, participants or group between sessions. Your logo, your program stages, a staff dashboard that never shows chats, and simple monthly pricing.">' . chirpOgTags('https://playchirp.com/plus', 'Partner with Chirp: DBT skills practice for your program', 'Chirp with your logo and program stages, a staff dashboard that never shows anyone\'s chats, and simple monthly pricing for clinics, programs and groups.', 'chirp-og-partners.png', 'Partner with Chirp: DBT skills practice for your program, with your logo') . '<link rel="canonical" href="https://playchirp.com/plus"></head>', $head);
     echo $head;
     $pw = plusPowered();
     $val = [];

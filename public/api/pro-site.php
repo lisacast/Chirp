@@ -4,9 +4,10 @@
 // public guide. Included by pro.php only.
 declare(strict_types=1);
 defined('CHIRP_PRO') || exit;
+require_once __DIR__ . '/og-lib.php';
 
 /** <head> for public pages: indexable, with a description and the site stylesheet. */
-function proSiteHead(string $title, string $desc, bool $index = true): string
+function proSiteHead(string $title, string $desc, bool $index = true, string $url = 'https://playchirp.com/pro'): string
 {
     $v = PRO_VERSION;
     header("Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; base-uri 'none'; frame-ancestors 'none'");
@@ -15,8 +16,8 @@ function proSiteHead(string $title, string $desc, bool $index = true): string
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
         . ($index ? '' : '<meta name="robots" content="noindex, nofollow">')
         . '<meta name="theme-color" content="#ffffff"><title>' . htmlspecialchars($title) . '</title>'
-        . '<meta name="description" content="' . $d . '"><meta property="og:title" content="' . htmlspecialchars($title) . '"><meta property="og:description" content="' . $d . '">'
-        . '<meta property="og:image" content="https://playchirp.com/og/chirp-og.png"><link rel="canonical" href="https://playchirp.com/pro">'
+        . '<meta name="description" content="' . $d . '">'
+        . ($index ? chirpOgTags($url, $title, $desc, 'chirp-og-pro.png', 'Chirp Pro: help clients practice the DBT skills you teach') . '<link rel="canonical" href="' . htmlspecialchars($url) . '">' : '')
         . '<link rel="icon" href="/icon-192.png?v=3">'
         . '<link rel="preload" href="/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>'
         . '<link rel="stylesheet" href="/pro?asset=css&amp;v=' . $v . '"><link rel="stylesheet" href="/pro?asset=sitecss&amp;v=' . $v . '"></head>';
@@ -256,7 +257,7 @@ function proPlanButtons(array $v): string
 function proPublicGuide(): never
 {
     header('Content-Type: text/html; charset=utf-8');
-    echo proSiteHead('Chirp Pro guide for therapists', 'How Chirp Pro works: getting started, the five consult modes, practice plans, linking clients, clinical guidance, risk and privacy.');
+    echo proSiteHead('Chirp Pro guide for therapists', 'How Chirp Pro works: getting started, the five consult modes, practice plans, linking clients, clinical guidance, risk and privacy.', true, 'https://playchirp.com/pro?page=guide');
     echo '<body class="lp">' . proSiteTop() . '<main class="lp-sec"><div class="lp-wrap lp-guide">' . proGuideHtml()
         . '<div class="lp-cta mt15"><a class="btn btn-primary" href="/pro#request">Request setup</a><a class="btn btn-secondary" href="/pro#pricing">See pricing</a></div></div></main>'
         . proSiteFoot() . proTidyScript() . '</body></html>';

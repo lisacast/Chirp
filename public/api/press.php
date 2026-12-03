@@ -6,6 +6,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/press-lib.php';
 require_once __DIR__ . '/press-view.php';
+require_once __DIR__ . '/og-lib.php';
 
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -97,7 +98,7 @@ function pressPage(callable $h, array $v, array $errors, bool $done): string {
     $o = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<title>Press and media · Chirp</title><meta name="description" content="Press information for Chirp, the DBT skills app, and a form to request an interview, images or an exclusive article.">'
         . '<link rel="icon" href="/chirp-icon-v3.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><link rel="canonical" href="https://playchirp.com/press">'
-        . '<meta property="og:title" content="Press and media · Chirp"><meta property="og:image" content="https://playchirp.com/og/chirp-og.png">'
+        . chirpOgTags('https://playchirp.com/press', 'Press and media · Chirp', 'Press information for Chirp, the DBT skills app, and a form to request an interview, images or an exclusive article.', 'chirp-og-news.png', 'Chirp press room: news, articles and images')
         . '<style>' . pressCss() . '</style></head><body>'
         . '<header class="bar"><a class="brand" href="/"><img src="/mascot-128.png" alt="" width="36" height="36"><b>Chirp</b></a><a class="btn ghost sm" href="/">Visit playchirp.com</a></header><main>';
 

@@ -25,15 +25,23 @@ export const KEYWORDS = [
   "coping skills app",
 ];
 
+/** Share images (1200x630) for sections that have their own; made by scripts/og/render.js. */
+const OG_BY_SECTION: Record<string, { url: string; alt: string }> = {
+  "/gift": { url: "/og/chirp-og-gift.png", alt: "Gift Chirp: give someone DBT skills practice" },
+  "/groups": { url: "/og/chirp-og-groups.png", alt: "Chirp for groups: cover DBT skills practice for the people you serve" },
+  "/learn": { url: "/og/chirp-og-learn.png", alt: "Free, plain-language guides to DBT skills from Chirp" },
+};
+
 /** Metadata for one public page: title, description, canonical URL and share card. */
 export function pageMeta(path: string, title: string, description: string, extra: Partial<Metadata> = {}): Metadata {
   const url = path === "/" ? "/" : `${path.replace(/\/$/, "")}/`;
+  const img = OG_BY_SECTION["/" + path.split("/")[1]] ?? { url: OG_IMAGE, alt: "Chirp, the DBT skills app" };
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: "website", url, title, description, siteName: SITE_NAME, images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Chirp, the DBT skills app" }] },
-    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE] },
+    openGraph: { type: "website", url, title, description, siteName: SITE_NAME, locale: "en_US", images: [{ url: img.url, width: 1200, height: 630, alt: img.alt }] },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: img.url, alt: img.alt }] },
     ...extra,
   };
 }

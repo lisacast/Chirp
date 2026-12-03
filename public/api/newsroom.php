@@ -6,6 +6,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/press-lib.php';
 require_once __DIR__ . '/press-view.php';
+require_once __DIR__ . '/og-lib.php';
 
 header('Cache-Control: public, max-age=300');
 header('X-Content-Type-Options: nosniff');
@@ -36,7 +37,7 @@ foreach (array_slice($p['facts'] ?? [], 0, 10) as $f) $facts .= '<div class="fac
 $o = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     . '<title>Press room · Chirp</title><meta name="description" content="News releases, articles, images and logos for Chirp, the DBT skills app from NewPath Innovations. Free to use with credit to Chirp.">'
     . '<link rel="icon" href="/chirp-icon-v3.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><link rel="canonical" href="https://playchirp.com/newsroom/">'
-    . '<meta property="og:title" content="Chirp press room"><meta property="og:description" content="News releases, articles, images and logos for Chirp, the DBT skills app."><meta property="og:image" content="https://playchirp.com/og/chirp-og.png">'
+    . chirpOgTags('https://playchirp.com/newsroom/', 'Chirp press room: news, articles and images', 'News releases, articles, images and logos for Chirp, the DBT skills app. Free to use in stories and posts, with credit to Chirp and a link.', 'chirp-og-news.png', 'Chirp press room: news, articles and images')
     . '<style>' . pressCss() . '.nr-top{padding:18px 0 4px;max-width:860px}.nr-contact{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px;font-size:15px}.lib .doc h3{font-size:18px}</style></head><body>'
     . '<header class="bar"><a class="brand" href="/"><img src="/mascot-128.png" alt="" width="36" height="36"><b>Chirp</b></a><a class="btn ghost sm" href="/">Visit playchirp.com</a></header><main>';
 
