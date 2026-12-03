@@ -68,7 +68,7 @@ I searched LinkedIn's group directory from your account on Dec 3, 2026. Member c
 - Behavioral Health Network · 25,477 · private
 - Mental Health Change Agents, Advocates, Motivational Speakers, Clinicians · 910,862 · public
 
-**Journalists and writers.** LinkedIn groups for health journalists are small (Healthcare Writers has 1,026 members). Journalists are best reached directly: a short, personal note with the pitch emails in your press kit, and a link to playchirp.com/press, where they can request an exclusive article. The Dec 17 post invites them openly.
+**Journalists and writers.** LinkedIn groups for health journalists are small (Healthcare Writers has 1,026 members). Journalists are best reached directly: a short, personal note with the pitch emails in your press kit, and a link to playchirp.com/press plus its password, so they can request an exclusive article. The Dec 17 post invites them openly.
 
 **How we'd use the groups**
 1. Request to join the 18 groups above (most approve within a few days).
@@ -78,7 +78,7 @@ I searched LinkedIn's group directory from your account on Dec 3, 2026. Member c
 
 ## One-time profile touches (with your OK)
 
-- Add playchirp.com/press and playchirp.com to your Featured section, so the "link on my profile" line works.
+- Add playchirp.com to your Featured section, so the "link on my profile" line works. (The press page has a password, so it's shared by message instead.)
 - Add "Founder, Chirp" to your headline, for example: "Founder, Chirp: DBT skills in your pocket · NewPath Innovations · Product, Partnerships & Growth".
 
 ---
@@ -136,7 +136,7 @@ In DBT training they tell you to practice when you're only a little irritated, o
 
 I still think about that six-year-old. I wish I could tell her she'd feel things deeply her whole life, and that she'd learn what to do when those feelings showed up. I built Chirp because I want more people to have that chance.
 
-If you work with teens or adults who are learning DBT, or you write about mental health, I'd love to hear from you. You can try Chirp free for 14 days at playchirp.com, and journalists can find our press page at playchirp.com/press.
+If you work with teens or adults who are learning DBT, or you write about mental health, I'd love to hear from you. You can try Chirp free for 14 days at playchirp.com, and journalists are welcome to message me for access to our press page.
 
 *Chirp is an educational skills app, not a medical service. If you're in crisis, call or text 988 in the US, or text HOME to 741741.*
 
@@ -178,7 +178,7 @@ I'd love to help you tell a useful story. Here's what I can offer:
 • Images, logos and a short video
 • A free account so you can try every part of Chirp yourself
 
-You can request any of these on our press page (it's in my Featured section), or just send me a message here.
+Just send me a message here, and I'll share access to our press page, where you can request any of these.
 
 And if you know someone who writes about this space, I'd be so grateful if you passed this along. Thank you!
 

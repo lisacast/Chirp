@@ -13,6 +13,26 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 
 $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
+
+// The owner asked for this page to be behind a simple shared password.
+const PRESS_PASSWORD = 'dbt';
+$pass = hash('sha256', 'chirp-press|' . PRESS_PASSWORD);
+$secure = !empty($_SERVER['HTTPS']) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['do'] ?? '') === 'unlock') {
+    $ok = !chirpThrottle('presspw', 10) && hash_equals(PRESS_PASSWORD, strtolower(trim((string) ($_POST['pw'] ?? ''))));
+    if ($ok) {
+        setcookie('chirp_press', $pass, ['expires' => time() + 60 * 86400, 'path' => '/', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Lax']);
+        header('Location: /press', true, 303);
+        exit;
+    }
+    echo pressLockPage($h, true);
+    exit;
+}
+if (!hash_equals($pass, (string) ($_COOKIE['chirp_press'] ?? ''))) {
+    header('X-Robots-Tag: noindex');
+    echo pressLockPage($h, false);
+    exit;
+}
 $in = fn(string $k, int $max) => mb_substr(trim(str_replace(["\r\n", "\r"], "\n", (string) ($_POST[$k] ?? ''))), 0, $max);
 $errors = [];
 $done = false;
@@ -108,6 +128,17 @@ function pressPage(callable $h, array $v, array $errors, bool $done): string {
         . '<label>Anything else? <span class="opt">(optional)</span><textarea class="field" name="notes" rows="3">' . $val('notes') . '</textarea></label>'
         . '<button class="btn big">Send my request</button><p class="fine">We use your details only to reply to this request. See our <a href="/privacy/">privacy policy</a>.</p></form></section>';
     return $o . '</main>' . pressFoot() . '</body></html>';
+}
+
+function pressLockPage(callable $h, bool $wrong): string {
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Press and media · Chirp</title><link rel="icon" href="/chirp-icon-v3.ico" sizes="any"><style>' . pressCss() . '</style></head><body>'
+        . '<header class="bar"><a class="brand" href="/"><img src="/mascot-128.png" alt="" width="36" height="36"><b>Chirp</b></a></header><main>'
+        . '<form class="card done" method="post" action="/press"><img src="/mascot-128.png" alt="" width="72" height="72"><h1>Press and media</h1>'
+        . '<p>This page is for journalists, bloggers and clinicians working with Chirp. Please enter the password you were given.</p>'
+        . ($wrong ? '<div class="err" role="alert">That password isn’t right. Please try again, or email support@playchirp.com.</div>' : '')
+        . '<input type="hidden" name="do" value="unlock"><label style="text-align:left">Password<input class="field" type="password" name="pw" autocomplete="off" required autofocus></label>'
+        . '<button class="btn big">Open the press page</button>'
+        . '<p class="sub" style="margin-top:14px">Don’t have it? Email <a href="mailto:support@playchirp.com">support@playchirp.com</a>.</p></form></main>' . pressFoot() . '</body></html>';
 }
 
 function pressFoot(): string {

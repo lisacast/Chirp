@@ -81,7 +81,7 @@ function hubPressView(string $notice = ''): string {
     // Requests
     $o .= '<h2 id="requests">Exclusive article requests</h2><p class="sub">When someone fills in the form at <a href="https://playchirp.com/press" target="_blank" rel="noopener">playchirp.com/press</a>, a draft written just for them lands here and in your support@playchirp.com inbox. Open one to edit it, then copy it, download it or open an email to them.</p>';
     if (!$requests) {
-        $o .= '<div class="card"><p class="sub">No requests yet. Share the link <b>playchirp.com/press</b> in pitches and on LinkedIn, and requests will appear here.</p>' . hubCopyLine('Link', 'https://playchirp.com/press') . '</div>';
+        $o .= '<div class="card"><p class="sub">No requests yet. Share the link <b>playchirp.com/press</b> and its password with journalists, and requests will appear here.</p>' . hubCopyLine('Link', 'https://playchirp.com/press') . hubCopyLine('Password', 'dbt') . '</div>';
     } else {
         $o .= '<div class="tablewrap"><table><tr><th>Received</th><th>Outlet</th><th>From</th><th>Wants</th><th>Status</th><th></th></tr>';
         foreach ($requests as $r) {
@@ -131,7 +131,7 @@ function hubPressView(string $notice = ''): string {
             . '<div class="top"><div><h3>' . hubH($as['title']) . '</h3><p class="sub">' . hubH($as['note']) . '</p></div><a class="btn sm" href="' . hubFileUrl($as['file'], true) . '">⬇ Download</a></div></article>';
     }
     $o .= '</div><div class="cards" style="margin-top:16px"><article class="card tone-yellow"><h3>Chirp presentation</h3><p>The slide deck about Chirp, ready to share with partners, clinics and journalists.</p><div class="row"><a class="btn sm" href="' . hubH($p['deck'] ?? '') . '" target="_blank" rel="noopener">Open the deck ↗</a></div>' . hubCopyLine('Link', $p['deck'] ?? '') . '</article>'
-        . '<article class="card tone-mint"><h3>Public press page</h3><p>Send journalists here for quick facts and to request an interview, images or an exclusive article.</p>' . hubCopyLine('Link', 'https://playchirp.com/press') . '</article></div>';
+        . '<article class="card tone-mint"><h3>Public press page</h3><p>Send journalists here for quick facts and to request an interview, images or an exclusive article. Share the password along with the link.</p>' . hubCopyLine('Link', 'https://playchirp.com/press') . hubCopyLine('Password', 'dbt') . '</article></div>';
     return $o;
 }
 
