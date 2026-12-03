@@ -9,6 +9,7 @@ require_once __DIR__ . '/hub-lib.php';
 require_once __DIR__ . '/hub-press.php';
 require_once __DIR__ . '/gift-lib.php';
 require_once __DIR__ . '/outreach-lib.php';
+require_once __DIR__ . '/payers-lib.php';
 require_once __DIR__ . '/ops-lib.php';
 require_once __DIR__ . '/support-lib.php';
 
@@ -155,6 +156,14 @@ if ($notice !== '') { $GLOBALS['settingsNotice'] = $notice; $_GET['view'] = 'set
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array((string) ($_POST['do'] ?? ''), ['audio_upload', 'audio_remove'], true)) {
     $GLOBALS['hubNotice'] = $csrfOk() ? outreachAudioPost() : 'Your session expired. Please try again.';
 }
+if (($_GET['view'] ?? '') === 'payers' && ($_GET['csv'] ?? '') === '1') payersCsv();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'payer_')) {
+    if (!$csrfOk()) $GLOBALS['hubNotice'] = 'Your session expired. Please try again.';
+    elseif ($_POST['do'] === 'payer_export') $GLOBALS['hubNotice'] = payersExport(array_map('strval', (array) ($_POST['ids'] ?? [])));
+    else { $_SESSION['payer_notice'] = payersPost(); header('Location: /admin?view=payers' . (in_array($_POST['do'], ['payer_track', 'payer_drafted', 'payer_remove'], true) ? '&tab=talks' : ($_POST['do'] === 'payer_restore' ? '' : ($_POST['do'] === 'payer_add' ? '&tab=' . (($_POST['stage'] ?? 'draft') === 'draft' ? 'drafts' : 'talks') : ''))), true, 303); exit; }
+}
+if (!empty($_SESSION['payer_notice'])) { $GLOBALS['hubNotice'] = $_SESSION['payer_notice']; unset($_SESSION['payer_notice']); }
+if (isset($_GET['exported'])) $GLOBALS['hubNotice'] = 'Exported ' . (int) $_GET['exported'] . ' draft' . ((int) $_GET['exported'] === 1 ? '' : 's') . '. Open the file in your email app to edit and send. They’re now listed here.';
 $view = (string) ($_GET['view'] ?? 'home');
 if (!isset(HUB_VIEWS[$view])) $view = 'home';
 if ($view !== 'numbers') page(HUB_VIEWS[$view][1] . ' · Chirp Internal', hubShell($view, hubView($view), $cspNonce));
