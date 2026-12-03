@@ -130,6 +130,14 @@
   </div>
 </section>
 
+<!-- N6: How Chirp talks lever -->
+<section class="v" id="n6" style="background:var(--page)">
+  <div class="scene" id="n6a">
+    <div class="hook" style="font-size:96px"><span class="l">Never heard of DBT?</span><span class="l p">Perfect. Start anyway.</span></div>
+    <img src="mascot.png" id="n6bird" style="width:440px;margin-top:80px">
+  </div>
+</section>
+
 <template id="endtpl">
   <div class="end">
     <img class="bird" src="mascot.png">
@@ -141,6 +149,7 @@
 </template>
 
 <script src="common.js"></script>
+<script src="lever.js"></script>
 <script>
 const V = location.hash.slice(1) || 'n1';
 const v = document.getElementById(V); v.classList.add('on'); brand(v);
@@ -229,6 +238,14 @@ if (V === 'n5') {
   const c = $('#n5c'); anim(c, IN(t, .5, 'slideup')); lines('#n5c', t + .4);
   anim($('#n5cap'), IN(t + 1.4)); anim($('#n5bird'), IN(t + 1.8, .6, 'popin'), `bob 1.6s ease-in-out ${t + 2.4}s infinite`);
   end(v, t + 4.6); window.DURATION = t + 8.0;
+}
+if (V === 'n6') {
+  scene($('#n6a'), 0); lines('#n6a', .2);
+  anim($('#n6bird'), IN(1.1, .6, 'popin'), 'bob 1.6s ease-in-out 1.7s infinite');
+  const t = chirpLever(v, 2.8, { bg: 'var(--p-yellow)', hook: ['Learn the DBT words,', 'or skip them. Your call.'],
+    pairs: [["Let's try TIPP, a distress tolerance skill, right now."], [0, "Let's cool your body down fast, starting with cold water."], ["Before you reply, try checking in with Wise Mind."], [0, "Let's find your calm center before you reply."]],
+    flips: [2.6, 5.0, 7.4], len: 11.4, cap: 'Same skills, your words. Everyday words is the default, and you can switch any time.' });
+  end(v, t); window.DURATION = t + 3.4;
 }
 </script>
 </body></html>
