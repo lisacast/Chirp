@@ -74,7 +74,7 @@ function pressContent(): array {
  */
 function pressGenerate(array $r): array {
     $settings = pressPrivateSettings();
-    $apiKey = $settings['anthropic_api_key'] ?? getenv('ANTHROPIC_API_KEY') ?: '';
+    $apiKey = chirpAnthropicKey();
     if ($apiKey === '') throw new RuntimeException('No API key is set up.');
     $autoload = __DIR__ . '/vendor/autoload.php';
     if (!is_file($autoload)) throw new RuntimeException('vendor/autoload.php is missing.');

@@ -71,7 +71,7 @@ if (rateLimited(clientIp())) {
     respond(safeFallback($keywordRisk, "Whoa, that's a lot of chirping! Let's take a breath and try again in a minute.", $config));
 }
 
-$apiKey = $settings['anthropic_api_key'] ?? getenv('ANTHROPIC_API_KEY') ?: '';
+$apiKey = chirpAnthropicKey();
 if ($apiKey === '') {
     respond(safeFallback($keywordRisk, "Chirp's chat isn't connected yet (no API key is set up). You can still explore the skills library and mindful exercises!", $config));
 }
@@ -85,6 +85,9 @@ require $autoload;
 
 $mood = isset($body['mood']) && is_string($body['mood']) ? mb_substr($body['mood'], 0, 30) : '';
 $system = $config['systemPrompt'] . "\n\nToday's date: " . gmdate('l, F j, Y') . '.' . ($mood !== '' ? "\n\nThe person picked this mood when they arrived: {$mood}." : '');
+// How Chirp talks (member's setting): everyday words (default) or DBT terms.
+$talk = ($body['talk'] ?? '') === 'dbt' ? 'dbt' : 'everyday';
+$talkPrompt = (string) ($config['talkPrompts'][$talk] ?? '');
 $model = $settings['model'] ?? getenv('CHIRP_MODEL') ?: 'claude-opus-5-5';
 
 try {
@@ -94,7 +97,10 @@ try {
         maxTokens: 2000,
         betas: ['server-side-fallback-2026-07-01'],
         fallbacks: 'default',
-        system: [['type' => 'text', 'text' => $system, 'cacheControl' => ['type' => 'ephemeral']]],
+        system: array_values(array_filter([
+            ['type' => 'text', 'text' => $system, 'cacheControl' => ['type' => 'ephemeral']],
+            $talkPrompt !== '' ? ['type' => 'text', 'text' => $talkPrompt] : null,
+        ])),
         messages: $history,
         outputConfig: [
             'effort' => 'low',

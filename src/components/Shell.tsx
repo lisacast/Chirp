@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { glueLastWords } from "@/lib/noWidows";
 import {
   BookIcon,
   CardsIcon,
@@ -25,6 +24,7 @@ import { getAccount } from "@/lib/account";
 import { isOn } from "@/lib/features";
 import { bingoState } from "@/data/bingo";
 import { trackPage } from "@/lib/track";
+import { startActiveTime } from "@/lib/share"; // clients
 
 interface ShellProps {
   children: React.ReactNode;
@@ -102,26 +102,14 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
   }, [gated, router]);
 
   useEffect(() => {
+    if (member) startActiveTime(); // clients: only counts while the member shares progress
+  }, [member]);
+
+  useEffect(() => {
     trackPage(path);
     setMenu(false);
   }, [path]);
 
-  useEffect(() => {
-    if (!ready) return;
-    let t: ReturnType<typeof setTimeout> | undefined;
-    const run = () => {
-      clearTimeout(t);
-      t = setTimeout(() => glueLastWords(), 120);
-    };
-    run();
-    const main = document.getElementById("main");
-    const mo = main ? new MutationObserver(run) : null;
-    mo?.observe(main!, { childList: true, subtree: true });
-    return () => {
-      clearTimeout(t);
-      mo?.disconnect();
-    };
-  }, [ready, path]);
 
   const signedIn = member;
   const showNav = !hideNav && signedIn;
@@ -350,6 +338,7 @@ function Footer({ app = false }: { app?: boolean }) {
         <nav aria-label="Footer" className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2 px-1 text-center text-sm font-semibold text-soft">
           {[
             ["/about", "About"],
+            ["/guide", "User guide"],
             ["/faq", "FAQ"],
             ["/practice", "Tips"],
             ["/terms", "Terms of Use"],

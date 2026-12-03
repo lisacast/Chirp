@@ -1,0 +1,396 @@
+{
+  "id": "wayout",
+  "name": "The Way Out",
+  "parent": "The Salvation Army",
+  "place": "San Francisco",
+  "logo": "logo-wayout",
+  "logoAlt": "The Salvation Army",
+  "accent": "#D7192D",
+  "accentDeep": "#A80F20",
+  "accentSoft": "#FDECEE",
+  "welcome": "Recovery skills for the hard hours, wherever you are in The Way Out.",
+  "website": {
+    "label": "thewayoutsf.org",
+    "href": "https://thewayoutsf.org"
+  },
+  "demo": true,
+  "audience": "Adults in The Salvation Army's The Way Out Recovery System of Care in San Francisco: people in withdrawal management, residential drug treatment, recovery-focused transitional housing, independent living and the alumni network. Many have experienced homelessness, trauma, incarceration or long-term substance use. Some are rebuilding family relationships and starting work.",
+  "faith": "The Salvation Army is a faith-based organization and some participants attend Celebrate Recovery, a Christ-centered 12-step program. If the person brings up God, prayer, faith, a Higher Power or the 12 Steps, warmly support that as part of their recovery and connect it to skills (for example prayer as a way to self-soothe or practice Wise Mind). Never bring up religion first, never preach, and fully respect people of any faith or none.",
+  "contacts": [
+    {
+      "id": "case_manager",
+      "role": "Your case manager",
+      "name": "Case manager on duty",
+      "detail": "Plans, housing, benefits, paperwork and anything that feels stuck.",
+      "phone": "(415) 555-0141",
+      "sms": true,
+      "when": "Mon to Fri, 8 AM to 6 PM",
+      "icon": "clipboard"
+    },
+    {
+      "id": "counselor",
+      "role": "Your counselor",
+      "name": "Drug and alcohol counseling",
+      "detail": "Cravings, slips, hard feelings, groups and your treatment plan.",
+      "phone": "(415) 555-0162",
+      "sms": false,
+      "when": "Mon to Sat, 9 AM to 5 PM",
+      "icon": "heart"
+    },
+    {
+      "id": "front_desk",
+      "role": "Harbor Light front desk",
+      "name": "Staff on site, day and night",
+      "detail": "If you're on site and need a person right now, any hour of the day.",
+      "phone": "(415) 555-0100",
+      "sms": false,
+      "when": "24 hours a day, 7 days a week",
+      "icon": "home"
+    },
+    {
+      "id": "intake",
+      "role": "Treatment on Demand",
+      "name": "Same-day intake at Harbor Light",
+      "detail": "Ready to start or restart treatment? Intake happens without a waitlist.",
+      "phone": "(415) 555-0123",
+      "sms": false,
+      "when": "6 days a week",
+      "icon": "door"
+    },
+    {
+      "id": "alumni",
+      "role": "Alumni Support Network",
+      "name": "Peer recovery support",
+      "detail": "People who walked this road before you. Outings, meetings and a friendly voice.",
+      "phone": "(415) 555-0187",
+      "sms": true,
+      "when": "Evenings and weekends",
+      "icon": "people"
+    },
+    {
+      "id": "chaplain",
+      "role": "Chaplain and spiritual care",
+      "name": "Talk with a chaplain",
+      "detail": "Prayer, faith questions or someone to listen, for people of any belief.",
+      "phone": "(415) 555-0119",
+      "sms": false,
+      "when": "By appointment",
+      "icon": "dove"
+    }
+  ],
+  "personal": [
+    {
+      "id": "sponsor",
+      "role": "My sponsor",
+      "hint": "Your sponsor or recovery coach"
+    },
+    {
+      "id": "my_person",
+      "role": "My safe person",
+      "hint": "A friend or family member who supports your recovery"
+    }
+  ],
+  "phases": [
+    {
+      "id": "stabilize",
+      "name": "Stabilization",
+      "where": "Recovery Wellness Center",
+      "short": "Getting through withdrawal and the first days, one hour at a time.",
+      "color": "#C81E4A",
+      "goals": [
+        "Get through cravings one hour at a time, without using",
+        "Tell staff right away when withdrawal feels too hard",
+        "Eat something, drink water and rest every day",
+        "Try one calming skill each time an urge hits 6 out of 10",
+        "Decide on residential treatment with my counselor"
+      ],
+      "skills": [
+        "stop",
+        "tipp",
+        "radical-acceptance",
+        "self-soothe",
+        "wise-mind",
+        "urge-surfing"
+      ]
+    },
+    {
+      "id": "residential",
+      "name": "Residential treatment",
+      "where": "Harbor Light or the Adult Rehabilitation Center",
+      "short": "Six months of groups, counseling and a steady daily rhythm.",
+      "color": "#7B3FF2",
+      "goals": [
+        "Go to every group and class on my schedule this week",
+        "Do one chain analysis on an urge or a slip, with Chirp or my counselor",
+        "Practice one skill before bed and write down how it went",
+        "Name the people, places and things that trigger me",
+        "Ask for what I need from staff or peers in a calm, clear way"
+      ],
+      "skills": [
+        "chain-analysis",
+        "check-the-facts",
+        "opposite-action-er",
+        "pros-cons",
+        "dialectical-abstinence",
+        "dear-man",
+        "clear-mind"
+      ]
+    },
+    {
+      "id": "transitional",
+      "name": "Transitional housing",
+      "where": "Joseph McFee Center",
+      "short": "Up to two years of recovery-focused housing, work and family repair.",
+      "color": "#0F7A47",
+      "goals": [
+        "Keep up my meetings and check in with my case manager weekly",
+        "Take one step toward work, school or the Culinary Training Academy",
+        "Put something into my savings program this week",
+        "Plan one hard family conversation and practice it first",
+        "Do my community service with my whole mind on it"
+      ],
+      "skills": [
+        "problem-solving",
+        "cope-ahead",
+        "give",
+        "fast",
+        "abc",
+        "community-reinforcement",
+        "burning-bridges"
+      ]
+    },
+    {
+      "id": "independent",
+      "name": "Independent living",
+      "where": "Railton Place",
+      "short": "Working toward financial independence and a permanent home.",
+      "color": "#2563EB",
+      "goals": [
+        "Follow my weekly budget and pay bills on time",
+        "Write my own relapse prevention plan and share it",
+        "Notice early warning signs, like isolating or skipping meetings",
+        "Build one new routine that I enjoy and that keeps me well",
+        "Stay in touch with my sponsor and my recovery community"
+      ],
+      "skills": [
+        "please",
+        "cope-ahead",
+        "positive-events",
+        "effectively",
+        "alternate-rebellion",
+        "dialectics"
+      ]
+    },
+    {
+      "id": "alumni",
+      "name": "Alumni and aftercare",
+      "where": "Alumni Support Network",
+      "short": "Recovery for life: staying connected and giving back.",
+      "color": "#B45309",
+      "goals": [
+        "Go to one alumni outing, meeting or activity this month",
+        "Reach out to someone newer in recovery",
+        "Check in with myself every week using Wise Mind",
+        "Keep my crisis plan and my people's numbers up to date",
+        "Celebrate a milestone, big or small"
+      ],
+      "skills": [
+        "wise-mind",
+        "validation",
+        "participate",
+        "abc",
+        "community-reinforcement",
+        "turning-the-mind"
+      ]
+    }
+  ],
+  "quick": [
+    "I'm having a craving",
+    "I need my sponsor",
+    "I slipped and I feel ashamed",
+    "I want to call my family"
+  ],
+  "resources": [
+    {
+      "name": "SAMHSA National Helpline",
+      "detail": "Free, confidential treatment referral and information, 24/7, in English and Spanish.",
+      "href": "tel:18006624357",
+      "action": "Call 1-800-662-4357",
+      "logo": "/logos/samhsa.svg"
+    },
+    {
+      "name": "Narcotics Anonymous meetings",
+      "detail": "Find a meeting near you, in person or online.",
+      "href": "https://na.org/meetingsearch/",
+      "action": "Find a meeting",
+      "badge": "NA"
+    },
+    {
+      "name": "Alcoholics Anonymous meetings",
+      "detail": "Find a local or online AA meeting today.",
+      "href": "https://www.aa.org/find-aa",
+      "action": "Find a meeting",
+      "badge": "AA"
+    },
+    {
+      "name": "Celebrate Recovery",
+      "detail": "A Christ-centered 12-step program offered at some Salvation Army locations.",
+      "href": "https://www.celebraterecovery.com",
+      "action": "Learn more",
+      "badge": "CR"
+    },
+    {
+      "name": "Naloxone (Narcan) saves lives",
+      "detail": "Naloxone can reverse an opioid overdose. Ask staff where to get it free, and keep it close.",
+      "href": "",
+      "action": "",
+      "badge": "Narcan"
+    }
+  ],
+  "why": {
+    "title": "Why Chirp for recovery",
+    "lead": "Recovery happens in groups and sessions, and in all the hours between them. Chirp puts proven recovery skills in your pocket for those hours, at every stage of The Way Out.",
+    "honest": "Chirp itself has not been tested in a clinical trial yet. The studies below are about the skills and approaches Chirp is built on, and how they help people in recovery.",
+    "points": [
+      {
+        "emo": "🧭",
+        "h": "Recovery is for life, so support should be too",
+        "p": "Addiction is a long-term condition, like diabetes or high blood pressure. Relapse rates are similar, and people do best with ongoing care instead of one round of treatment [1]. The Way Out works the same way, with a Recovery System of Care that runs from treatment on demand to aftercare for life. Recovery also means more than not using: health, a home, purpose and community [2].",
+        "c": [
+          1,
+          2
+        ],
+        "chirp": "Chirp follows all five stages and stays with you into alumni life."
+      },
+      {
+        "emo": "🧠",
+        "h": "DBT skills were built for hard emotions, and adapted for addiction",
+        "p": "In randomized trials, Dialectical Behavior Therapy reduced drug use in women with borderline personality disorder and drug dependence [3], and helped opioid-dependent women keep their gains [4]. DBT for substance use adds skills like Dialectical Abstinence, Clear Mind and Burning Bridges [5, 6].",
+        "c": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "chirp": "Chirp teaches 43 DBT skills plus 7 recovery skills, in plain words."
+      },
+      {
+        "emo": "🌊",
+        "h": "Cravings rise, peak and pass, and you can learn to ride them",
+        "p": "Relapse prevention teaches that a lapse does not have to become a relapse, and that coping skills in high-risk moments matter most [7]. In a large trial, mindfulness-based relapse prevention led to fewer days of drug use and less heavy drinking a year later [8]. Mindfulness training also helped people quit smoking [9].",
+        "c": [
+          7,
+          8,
+          9
+        ],
+        "chirp": "Ride the wave, STOP and the breathing tool are there the moment an urge hits."
+      },
+      {
+        "emo": "✍️",
+        "h": "Practice between sessions is where skills stick",
+        "p": "People who practice skills between therapy sessions get better results. A review of 23 studies found a clear link between doing the practice and getting better [10].",
+        "c": [
+          10
+        ],
+        "chirp": "Every goal in My plan and every skill card turns a group lesson into practice you can do tonight."
+      },
+      {
+        "emo": "📱",
+        "h": "Digital tools add to care and help people stay with it",
+        "p": "When a web-based recovery program replaced part of outpatient counseling, more people stopped using and more stayed in treatment [11]. A recovery app given to people leaving residential treatment cut risky drinking days compared to usual aftercare [12].",
+        "c": [
+          11,
+          12
+        ],
+        "chirp": "Chirp is there at 2 a.m., on weekends and on the bus home after a hard group."
+      },
+      {
+        "emo": "🤝",
+        "h": "Connection keeps people well",
+        "p": "Mutual-help groups like AA work as well as or better than other treatments for staying sober over time [13]. Recovery is built in community, with family, peers and people who have been there [2].",
+        "c": [
+          13,
+          2
+        ],
+        "chirp": "Chirp shows your sponsor, case manager and meeting links right in the chat, and suggests reaching out to them."
+      }
+    ],
+    "stagesTitle": "How Chirp fits each stage of The Way Out",
+    "stages": [
+      [
+        "stabilize",
+        "Short, calming tools for withdrawal and the first cravings, and the front desk number one tap away."
+      ],
+      [
+        "residential",
+        "Practice for what groups teach: chain analysis, DEAR MAN for asking for what you need, and a skill before bed."
+      ],
+      [
+        "transitional",
+        "Cope Ahead for job interviews and family visits, plus Wise Mind for money and work choices."
+      ],
+      [
+        "independent",
+        "Help writing your own relapse prevention plan and spotting early warning signs."
+      ],
+      [
+        "alumni",
+        "A weekly Wise Mind check-in and an easy way to reach out to someone newer in recovery."
+      ]
+    ],
+    "refs": [
+      {
+        "t": "McLellan AT, Lewis DC, O'Brien CP, Kleber HD. Drug dependence, a chronic medical illness: implications for treatment, insurance, and outcomes evaluation. JAMA. 2000;284(13):1689-1695.",
+        "u": "https://pubmed.ncbi.nlm.nih.gov/11015800/"
+      },
+      {
+        "t": "Substance Abuse and Mental Health Services Administration. SAMHSA's Working Definition of Recovery: 10 Guiding Principles of Recovery. 2012. PEP12-RECDEF.",
+        "u": "https://store.samhsa.gov/sites/default/files/d7/priv/pep12-recdef.pdf"
+      },
+      {
+        "t": "Linehan MM, Schmidt H, Dimeff LA, et al. Dialectical behavior therapy for patients with borderline personality disorder and drug-dependence. American Journal on Addictions. 1999;8(4):279-292.",
+        "u": "https://pubmed.ncbi.nlm.nih.gov/10598211/"
+      },
+      {
+        "t": "Linehan MM, Dimeff LA, Reynolds SK, et al. Dialectical behavior therapy versus comprehensive validation therapy plus 12-step for the treatment of opioid dependent women meeting criteria for borderline personality disorder. Drug and Alcohol Dependence. 2002;67(1):13-26.",
+        "u": "https://pubmed.ncbi.nlm.nih.gov/?term=Linehan+comprehensive+validation+therapy+12-step+opioid+dependent+women"
+      },
+      {
+        "t": "Dimeff LA, Linehan MM. Dialectical behavior therapy for substance abusers. Addiction Science & Clinical Practice. 2008;4(2):39-47.",
+        "u": "https://pubmed.ncbi.nlm.nih.gov/18497717/"
+      },
+      {
+        "t": "Linehan MM. DBT Skills Training Manual, 2nd edition. New York: Guilford Press; 2015.",
+        "u": ""
+      },
+      {
+        "t": "Witkiewitz K, Marlatt GA. Relapse prevention for alcohol and drug problems: that was Zen, this is Tao. American Psychologist. 2004;59(4):224-235.",
+        "u": "https://pubmed.ncbi.nlm.nih.gov/15149263/"
+      },
+      {
+        "t": "Bowen S, Witkiewitz K, Clifasefi SL, et al. Relative efficacy of mindfulness-based relapse prevention, standard relapse prevention, and treatment as usual for substance use disorders: a randomized clinical trial. JAMA Psychiatry. 2014;71(5):547-556.",
+        "u": "https://pubmed.ncbi.nlm.nih.gov/24647726/"
+      },
+      {
+        "t": "Brewer JA, Mallik S, Babuscio TA, et al. Mindfulness training for smoking cessation: results from a randomized controlled trial. Drug and Alcohol Dependence. 2011;119(1-2):72-80.",
+        "u": "https://pubmed.ncbi.nlm.nih.gov/?term=Brewer+Mindfulness+training+for+smoking+cessation+randomized+controlled+trial+2011"
+      },
+      {
+        "t": "Kazantzis N, Whittington C, Dattilio F. Meta-analysis of homework effects in cognitive and behavioral therapy: a replication and extension. Clinical Psychology: Science and Practice. 2010;17(2):144-156.",
+        "u": "https://pubmed.ncbi.nlm.nih.gov/?term=Kazantzis+Whittington+Dattilio+homework+meta-analysis+2010"
+      },
+      {
+        "t": "Campbell ANC, Nunes EV, Matthews AG, et al. Internet-delivered treatment for substance abuse: a multisite randomized controlled trial. American Journal of Psychiatry. 2014;171(6):683-690.",
+        "u": "https://doi.org/10.1176/appi.ajp.2014.13081055"
+      },
+      {
+        "t": "Gustafson DH, McTavish FM, Chih MY, et al. A smartphone application to support recovery from alcoholism: a randomized clinical trial. JAMA Psychiatry. 2014;71(5):566-572.",
+        "u": "https://pubmed.ncbi.nlm.nih.gov/24671165/"
+      },
+      {
+        "t": "Kelly JF, Humphreys K, Ferri M. Alcoholics Anonymous and other 12-step programs for alcohol use disorder. Cochrane Database of Systematic Reviews. 2020;3:CD012880.",
+        "u": "https://pubmed.ncbi.nlm.nih.gov/32159228/"
+      }
+    ]
+  }
+}

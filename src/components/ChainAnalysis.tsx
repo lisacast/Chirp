@@ -52,6 +52,9 @@ const BREAKERS: Record<LinkType, [string, string][]> = {
     ["Before you reply", "/tools/cool-reply"],
   ],
 };
+// Feelings to tap into a Feeling link. Shame and guilt are listed on purpose: they drive many chains.
+const FEELINGS = ["Shame", "Guilt", "Anger", "Sadness", "Fear", "Anxiety", "Embarrassment", "Hurt", "Loneliness", "Jealousy", "Frustration", "Overwhelm", "Numbness"];
+
 const TYPE_HINT: Record<LinkType, string> = {
   Thought: "e.g. They're ignoring me on purpose",
   Feeling: "e.g. Embarrassed, then angry",
@@ -301,7 +304,29 @@ export default function ChainAnalysis({
                     }
                     className={input}
                     placeholder={TYPE_HINT[l.type]}
+                    aria-label={`Link ${i + 1}: ${l.type.toLowerCase()}`}
                   />
+                  {l.type === "Feeling" && (
+                    <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={`Feelings to add to link ${i + 1}`}>
+                      {FEELINGS.map((f) => (
+                        <button
+                          key={f}
+                          type="button"
+                          onClick={() =>
+                            setLinks(
+                              links.map((x, j) =>
+                                j === i ? { ...x, text: x.text.trim() ? `${x.text.trim()}, ${f.toLowerCase()}` : f } : x,
+                              ),
+                            )
+                          }
+                          className={chip(false)}
+                          style={chipStyle(false)}
+                        >
+                          + {f}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </li>
               ))}
             </ol>

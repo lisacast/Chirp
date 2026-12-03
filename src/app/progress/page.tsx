@@ -77,7 +77,7 @@ export default function ProgressPage() {
 
   return (
     <Shell width="wide" aside={aside}>
-      <PageHeader art={ART.progress} title="Your progress" kicker="Saved only on this device. Chirp never sees it." />
+      <PageHeader art={ART.progress} title="Your progress" kicker="Saved on this device. Share it with your therapist in Settings if you like." />
 
       {cheer && (
         <div role="status" className="mb-6 rounded-[22px] bg-yellow p-5 text-center font-display text-xl font-extrabold">

@@ -4,6 +4,7 @@
 import { SYSTEM_PROMPT } from "@/lib/prompt";
 import { CONCERN_PATTERNS, URGENT_PATTERNS, URGENT_FALLBACK_REPLY } from "@/lib/crisis";
 import { SKILLS } from "@/data/skills";
+import { TALK_PROMPT } from "@/lib/talk";
 
 export const dynamic = "force-static";
 
@@ -13,6 +14,7 @@ const toPcre = (r: RegExp) => `/${r.source}/${r.flags.includes("i") ? "i" : ""}`
 export function GET() {
   return Response.json({
     systemPrompt: SYSTEM_PROMPT,
+    talkPrompts: TALK_PROMPT,
     skillIds: SKILLS.map((s) => s.id),
     urgentPatterns: URGENT_PATTERNS.map(toPcre),
     concernPatterns: CONCERN_PATTERNS.map(toPcre),

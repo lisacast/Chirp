@@ -13,7 +13,7 @@ header('X-Robots-Tag: noindex, nofollow');
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 $cspNonce = base64_encode(random_bytes(12));
-header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'nonce-$cspNonce'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; script-src 'self' 'nonce-$cspNonce'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 
 session_name('chirp_admin');
 session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https', 'httponly' => true, 'samesite' => 'Strict']);
@@ -38,6 +38,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_SESSION['admin']) && ($_PO
         if ($key !== '') {
             if (!preg_match('/^(sk|rk)_(live|test)_[A-Za-z0-9]{10,}$/', $key)) $notice = 'That doesn\'t look like a Stripe secret key. It should start with sk_live_ or rk_live_.';
             else $new['stripe_secret_key'] = $key;
+        }
+        $ak = trim((string) ($_POST['anthropic_key'] ?? ''));
+        if ($ak !== '' && $notice === '') {
+            if (!preg_match('/^sk-ant-[A-Za-z0-9_-]{20,}$/', $ak)) $notice = 'That doesn\'t look like a Claude API key. It should start with sk-ant-.';
+            elseif (chirpCheckAnthropicKey($ak) === 'rejected') $notice = 'Claude rejected that key. Copy it again from the Claude Console and paste it here.';
+            else $new['anthropic_api_key'] = $ak;
         }
         if (isset($_POST['comp_emails'])) {
             $emails = preg_split('/[\s,;]+/', strtolower((string) $_POST['comp_emails']), -1, PREG_SPLIT_NO_EMPTY);
@@ -81,22 +87,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_SESSION['admin'])) {
 $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 
 function page(string $title, string $body): never {
-    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/chirp-icon-v3.ico" sizes="any"><link rel="icon" href="/icon-192.png?v=3" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><title>' . $title . '</title><style>' . hubCss() . '</style></head><body>' . $body . '</body></html>';
+    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/chirp-icon-v3.ico" sizes="any"><link rel="icon" href="/icon-192.png?v=3" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><title>' . $title . '</title><style>' . hubCss() . '</style></head><body>' . $body . '<script src="/pro?asset=tidy&amp;v=3"></script></body></html>';
     exit;
 }
 
 if (empty($_SESSION['admin'])) {
     $setup = empty($auth['hash']);
-    $f = '<form class="login card" method="post"><img src="/mascot-128.png" alt="" width="56" height="56"><div class="k">Chirp owner hub</div><h1>' . ($setup ? 'Create your admin password' : 'Sign in') . '</h1>';
+    $f = '<form class="login card" method="post"><img src="/mascot-128.png" alt="" width="56" height="56"><div class="k">Chirp admin dashboard</div><h1>' . ($setup ? 'Create your admin password' : 'Sign in') . '</h1>';
     if ($setup) $f .= '<p class="sub">This is the first visit. Choose a password only you know (10+ characters). It is saved as a secure hash on your server.</p>';
     if ($error) $f .= '<div class="err">' . $h($error) . '</div>';
     $f .= '<input type="hidden" name="csrf" value="' . $h($_SESSION['csrf']) . '"><label>Password<input class="field" type="password" name="password" autocomplete="' . ($setup ? 'new-password' : 'current-password') . '" required autofocus></label>';
     if ($setup) $f .= '<label>Type it again<input class="field" type="password" name="confirm" autocomplete="new-password" required></label>';
     $f .= '<button class="btn">' . ($setup ? 'Save and open dashboard' : 'Sign in') . '</button></form>';
-    page('Chirp admin', $f);
+    page('Chirp admin dashboard', '<main>' . $f . '</main>');
 }
 
-// ---------- Owner hub: files, zips and content pages ----------
+// ---------- Admin dashboard: files, zips and content pages ----------
 if (isset($_GET['file'])) hubServeFile((string) $_GET['file'], ($_GET['dl'] ?? '') === '1');
 if (isset($_GET['zip'])) hubServeZip((string) $_GET['zip']);
 if (isset($_GET['pressdl'])) hubPressDownload((string) $_GET['pressdl']);
@@ -106,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['d
 }
 $view = (string) ($_GET['view'] ?? 'numbers');
 if (!isset(HUB_VIEWS[$view])) $view = 'numbers';
-if ($view !== 'numbers') page(HUB_VIEWS[$view][1] . ' · Chirp owner hub', hubShell($view, hubView($view), $cspNonce));
+if ($view !== 'numbers') page(HUB_VIEWS[$view][1] . ' · Chirp admin dashboard', hubShell($view, hubView($view), $cspNonce));
 
 // ---------- Dashboard ----------
 $range = (int) ($_GET['days'] ?? 30);
@@ -236,6 +242,9 @@ if ($notice) $body .= '<div class="err">' . $h($notice) . '</div>';
 $body .= '<p><b>Stripe:</b> ' . ($stripeOk ? '<span style="color:#0f7a47;font-weight:800">✓ ' : '<span style="color:#c8321e;font-weight:800">') . $h($stripeState) . '</span> &nbsp; <span class="sub">Trialing: ' . $members['trialing'] . ' · Paying: ' . $members['active'] . ' · Started sign-up: ' . $members['pending'] . '</span></p>';
 $body .= '<form method="post"><input type="hidden" name="csrf" value="' . $h($_SESSION['csrf']) . '"><input type="hidden" name="do" value="settings">';
 $body .= '<label><b>Paste your Stripe secret key</b> <span class="sub">(starts with sk_live_ or rk_live_' . ($stripeOk ? '; leave empty to keep the current one' : '') . ')</span><input class="field" type="password" name="stripe_key" autocomplete="off" placeholder="rk_live_…"></label>';
+$aiState = chirpCheckAnthropicKey(chirpAnthropicKey());
+$body .= '<p><b>Claude (chat, Chirp Pro, press drafts):</b> ' . ($aiState === 'ok' ? '<span style="color:#0f7a47;font-weight:800">✓ Key works</span>' : ($aiState === 'rejected' ? '<span style="color:#c8321e;font-weight:800">✗ Claude is rejecting the current key, so chats can’t answer. Paste a new key below.</span>' : '<span style="color:#8a5a00;font-weight:800">Couldn’t check the key right now.</span>')) . '</p>';
+$body .= '<label><b>Paste a new Claude API key</b> <span class="sub">(from console.anthropic.com, starts with sk-ant-; leave empty to keep the current one)</span><input class="field" type="password" name="anthropic_key" autocomplete="off" placeholder="sk-ant-…"></label>';
 $body .= '<label><b>Free access for these emails</b> <span class="sub">(testers; one per line)</span><textarea class="field" name="comp_emails" rows="4">' . $h(implode("\n", (array) ($ls['comp_emails'] ?? []))) . '</textarea></label>';
 $body .= '<button class="btn">Save</button></form></div>';
 $body .= '<div class="grid">';
@@ -255,4 +264,4 @@ $body .= $table('Devices (first visit)', $prefix('device'));
 $body .= $table('Where new visitors came from', $prefix('ref'));
 $body .= $table('Time of day (visitor local time)', $hours, 24);
 $body .= '</div><p class="note">Metrics are counted on your own SiteGround server with no third-party tools and no added cost. Visitors whose browser sends Global Privacy Control are not counted. To reset the admin password, delete <code>chirp-data/admin.json</code> (in the folder above public_html) and visit this page again.</p></main>';
-page('Numbers · Chirp owner hub', hubShell('numbers', $body, $cspNonce));
+page('Numbers · Chirp admin dashboard', hubShell('numbers', $body, $cspNonce));

@@ -11,7 +11,7 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 $nonce = base64_encode(random_bytes(12));
-header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-$nonce'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'nonce-$nonce'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 
 $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 
@@ -103,7 +103,7 @@ function pressPage(callable $h, array $v, array $errors, bool $done): string {
     if ($done) {
         return $o . '<section class="card done"><img src="/mascot-128.png" alt="" width="72" height="72"><h1>Thank you, we’ve got it!</h1>'
             . '<p>Your request is with Lisa and the Chirp team. We’ll reply to the email address you gave us, and if you asked for an exclusive article, it will be written just for your outlet and reviewed by Lisa before it comes to you.</p>'
-            . '<p class="sub">Anything else in the meantime? Email <a href="mailto:support@playchirp.com">support@playchirp.com</a>.</p><a class="btn" href="/">Back to playchirp.com</a></section></main>' . pressFoot() . '</body></html>';
+            . '<p class="sub">Anything else in the meantime? Email <a href="mailto:support@playchirp.com">support@playchirp.com</a>.</p><a class="btn" href="/">Back to playchirp.com</a></section></main>' . pressFoot() . '<script src="/pro?asset=tidy&amp;v=3"></script></body></html>';
     }
 
     $o .= '<section class="top"><div class="hero"><div class="k">Press and media</div><h1>Sharing the Chirp story</h1><p class="lead">' . $h($p['oneliner'] ?? '') . ' Journalists, bloggers, podcasters and clinicians are warmly welcome here.</p>'
@@ -147,7 +147,7 @@ function pressPage(callable $h, array $v, array $errors, bool $done): string {
         . '<label>Deadline <span class="opt">(optional)</span><input class="field" name="deadline" value="' . $val('deadline') . '" placeholder="For example: January 15"></label></div>'
         . '<label>Anything else? <span class="opt">(optional)</span><textarea class="field" name="notes" rows="3">' . $val('notes') . '</textarea></label>'
         . '<button class="btn big">Send my request</button><p class="fine">We use your details only to reply to this request. See our <a href="/privacy/">privacy policy</a>.</p></form></section>';
-    return $o . '</main>' . pressFoot() . pressScript() . '</body></html>';
+    return $o . '</main>' . pressFoot() . pressScript() . '<script src="/pro?asset=tidy&amp;v=3"></script></body></html>';
 }
 
 // One section of ready-to-use documents (press releases or articles) with read, copy and download.
@@ -227,7 +227,7 @@ function pressLockPage(callable $h, bool $wrong): string {
         . ($wrong ? '<div class="err" role="alert">That password isn’t right. Please try again, or email support@playchirp.com.</div>' : '')
         . '<input type="hidden" name="do" value="unlock"><label style="text-align:left">Password<input class="field" type="password" name="pw" autocomplete="off" required autofocus></label>'
         . '<button class="btn big">Open the press page</button>'
-        . '<p class="sub" style="margin-top:14px">Don’t have it? Email <a href="mailto:support@playchirp.com">support@playchirp.com</a>.</p></form></main>' . pressFoot() . '</body></html>';
+        . '<p class="sub" style="margin-top:14px">Don’t have it? Email <a href="mailto:support@playchirp.com">support@playchirp.com</a>.</p></form></main>' . pressFoot() . '<script src="/pro?asset=tidy&amp;v=3"></script></body></html>';
 }
 
 function pressFoot(): string {
