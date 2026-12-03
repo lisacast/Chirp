@@ -185,7 +185,7 @@ function pressProcess(array $r): array {
         $lines[] = $r['error'];
     }
     $subject = ($r['type'] === 'article' ? 'Exclusive article request: ' : 'Press request: ') . $r['outlet'];
-    $headers = "From: Chirp <support@playchirp.com>\r\nReply-To: " . str_replace(["\r", "\n"], '', $r['email']) . "\r\nContent-Type: text/plain; charset=utf-8";
+    $headers = "From: Chirp Support <support@playchirp.com>\r\nReply-To: " . str_replace(["\r", "\n"], '', $r['email']) . "\r\nContent-Type: text/plain; charset=utf-8";
     @mail('support@playchirp.com', '=?UTF-8?B?' . base64_encode($subject) . '?=', implode("\n", $lines), $headers);
     return $r;
 }

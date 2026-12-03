@@ -245,7 +245,7 @@ function giftPublicSponsor(array $s): array
 
 function giftMail(string $to, string $subject, string $body): void
 {
-    $headers = "From: Chirp <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nContent-Type: text/plain; charset=utf-8";
+    $headers = "From: Chirp Support <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nContent-Type: text/plain; charset=utf-8";
     @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
 }
 

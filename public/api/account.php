@@ -53,7 +53,7 @@ function findUser(string $email): ?array
 /** Plain-text email from support@playchirp.com. Returns false (and logs) if the server refused it. */
 function chirpMail(string $to, string $subject, string $body): bool
 {
-    $headers = "From: Chirp <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nContent-Type: text/plain; charset=utf-8";
+    $headers = "From: Chirp Support <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nContent-Type: text/plain; charset=utf-8";
     $ok = @mail($to, $subject, $body, $headers, '-f support@playchirp.com') || @mail($to, $subject, $body, $headers);
     if (!$ok) error_log('Chirp mail failed: ' . $subject);
     return $ok;

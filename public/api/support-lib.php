@@ -100,7 +100,7 @@ function supportMember(string $email): ?array
 
 function supportMail(string $to, string $subject, string $body): bool
 {
-    $headers = "From: Lisa at Chirp <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nContent-Type: text/plain; charset=utf-8";
+    $headers = "From: Chirp Support <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nContent-Type: text/plain; charset=utf-8";
     $s = '=?UTF-8?B?' . base64_encode($subject) . '?=';
     return @mail($to, $s, $body, $headers, '-f support@playchirp.com') || @mail($to, $s, $body, $headers);
 }

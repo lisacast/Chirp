@@ -255,7 +255,7 @@ function welcomeSend(string $to, string $kind, array $v = []): bool
     if (!filter_var($to, FILTER_VALIDATE_EMAIL) || !isset(WELCOME_KINDS[$kind])) return false;
     [$subject, $html, $text] = welcomeBuild($kind, $v);
     $bd = 'chirp' . bin2hex(random_bytes(8));
-    $headers = "From: Lisa at Chirp <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\"{$bd}\"";
+    $headers = "From: Chirp Support <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\"{$bd}\"";
     $body = "--{$bd}\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($text))
         . "--{$bd}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html))
         . "--{$bd}--\r\n";
