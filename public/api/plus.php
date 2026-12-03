@@ -24,7 +24,7 @@ const PLUS_PASSWORD_HASH = '$2y$10$3LaRWUfaoWd.atpKRWDsKOf2wtVyNugG8QFHNHLRkagH2
 const PLUS_SESSION_HOURS = 12;
 const PLUS_MAX_INPUT = 500;
 const PLUS_MAX_HISTORY = 20;
-const PLUS_VERSION = '3';
+const PLUS_VERSION = '4';
 
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
