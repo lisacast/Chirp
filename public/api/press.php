@@ -110,8 +110,8 @@ function pressPage(callable $h, array $v, array $errors, bool $done): string {
         . '<nav class="jump" aria-label="On this page"><a href="#releases">Press releases</a><a href="#articles">Articles</a><a href="#images">Images</a><a href="#facts">Quick facts</a><a href="#request">Request something</a></nav></div>'
         . '<div class="card tint offer"><h2>What we can offer you</h2><ul class="ticks">'
         . '<li><b>An exclusive article</b> written just for your outlet, never published anywhere else and yours to edit</li>'
-        . '<li><b>An interview</b> with founder Lisa Davis</li>'
-        . '<li><b>Images and logos</b>, including app visuals, the Chirp bird and a founder photo</li>'
+        . '<li><b>An interview</b> with Chirp creator Lisa Davis</li>'
+        . '<li><b>Images and logos</b>, including app visuals, the Chirp bird and a photo of Chirp’s creator</li>'
         . '<li><b>A free account</b> so you can try every part of Chirp yourself</li></ul>'
         . '<p class="sub">Prefer email? Write to <a href="mailto:support@playchirp.com">support@playchirp.com</a>. For partnerships, <a href="mailto:partners@playchirp.com">partners@playchirp.com</a>.</p></div></section>';
 

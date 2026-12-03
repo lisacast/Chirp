@@ -193,7 +193,7 @@ function hubView(string $view): string {
             return $o;
 
         case 'articles':
-            $o = hubIntro('Articles', 'Longer posts for a Facebook Page and for LinkedIn. The LinkedIn pieces are written in your voice as Chirp\'s founder.');
+            $o = hubIntro('Articles', 'Longer posts for a Facebook Page and for LinkedIn. The LinkedIn pieces are written in your voice as Chirp\'s creator.');
             foreach (['Facebook', 'LinkedIn'] as $plat) {
                 $o .= '<h2>' . $plat . '</h2>';
                 foreach ($c['articles'] ?? [] as $a) {

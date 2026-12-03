@@ -619,7 +619,7 @@ DBT skills training has been studied with college students. A short DBT skills p
 
 Students can say what's going on in their own words and get a skill that fits, with step-by-step coaching. There are more than 100 quick tools, practice conversations for hard talks and a short daily plan. Every chat starts fresh and is never saved.
 
-"[Quote from Lisa Davis about why college students]," said Lisa Davis, founder of Chirp.
+"[Quote from Lisa Davis about why college students]," said Lisa Davis, creator of Chirp.
 
 Chirp is an educational skills app, not a counseling service. Students in crisis should call or text 988.
 
@@ -646,7 +646,7 @@ People leaving incarceration face high rates of mental health challenges [1], an
 
 Every chat starts fresh and is never saved. A Get help now button is on every page.
 
-"[Quote from Lisa Davis about reentry and recovery]," said Lisa Davis, founder of Chirp.
+"[Quote from Lisa Davis about reentry and recovery]," said Lisa Davis, creator of Chirp.
 
 Chirp+ is an educational skills tool, not treatment. It works alongside counseling, case management, medication and peer support.
 
@@ -681,7 +681,7 @@ Program staff see time spent and skills completed. They never see participants' 
 
 Chirp Pro+ is an educational skills tool, not treatment. It's designed to support medication for opioid use disorder, counseling, peer support and mutual-help groups [5].
 
-"[Quote from Lisa Davis]," said Lisa Davis, founder of Chirp.
+"[Quote from Lisa Davis]," said Lisa Davis, creator of Chirp.
 
 Programs can learn more at partners@playchirp.com.
 
@@ -711,7 +711,7 @@ NAMI is the nation's largest grassroots mental health organization [1]. DBT is o
 
 "[Quote from NAMI representative]," said [name, title], NAMI.
 
-"[Quote from Lisa Davis]," said Lisa Davis, founder of Chirp.
+"[Quote from Lisa Davis]," said Lisa Davis, creator of Chirp.
 
 **About Chirp**
 
@@ -739,7 +739,7 @@ Many Americans live with mental health and substance use conditions, and many do
 
 "[Quote from SAMHSA representative, if approved for use]," said [name, title].
 
-"[Quote from Lisa Davis]," said Lisa Davis, founder of Chirp.
+"[Quote from Lisa Davis]," said Lisa Davis, creator of Chirp.
 
 **About Chirp**
 
@@ -771,7 +771,7 @@ Teens can say what's going on in their own words and get a DBT skill that fits, 
 
 "[Quote from Teen Line representative]," said [name, title], Teen Line.
 
-"[Quote from Lisa Davis]," said Lisa Davis, founder of Chirp.
+"[Quote from Lisa Davis]," said Lisa Davis, creator of Chirp.
 
 Chirp is an educational skills app, not a crisis service.
 

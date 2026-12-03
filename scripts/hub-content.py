@@ -97,6 +97,8 @@ images = [
      "Try every part of Chirp free for 14 days. Then pick the plan that suits you: $4.99 a month or $49.99 a year, and cancel anytime from your account. 🐦\n\nplaychirp.com"),
 ]
 videos = [
+    ("chirp-video-16-everyday-words.mp4", "No DBT needed: the words switch (Reel, 18s)",
+     "Never heard of DBT? Perfect. Start anyway. 🐦\n\nChirp talks in everyday words by default, like \"let's cool your body down fast.\" Curious about the real skill names, like TIPP and Wise Mind? Flip the switch to DBT terms, and flip it back whenever you like. Same skills either way.\n\nYou don't need to know DBT, or study it, to feel the difference.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#DBTskills #MentalHealthSkills #CopingSkills #SelfCare #Chirp"),
     ("chirp-video-11-joy-finder.mp4", "Joy finder (Reel, 12s)",
      "Your brain at 9pm: \"one more scroll.\" 📱 Chirp's Joy finder: \"how about a blanket fort?\" 🏰\n\n150+ small ideas for a better ten minutes, one tap away.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#JoyFinder #SelfCare #DBTskills #MentalHealthSkills #Chirp"),
     ("chirp-video-12-never-saved.mp4", "Chats never saved (Reel, 15s)",
@@ -113,8 +115,12 @@ videos = [
      "Breathe along with us for 15 seconds. 🌬️ This is one of more than 100 quick calming tools in Chirp.\n\nFree for 14 days at playchirp.com\n\n#BoxBreathing #DistressTolerance #DBTskills #CalmDown #SelfCare"),
     ("chirp-video-3-chain-analysis.mp4", "Chain analysis (Reel)",
      "A bad night, broken down link by link. 🔗 Chirp's chain analysis helps you see what led to it and plan a different next time.\n\nplaychirp.com\n\n#ChainAnalysis #DBT #DBTskills #SelfReflection #MentalHealthSkills"),
-    ("chirp-video-5-how-it-works.mp4", "How it works (Reel)",
-     "Check in, try a skill, watch your streak grow. 🔥 That's Chirp: DBT skills practice that fits in your day.\n\nTry it free for 14 days at playchirp.com\n\n#DBT #DBTskills #EmotionalWellness #HabitBuilding #MentalHealthSkills"),
+    ("chirp-video-5-how-it-works.mp4", "How it works, with the words switch (Reel, 23s)",
+     "Check in, try a skill, watch your streak grow. 🔥 That's Chirp: DBT skills practice that fits in your day, in everyday words. No DBT know-how needed.\n\nTry it free for 14 days at playchirp.com\n\n#DBT #DBTskills #EmotionalWellness #HabitBuilding #MentalHealthSkills"),
+    ("chirp-video-pro-how-it-works.mp4", "Chirp Pro: how it works (for therapists, 32s)",
+     "Plan skills practice in three steps: sketch your client (no names needed), make an example fit, then print or email a plan with room to write. 🩺\n\nNew: choose DBT terms or everyday words for each client. Your clients don't need to learn DBT words to practice the skills.\n\nChirp Pro is coming soon. playchirp.com\n\n#DBT #Therapists #MentalHealthTech #BetweenSessions"),
+    ("chirp-video-plus-how-it-works.mp4", "Chirp+: how it works (for partners, 27s)",
+     "Your program. Your clients' Chirp. 🐦 Chirp+ carries your logo, your stages and your goals, and every chat is never saved.\n\nNo DBT background needed: Chirp talks in everyday words, or DBT terms if your team prefers. Same skills either way.\n\nTo become a Chirp partner, email partners@playchirp.com\n\n#DBT #RecoverySupport #MentalHealthSkills #Chirp"),
 ]
 
 hashtags = [
@@ -151,7 +157,7 @@ Questions? Just reply to this email or write to support@playchirp.com, and a rea
 
 Happy practicing,
 Lisa Davis
-Founder, Chirp
+Creator of Chirp
 playchirp.com
 
 If you're ever in crisis, call or text 988 (US), or text HOME to 741741. Chirp is an educational skills app, not a medical service."""
@@ -179,7 +185,7 @@ Try it now: open Chirp, go to Tools, and choose Chain analysis.
 
 You've got this,
 Lisa Davis
-Founder, Chirp
+Creator of Chirp
 playchirp.com
 
 If you're ever in crisis, call or text 988 (US), or text HOME to 741741. Chirp is an educational skills app, not a medical service."""
@@ -207,7 +213,7 @@ Each of these lives in Chirp as a skill card or a quick tool, ready whenever you
 
 Take good care,
 Lisa Davis
-Founder, Chirp
+Creator of Chirp
 playchirp.com
 
 If you're struggling, you're not alone. Call or text 988 (US), or text HOME to 741741. Chirp is an educational skills app, not a medical service."""
@@ -234,7 +240,7 @@ Questions? Reply here or write to support@playchirp.com.
 
 Thanks for practicing with us,
 Lisa Davis
-Founder, Chirp
+Creator of Chirp
 playchirp.com"""
     },
 ]
@@ -298,7 +304,7 @@ Chirp is an educational skills app, not a medical service. If you're in crisis, 
         "title": "Why skills need to show up in the hard moment",
         "body": """Why skills need to show up in the hard moment
 
-By Lisa Davis, Founder of Chirp
+By Lisa Davis, Creator of Chirp
 
 DBT skills are some of the most practical tools I know for handling big emotions. But there's a catch that anyone who has learned them will recognize: the moment you need a skill most is the moment it's hardest to remember.
 
@@ -333,7 +339,7 @@ playchirp.com
         "title": "What people say they want from a DBT app",
         "body": """What people say they want from a DBT app
 
-By Lisa Davis, Founder of Chirp
+By Lisa Davis, Creator of Chirp
 
 I spend a lot of time reading what people say publicly about DBT apps: in app store reviews, in online communities, and in threads where therapists ask what to recommend to clients. A few themes came up again and again.
 
