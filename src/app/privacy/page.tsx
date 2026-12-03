@@ -97,7 +97,8 @@ const SECTIONS: LegalSection[] = [
           ]}
         />
         <P>
-          We cannot see or access this information. Anyone using the same device
+          We cannot see or access this information, except the practice
+          totals you choose to share (see Sharing your progress below). Anyone using the same device
           may be able to, so please use a private window on shared devices.
         </P>
       </>
@@ -131,6 +132,27 @@ const SECTIONS: LegalSection[] = [
           full name, address, phone number, school, passwords or other
           people&apos;s private information, in the chat.
         </P>
+      </>
+    ),
+  },
+  {
+    heading: "Sharing your progress (only if you choose to)",
+    body: (
+      <>
+        <P>
+          If you work with a therapist, DBT group or program, you can choose to
+          share your practice with them. Nothing is shared unless you make a
+          one-time code in Settings, under Share my progress, and give it to
+          them. The code works once and expires after 24 hours.
+        </P>
+        <UL
+          items={[
+            "While you share, our server keeps how many minutes you were active in Chirp each day and which skills you completed, and shows them only to the people you shared with, starting from the day you shared.",
+            "They never see your chats with Chirp, your moods, diary cards, notes, nickname or anything you type.",
+            "They see the label they gave you (for example your initials), not your email address.",
+            "You can stop sharing with anyone at any time in Settings. When you stop sharing with everyone, we delete your stored practice totals. Totals older than 120 days are deleted automatically.",
+          ]}
+        />
       </>
     ),
   },
@@ -234,7 +256,8 @@ const SECTIONS: LegalSection[] = [
       <P>
         We keep information only as long as needed for the purposes above. Chat
         conversations are not stored by us. Information on your device stays
-        until you clear it. Hosting logs and any subscription records are kept
+        until you clear it. Shared practice totals are kept only while you
+        share, and for at most 120 days. Hosting logs and any subscription records are kept
         for limited periods for security, legal and accounting reasons and then
         deleted.
       </P>

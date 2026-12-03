@@ -1,9 +1,11 @@
 "use client";
 
 import AddToHomeScreen from "@/components/AddToHomeScreen";
+import ShareProgress from "@/components/ShareProgress"; // clients
 import { useEffect, useState } from "react";
 import Shell from "@/components/Shell";
 import PageHeader from "@/components/PageHeader";
+import TalkSwitch from "@/components/TalkSwitch";
 import { FEATURES, isOn, setFeature } from "@/lib/features";
 import { accountPost, getAccount, logOut, type Account } from "@/lib/account";
 import { clearProfile, loadProfile, updateProfile, type Profile } from "@/lib/profile";
@@ -34,6 +36,12 @@ export default function SettingsPage() {
   return (
     <Shell width="medium">
       <PageHeader art="practice" icon="⚙️" title="All features" kicker="Turn things on or off. Turning one off hides it; nothing is deleted." />
+
+      <section className="card mb-6 p-5" aria-labelledby="talk-h" data-help="settings-talk">
+        <h2 id="talk-h" className="font-display text-xl font-extrabold">How Chirp talks</h2>
+        <p className="mb-3 mt-0.5 text-sm text-soft">Pick the words Chirp uses in chat. You can switch any time, here or at the top of the chat.</p>
+        <TalkSwitch />
+      </section>
 
       <ul className="card divide-y divide-hair overflow-hidden">
         {FEATURES.map((f) => {
@@ -89,6 +97,9 @@ export default function SettingsPage() {
         </div>
         {billErr && <p className="mt-2 text-sm font-bold text-coral-ink">{billErr}</p>}
       </div>
+
+      <h2 className="mt-8 font-display text-xl font-extrabold">Share my progress</h2>
+      <ShareProgress />
 
       <h2 className="mt-8 font-display text-xl font-extrabold">You</h2>
       <div className="card mt-3 p-5">

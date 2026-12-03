@@ -210,7 +210,7 @@ textarea.field { resize: vertical; min-height: 6rem; line-height: 1.45; }
 .how-card .top { display: flex; justify-content: space-between; align-items: flex-start; }
 .how-card .num { font-family: var(--display); font-size: 0.85rem; font-weight: 800; background: #fff; border-radius: 999px; padding: 0.1rem 0.6rem; }
 .how-card .emo { font-size: 2.2rem; line-height: 1; }
-.how-card h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 800; margin-top: 0.4rem; }
+.how-card h2, .how-card h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 800; margin-top: 0.4rem; }
 .how-card p { font-size: 0.88rem; color: var(--soft); }
 .scen-grid { display: grid; gap: 0.6rem; }
 @media (min-width: 560px) { .scen-grid { grid-template-columns: 1fr 1fr; } }
@@ -449,6 +449,64 @@ legend { padding: 0; }
 @media (max-width: 819px) { .composer-wrap { bottom: calc(4rem + env(safe-area-inset-bottom)); } }
 @media (max-width: 1149px) { .aside { display: none; } }
 
+/* ---------- Words for this client (everyday words / DBT terms) */
+.talk { display: inline-flex; align-items: center; height: 2.25rem; padding: 2px; border: 1px solid var(--hair); border-radius: 999px; background: #fff; flex: none; }
+.talk button { height: 100%; padding: 0 0.65rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800; color: var(--soft); background: none; border: 0; cursor: pointer; }
+.talk button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.talkopts { display: grid; gap: 0.5rem; margin-top: 0.15rem; }
+@media (min-width: 640px) { .talkopts { grid-template-columns: 1fr 1fr; } }
+.talkopt { display: flex; gap: 0.6rem; align-items: flex-start; text-align: left; padding: 0.7rem 0.85rem; border: 2px solid var(--hair); border-radius: 16px; background: #fff; cursor: pointer; font: inherit; color: inherit; }
+.talkopt[aria-pressed="true"] { border-color: var(--accent); background: var(--p-mint); }
+.talkopt .dot { width: 1.1rem; height: 1.1rem; margin-top: 0.1rem; border-radius: 999px; border: 2px solid #c3cbc8; flex: none; display: flex; align-items: center; justify-content: center; }
+.talkopt[aria-pressed="true"] .dot { border-color: var(--accent); }
+.talkopt[aria-pressed="true"] .dot::after { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--accent); }
+.talkopt b { display: block; font-weight: 800; line-height: 1.2; }
+.talkopt small { display: block; color: var(--soft); font-size: 0.85rem; line-height: 1.35; margin-top: 0.1rem; }
+.talkopt em { display: block; font-size: 0.85rem; line-height: 1.35; margin-top: 0.15rem; }
+.ps-skill .dbtname { font-size: 0.8rem; color: #444; margin: -0.1rem 0 0.2rem; }
+/* ---------- My clients (clients) */
+.cl-auth { padding: 1.25rem; display: grid; gap: 0.9rem; }
+.seg { display: flex; gap: 0.3rem; background: var(--page); border-radius: 999px; padding: 0.25rem; }
+.seg button { flex: 1; border: 0; background: none; border-radius: 999px; min-height: 2.5rem; font-weight: 800; font-size: 0.9rem; padding: 0.3rem 0.6rem; }
+.seg button[aria-selected="true"] { background: #fff; color: var(--accent-deep); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.cl-steps { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.5rem; }
+.cl-steps b { font-weight: 800; }
+.cl-me { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; padding: 0.9rem 1rem; }
+.cl-me .tile { width: 2.75rem; height: 2.75rem; border-radius: 14px; font-size: 1.3rem; }
+.cl-me > div { flex: 1; min-width: 10rem; }
+.cl-me b { display: block; font-weight: 800; }
+.cl-me .xs { display: block; }
+.cl-add { padding: 1.1rem; display: grid; gap: 0.9rem; }
+@media (min-width: 640px) { .cl-add { grid-template-columns: 1fr 1.4fr; align-items: start; } .cl-add .btn, .cl-add .phi-warn { grid-column: 1 / -1; } }
+.field.code { text-transform: uppercase; letter-spacing: 0.2em; font-weight: 800; font-size: 1.2rem; }
+.cl-list { display: grid; gap: 0.75rem; }
+.cl-card { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.cl-top { display: flex; gap: 0.75rem; align-items: center; }
+.cl-top .tile { width: 2.75rem; height: 2.75rem; border-radius: 14px; font-family: var(--display); font-weight: 800; font-size: 1.05rem; color: var(--accent-deep); }
+.cl-who h3 { font-family: var(--display); font-weight: 800; font-size: 1.2rem; line-height: 1.15; }
+.cl-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.cl-stats > div { background: var(--page); border-radius: 14px; padding: 0.55rem 0.7rem; }
+.cl-stats b { display: block; font-family: var(--display); font-weight: 800; font-size: 1.15rem; line-height: 1.1; }
+.cl-stats span { font-size: 0.75rem; color: var(--soft); font-weight: 700; }
+.bars { display: flex; align-items: flex-end; gap: 0.3rem; height: 5.5rem; padding-top: 0.25rem; }
+.bars .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.2rem; }
+.bars .bar i { display: block; width: 100%; border-radius: 6px 6px 3px 3px; background: var(--accent); min-height: 3px; }
+.bars .bar b { font-size: 0.68rem; font-weight: 800; color: var(--soft); }
+.bars.week .bar { justify-content: flex-end; }
+.bars.week { height: 6.5rem; }
+.bars.month { gap: 0.15rem; height: 4rem; }
+.bars.month .bar i { border-radius: 3px; }
+.spill .cnt { font-size: 0.75rem; font-weight: 800; color: var(--soft); padding-right: 0.35rem; }
+.cl-more { display: grid; gap: 0.6rem; border-top: 1px solid var(--hair); padding-top: 0.75rem; }
+.cl-edit { display: grid; gap: 0.5rem; margin-top: 0.25rem; }
+.row-in { display: flex; gap: 0.5rem; align-items: center; }
+.row-in .field { flex: 1; }
+.danger-btn { color: var(--coral-ink); border-color: #ffc2d1; justify-self: start; }
+.linkish { border: 0; background: none; padding: 0; color: var(--accent-deep); font-weight: 800; text-decoration: underline; justify-self: start; text-align: left; }
+.linkish { align-self: flex-start; }
+@media (max-width: 480px) { .cl-stats b { font-size: 1rem; } .cl-stats span { font-size: 0.7rem; } .cl-stats > div { padding: 0.5rem; } }
+.spill[data-mod=""] .dot { background: var(--soft); }
+
 CHIRP_PRO_END,
   'js' => <<<'CHIRP_PRO_END'
 // Chirp Pro workspace. Everything lives in memory in this tab only: no localStorage,
@@ -504,7 +562,7 @@ CHIRP_PRO_END,
     { emoji: "🕊️", tint: "t-lav", title: "Grief and pulling away", age: "65 and older", setting: "Individual therapy", stage: "New to DBT skills", targets: ["Grief or loss", "Emptiness or numbness"], mode: "recommend", text: "A recently widowed client in their seventies has stopped seeing friends and says there's no point in plans anymore. Which skills could gently help, and how do I introduce them?" },
   ];
 
-  const state = { view: "start", mode: "recommend", messages: [], plan: [], busy: false, skills: [], modules: [], orgs: [], byId: {}, modFilter: "" };
+  const state = { talk: "dbt", talkOptions: [], view: "start", mode: "recommend", messages: [], plan: [], busy: false, skills: [], modules: [], orgs: [], byId: {}, modFilter: "" };
 
   // ---------- helpers
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -547,6 +605,24 @@ CHIRP_PRO_END,
   }
   const mod = (id) => state.modules.find((m) => m.id === id) || {};
   const skillName = (id) => state.byId[id]?.name || "";
+  // Words for this client: DBT terms (default) or everyday words. Shapes scripts and handouts.
+  const clientName = (s) => (state.talk === "everyday" && s.plain) || s.name;
+  function renderTalk() {
+    $$("[data-talkgroup]").forEach((g) => {
+      const full = g.dataset.talkgroup === "full";
+      g.innerHTML = state.talkOptions.map((o) => full
+        ? `<button type="button" class="talkopt" aria-pressed="${state.talk === o.id}" data-talk="${o.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(o.label)}</b><small>${esc(o.id === "dbt" ? "Skill names like TIPP and DEAR MAN, so your client learns the language of DBT." : "Plain, friendly wording with no therapy terms.")}</small><em>${esc(o.example)}</em></span></button>`
+        : `<button type="button" aria-pressed="${state.talk === o.id}" data-talk="${o.id}" aria-label="Words for this client: ${esc(o.label)}" title="Words for this client: ${esc(o.label)}">${o.id === "dbt" ? "DBT" : "Everyday"}</button>`).join("");
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-talk]");
+    if (!b || state.talk === b.dataset.talk) return;
+    state.talk = b.dataset.talk;
+    renderTalk();
+    renderAside();
+    toast(state.talk === "dbt" ? "Scripts and handouts will use DBT terms." : "Scripts and handouts will use everyday words.");
+  });
 
   // ---------- views
   function go(view) {
@@ -612,7 +688,7 @@ CHIRP_PRO_END,
   }
   function renderAside() {
     const s = sketch();
-    const rows = [["Age group", s.age], ["Setting", s.setting], ["DBT stage", s.stage], ["Working on", s.targets.join(", ")], ["Modules taught", s.known.join(", ")], ["Notes", s.notes.trim() ? "Added" : ""]].filter((r) => r[1]);
+    const rows = [["Age group", s.age], ["Setting", s.setting], ["DBT stage", s.stage], ["Working on", s.targets.join(", ")], ["Modules taught", s.known.join(", ")], ["Notes", s.notes.trim() ? "Added" : ""], ["Client wording", state.talk === "everyday" ? "Everyday words" : ""]].filter((r) => r[1]);
     $("asideSketch").innerHTML = rows.length ? rows.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join("") : `<li class="soft">Nothing yet. Chirp gives general ideas until you add a sketch, and reads it with every message.</li>`;
     $("asidePlan").innerHTML = state.plan.length ? state.plan.map((id) => `<li class="chip" data-mod="${esc(state.byId[id].module)}">${esc(skillName(id))}</li>`).join("") : `<li class="small soft">No skills yet. Tap “Add to plan” on any skill.</li>`;
     glue($("aside"));
@@ -696,7 +772,7 @@ CHIRP_PRO_END,
       return;
     }
     th.innerHTML = state.messages.map((m, i) => {
-      if (m.role === "user") return `<div class="msg me"><div class="bubble">${esc(m.shown || m.content)}</div></div>`;
+      if (m.role === "user") return `<div class="msg me"><div class="bubble"><span class="sr-only">You said: </span>${esc(m.shown || m.content)}</div></div>`;
       const meta = m.meta || {};
       const last = i === state.messages.length - 1;
       return `<div class="msg-block"><div class="msg ai"><span class="av">${meta.mode === "rehearse" ? "🎭" : '<img src="/mascot-128.png" alt="" width="28" height="28">'}</span>
@@ -707,9 +783,12 @@ CHIRP_PRO_END,
         ${meta.skillIds && meta.skillIds.length ? `<div class="skill-pills">${meta.skillIds.map(pill).join("")}</div>` : ""}
         ${last && meta.nextSteps && meta.nextSteps.length ? `<div class="nexts"><p class="lbl">Ideas for your next message (tap to copy, then edit and send):</p><div class="row">${meta.nextSteps.map((s) => `<button type="button" data-ex="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>` : ""}
         </div></div>`;
-    }).join("") + (state.busy ? `<div class="msg ai" aria-label="Chirp is thinking"><span class="av"><img src="/mascot-128.png" alt="" width="28" height="28"></span><div class="bubble typing">• • •</div></div>` : "");
+    }).join("") + (state.busy ? `<div class="msg ai" aria-hidden="true"><span class="av"><img src="/mascot-128.png" alt="" width="28" height="28"></span><div class="bubble typing">• • •</div></div>` : "");
     glue(th);
     th.lastElementChild?.scrollIntoView({ block: "end", behavior: "smooth" });
+    // One short announcement for screen readers (VoiceOver, TalkBack) instead of re-reading the thread.
+    const last = state.messages[state.messages.length - 1];
+    $("say").textContent = state.busy ? "Chirp is thinking." : last && last.role !== "user" ? (last.meta?.mode === "rehearse" ? "Your client says: " : "Chirp Pro says: ") + String(last.content).replace(/\*\*/g, "") : "";
   }
 
   // ---------- consult notes (copied to the clinician's clipboard; we never keep them)
@@ -763,7 +842,7 @@ CHIRP_PRO_END,
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
-        body: JSON.stringify({ mode: state.mode, sketch: sketch(), messages: state.messages.map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ talk: state.talk, mode: state.mode, sketch: sketch(), messages: state.messages.map(({ role, content }) => ({ role, content })) }),
       });
       if (r.status === 401) { wipeAndLeave(); return; }
       const d = await r.json().catch(() => ({}));
@@ -934,7 +1013,7 @@ CHIRP_PRO_END,
     html += `<div class="ps-line"><b>Why this matters to me:</b><span class="u"></span></div><div class="ps-line"><span class="u"></span></div>`;
     state.plan.forEach((id, i) => {
       const s = state.byId[id];
-      html += `<section class="ps-skill" data-mod="${esc(s.module)}"><p class="mod">Skill ${i + 1} · ${esc(mod(s.module).name || "")}</p><h2>${esc(s.name)}</h2><p class="tag">${esc(s.tagline)}</p>
+      html += `<section class="ps-skill" data-mod="${esc(s.module)}"><p class="mod">Skill ${i + 1}${state.talk === "everyday" ? "" : " · " + esc(mod(s.module).name || "")}</p><h2>${esc(clientName(s))}</h2>${clientName(s) !== s.name ? `<p class="dbtname">Skill name: ${esc(s.name)}</p>` : ""}<p class="tag">${esc(s.tagline)}</p>
         ${viz ? `<div class="ps-viz">${skillViz(s)}</div>` : ""}
         <p class="ps-q">Steps (tick each one when you try it)</p><ul class="ps-check">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         ${write ? `<div class="ps-two"><div>${lines("When will I use it? (the moment, the place, the urge level)", "h3")}</div><div>${lines("What might get in the way, and what will I do then?", "h3")}</div></div>${lines("How will I remember to use it?", "h2")}` : ""}
@@ -945,7 +1024,7 @@ CHIRP_PRO_END,
       html += `<div class="ps-page">${head("My 7-day practice log")}
         <p class="ps-line">In each box, circle Y if you used the skill that day, then write how much it helped from 0 (not at all) to 10 (a lot).</p>
         <table class="ps-log"><thead><tr><th>Skill</th>${days.map((d) => `<th>${d}</th>`).join("")}</tr></thead><tbody>
-        ${state.plan.map((id) => `<tr><td>${esc(skillName(id))}</td>${days.map(() => `<td><span class="yn">Y / N</span>Helped: ___</td>`).join("")}</tr>`).join("")}
+        ${state.plan.map((id) => `<tr><td>${esc(clientName(state.byId[id]))}</td>${days.map(() => `<td><span class="yn">Y / N</span>Helped: ___</td>`).join("")}</tr>`).join("")}
         <tr><td>Strongest feeling today (0 to 10)</td>${days.map(() => "<td></td>").join("")}</tr></tbody></table>
         <p class="ps-q">How much did it help? Use this scale:</p><div class="ps-scale">${Array.from({ length: 11 }, (_, i) => `<span>${i}${i === 0 ? "<br>not at all" : i === 10 ? "<br>a lot" : ""}</span>`).join("")}</div>
         ${lines("Notes: what happened, what I noticed, what I want to remember", "h4")}
@@ -1025,6 +1104,8 @@ CHIRP_PRO_END,
     $("composeHelp").hidden = true;
     $$("[data-phi]").forEach((el) => (el.hidden = true));
     setMode("recommend");
+    state.talk = "dbt";
+    renderTalk();
     renderPlan();
     renderLibrary();
     renderAside();
@@ -1055,6 +1136,8 @@ CHIRP_PRO_END,
     state.skills = d.skills;
     state.orgs = d.orgs || [];
     d.skills.forEach((s) => (state.byId[s.id] = s));
+    state.talkOptions = (d.talk && d.talk.options) || [];
+    renderTalk();
     chips($("knownChips"), d.modules.map((m) => m.name), "known");
     $("skillCount").textContent = `${d.skills.length} DBT skills across ${d.modules.length} modules`;
     renderModTabs();
@@ -1207,6 +1290,7 @@ CHIRP_PRO_END,
    "id": "wise-mind",
    "module": "mindfulness",
    "name": "Wise Mind",
+   "plain": "Find your calm center",
    "tagline": "Where feeling and thinking meet.",
    "what": "Wise Mind is the part of you that hears both your emotions and your logic, and then knows what to do.",
    "steps": [
@@ -1220,6 +1304,7 @@ CHIRP_PRO_END,
    "id": "observe",
    "module": "mindfulness",
    "name": "Observe",
+   "plain": "Notice what’s around you",
    "tagline": "Notice the world, awaken your senses, live fully.",
    "what": "Just notice what is happening, inside and around you, without trying to change it.",
    "steps": [
@@ -1232,6 +1317,7 @@ CHIRP_PRO_END,
    "id": "describe",
    "module": "mindfulness",
    "name": "Describe",
+   "plain": "Put it into words",
    "tagline": "Clarify your experiences, foster understanding, build empathy.",
    "what": "Put words to what you noticed. Stick to the facts, not opinions.",
    "steps": [
@@ -1244,6 +1330,7 @@ CHIRP_PRO_END,
    "id": "participate",
    "module": "mindfulness",
    "name": "Participate",
+   "plain": "Throw yourself into it",
    "tagline": "Engage wholeheartedly, enhance joy, lessen life's pressures.",
    "what": "Throw yourself fully into what you're doing right now.",
    "steps": [
@@ -1256,6 +1343,7 @@ CHIRP_PRO_END,
    "id": "non-judgmental",
    "module": "mindfulness",
    "name": "Non-Judgmental Stance",
+   "plain": "Drop the judgments",
    "tagline": "Acceptance opens doors, fostering peace and understanding.",
    "what": "Notice without labeling things as good or bad, right or wrong.",
    "steps": [
@@ -1268,6 +1356,7 @@ CHIRP_PRO_END,
    "id": "one-mindfully",
    "module": "mindfulness",
    "name": "One-Mindfully",
+   "plain": "One thing at a time",
    "tagline": "Focus, embrace the moment, increase satisfaction.",
    "what": "Do one thing at a time, with your full attention.",
    "steps": [
@@ -1280,6 +1369,7 @@ CHIRP_PRO_END,
    "id": "effectively",
    "module": "mindfulness",
    "name": "Effectively",
+   "plain": "Do what works",
    "tagline": "Meet goals, create harmony, unlock potential.",
    "what": "Focus on what works, instead of what's \"fair\" or \"right.\"",
    "steps": [
@@ -1292,6 +1382,7 @@ CHIRP_PRO_END,
    "id": "accepts",
    "module": "distress-tolerance",
    "name": "Distract (ACCEPTS)",
+   "plain": "Take your mind off it",
    "tagline": "Create distance from intense emotions for relief.",
    "what": "Shift your attention for a while so a big feeling can cool down.",
    "steps": [
@@ -1308,6 +1399,7 @@ CHIRP_PRO_END,
    "id": "self-soothe",
    "module": "distress-tolerance",
    "name": "Self-Soothe with Five Senses",
+   "plain": "Comfort your five senses",
    "tagline": "Engage your senses to create calm and peace.",
    "what": "Be kind to yourself through sight, sound, smell, taste and touch.",
    "steps": [
@@ -1322,6 +1414,7 @@ CHIRP_PRO_END,
    "id": "improve",
    "module": "distress-tolerance",
    "name": "Improve the Moment (IMPROVE)",
+   "plain": "Make this moment better",
    "tagline": "Make a hard moment a little more bearable.",
    "what": "Small mental moves that make right now easier to get through.",
    "steps": [
@@ -1338,6 +1431,7 @@ CHIRP_PRO_END,
    "id": "pros-cons",
    "module": "distress-tolerance",
    "name": "Pros and Cons",
+   "plain": "Weigh it up first",
    "tagline": "Think it through before acting on an urge.",
    "what": "Compare what happens if you act on an urge versus if you ride it out.",
    "steps": [
@@ -1351,6 +1445,7 @@ CHIRP_PRO_END,
    "id": "comparisons",
    "module": "distress-tolerance",
    "name": "Comparisons",
+   "plain": "See it from a new angle",
    "tagline": "Find perspective in others' experiences.",
    "what": "Gain perspective by comparing now to harder times you've survived.",
    "steps": [
@@ -1363,6 +1458,7 @@ CHIRP_PRO_END,
    "id": "opposite-action-dt",
    "module": "distress-tolerance",
    "name": "Opposite Action",
+   "plain": "Do the opposite of the urge",
    "tagline": "Do the opposite of an urge that won't help.",
    "what": "When an emotion pushes you toward something unhelpful, act the opposite way.",
    "steps": [
@@ -1375,6 +1471,7 @@ CHIRP_PRO_END,
    "id": "radical-acceptance",
    "module": "distress-tolerance",
    "name": "Radical Acceptance",
+   "plain": "Accept what you can’t change",
    "tagline": "Fully accept reality to reduce suffering.",
    "what": "Accept what you can't change, completely. Accepting is not the same as approving.",
    "steps": [
@@ -1388,6 +1485,7 @@ CHIRP_PRO_END,
    "id": "turning-the-mind",
    "module": "distress-tolerance",
    "name": "Turning the Mind",
+   "plain": "Choose acceptance again",
    "tagline": "Choose acceptance again and again.",
    "what": "Acceptance is a choice you make over and over, like turning down a path.",
    "steps": [
@@ -1400,6 +1498,7 @@ CHIRP_PRO_END,
    "id": "willingness",
    "module": "distress-tolerance",
    "name": "Willingness",
+   "plain": "Stay open to the moment",
    "tagline": "Be open to the moment as it is.",
    "what": "Willingness means doing what the situation needs. Willfulness is refusing, sitting on your hands, or insisting.",
    "steps": [
@@ -1413,19 +1512,21 @@ CHIRP_PRO_END,
    "id": "name-emotions",
    "module": "emotion-regulation",
    "name": "Identify and Label Emotions",
+   "plain": "Name the feeling",
    "tagline": "Learn to identify and express feelings.",
    "what": "Naming a feeling helps tame it.",
    "steps": [
     "What happened just before the feeling?",
     "What do you notice in your body?",
     "What do you want to do or say?",
-    "Pick a name: sad, angry, scared, ashamed, jealous, happy, love..."
+    "Pick a name: sad, angry, scared, ashamed, guilty, jealous, happy, love..."
    ]
   },
   {
    "id": "obstacles",
    "module": "emotion-regulation",
    "name": "Identify Obstacles to Changing Emotions",
+   "plain": "Spot what keeps you stuck",
    "tagline": "Recognize emotions as guides.",
    "what": "Emotions have jobs: they warn us, motivate us and communicate. Knowing why a feeling sticks around helps you change it.",
    "steps": [
@@ -1438,6 +1539,7 @@ CHIRP_PRO_END,
    "id": "please",
    "module": "emotion-regulation",
    "name": "Reduce Vulnerability (PLEASE)",
+   "plain": "Take care of your body",
    "tagline": "Care for your body to balance emotions.",
    "what": "Taking care of your body makes big emotions less likely to take over.",
    "steps": [
@@ -1453,6 +1555,7 @@ CHIRP_PRO_END,
    "id": "positive-events",
    "module": "emotion-regulation",
    "name": "Increase Positive Emotional Events",
+   "plain": "Add more good moments",
    "tagline": "Seek joy and fulfillment.",
    "what": "Add small pleasant moments every day, and work toward things you care about.",
    "steps": [
@@ -1465,6 +1568,7 @@ CHIRP_PRO_END,
    "id": "mindful-emotions",
    "module": "emotion-regulation",
    "name": "Mindfulness of Current Emotions",
+   "plain": "Ride the wave of a feeling",
    "tagline": "Observe emotions without judgment.",
    "what": "Let a feeling be there, like a wave, without pushing it away or holding on.",
    "steps": [
@@ -1478,6 +1582,7 @@ CHIRP_PRO_END,
    "id": "opposite-action-er",
    "module": "emotion-regulation",
    "name": "Take Opposite Action",
+   "plain": "Act opposite to the feeling",
    "tagline": "Challenge overpowering emotions with opposite actions.",
    "what": "If an emotion doesn't fit the facts, acting opposite to it can shrink it.",
    "steps": [
@@ -1491,6 +1596,7 @@ CHIRP_PRO_END,
    "id": "apply-dt",
    "module": "emotion-regulation",
    "name": "Apply Distress Tolerance",
+   "plain": "Get through the hardest moment",
    "tagline": "When it's too much, get through it first.",
    "what": "When an emotion is too intense to work on, use distress tolerance skills to get through the moment first.",
    "steps": [
@@ -1503,6 +1609,7 @@ CHIRP_PRO_END,
    "id": "dear-man",
    "module": "interpersonal",
    "name": "DEAR MAN",
+   "plain": "Ask for what you need",
    "tagline": "Clearly ask for what you need.",
    "what": "A script for asking for something or saying no, so you're more likely to get what you need.",
    "steps": [
@@ -1519,6 +1626,7 @@ CHIRP_PRO_END,
    "id": "give",
    "module": "interpersonal",
    "name": "GIVE",
+   "plain": "Keep things good with people",
    "tagline": "Keep the relationship strong.",
    "what": "How to talk so the other person feels respected and the relationship stays good.",
    "steps": [
@@ -1532,6 +1640,7 @@ CHIRP_PRO_END,
    "id": "fast",
    "module": "interpersonal",
    "name": "FAST",
+   "plain": "Stand up for yourself",
    "tagline": "Keep your self-respect.",
    "what": "How to stay true to yourself in a conversation.",
    "steps": [
@@ -1545,6 +1654,7 @@ CHIRP_PRO_END,
    "id": "stop",
    "module": "distress-tolerance",
    "name": "STOP",
+   "plain": "Pause before you act",
    "tagline": "Pause before acting on an urge.",
    "what": "A fast brake for moments when an urge is about to take over.",
    "steps": [
@@ -1558,6 +1668,7 @@ CHIRP_PRO_END,
    "id": "tipp",
    "module": "distress-tolerance",
    "name": "TIPP",
+   "plain": "Cool your body down fast",
    "tagline": "Change body chemistry to come down fast.",
    "what": "Body-based skills for very high arousal, when thinking skills can't get through yet.",
    "steps": [
@@ -1571,6 +1682,7 @@ CHIRP_PRO_END,
    "id": "check-the-facts",
    "module": "emotion-regulation",
    "name": "Check the Facts",
+   "plain": "Does the feeling fit the facts?",
    "tagline": "Does the emotion fit the facts?",
    "what": "Compares the emotion and its intensity with what actually happened, to decide whether to act on it or change it.",
    "steps": [
@@ -1584,6 +1696,7 @@ CHIRP_PRO_END,
    "id": "problem-solving",
    "module": "emotion-regulation",
    "name": "Problem Solving",
+   "plain": "Solve it step by step",
    "tagline": "When the emotion fits, change the situation.",
    "what": "A step-by-step way to change a situation when the emotion fits the facts.",
    "steps": [
@@ -1597,6 +1710,7 @@ CHIRP_PRO_END,
    "id": "abc",
    "module": "emotion-regulation",
    "name": "Accumulate Positives and Build Mastery",
+   "plain": "Build a life you enjoy",
    "tagline": "Build a life with more good in it.",
    "what": "Short-term pleasant events, long-term values-based goals and doing things that build competence, to lower emotional vulnerability.",
    "steps": [
@@ -1609,6 +1723,7 @@ CHIRP_PRO_END,
    "id": "cope-ahead",
    "module": "emotion-regulation",
    "name": "Cope Ahead",
+   "plain": "Practice for a hard moment",
    "tagline": "Rehearse a hard moment before it comes.",
    "what": "Plans and mentally rehearses coping for a situation that is likely to trigger strong emotions.",
    "steps": [
@@ -1622,6 +1737,7 @@ CHIRP_PRO_END,
    "id": "validation",
    "module": "interpersonal",
    "name": "Validation",
+   "plain": "Show you understand",
    "tagline": "Show others, and yourself, that feelings make sense.",
    "what": "Communicating that someone's feelings, thoughts and actions make sense in context, without having to agree.",
    "steps": [
@@ -1636,6 +1752,7 @@ CHIRP_PRO_END,
    "id": "dialectics",
    "module": "interpersonal",
    "name": "Walking the Middle Path",
+   "plain": "Find the middle ground",
    "tagline": "Hold two truths at once.",
    "what": "Dialectical thinking and balance between acceptance and change, especially useful in family conflict.",
    "steps": [
@@ -1649,6 +1766,7 @@ CHIRP_PRO_END,
    "id": "behavior-change",
    "module": "interpersonal",
    "name": "Changing Behavior with Reinforcement",
+   "plain": "Reward what you want more of",
    "tagline": "Reward what you want more of.",
    "what": "Using reinforcement, extinction and shaping to increase wanted behaviors in self or others.",
    "steps": [
@@ -1662,6 +1780,7 @@ CHIRP_PRO_END,
    "id": "self-validation",
    "module": "emotion-regulation",
    "name": "Self-Validation",
+   "plain": "Be kind to your own feelings",
    "tagline": "Treat your own feelings as making sense.",
    "what": "Acknowledging your own emotions and reactions as understandable, to reduce shame and secondary emotions.",
    "steps": [
@@ -1671,7 +1790,29 @@ CHIRP_PRO_END,
     "Choose a skill from a place of respect."
    ]
   }
- ]
+ ],
+ "talk": {
+  "options": [
+   {
+    "id": "everyday",
+    "label": "Everyday words",
+    "short": "Everyday",
+    "desc": "Plain, friendly talk with no therapy terms.",
+    "example": "“Let’s try something to calm your body down.”"
+   },
+   {
+    "id": "dbt",
+    "label": "DBT terms",
+    "short": "DBT terms",
+    "desc": "Uses skill names like TIPP and DEAR MAN, so you learn the language of DBT.",
+    "example": "“Let’s try TIPP, a distress tolerance skill.”"
+   }
+  ],
+  "prompts": {
+   "everyday": "Client wording: EVERYDAY WORDS (the clinician's choice for this client).\n- Keep talking to the clinician in normal DBT terms.\n- Anything written for the client to hear or read (scripts, examples, practice assignments, handout wording) uses plain everyday words with no DBT acronyms or jargon, because this client doesn't want it to feel like therapy training. For example \"Let's try something to calm your body down: cold water on your face\" rather than \"Let's use TIPP\".\n- When you role-play the client, the client talks in everyday words too.",
+   "dbt": "Client wording: DBT TERMS (the clinician's choice for this client).\n- The clinician wants this client to become familiar with DBT language.\n- In anything written for the client (scripts, examples, practice assignments, handout wording), name the skill and its module and briefly explain acronyms the first time, for example \"TIPP (Temperature, Intense exercise, Paced breathing, Paired muscle relaxation)\"."
+  }
+ }
 }
 
 CHIRP_PRO_END,
@@ -1801,10 +1942,17 @@ CHIRP_PRO_END,
     if (done.get(el) === sig) return;
     let toks = tokens(el);
     if (!toks || toks.length < 2) return done.set(el, sig), undefined;
+    // Never split a phone number at its hyphens (1-800-422-4453): use non-breaking hyphens.
+    for (const t of toks) {
+      const w = t.node.data.slice(t.s, t.e);
+      if (/^\(?\d[\d().]*-\d[\d-]*\d/.test(w) && /\d{3}/.test(w)) t.node.data = t.node.data.slice(0, t.s) + w.replace(/-/g, "\u2011") + t.node.data.slice(t.e);
+    }
     const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
     if (el.getBoundingClientRect().height < lh * 1.6) return done.set(el, sig), undefined;
     let m = measure(el, toks);
-    if (bad(m) && m .total <= 40 && !/balance/.test(wrapStyle(el))) {
+    // Balance only two-line or centered text; balancing a longer left-aligned paragraph makes it look narrow.
+    const centered = getComputedStyle(el).textAlign === "center";
+    if (bad(m) && m .total <= 40 && (m .lines === 2 || centered) && !/balance/.test(wrapStyle(el))) {
       el.style.setProperty("text-wrap", "balance");
       m = measure(el, toks);
       if (bad(m)) el.style.removeProperty("text-wrap");
@@ -1854,6 +2002,183 @@ CHIRP_PRO_END,
   };
   if (document.body) start();
   else addEventListener("DOMContentLoaded", start);
+})();
+
+CHIRP_PRO_END,
+  'clients' => <<<'CHIRP_PRO_END'
+// Chirp Pro "My clients": the clinician's own account, plus clients who chose to share
+// their progress (time spent and skills completed per day). Never chats, moods or notes.
+(() => {
+  "use strict";
+  const root = document.getElementById("clientsApp");
+  if (!root) return;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const st = { me: null, clients: [], skills: {}, mods: {}, open: null, tab: "login", err: "", busy: false, loaded: false };
+
+  fetch("/pro?asset=skills", { credentials: "same-origin" }).then((r) => r.json()).then((d) => {
+    d.skills.forEach((s) => (st.skills[s.id] = s));
+    d.modules.forEach((m) => (st.mods[m.id] = m));
+    if (st.loaded) render();
+  }).catch(() => {});
+
+  async function api(body) {
+    st.busy = true;
+    try {
+      const r = await fetch("/pro?do=clients", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (r.status === 401) { location.replace("/pro"); return null; }
+      const d = await r.json().catch(() => ({}));
+      if (d.error) { st.err = d.error; return null; }
+      st.err = "";
+      if ("me" in d) st.me = d.me;
+      if (d.clients) st.clients = d.clients;
+      return d;
+    } catch {
+      st.err = "You seem to be offline. Please try again.";
+      return null;
+    } finally {
+      st.busy = false;
+      st.loaded = true;
+    }
+  }
+
+  // ---------- dates (the member's own day keys, YYYY-MM-DD)
+  const key = (d) => d.toISOString().slice(0, 10);
+  function lastDays(n) {
+    const out = [];
+    for (let i = n - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 86400000); out.push(key(d)); }
+    return out;
+  }
+  const mins = (s) => Math.round((s || 0) / 60);
+  const fmtMins = (m) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`);
+  const dow = (k) => new Date(k + "T12:00:00Z").toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2);
+  const since = (t) => new Date(t * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+
+  function summary(c, n) {
+    const days = lastDays(n);
+    let secs = 0, active = 0;
+    const counts = {};
+    for (const d of days) {
+      const r = c.days[d];
+      if (!r) continue;
+      secs += r.seconds;
+      if (r.seconds >= 60 || r.skills.length) active++;
+      r.skills.forEach((id) => (counts[id] = (counts[id] || 0) + 1));
+    }
+    const last = Object.keys(c.days).sort().pop();
+    return { days, secs, active, counts, last };
+  }
+  function bars(c, days, cls) {
+    const max = Math.max(15 * 60, ...days.map((d) => c.days[d]?.seconds || 0));
+    return `<div class="bars ${cls}" data-max="${max}">${days.map((d) => {
+      const s = c.days[d]?.seconds || 0, k = c.days[d]?.skills.length || 0;
+      return `<span class="bar" title="${esc(d)}: ${mins(s)} min, ${k} skill${k === 1 ? "" : "s"}"><i data-h="${Math.round((s / max) * 100)}"></i>${cls === "week" ? `<b>${esc(dow(d))}</b>` : ""}</span>`;
+    }).join("")}</div>`;
+  }
+  function skillPills(counts) {
+    const ids = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    if (!ids.length) return `<p class="small soft">No skills completed in this period yet.</p>`;
+    return `<div class="skill-pills">${ids.map((id) => {
+      const s = st.skills[id];
+      return `<span class="spill" data-mod="${esc(s?.module || "")}"><span class="dot" aria-hidden="true"></span><span class="open">${esc(s?.name || id.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase()))}</span>${counts[id] > 1 ? `<span class="cnt">×${counts[id]}</span>` : ""}</span>`;
+    }).join("")}</div>`;
+  }
+
+  // ---------- views
+  function signInView() {
+    const login = st.tab === "login";
+    return `<div class="cl-auth card">
+      <div class="seg" role="tablist"><button type="button" role="tab" data-ctab="login" aria-selected="${login}">Sign in</button><button type="button" role="tab" data-ctab="signup" aria-selected="${!login}">Create your clinician account</button></div>
+      <p class="small soft">Your own account keeps your client list separate from colleagues who share the preview password.</p>
+      <form id="clAuth" class="form-grid" autocomplete="on">
+        ${login ? "" : `<div><label class="label" for="cl-name">Your name, as clients will see it</label><input class="field" id="cl-name" name="name" maxlength="80" placeholder="For example: Dr. Rivera" required></div>
+        <div><label class="label" for="cl-org">Practice or program (optional)</label><input class="field" id="cl-org" name="org" maxlength="120" placeholder="For example: Riverside DBT Center"></div>`}
+        <div><label class="label" for="cl-email">Work email</label><input class="field" id="cl-email" name="email" type="email" autocomplete="email" required></div>
+        <div><label class="label" for="cl-pass">Password</label><input class="field" id="cl-pass" name="password" type="password" minlength="${login ? 1 : 10}" autocomplete="${login ? "current-password" : "new-password"}" required>${login ? "" : `<span class="help">At least 10 characters.</span>`}</div>
+        ${st.err ? `<p class="phi-warn" role="alert">${esc(st.err)}</p>` : ""}
+        <button type="submit" class="btn btn-primary">${login ? "Sign in" : "Create account"}</button>
+      </form></div>
+      ${howItWorks()}`;
+  }
+  function howItWorks() {
+    return `<div class="sh"><span class="tile t-sky" aria-hidden="true">🔗</span><div><h2>How clients share with you</h2><p>The client decides, and can stop any time.</p></div></div>
+      <ol class="cl-steps"><li><b>Your client opens Chirp,</b> then Settings, then “Share my progress”, and taps “Get a sharing code”.</li>
+      <li><b>They give you the 6-letter code.</b> It works once and lasts 24 hours.</li>
+      <li><b>You type it in here</b> with a private label, such as initials. Never use full names.</li>
+      <li><b>You see time and skills only,</b> from the day they linked. Chats, moods and notes are never shared.</li></ol>`;
+  }
+  function clientCard(c) {
+    const w = summary(c, 7), m = summary(c, 28);
+    const open = st.open === c.id;
+    return `<article class="cl-card card" data-cid="${c.id}">
+      <div class="cl-top"><span class="tile t-mint" aria-hidden="true">${esc(((c.label || "").match(/[A-Za-z0-9]/g) || ["?"]).slice(0, 2).join("").toUpperCase())}</span>
+        <div class="cl-who"><h3>${esc(c.label || "Client")}</h3><p class="xs soft">Sharing since ${esc(since(c.since))}${w.last ? ` · last active ${esc(new Date(w.last + "T12:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric" }))}` : " · no activity yet"}</p></div></div>
+      <div class="cl-stats"><div><b>${fmtMins(mins(w.secs))}</b><span>this week</span></div><div><b>${w.active} of 7</b><span>days practiced</span></div><div><b>${Object.values(w.counts).reduce((a, b) => a + b, 0)}</b><span>skills completed</span></div></div>
+      ${bars(c, w.days, "week")}
+      <p class="kicker">Skills completed this week</p>${skillPills(w.counts)}
+      ${open ? `<div class="cl-more"><p class="kicker">Last 4 weeks · ${fmtMins(mins(m.secs))} · ${m.active} active days</p>${bars(c, m.days, "month")}<p class="kicker">Skills completed in 4 weeks</p>${skillPills(m.counts)}
+        <div class="cl-edit"><label class="label" for="lbl-${c.id}">Private label</label><div class="row-in"><input class="field" id="lbl-${c.id}" maxlength="40" value="${esc(c.label)}"><button type="button" class="btn btn-secondary btn-sm" data-relabel="${c.id}">Save</button></div>
+        <button type="button" class="btn btn-secondary btn-sm danger-btn" data-unlink="${c.id}">Stop viewing this client</button></div></div>` : ""}
+      <button type="button" class="linkish" data-toggle="${c.id}">${open ? "Show less" : "Show 4 weeks, rename or remove"}</button>
+    </article>`;
+  }
+  function listView() {
+    const me = st.me;
+    return `<div class="cl-me card"><span class="tile t-sand" aria-hidden="true">🩺</span><div><b>${esc(me.name)}</b><span class="xs soft">${esc([me.org, me.email].filter(Boolean).join(" · "))}</span></div><button type="button" class="btn btn-secondary btn-sm" data-cl-out>Sign out of my account</button></div>
+      <div class="sh"><span class="tile t-mint" aria-hidden="true">➕</span><div><h2>Add a client</h2><p>Ask them for the code from Chirp: Settings, then Share my progress.</p></div></div>
+      <form id="clAdd" class="cl-add card" autocomplete="off">
+        <div><label class="label" for="cl-code">Client’s 6-letter code</label><input class="field code" id="cl-code" maxlength="9" placeholder="KT7MRA" required></div>
+        <div><label class="label" for="cl-label">Private label</label><input class="field" id="cl-label" maxlength="40" placeholder="Initials or a group, like J.R. · Tuesday group"><span class="help">Only you see this. Please don’t use full names.</span></div>
+        ${st.err ? `<p class="phi-warn" role="alert">${esc(st.err)}</p>` : ""}
+        <button type="submit" class="btn btn-primary">Link client</button>
+      </form>
+      <div class="sh"><span class="tile t-sky" aria-hidden="true">📈</span><div><h2>Clients sharing with you</h2><p>${st.clients.length ? `${st.clients.length} linked. Times are active minutes in Chirp.` : "No clients yet."}</p></div></div>
+      ${st.clients.length ? `<div class="cl-list">${st.clients.map(clientCard).join("")}</div>` : `<div class="empty-box"><p><b>No clients are sharing yet.</b> When a client gives you their code, add it above and their progress appears here.</p></div>${howItWorks()}`}
+      <p class="note t-mint mt1"><span aria-hidden="true">🔒</span><span><b>What you can see:</b> active time and completed skills, from the day the client linked. <b>Never shared:</b> chats, moods, notes or anything they type. Clients can stop sharing at any time, which removes their data.</span></p>`;
+  }
+  function render() {
+    root.innerHTML = st.me ? listView() : signInView();
+    root.querySelectorAll(".bars").forEach((b) => b.querySelectorAll("i").forEach((i) => (i.style.height = Math.max(+i.dataset.h, 3) + "%")));
+  }
+
+  // ---------- events
+  root.addEventListener("click", async (e) => {
+    const t = e.target;
+    const tab = t.closest("[data-ctab]");
+    if (tab) { st.tab = tab.dataset.ctab; st.err = ""; render(); return; }
+    const tog = t.closest("[data-toggle]");
+    if (tog) { st.open = st.open === +tog.dataset.toggle ? null : +tog.dataset.toggle; render(); return; }
+    const rl = t.closest("[data-relabel]");
+    if (rl) { await api({ act: "relabel", id: +rl.dataset.relabel, label: document.getElementById("lbl-" + rl.dataset.relabel).value }); render(); return; }
+    const ul = t.closest("[data-unlink]");
+    if (ul) {
+      if (!confirm("Stop viewing this client? Their shared progress is removed from your list. They can share again with a new code.")) return;
+      await api({ act: "unlink", id: +ul.dataset.unlink }); st.open = null; render(); return;
+    }
+    if (t.closest("[data-cl-out]")) { await api({ act: "logout" }); st.me = null; st.clients = []; render(); }
+  });
+  root.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (st.busy) return;
+    const f = e.target;
+    if (f.id === "clAuth") {
+      const body = { act: st.tab, email: f.email.value, password: f.password.value };
+      if (st.tab === "signup") { body.name = f.name.value; body.org = f.org.value; }
+      await api(body);
+      render();
+    }
+    if (f.id === "clAdd") {
+      const label = f.querySelector("#cl-label").value;
+      if (/\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/.test(label) && !confirm("That label looks like a full name. Labels should be initials or a group name. Keep it anyway?")) return;
+      const ok = await api({ act: "redeem", code: f.querySelector("#cl-code").value, label });
+      render();
+      if (ok) document.querySelector(".cl-list")?.lastElementChild?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  });
+
+  // Load when the view opens (and refresh each time it's opened).
+  const watch = () => { if (document.body.dataset.view === "clients") api({ act: "me" }).then(render); };
+  new MutationObserver(watch).observe(document.body, { attributes: true, attributeFilter: ["data-view"] });
+  watch();
 })();
 
 CHIRP_PRO_END,

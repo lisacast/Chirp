@@ -2,7 +2,8 @@
 // Chirp Pro preview at playchirp.com/pro: a private workspace for therapists and DBT teams.
 // Clinicians describe the person they're helping (no names or identifying details) and
 // Claude helps them choose DBT skills to recommend, walk a chain, rehearse, and build a
-// practice plan. Not connected to any member's Chirp account.
+// practice plan. The workspace isn't connected to any member's Chirp account; the separate
+// "My clients" view shows time and skills for members who chose to share (pro-clients.php).
 //
 // Privacy, same as Chirp: nothing is saved. The conversation lives only in the open page;
 // the server passes it to Claude and keeps no copy. Signing out (or closing the tab) clears it.
@@ -23,7 +24,7 @@ const PRO_PASSWORD_HASH = '$2y$10$/znBp4hxnbHsiDVA3c.GR.RUabXTV3Frex2wZxyiH1ofNg
 const PRO_SESSION_HOURS = 8;
 const PRO_MAX_INPUT = 4000;
 const PRO_MAX_HISTORY = 30;
-const PRO_VERSION = '2';
+const PRO_VERSION = '3';
 
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
@@ -38,7 +39,7 @@ $do = (string) ($_GET['do'] ?? $_POST['do'] ?? '');
 // They live inside pro-assets.php because SiteGround serves plain .js/.css/.json files directly.
 if ($method === 'GET' && isset($_GET['asset'])) {
     $asset = (string) $_GET['asset'];
-    $types = ['css' => 'text/css', 'js' => 'application/javascript', 'skills' => 'application/json', 'tidy' => 'application/javascript'];
+    $types = ['css' => 'text/css', 'js' => 'application/javascript', 'skills' => 'application/json', 'tidy' => 'application/javascript', 'clients' => 'application/javascript']; // clients
     if (!isset($types[$asset]) || (!in_array($asset, ['css', 'tidy'], true) && !proSignedIn())) {
         http_response_code(404);
         exit;
@@ -65,6 +66,8 @@ if ($method === 'POST' && $do === 'unlock') {
 
 if ($method === 'POST' && $do === 'logout') {
     proSetCookie('', time() - 3600);
+    require_once __DIR__ . '/share-lib.php'; // clients
+    shareViewerSignOut(); // clients
     header('Content-Type: application/json');
     echo '{"ok":true}';
     exit;
@@ -87,6 +90,15 @@ if ($method === 'POST' && $do === 'chat') {
     header('Content-Type: application/json; charset=utf-8');
     if (!proSignedIn()) proJson(['error' => 'signin'], 401);
     proChat();
+}
+
+// clients: a clinician's own account and linked clients' progress (time and skills only)
+if ($method === 'POST' && $do === 'clients') {
+    header('Content-Type: application/json; charset=utf-8');
+    if (!proSignedIn()) proJson(['error' => 'signin'], 401);
+    if (!defined('CHIRP_PRO')) define('CHIRP_PRO', true);
+    require __DIR__ . '/pro-clients.php';
+    proClientsApi();
 }
 
 if (!proSignedIn()) proLockPage(false);
@@ -179,6 +191,7 @@ function proIcon(string $name): string
         'arrow' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
         'print' => '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
         'mail' => '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+        'users' => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
         'copy' => '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
     ][$name] ?? '';
     return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' . $p . '</svg>';
@@ -239,6 +252,8 @@ function proAppPage(): never
       <button type="button" data-go="client"><span class="ic">{$i('user')}</span>Client sketch<span class="step">1</span></button>
       <button type="button" data-go="consult" class="ask"><span class="ic">{$i('chat')}</span>Consult<span class="step">2</span></button>
       <button type="button" data-go="plan"><span class="ic">{$i('plan')}</span>Practice plan<span class="count" data-plan-count data-n="0">0</span><span class="step">3</span></button>
+      <div class="nav-label">Your clients</div>
+      <button type="button" data-go="clients"><span class="ic">{$i('users')}</span>My clients</button>
       <div class="nav-label">Reference</div>
       <button type="button" data-go="skills"><span class="ic">{$i('cards')}</span>Skills library</button>
       <button type="button" data-go="resources"><span class="ic">{$i('heart')}</span>Resources</button>
@@ -263,9 +278,9 @@ function proAppPage(): never
     <p class="dek">Plan DBT skills practice for the people you support. Describe them in general terms, talk it through with Chirp, then print or email a practice plan.</p>
   </header>
   <div class="how">
-    <button type="button" class="how-card t-sky" data-go="client"><span class="top"><span class="emo" aria-hidden="true">👤</span><span class="num">Step 1</span></span><h3>Sketch your client</h3><p>Age group, setting, what you’re working on. No names or details that could identify them.</p></button>
-    <button type="button" class="how-card t-mint" data-go="consult"><span class="top"><span class="emo" aria-hidden="true">💬</span><span class="num">Step 2</span></span><h3>Consult with Chirp</h3><p>Pick what you want to do, start from an example, edit it to fit, then press Send.</p></button>
-    <button type="button" class="how-card t-sand" data-go="plan"><span class="top"><span class="emo" aria-hidden="true">📝</span><span class="num">Step 3</span></span><h3>Share a practice plan</h3><p>Add the skills you chose, then print or email a handout with room to write.</p></button>
+    <button type="button" class="how-card t-sky" data-go="client"><span class="top"><span class="emo" aria-hidden="true">👤</span><span class="num">Step 1</span></span><h2>Sketch your client</h2><p>Age group, setting, what you’re working on. No names or details that could identify them.</p></button>
+    <button type="button" class="how-card t-mint" data-go="consult"><span class="top"><span class="emo" aria-hidden="true">💬</span><span class="num">Step 2</span></span><h2>Consult with Chirp</h2><p>Pick what you want to do, start from an example, edit it to fit, then press Send.</p></button>
+    <button type="button" class="how-card t-sand" data-go="plan"><span class="top"><span class="emo" aria-hidden="true">📝</span><span class="num">Step 3</span></span><h2>Share a practice plan</h2><p>Add the skills you chose, then print or email a handout with room to write.</p></button>
   </div>
   <div class="next-bar bare">
     <button type="button" class="btn btn-primary" data-go="client">Start with step 1 {$i('arrow')}</button>
@@ -292,6 +307,7 @@ function proAppPage(): never
     </div>
     <div><label class="label" for="f-stage">Where they are with DBT</label><span class="help">Helps Chirp decide between reviewing a known skill and teaching a new one.</span>
       <select class="field" id="f-stage" name="stage"><option value="">Not set</option><option>New to DBT skills</option><option>Learning skills, practicing sometimes</option><option>Knows skills, struggles to use them in the moment</option><option>Generalizing and maintaining</option></select></div>
+    <fieldset><legend class="label">Words for this client</legend><span class="help">How Chirp writes scripts, examples and handouts for them.</span><div class="talkopts" role="group" aria-label="Words for this client" data-talkgroup="full"></div></fieldset>
     <fieldset><legend class="label">What you’re working on</legend><span class="help">Tap all that apply.</span><div class="chips" id="targetChips"></div></fieldset>
     <fieldset><legend class="label">Modules already taught</legend><span class="help">Chirp will favor skills they already know when those fit.</span><div class="chips" id="knownChips"></div></fieldset>
     <div><label class="label" for="f-notes">Anything else that matters</label><span class="help">Patterns, strengths, what has or hasn’t worked. Keep it general.</span>
@@ -310,13 +326,13 @@ function proAppPage(): never
   <div class="c-head">
     <span class="av"><img src="/mascot-128.png" alt="" width="40" height="40"></span>
     <div><h1 id="h-consult">Consult</h1><p class="stat" id="cStat">Step 2 of 3 · nothing is saved</p></div>
-    <div class="acts"><button type="button" class="round" id="copyNotes" hidden>{$i('copy')}<span>Copy notes</span></button></div>
+    <div class="acts"><div class="talk" role="group" aria-label="Words for this client" data-talkgroup="compact"></div><button type="button" class="round" id="copyNotes" hidden>{$i('copy')}<span>Copy notes</span></button></div>
   </div>
   <div class="tailored" id="tailored"></div>
   <p class="mode-q" id="modeQ">What would you like to do?</p>
   <div class="modes" role="radiogroup" aria-labelledby="modeQ" id="modes"></div>
   <p class="mode-hint" id="modeHint"></p>
-  <div class="thread" id="thread" aria-live="polite"></div>
+  <div class="sr-only" id="say" role="status" aria-live="polite" aria-atomic="true"></div><div class="thread" id="thread" role="log" aria-label="Consult conversation"></div>
   <div class="composer-wrap">
     <div class="phi-warn" data-phi hidden>This looks like it may include a name, email, phone number or date. Please remove identifying details before sending.</div>
     <p class="compose-help" id="composeHelp" hidden><span class="n">✎</span><span>Edit the words in the box to fit your client, then press Send.</span></p>
@@ -383,6 +399,15 @@ function proAppPage(): never
   <div class="orgs" id="orgs"></div>
 </section>
 
+<!-- ============ MY CLIENTS (clients) ============ -->
+<section class="view" id="view-clients" data-view="clients" aria-labelledby="h-clients">
+  <header class="ph">
+    <div class="row"><span class="tile t-sage" aria-hidden="true">📈</span><div><h1 id="h-clients">My clients</h1><p class="sub">Time spent and skills completed, never chats</p></div></div>
+    <p class="dek">Clients who use Chirp can choose to share their progress with you. You see how much time they spend practicing and which skills they complete. You never see their chats, moods or notes.</p>
+  </header>
+  <div id="clientsApp"><p class="soft">Loading…</p></div>
+</section>
+
 <!-- ============ GUIDE ============ -->
 <section class="view" id="view-guide" data-view="guide" aria-labelledby="h-guide">
 {$guide}
@@ -424,6 +449,7 @@ function proAppPage(): never
   <div role="dialog" aria-modal="true" aria-label="Menu">
     <div class="sheet-head"><p class="display sheet-title">Menu</p><button type="button" class="round" id="menuClose" aria-label="Close menu">{$i('close')}</button></div>
     <div class="grid2 nav">
+      <button type="button" data-go="clients"><span class="ic">{$i('users')}</span>My clients</button>
       <button type="button" data-go="skills"><span class="ic">{$i('cards')}</span>Skills</button>
       <button type="button" data-go="resources"><span class="ic">{$i('heart')}</span>Resources</button>
       <button type="button" data-go="guide"><span class="ic">{$i('book')}</span>User guide</button>
@@ -438,6 +464,7 @@ function proAppPage(): never
 <div class="toast" id="toast" role="status" hidden></div>
 <script src="/pro?asset=tidy&amp;v={$v}"></script>
 <script src="/pro?asset=js&amp;v={$v}"></script>
+<script src="/pro?asset=clients&amp;v={$v}"></script>
 </body></html>
 HTML;
     exit;
@@ -452,7 +479,7 @@ function proGuideHtml(): string
   <p class="dek">A full walk-through for people who like to read the instructions first. It takes about eight minutes to read.</p>
 </header>
 <nav class="guide-nav" aria-label="On this page">
-  <a class="chip" href="#g-what">What it is</a><a class="chip" href="#g-start">Getting started</a><a class="chip" href="#g-modes">The five modes</a><a class="chip" href="#g-plan">Plans and handouts</a><a class="chip" href="#g-clinical">Clinical guidance</a><a class="chip" href="#g-risk">Risk and safety</a><a class="chip" href="#g-privacy">Privacy</a><a class="chip" href="#g-tips">Tips</a>
+  <a class="chip" href="#g-what">What it is</a><a class="chip" href="#g-start">Getting started</a><a class="chip" href="#g-modes">The five modes</a><a class="chip" href="#g-words">Everyday words or DBT terms</a><a class="chip" href="#g-plan">Plans and handouts</a><a class="chip" href="#g-clients">My clients</a><a class="chip" href="#g-clinical">Clinical guidance</a><a class="chip" href="#g-risk">Risk and safety</a><a class="chip" href="#g-privacy">Privacy</a><a class="chip" href="#g-tips">Tips</a>
 </nav>
 <div class="prose">
 <h2 id="g-what">What Chirp Pro is, and what it isn’t</h2>
@@ -466,7 +493,7 @@ function proGuideHtml(): string
   <div class="t-blush"><h3>Chirp Pro isn’t</h3><ul>
     <li>A diagnostic tool, a medical device or a crisis service</li>
     <li>A replacement for supervision, your consultation team or your agency’s protocols</li>
-    <li>A record system: it saves nothing and doesn’t connect to any client’s Chirp app</li>
+    <li>A record system: the workspace saves nothing, and “My clients” shows only time and skills</li>
     <li>A substitute for formal DBT training or the original DBT manuals</li></ul></div>
 </div>
 <p>You stay the clinician. Chirp offers options and reasoning; you decide what fits the person in front of you.</p>
@@ -490,9 +517,39 @@ function proGuideHtml(): string
   <li><b>Explain it simply.</b> Chirp writes a short, plain-language script you could say to this person, with a metaphor that fits their age and world.</li>
 </ul>
 
+<h2 id="g-words">Everyday words or DBT terms</h2>
+<p>Some clients want to learn the language of DBT. Others don’t want skills practice to feel like therapy training. The <b>Words for this client</b> switch, in the client sketch and at the top of Consult, sets how Chirp writes anything meant for your client: scripts, examples, practice assignments and the handout.</p>
+<ul>
+  <li><b>DBT terms</b> (the default) names each skill and module and spells out acronyms, for example “TIPP, a distress tolerance skill”. Use it when you want your client to get familiar with the terms.</li>
+  <li><b>Everyday words</b> keeps client-facing wording plain, for example “Let’s try something to calm your body down”. The handout leads with a friendly name for each skill and lists the DBT name in small print.</li>
+</ul>
+<p>Chirp still talks to you, colleague to colleague, in standard DBT language either way. Your clients can pick the same setting for themselves in the Chirp app, under All features, or with the Everyday / DBT switch at the top of the chat.</p>
+
 <h2 id="g-plan">Plans and handouts</h2>
 <p>The handout is built for writing on. Depending on what you tick, it includes a diagram of each skill’s steps, lined space for when the client will use it and what might get in the way, step checkboxes, a seven-day log with large boxes and a 0 to 10 “how much it helped” scale, and an optional review page for the next session.</p>
 <p><b>Print</b> opens your browser’s print window, where you can also choose “Save as PDF”. <b>Email plan</b> opens your own email app with a text version of the plan, addressed to no one, so you choose the recipient. Chirp never sends or stores the email. If you email clients, follow your agency’s rules for secure messaging.</p>
+
+<h2 id="g-clients">My clients: seeing how practice is going</h2>
+<p>Clients who use Chirp can choose to share their practice with you. You see how many minutes they spent in Chirp each day and which skills they completed, so you can open the next session with what actually happened. You never see their chats with Chirp, moods, diary cards, notes or anything they type.</p>
+<h3>How to link a client</h3>
+<ol>
+  <li>Open <b>My clients</b> and create your own clinician account with your name, email and a password. This is separate from the Chirp Pro preview password, so each clinician sees only their own clients.</li>
+  <li>Your client opens Chirp, goes to <b>Settings</b>, then <b>Share my progress</b>, and taps <b>Get a sharing code</b>. They read you the six-letter code in session or send it to you.</li>
+  <li>Type the code into <b>Add a client</b> with a private label, such as their initials. Codes work once and expire after 24 hours.</li>
+</ol>
+<h3>What you’ll see</h3>
+<ul>
+  <li>Time this week, days practiced out of the last seven, and skills completed, with a bar for each day.</li>
+  <li>Tap a client for the last four weeks and which skills they used most.</li>
+  <li>Only from the day they shared. Nothing from before, and nothing older than 120 days.</li>
+</ul>
+<h3>Using it well</h3>
+<ul>
+  <li>Treat the numbers as a conversation starter, not a score. Low minutes can mean a hard week, a lost phone or practice done on paper.</li>
+  <li>Reinforce effort and any skill use, and troubleshoot gently when practice drops. Avoid anything that feels like surveillance.</li>
+  <li>Your client can stop sharing at any time in their Settings, and you can stop viewing a client from their card. Talk about sharing as part of your consent and confidentiality agreements.</li>
+  <li>Chirp Pro isn’t a monitoring or crisis tool. It doesn’t send alerts, and low activity isn’t a sign of risk on its own.</li>
+</ul>
 
 <h2 id="g-clinical">Clinical guidance</h2>
 <h3>Keep the DBT frame</h3>
@@ -522,7 +579,7 @@ function proGuideHtml(): string
   <li><b>Nothing is saved.</b> The sketch, the conversation and the plan live only in this browser tab. They clear when you tap Begin again, sign out, close the tab or are idle for 30 minutes.</li>
   <li><b>Keep it anonymous.</b> Don’t enter names, birthdays, schools, addresses, phone numbers, emails or record numbers. Chirp checks for these and removes obvious contact details, but you are the first line of protection.</li>
   <li><b>How replies are made.</b> Your message and sketch are sent to Claude, the AI made by Anthropic, to write the reply. Chirp’s server passes them along without keeping a copy. Chirp keeps only anonymous daily counts, such as how many messages were sent.</li>
-  <li><b>Not linked to clients.</b> Chirp Pro doesn’t connect to any member’s Chirp app, even if your client uses Chirp too.</li>
+  <li><b>Client progress, only by choice.</b> Your conversations in Chirp Pro are never linked to a client. A client’s minutes and completed skills appear under My clients only after they give you a sharing code, and disappear for you when either of you stops sharing.</li>
 </ul>
 
 <h2 id="g-tips">Tips for better results</h2>
@@ -577,6 +634,9 @@ function proChat(): never
 
     $system = proSystemPrompt($catalog) . "\n\nToday's date: " . gmdate('l, F j, Y') . '.';
     $context = "Mode the clinician picked: " . proModeLabel($mode) . "\n" . proSketchText($sketch);
+    // Words for this client (the clinician's switch): DBT terms (default) or everyday words.
+    $talkPrompt = $catalog['talk']['prompts'][($body['talk'] ?? '') === 'everyday' ? 'everyday' : 'dbt'] ?? '';
+    if ($talkPrompt !== '') $context .= "\n\n" . $talkPrompt;
     $model = $settings['model'] ?? getenv('CHIRP_MODEL') ?: 'claude-opus-5-5';
     chirpCount(['pro_msg' => 1, 'pro_mode:' . $mode => 1]);
     @set_time_limit(180);
@@ -765,7 +825,7 @@ Purpose
 
 Modes (the clinician picks one; follow it but stay flexible)
 - Recommend skills: ask at most one or two focused questions if something essential is missing, otherwise recommend two to four skills, ranked, each with: why it fits this person, when to use it (the moment or urge level), and one concrete practice assignment for the week.
-- Walk a chain: guide a behavior chain analysis one link at a time from the clinician's description (vulnerabilities, prompting event, links of thoughts, emotions, sensations and urges, the problem behavior, consequences). Then mark where specific skills could break the chain, plus repair and prevention.
+- Walk a chain: guide a behavior chain analysis one link at a time from the clinician's description (vulnerabilities, prompting event, links of thoughts, emotions (including shame and guilt, which are often hidden links), sensations and urges, the problem behavior, consequences). Then mark where specific skills could break the chain, plus repair and prevention.
 - Rehearse with a client: play the client realistically, based on the sketch, with believable resistance, so the clinician can practice orienting, teaching or coaching a skill. Stay in character in reply. Put brief out-of-character feedback for the clinician in coach_note (what landed, what to try next). The clinician can type "pause" to step out of the role-play.
 - Build a practice plan: turn chosen skills into a realistic one-week plan: when, how often, cues, how to track it on a diary card, and how to review it next session.
 - Explain it simply: give a short, plain-language script the clinician could say to this person, plus a metaphor or example that fits their age and world.

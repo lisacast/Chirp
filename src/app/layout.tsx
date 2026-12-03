@@ -1,3 +1,4 @@
+import TidyText from "@/components/TidyText";
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Figtree } from "next/font/google";
 import "./globals.css";
@@ -46,7 +47,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="alternate" type="text/plain" href="/llms.txt" title="Chirp for AI assistants" />
         <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(SITE_GRAPH)} />
       </head>
-      <body className={`${baloo.variable} ${figtree.variable} antialiased`}>{children}</body>
+      <body className={`${baloo.variable} ${figtree.variable} antialiased`}>
+        {children}
+        <TidyText />
+      </body>
     </html>
   );
 }

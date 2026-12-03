@@ -359,3 +359,19 @@ body.overview { background: var(--page); }
   .contact { flex-wrap: wrap; }
   .contact .who { flex: 1 1 160px; }
 }
+
+/* ---------- How Chirp talks (everyday words / DBT terms) ---------- */
+.talk { display: inline-flex; align-items: center; height: 36px; padding: 2px; border: 1px solid var(--hair); border-radius: 999px; background: #fff; flex: none; }
+.talk button { height: 100%; padding: 0 10px; border-radius: 999px; font-size: .8rem; font-weight: 800; color: var(--soft); }
+.talk button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.chathead .acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.talkopts { display: grid; gap: 8px; }
+@media (min-width: 640px) { .talkopts { grid-template-columns: 1fr 1fr; } }
+.talkopt { display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 12px 14px; border: 2px solid var(--hair); border-radius: 18px; background: #fff; }
+.talkopt[aria-pressed="true"] { border-color: var(--org); background: var(--org-soft); }
+.talkopt .dot { width: 18px; height: 18px; margin-top: 2px; border-radius: 999px; border: 2px solid #c9c5bb; flex: none; display: flex; align-items: center; justify-content: center; }
+.talkopt[aria-pressed="true"] .dot { border-color: var(--org); }
+.talkopt[aria-pressed="true"] .dot::after { content: ""; width: 9px; height: 9px; border-radius: 999px; background: var(--org); }
+.talkopt b { display: block; font-weight: 800; line-height: 1.2; }
+.talkopt small { display: block; color: var(--soft); font-size: .85rem; line-height: 1.35; margin-top: 2px; }
+.talkopt em { display: block; font-size: .85rem; line-height: 1.35; margin-top: 3px; }

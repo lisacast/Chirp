@@ -26,6 +26,7 @@ const PAGE_TIPS: [string, Tip[]][] = [
   [
     "/chat",
     [
+      { target: "chat-talk", title: "Everyday or DBT", text: "Everyday keeps Chirp's words plain and friendly. DBT uses skill names like TIPP, to help you learn them." },
       { target: "chat-start", title: "Pick a way to start", text: "Talk it through, or practice a hard conversation with Chirp playing the other person." },
       { target: "chat-input", title: "Type here", text: "Chirp is an AI guide, not a therapist. Nothing is saved after you leave." },
       { target: "chat-help", title: "Help while you chat", text: "Skills Chirp suggests show up here. Tap one to open its card." },
@@ -122,7 +123,7 @@ export default function Helper({ path, lifted }: { path: string; lifted: boolean
   const base = lifted ? "bottom-[5.5rem] md:bottom-5" : "bottom-24 md:bottom-5";
 
   return (
-    <div className="print:hidden">
+    <aside className="print:hidden" aria-label="Helper tips">
       {on && tip && (
         <div
           role="status"
@@ -166,6 +167,6 @@ export default function Helper({ path, lifted }: { path: string; lifted: boolean
           <span className="h-5 w-5 rounded-full bg-white" />
         </span>
       </button>
-    </div>
+    </aside>
   );
 }

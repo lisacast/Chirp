@@ -140,6 +140,10 @@ const SECTIONS: LegalSection[] = [
           status. Your nickname, mood check-ins and practice progress are saved
           in your own browser on your device, and each chat starts fresh and is
           kept only for your current browser session.
+          If you choose to share your progress with a therapist, group or
+          program using a sharing code, they can see the minutes you were active
+          each day and the skills you completed, never your chats or anything
+          you type, until you stop sharing in Settings.
           Anyone who uses your device may be able to see this information, so
           keep your device secure. Clearing your browser data, or using the
           quick-exit button, removes it.

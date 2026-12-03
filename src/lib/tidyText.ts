@@ -133,10 +133,17 @@ export function installTidyText(): void {
     if (done.get(el) === sig) return;
     let toks = tokens(el);
     if (!toks || toks.length < 2) return done.set(el, sig), undefined;
+    // Never split a phone number at its hyphens (1-800-422-4453): use non-breaking hyphens.
+    for (const t of toks) {
+      const w = t.node.data.slice(t.s, t.e);
+      if (/^\(?\d[\d().]*-\d[\d-]*\d/.test(w) && /\d{3}/.test(w)) t.node.data = t.node.data.slice(0, t.s) + w.replace(/-/g, "\u2011") + t.node.data.slice(t.e);
+    }
     const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
     if (el.getBoundingClientRect().height < lh * 1.6) return done.set(el, sig), undefined;
     let m = measure(el, toks);
-    if (bad(m) && m!.total <= 40 && !/balance/.test(wrapStyle(el))) {
+    // Balance only two-line or centered text; balancing a longer left-aligned paragraph makes it look narrow.
+    const centered = getComputedStyle(el).textAlign === "center";
+    if (bad(m) && m!.total <= 40 && (m!.lines === 2 || centered) && !/balance/.test(wrapStyle(el))) {
       el.style.setProperty("text-wrap", "balance");
       m = measure(el, toks);
       if (bad(m)) el.style.removeProperty("text-wrap");

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { installTidyText } from "@/lib/tidyText";
 import {
   BookIcon,
   CardsIcon,
@@ -25,6 +24,7 @@ import { getAccount } from "@/lib/account";
 import { isOn } from "@/lib/features";
 import { bingoState } from "@/data/bingo";
 import { trackPage } from "@/lib/track";
+import { startActiveTime } from "@/lib/share"; // clients
 
 interface ShellProps {
   children: React.ReactNode;
@@ -102,13 +102,14 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
   }, [gated, router]);
 
   useEffect(() => {
+    if (member) startActiveTime(); // clients: only counts while the member shares progress
+  }, [member]);
+
+  useEffect(() => {
     trackPage(path);
     setMenu(false);
   }, [path]);
 
-  useEffect(() => {
-    installTidyText();
-  }, []);
 
   const signedIn = member;
   const showNav = !hideNav && signedIn;

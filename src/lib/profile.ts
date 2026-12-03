@@ -1,8 +1,10 @@
 "use client";
 
 import { track } from "./track";
+import { shareSkill } from "./share"; // clients: only sent when the member chose to share
 
-// On-device profile. Nothing here leaves the person's browser.
+// On-device profile. Nothing here leaves the person's browser, except that a member who
+// chose to share progress with a clinician sends which skills they completed (see share.ts).
 
 export interface Profile {
   agreedAt?: string; // passed the age check and accepted the terms
@@ -20,6 +22,7 @@ export interface Profile {
   bingoLines?: number; // lines already celebrated
   off?: string[]; // optional features turned off on the "All features" screen
   helper?: boolean; // Helper tips switch
+  talk?: "everyday" | "dbt"; // How Chirp talks (settings + chat shortcut); default everyday
   log?: Record<string, string[]>; // YYYY-MM-DD -> kinds of things done that day (mood, tool, skill, meditate, read, chat)
 }
 
@@ -85,6 +88,7 @@ export function markListened(id: string, skillId?: string): Profile {
   p.log = { ...(p.log ?? {}), [dayKey()]: [...new Set([...(p.log?.[dayKey()] ?? []), "meditate"])] };
   if (skillId && !p.practiced.includes(skillId)) p.practiced = [...p.practiced, skillId];
   saveProfile(p);
+  if (skillId) shareSkill(skillId); // clients
   return markActive();
 }
 
@@ -131,6 +135,7 @@ export function markPracticed(skillId: string): Profile {
   }
   p.log = { ...(p.log ?? {}), [dayKey()]: [...new Set([...(p.log?.[dayKey()] ?? []), "skill"])] };
   saveProfile(p);
+  shareSkill(skillId); // clients
   return markActive();
 }
 

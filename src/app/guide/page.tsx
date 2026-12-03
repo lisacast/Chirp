@@ -75,10 +75,13 @@ const SECTIONS: { id: string; icon: string; tint: string; title: string; body: R
         <p>Open Ask Chirp and type what&apos;s going on, in your own words. Chirp listens, asks a question or two, and suggests skills that fit the moment. Tap a suggested skill to see its card and steps.</p>
         <ul>
           <li><b>Talk it through</b> when you want help with a feeling, a stressful day or a decision.</li>
-          <li><b>Practice a conversation</b> when you have a hard talk coming up. Chirp plays the other person so you can rehearse with skills such as DEAR MAN.</li>
+          <li><b>Practice a conversation</b> when you have a hard talk coming up. Chirp plays the other person so you can rehearse what to say, using skills such as DEAR MAN.</li>
           <li><b>Quick replies</b> appear under some answers. Tap one to answer fast, or type your own.</li>
           <li><b>Start over</b> clears the chat whenever you want a clean slate.</li>
         </ul>
+        <p>
+          <b>Everyday words or DBT terms.</b> Choose how Chirp talks with the switch at the top of the chat, or under <b>How Chirp talks</b> in All features (Settings). <b>Everyday</b> keeps things plain and friendly, with no therapy terms: &ldquo;Let&apos;s try something to calm your body down.&rdquo; <b>DBT</b> uses skill names like TIPP and DEAR MAN, which helps if you&apos;re learning DBT or your therapist wants you to know the terms: &ldquo;Let&apos;s try TIPP, a distress tolerance skill.&rdquo; You can switch any time, even in the middle of a chat.
+        </p>
         <p>Chirp sticks to feelings, stress, relationships and DBT skills. If you ask about something else, it will kindly steer back to how you&apos;re doing.</p>
       </>
     ),

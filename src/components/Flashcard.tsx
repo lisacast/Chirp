@@ -6,6 +6,7 @@ import { MODULE_THEME, THEMES } from "@/data/art";
 import { useEffect, useState } from "react";
 import { getModule, type Skill } from "@/data/skills";
 import { markPracticed } from "@/lib/profile";
+import { PLAIN_NAMES, type Talk } from "@/lib/talk";
 
 interface Props {
   skill: Skill;
@@ -21,7 +22,10 @@ export default function Flashcard({
   onBack,
   backLabel = "← Chat",
   onNext,
-}: Props) {
+  talk = "dbt",
+}: Props & { talk?: Talk }) {
+  // Everyday words: lead with a friendly name and keep the DBT name small.
+  const plain = talk === "everyday" ? PLAIN_NAMES[skill.id] : undefined;
   const [flipped, setFlipped] = useState(false);
   const [done, setDone] = useState(false);
   const mod = getModule(skill.module);
@@ -45,12 +49,12 @@ export default function Flashcard({
             tabIndex={flipped ? -1 : 0}
           >
             <span className="chip bg-white" style={{ color: mod.color }}>
-              {mod.name}
+              {plain ? "Skill card" : mod.name}
             </span>
             <span className="mt-4 flex h-24 w-24 items-center justify-center rounded-[26px] bg-white text-6xl" aria-hidden>
               {artEmoji(MODULE_THEME[mod.id], skill.id)}
             </span>
-            <span className="mt-4 font-display text-3xl font-extrabold leading-tight">{skill.name}</span>
+            <span className="mt-4 font-display text-3xl font-extrabold leading-tight">{plain ?? skill.name}</span>
             <span className="mt-2 text-lg text-soft">&ldquo;{skill.tagline}&rdquo;</span>
             <span className="chip mt-6 h-9 bg-white px-4 text-sm text-ink">Tap to flip ↻</span>
           </button>
@@ -68,8 +72,9 @@ export default function Flashcard({
               Flip back
             </button>
             <h3 className="font-display text-2xl font-extrabold" style={{ color: mod.color }}>
-              {skill.name}
+              {plain ?? skill.name}
             </h3>
+            {plain && <p className="text-xs font-bold text-soft">Skill name: {skill.name}</p>}
             <p className="mt-2">{skill.what}</p>
             <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[0.95rem]">
               {skill.steps.map((s) => (

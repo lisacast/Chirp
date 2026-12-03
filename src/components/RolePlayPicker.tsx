@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { Talk } from "@/lib/talk";
 import Mascot, { type Costume } from "./Mascot";
 import { CheckIcon, ClockIcon, CloseIcon, SparkIcon } from "./Icons";
 
@@ -32,15 +33,31 @@ const CHARACTERS: { id: string; name: string; text: string; costume: Costume; ti
   { id: "tough", name: "Pushes back", text: "Says no at first. Hold your ground.", costume: "crown", tint: "#FFEAF1", how: "pushes back and says no at first, without being cruel" },
 ];
 
-export default function RolePlayPicker({ onClose, onStart }: { onClose: () => void; onStart: (prompt: string) => void }) {
+// Everyday words for the skill each scenario practices.
+const PLAIN_FOCUS: Record<string, string> = {
+  "DEAR MAN": "asking clearly for what I need",
+  "DEAR MAN + GIVE": "asking clearly and keeping the friendship",
+  GIVE: "keeping the relationship strong",
+  FAST: "standing up for myself kindly",
+};
+
+export default function RolePlayPicker({ onClose, onStart, talk = "dbt" }: { onClose: () => void; onStart: (prompt: string) => void; talk?: Talk }) {
   const [sc, setSc] = useState<string>(SCENARIOS[0].id);
   const [ch, setCh] = useState<string>("busy");
   const s = SCENARIOS.find((x) => x.id === sc)!;
   const c = CHARACTERS.find((x) => x.id === ch)!;
+  // Screen readers and keyboards: move focus into the dialog, Escape closes it.
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    closeRef.current?.focus();
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [onClose]);
 
   const start = () =>
     onStart(
-      `Let's role-play so I can practice ${s.skill}. I want to ${s.goal}. You play ${s.role}, who ${c.how}. Stay in character and keep your replies short. Start by setting the scene in one line. When I say "stop", step out of character and coach me: one thing I did well and one thing to try next time.`,
+      `Let's role-play so I can practice ${talk === "everyday" ? PLAIN_FOCUS[s.skill] ?? s.skill : s.skill}. I want to ${s.goal}. You play ${s.role}, who ${c.how}. Stay in character and keep your replies short. Start by setting the scene in one line. When I say "stop", step out of character and coach me: one thing I did well and one thing to try next time.`,
     );
 
   return (
@@ -53,7 +70,7 @@ export default function RolePlayPicker({ onClose, onStart }: { onClose: () => vo
               Choose a scenario
             </h2>
           </div>
-          <button onClick={onClose} aria-label="Close" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hair">
+          <button ref={closeRef} onClick={onClose} aria-label="Close" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hair">
             <CloseIcon className="h-5 w-5" />
           </button>
         </div>
@@ -125,7 +142,7 @@ export default function RolePlayPicker({ onClose, onStart }: { onClose: () => vo
               <SparkIcon className="h-5 w-5 text-soft" />
               <span>
                 <span className="block text-xs text-soft">Skill focus</span>
-                <span className="font-bold">{s.skill}</span>
+                <span className="font-bold">{talk === "everyday" ? (PLAIN_FOCUS[s.skill] ?? s.skill).replace(/^./, (c) => c.toUpperCase()).replace(" I need", " you need").replace("myself", "yourself") : s.skill}</span>
               </span>
             </span>
           </div>
