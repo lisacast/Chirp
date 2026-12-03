@@ -223,6 +223,11 @@ return json_decode(<<<'CHIRP_HUB_JSON'
  ],
  "videos": [
   {
+   "file": "chirp-video-16-everyday-words.mp4",
+   "title": "No DBT needed: the words switch (Reel, 18s)",
+   "caption": "Never heard of DBT? Perfect. Start anyway. 🐦\n\nChirp talks in everyday words by default, like \"let's cool your body down fast.\" Curious about the real skill names, like TIPP and Wise Mind? Flip the switch to DBT terms, and flip it back whenever you like. Same skills either way.\n\nYou don't need to know DBT, or study it, to feel the difference.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#DBTskills #MentalHealthSkills #CopingSkills #SelfCare #Chirp"
+  },
+  {
    "file": "chirp-video-11-joy-finder.mp4",
    "title": "Joy finder (Reel, 12s)",
    "caption": "Your brain at 9pm: \"one more scroll.\" 📱 Chirp's Joy finder: \"how about a blanket fort?\" 🏰\n\n150+ small ideas for a better ten minutes, one tap away.\n\nTry every part of Chirp free for 14 days at playchirp.com\n\n#JoyFinder #SelfCare #DBTskills #MentalHealthSkills #Chirp"
@@ -264,8 +269,18 @@ return json_decode(<<<'CHIRP_HUB_JSON'
   },
   {
    "file": "chirp-video-5-how-it-works.mp4",
-   "title": "How it works (Reel)",
-   "caption": "Check in, try a skill, watch your streak grow. 🔥 That's Chirp: DBT skills practice that fits in your day.\n\nTry it free for 14 days at playchirp.com\n\n#DBT #DBTskills #EmotionalWellness #HabitBuilding #MentalHealthSkills"
+   "title": "How it works, with the words switch (Reel, 23s)",
+   "caption": "Check in, try a skill, watch your streak grow. 🔥 That's Chirp: DBT skills practice that fits in your day, in everyday words. No DBT know-how needed.\n\nTry it free for 14 days at playchirp.com\n\n#DBT #DBTskills #EmotionalWellness #HabitBuilding #MentalHealthSkills"
+  },
+  {
+   "file": "chirp-video-pro-how-it-works.mp4",
+   "title": "Chirp Pro: how it works (for therapists, 32s)",
+   "caption": "Plan skills practice in three steps: sketch your client (no names needed), make an example fit, then print or email a plan with room to write. 🩺\n\nNew: choose DBT terms or everyday words for each client. Your clients don't need to learn DBT words to practice the skills.\n\nChirp Pro is coming soon. playchirp.com\n\n#DBT #Therapists #MentalHealthTech #BetweenSessions"
+  },
+  {
+   "file": "chirp-video-plus-how-it-works.mp4",
+   "title": "Chirp+: how it works (for partners, 27s)",
+   "caption": "Your program. Your clients' Chirp. 🐦 Chirp+ carries your logo, your stages and your goals, and every chat is never saved.\n\nNo DBT background needed: Chirp talks in everyday words, or DBT terms if your team prefers. Same skills either way.\n\nTo become a Chirp partner, email partners@playchirp.com\n\n#DBT #RecoverySupport #MentalHealthSkills #Chirp"
   }
  ],
  "hashtags": [
