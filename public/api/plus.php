@@ -440,7 +440,7 @@ function plusJson(array $data, int $code = 200): never
 function plusOverviewPage(array $orgs): never
 {
     header('Content-Type: text/html; charset=utf-8');
-    echo plusHead('Chirp Pro+ for organizations', '/plus', null);
+    echo plusHead('Chirp Pro+ for partners', '/plus', null);
     $demo = '';
     foreach ($orgs as $o) {
         $demo .= '<a class="bigcard card" href="/plus/' . h($o['id']) . '"><img src="/plus/' . h($o['id']) . '?asset=' . h($o['logo']) . '" alt="" style="height:56px;width:auto"><span><b>' . h($o['name']) . '</b><small>' . h($o['parent']) . ' · ' . h($o['place']) . '. Example Pro+ build for a recovery program.</small></span><span class="go">→</span></a>';
@@ -494,34 +494,19 @@ function plusOverviewPage(array $orgs): never
   <div class="card" style="padding:18px"><p class="kicker" style="color:var(--purple)">Step 3</p><b style="font-family:var(--disp);font-size:1.15rem">Clients join with a code</b><p class="muted small">Staff hand out a program code. Clients open Chirp on any phone, with nothing to download.</p></div>
 </div>
 
-<h2 id="pricing">Suggested pricing</h2>
-<p class="lead">Priced per active client, so organizations only pay for people who use it. An active client is anyone who opens the app in a given month.</p>
+<h2 id="pricing">Simple partner pricing</h2>
+<p class="lead">One flat monthly price, sized so a program manager can approve it from their own budget. No contracts, and partners can cancel any month.</p>
 <div class="grid3" style="margin-top:12px">
-  <div class="price"><p class="kicker" style="color:var(--purple)">Pilot</p><p class="amt">$1,500 <small>for 90 days</small></p><ul><li>Up to 50 clients, setup included</li><li>Your own branded app in about two weeks</li><li>Training, two check-in calls and a final report</li><li>No setup fee if you continue, and the \$1,500 comes off your first year</li></ul><a class="muted small" href="#pilot">What the pilot includes</a></div>
-  <div class="price hi"><p class="kicker" style="color:var(--purple)">Pro+ Program</p><p class="amt">$299 <small>a month</small></p><ul><li>Includes 50 active clients</li><li>Then \$5 per active client up to 250, \$4 up to 1,000</li><li>One-time setup \$2,500 (\$1,500 for nonprofits)</li></ul></div>
-  <div class="price"><p class="kicker" style="color:var(--purple)">Network</p><p class="amt">Custom <small>1,000+ clients</small></p><ul><li>Many sites under one brand</li><li>\$3 or less per active client</li><li>Each site gets its own contacts and plans</li></ul></div>
+  <div class="price"><p class="kicker" style="color:var(--purple)">Small program</p><p class="amt">\$199 <small>a month</small></p><ul><li>Up to 50 active clients</li><li>About \$4 per client, less than a Chirp membership</li></ul></div>
+  <div class="price hi"><p class="kicker" style="color:var(--purple)">Program</p><p class="amt">\$399 <small>a month</small></p><ul><li>Up to 150 active clients</li><li>About \$2.70 per client at full use</li></ul></div>
+  <div class="price"><p class="kicker" style="color:var(--purple)">Large program</p><p class="amt">\$799 <small>a month</small></p><ul><li>Up to 400 active clients</li><li>More than 400? We’ll set a price together.</li></ul></div>
 </div>
-<p class="muted small" style="margin-top:10px">Nonprofits save 20% on monthly fees. Paying yearly gets two months free. Example: a program with 200 active clients pays \$299 + 150 × \$5 = \$1,049 a month, or \$839 as a nonprofit, about \$4.20 per client. That stays below Chirp’s \$4.99 member price, and AI costs average about \$1 to \$3 per active client.</p>
-
-<h2 id="pilot">The 90-day pilot, in plain terms</h2>
-<p class="lead">A low-risk way for a program to try Chirp Pro+ with real clients before signing up for a full year.</p>
-<div class="grid2" style="margin-top:12px">
-  <div class="card" style="padding:18px"><p class="kicker" style="color:var(--purple)">What the organization gets</p><ul class="small" style="padding-left:1.1rem;margin:6px 0 0">
-    <li>Its own Chirp app with its logo and color, at an address like yourname.playchirp.com</li>
-    <li>Its program stages and goals, staff contacts on the Help screen, and contact cards in chat</li>
-    <li>Up to 50 clients using it for 90 days, on any phone with nothing to download</li>
-    <li>A one-hour staff training on video, plus the staff guide and a one-page handout for clients</li>
-    <li>Check-in calls at day 30 and day 60, and email support with replies within two business days</li>
-    <li>A final report at day 90 with anonymous counts (sign-ins and messages) and a short staff and client survey</li>
-  </ul></div>
-  <div class="card" style="padding:18px"><p class="kicker" style="color:var(--purple)">What Chirp builds and what it doesn’t</p><ul class="small" style="padding-left:1.1rem;margin:6px 0 0">
-    <li>Chirp sets up the program’s details from one intake form: logo, color, stages, goals, contacts and resources</li>
-    <li>Chirp tests the app and makes one round of changes the program asks for</li>
-    <li>No custom features, no links to the program’s records systems, and no new skills outside the Chirp library</li>
-    <li>Chirp never sees or keeps client chats, so there is no client data to manage or hand back</li>
-  </ul></div>
-</div>
-<div class="card" style="padding:18px;margin-top:12px;background:var(--p-yellow)"><p class="kicker" style="color:var(--purple)">What happens at day 90</p><p class="small" style="margin:6px 0 0">The program chooses. To keep going, it moves to the Pro+ Program plan with no setup fee, and the \$1,500 pilot price is taken off its first year’s bill. To stop, the app simply turns off on day 90, and there is nothing to delete because chats were never saved.</p></div>
+<div class="card" style="padding:18px;margin-top:12px"><p class="kicker" style="color:var(--purple)">Every partner gets</p><ul class="small" style="padding-left:1.1rem;margin:6px 0 0">
+  <li>Its own Chirp app with its logo and color, its stages and goals, and its staff contacts in chat and on Help</li>
+  <li>A one-hour staff training by video, the staff guide and a one-page client handout</li>
+  <li>Email support, with replies within two business days</li>
+</ul></div>
+<p class="muted small" style="margin-top:10px">One-time setup of \$500 covers building and onboarding, and it’s waived when a partner pays for a year up front. Paying yearly also gets two months free. An active client is anyone who opens the app that month. If a program grows past its size, it moves up a size the next month.</p>
 
 <h2 id="example">Live example</h2>
 <p class="lead">A full Pro+ build for The Salvation Army’s The Way Out recovery program in San Francisco. Staff contacts are samples.</p>
