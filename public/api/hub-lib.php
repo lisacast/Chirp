@@ -17,6 +17,7 @@ const HUB_VIEWS = [
     'ambassadors' => ['🤝', 'Ambassador kit', 'For community sharers'],
     'support'  => ['🛟', 'Support answers', 'Replies and fixes'],
     'gifts'    => ['🎟️', 'Gifts and group codes', 'Who pays for whom'],
+    'payers'   => ['🏥', 'Health plan outreach', 'Leads, drafts and conversations'],
     'leads'    => ['🔎', 'Leads', 'People asking for a DBT app'],
     'facebook' => ['📣', 'Facebook Page', 'Set it up and post weekly'],
 ];
@@ -218,6 +219,8 @@ function hubView(string $view): string {
         case 'giftcampaign':
             return giftCampaignView();
 
+        case 'payers':
+            return payersView((string) ($GLOBALS['hubNotice'] ?? ''), (string) ($_SESSION['csrf'] ?? ''));
         case 'gifts':
             return giftAdminView((string) ($GLOBALS['hubNotice'] ?? ''));
 
@@ -329,7 +332,7 @@ function hubScript(string $nonce): string {
 }
 
 function hubCss(): string {
-    return (function_exists('hubPressCss') ? hubPressCss() : '') . (function_exists('outreachCss') ? outreachCss() : '') . '@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/admin?file=baloo.woff2) format("woff2")}
+    return (function_exists('hubPressCss') ? hubPressCss() : '') . (function_exists('outreachCss') ? outreachCss() : '') . (function_exists('payersCss') ? payersCss() : '') . '@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/admin?file=baloo.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:400 800;font-display:swap;src:url(/admin?file=figtree.woff2) format("woff2")}
 :root{--ink:#14121f;--soft:#625f6e;--page:#f7f6f2;--hair:#ebe9e3;--purple:#7b3ff2;--purple-deep:#6a2fe0;--yellow:#ffcd05;--green:#1fb26b;--green-ink:#0f7a47;--coral-ink:#c81e4a;--p-yellow:#fff8dc;--p-lilac:#f1eaff;--p-blush:#ffeaf1;--p-sky:#e8f1ff;--p-mint:#e6f7ee;--field:#faf9f6}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:16px}
