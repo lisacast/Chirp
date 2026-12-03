@@ -362,6 +362,7 @@ ASSETS = [
     ("press-chirp-bird.png", "Chirp bird", "The mascot on its own · 512 × 512 PNG"),
     ("press-chirp-banner.png", "Social banner", "Link preview image · 1200 × 630 PNG"),
     ("press-chirp-cover.png", "Cover image", "Wide header · 1640 × 624 PNG"),
+    ("press-linkedin-banner.png", "LinkedIn profile banner", "On /in/lisap since Dec 3, 2026, with a QR code to playchirp.com · 1584 × 396 PNG"),
     ("press-lisa-davis-headshot.jpg", "Lisa Davis headshot", "Founder photo · 800 × 800 JPG"),
 ]
 

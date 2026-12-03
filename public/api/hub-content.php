@@ -769,6 +769,11 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     "note": "Wide header · 1640 × 624 PNG"
    },
    {
+    "file": "press-linkedin-banner.png",
+    "title": "LinkedIn profile banner",
+    "note": "On /in/lisap since Dec 3, 2026, with a QR code to playchirp.com · 1584 × 396 PNG"
+   },
+   {
     "file": "press-lisa-davis-headshot.jpg",
     "title": "Lisa Davis headshot",
     "note": "Founder photo · 800 × 800 JPG"
