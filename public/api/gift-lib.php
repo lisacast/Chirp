@@ -237,6 +237,7 @@ function giftPublicSponsor(array $s): array
         'kind' => $s['kind'] === 'gift' ? 'gift' : 'group',
         'from' => $s['kind'] === 'gift' ? $s['name'] : ($s['group_name'] ?: $s['name']),
         'active' => giftSponsorCovers($s),
+        'canShare' => $s['kind'] !== 'gift',
     ];
 }
 
@@ -403,4 +404,93 @@ function giftCampaignView(): string
         $o .= '<article class="card item"><a href="' . hubFileUrl($img) . '" target="_blank" rel="noopener"><img src="' . hubFileUrl($jpg) . '" alt="' . hubH($title) . '" loading="lazy"></a><div class="top"><h3>' . hubH($title) . '</h3><a class="btn sm" href="' . hubFileUrl($img, true) . '">⬇ Download</a></div></article>';
     }
     return $o . '</div>';
+}
+
+// ----- Group dashboard: progress sharing with the group's sponsor -----
+//
+// A member covered by a group or partner can choose to share the same two things
+// Chirp Pro clinicians see (active minutes per day, skills completed), never chats,
+// moods, notes or anything typed. It reuses Chirp Pro's sharing (share-lib.php): each
+// group gets a hidden "viewer" that can't sign in, and the member's link to it shows
+// in their Settings under Share my progress, where they can stop at any time.
+
+function giftShareViewer(array $s): int
+{
+    require_once __DIR__ . '/share-lib.php';
+    $db = shareDb();
+    $email = 'group-' . (int) $s['id'] . '@sponsor.playchirp.invalid';
+    $st = $db->prepare('SELECT id FROM share_viewers WHERE email = ?');
+    $st->execute([$email]);
+    $id = $st->fetchColumn();
+    if ($id) return (int) $id;
+    $db->prepare('INSERT INTO share_viewers (kind, email, pass, name, org, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+        ->execute(['group', $email, '!', mb_substr((string) ($s['group_name'] ?: $s['name']), 0, 60), '', time()]);
+    return (int) $db->lastInsertId();
+}
+
+function giftShareLinkId(array $s, int $userId): ?int
+{
+    require_once __DIR__ . '/share-lib.php';
+    $st = shareDb()->prepare('SELECT id FROM share_links WHERE member_id = ? AND viewer_id = ?');
+    $st->execute([$userId, giftShareViewer($s)]);
+    $id = $st->fetchColumn();
+    return $id ? (int) $id : null;
+}
+
+/** The member chose to share with their group. Only for groups, never gifts. */
+function giftShareStart(array $s, int $userId, string $label): void
+{
+    if ($s['kind'] === 'gift') return;
+    require_once __DIR__ . '/share-lib.php';
+    shareDb()->prepare('INSERT OR IGNORE INTO share_links (member_id, viewer_id, label, created_at) VALUES (?, ?, ?, ?)')
+        ->execute([$userId, giftShareViewer($s), mb_substr($label, 0, 40), time()]);
+}
+
+/** Seat freed or code ended: stop sharing with that group and delete what it could see. */
+function giftShareStop(array $s, int $userId): void
+{
+    require_once __DIR__ . '/share-lib.php';
+    shareDb()->prepare('DELETE FROM share_links WHERE member_id = ? AND viewer_id = ?')->execute([$userId, giftShareViewer($s)]);
+    shareCleanup($userId);
+}
+
+/**
+ * Usage for one joined seat, from the day sharing started, for the last 14 days:
+ * null when the member isn't sharing.
+ */
+function giftSeatUsage(array $s, int $userId): ?array
+{
+    require_once __DIR__ . '/share-lib.php';
+    $db = shareDb();
+    $st = $db->prepare('SELECT created_at FROM share_links WHERE member_id = ? AND viewer_id = ?');
+    $st->execute([$userId, giftShareViewer($s)]);
+    $since = $st->fetchColumn();
+    if ($since === false) return null;
+    $from = max(gmdate('Y-m-d', time() - 13 * 86400), gmdate('Y-m-d', (int) $since));
+    $u = $db->prepare('SELECT day, seconds, skills FROM share_usage WHERE member_id = ? AND day >= ? ORDER BY day');
+    $u->execute([$userId, $from]);
+    $byDay = [];
+    foreach ($u->fetchAll() as $r) $byDay[$r['day']] = $r;
+    $days = [];
+    $week = 0;
+    $skills = [];
+    $last = null;
+    for ($i = 13; $i >= 0; $i--) {
+        $d = gmdate('Y-m-d', time() - $i * 86400);
+        $secs = (int) ($byDay[$d]['seconds'] ?? 0);
+        $list = isset($byDay[$d]) ? (json_decode((string) $byDay[$d]['skills'], true) ?: []) : [];
+        $days[] = (int) round($secs / 60);
+        if ($i < 7) $week += $secs;
+        foreach ($list as $k) $skills[$k] = ($skills[$k] ?? 0) + 1;
+        if ($secs > 0 || $list) $last = $d;
+    }
+    arsort($skills);
+    return [
+        'since' => (int) $since,
+        'days' => $days,
+        'minutesWeek' => (int) round($week / 60),
+        'skillsDone' => array_sum($skills),
+        'skills' => array_slice(array_map(fn($k, $n) => ['id' => $k, 'n' => $n], array_keys($skills), $skills), 0, 6),
+        'lastActive' => $last,
+    ];
 }

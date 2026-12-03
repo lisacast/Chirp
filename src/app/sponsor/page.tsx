@@ -6,12 +6,41 @@ import Shell from "@/components/Shell";
 import Mascot from "@/components/Mascot";
 import { PrintIcon } from "@/components/Icons";
 import { GIFT_PRICE, giftPost } from "@/lib/gift";
+import { getSkill } from "@/data/skills";
 
+interface Usage {
+  since: number;
+  days: number[];
+  minutesWeek: number;
+  skillsDone: number;
+  skills: { id: string; n: number }[];
+  lastActive: string | null;
+}
 interface Seat {
   id: number;
   code: string;
   label: string;
   joined: number | null;
+  usage?: Usage | null;
+}
+
+const skillName = (id: string) => getSkill(id)?.name ?? id.replace(/-/g, " ");
+const lastSeen = (d: string | null) => {
+  if (!d) return "Not active yet";
+  const days = Math.round((Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(d)) / 86400000);
+  return days <= 0 ? "Active today" : days === 1 ? "Active yesterday" : `Last active ${days} days ago`;
+};
+
+/** One person's last 14 days: a tiny bar per day, minutes on hover. */
+function Bars({ days }: { days: number[] }) {
+  const max = Math.max(10, ...days);
+  return (
+    <div className="flex h-8 items-end gap-[3px]" role="img" aria-label={`Minutes per day for the last 14 days: ${days.join(", ")}`}>
+      {days.map((m, i) => (
+        <span key={i} title={`${m} min`} className={`w-[7px] rounded-t-[3px] ${m ? "bg-purple" : "bg-hair"}`} style={{ height: `${Math.max(3, Math.round((m / max) * 32))}px` }} />
+      ))}
+    </div>
+  );
 }
 interface Data {
   kind: "gift" | "group" | "invoice";
@@ -152,6 +181,7 @@ export default function Sponsor() {
   }
 
   const joined = d.seats.filter((s) => s.joined).length;
+  const sharing = d.seats.filter((s) => s.usage);
   const price = GIFT_PRICE[d.plan];
   const title = d.kind === "gift" ? `Your gift${d.recipientName ? ` for ${d.recipientName}` : ""}` : d.groupName || "Your Chirp group";
 
@@ -244,6 +274,31 @@ export default function Sponsor() {
         {/* ----- Group ----- */}
         {d.kind !== "gift" && (
           <>
+            <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {[
+                ["Codes", d.seats.length],
+                ["Joined", joined],
+                ["Sharing progress", sharing.length],
+                ["Minutes this week", sharing.reduce((t, s) => t + (s.usage?.minutesWeek ?? 0), 0)],
+              ].map(([k, v]) => (
+                <div key={k} className="card p-3 text-center">
+                  <p className="font-display text-2xl font-extrabold">{v}</p>
+                  <p className="text-xs font-bold text-soft">{k}</p>
+                </div>
+              ))}
+            </div>
+
+            <details className="card mt-3 p-4 text-sm">
+              <summary className="cursor-pointer font-extrabold">How to bring people on, and what you&apos;ll see</summary>
+              <ol className="mt-2 list-decimal space-y-1 pl-5">
+                <li>Add a label to a code, like a first name or initials, so you know whose it is.</li>
+                <li>Hand it over: tap Copy invite and text or email it, or print the cards and give them out in person.</li>
+                <li>They open playchirp.com/redeem, enter the code and make their own login. There&apos;s nothing for them to pay.</li>
+                <li>The code then shows Joined here. If they ticked Share, you see their minutes per day and skills completed.</li>
+                <li>Someone who skipped sharing can turn it on anytime in Chirp under Settings, Share my progress.</li>
+              </ol>
+              <p className="mt-2 text-soft">You never see chats, moods, diary cards, notes or their email. People can stop sharing at any time, which deletes what you could see.</p>
+            </details>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-xl font-extrabold">Codes</h2>
               <div className="flex flex-wrap gap-2">
@@ -265,7 +320,7 @@ export default function Sponsor() {
               </div>
             </div>
             <p className="mt-1 text-sm text-soft">
-              Give one code to each person. Add a label only you see, like a first name or group day. You&apos;ll never see their email, chats or progress here.
+              Give one code to each person. Add a label only you see, like a first name or group day. You never see their email or chats. If they choose to share, you see their minutes and completed skills.
             </p>
             <ul className="mt-3 grid gap-2">
               {d.seats.map((s) => (
@@ -321,6 +376,23 @@ export default function Sponsor() {
                       </button>
                     )}
                   </div>
+                  {s.joined && (
+                    <div className="sm:col-span-3">
+                      {s.usage ? (
+                        <div className="grid gap-2 rounded-[14px] bg-p-mint/50 p-3 text-sm sm:grid-cols-[auto_1fr] sm:items-center sm:gap-4">
+                          <Bars days={s.usage.days} />
+                          <div>
+                            <p>
+                              <b>{s.usage.minutesWeek} min</b> this week · <b>{s.usage.skillsDone}</b> {s.usage.skillsDone === 1 ? "skill" : "skills"} completed in 14 days · {lastSeen(s.usage.lastActive)}
+                            </p>
+                            {s.usage.skills.length > 0 && <p className="mt-1 text-soft">{s.usage.skills.map((k) => `${skillName(k.id)}${k.n > 1 ? ` ×${k.n}` : ""}`).join(", ")}</p>}
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="rounded-[14px] bg-p-yellow/60 px-3 py-2 text-sm">Joined, not sharing progress. They can turn it on in Chirp under Settings, Share my progress.</p>
+                      )}
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>

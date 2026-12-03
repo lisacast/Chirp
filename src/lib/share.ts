@@ -54,6 +54,13 @@ export async function shareStatus(): Promise<{ sharing: boolean; viewers: Viewer
   }
 }
 
+/** Share time and skills with the group or partner that pays for this member's Chirp. */
+export async function shareWithGroup() {
+  const d = await post<{ viewers?: Viewer[] }>("group");
+  if (d.viewers) setFlag(d.viewers.length > 0);
+  return d;
+}
+
 export const shareCode = () => post<{ code?: string; expires?: number }>("code");
 
 export async function stopSharing(id: number) {

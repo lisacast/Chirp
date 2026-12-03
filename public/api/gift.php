@@ -3,7 +3,7 @@
 //   POST ?action=buy      {kind, plan, name, email, adult, terms, ...}  -> {url} (Stripe checkout, card saved, no charge)
 //   GET  ?action=return&session_id=...                                  -> redirect to the private sponsor page
 //   POST ?action=check    {code}                                        -> {ok, kind, from, message}
-//   POST ?action=redeem   {code, email, password, age13, terms}         -> {ok, next}
+//   POST ?action=redeem   {code, email, password, age13, terms, share?} -> {ok, next}  (share: groups only, time + skills)
 //   POST ?action=manage   {k}                                           -> sponsor page data
 //   POST ?action=label    {k, seat, label}
 //   POST ?action=more     {k, n}                                        (groups)
@@ -81,6 +81,8 @@ function managePayload(array $s): array
             'code' => $r['code'],
             'label' => (string) $r['label'],
             'joined' => $r['user_id'] ? (int) $r['redeemed_at'] : null,
+            // Groups only, and only when the member chose to share: time and skills, never chats.
+            'usage' => $r['user_id'] && $s['kind'] !== 'gift' ? giftSeatUsage($s, (int) $r['user_id']) : null,
         ];
     }
     return [
@@ -275,6 +277,9 @@ switch ($action) {
             $db->prepare('UPDATE seats SET user_id = NULL, redeemed_at = NULL WHERE id = ? AND user_id = ?')->execute([$u['seat_id'], $u['id']]);
         }
         $db->prepare('UPDATE users SET seat_id = ? WHERE id = ?')->execute([$seat['id'], $u['id']]);
+        if ($s['kind'] !== 'gift' && ($in['share'] ?? false) === true) {
+            try { giftShareStart($s, (int) $u['id'], (string) $seat['label']); } catch (Throwable $e) { error_log('Chirp gift: share link failed: ' . $e->getMessage()); }
+        }
         chirpCount(['gift_redeem' => 1, 'gift_redeem:' . $s['kind'] => 1]);
         require_once __DIR__ . '/welcome-lib.php';
         welcomeSend($email, 'gift_member', ['email' => $email, 'name' => $s['kind'] === 'gift' ? (string) $s['recipient_name'] : '', 'from' => $s['kind'] === 'gift' ? (string) $s['name'] : (string) ($s['group_name'] ?: $s['name'])]);
@@ -290,6 +295,10 @@ switch ($action) {
         $s = sponsorFromInput($in);
         $seat = seatOf($s, $in['seat'] ?? 0);
         giftDb()->prepare('UPDATE seats SET label = ? WHERE id = ?')->execute([clean($in['label'] ?? '', 40), $seat['id']]);
+        if ($seat['user_id'] && ($link = giftShareLinkId($s, (int) $seat['user_id']))) {
+            require_once __DIR__ . '/share-lib.php';
+            shareRelabel(giftShareViewer($s), $link, clean($in['label'] ?? '', 40));
+        }
         chirpJson(managePayload($s));
 
     case 'more':
@@ -307,6 +316,7 @@ switch ($action) {
         if ($s['kind'] === 'gift') chirpJson(['error' => 'To end a gift, use Billing to cancel it.'], 400);
         $seat = seatOf($s, $in['seat'] ?? 0);
         if (!$seat['user_id']) chirpJson(managePayload($s));
+        try { giftShareStop($s, (int) $seat['user_id']); } catch (Throwable $e) {}
         giftDb()->prepare('UPDATE users SET seat_id = NULL WHERE id = ? AND seat_id = ?')->execute([$seat['user_id'], $seat['id']]);
         giftDb()->prepare('UPDATE seats SET user_id = NULL, redeemed_at = NULL, label = NULL, code = ? WHERE id = ?')->execute([giftNewCode(), $seat['id']]);
         try {
