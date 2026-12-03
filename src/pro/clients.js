@@ -96,7 +96,8 @@
       <ol class="cl-steps"><li><b>Your client opens Chirp,</b> then Settings, then “Share my progress”, and taps “Get a sharing code”.</li>
       <li><b>They give you the 6-letter code.</b> It works once and lasts 24 hours.</li>
       <li><b>You type it in here</b> with a private label, such as initials. Never use full names.</li>
-      <li><b>You see time and skills only,</b> from the day they linked. Chats, moods and notes are never shared.</li></ol>`;
+      <li><b>You see time and skills only,</b> from the day they linked. Chats, moods and notes are never shared.</li></ol>
+      <p class="help" style="margin-top:10px">Want to cover Chirp for your clients? <a href="/groups/" target="_blank" rel="noopener">Buy Chirp codes for your group</a>. You handle billing and pay only for people who join.</p>`;
   }
   function clientCard(c) {
     const w = summary(c, 7), m = summary(c, 28);
