@@ -79,3 +79,37 @@ function chirpThrottle(string $bucket, int $perMinute): bool
     @file_put_contents($file, implode(',', $hits), LOCK_EX);
     return count($hits) > $perMinute;
 }
+
+/**
+ * The Claude (Anthropic) API key. A key pasted on the /admin page (saved in chirp-data/settings.php)
+ * wins over the one in playchirp-config.php, so the owner never has to edit files on SiteGround.
+ */
+function chirpAnthropicKey(): string
+{
+    $f = chirpDataDir() . '/settings.php';
+    if (is_file($f)) {
+        $v = include $f;
+        if (is_array($v) && !empty($v['anthropic_api_key']) && is_string($v['anthropic_api_key'])) return $v['anthropic_api_key'];
+    }
+    foreach ([dirname(__DIR__, 2), dirname(__DIR__, 3)] as $dir) {
+        $file = $dir . '/playchirp-config.php';
+        if (is_file($file)) {
+            $s = require $file;
+            if (is_array($s) && !empty($s['anthropic_api_key'])) return (string) $s['anthropic_api_key'];
+            break;
+        }
+    }
+    return (string) (getenv('ANTHROPIC_API_KEY') ?: '');
+}
+
+/** Checks a Claude key with a free models-list call. Returns 'ok', 'rejected' or 'unreachable'. */
+function chirpCheckAnthropicKey(string $key): string
+{
+    if ($key === '' || !function_exists('curl_init')) return 'unreachable';
+    $ch = curl_init('https://api.anthropic.com/v1/models?limit=1');
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_HTTPHEADER => ['x-api-key: ' . $key, 'anthropic-version: 2023-06-01']]);
+    curl_exec($ch);
+    $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return $code === 200 ? 'ok' : (in_array($code, [401, 403], true) ? 'rejected' : 'unreachable');
+}

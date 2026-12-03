@@ -39,6 +39,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_SESSION['admin']) && ($_PO
             if (!preg_match('/^(sk|rk)_(live|test)_[A-Za-z0-9]{10,}$/', $key)) $notice = 'That doesn\'t look like a Stripe secret key. It should start with sk_live_ or rk_live_.';
             else $new['stripe_secret_key'] = $key;
         }
+        $ak = trim((string) ($_POST['anthropic_key'] ?? ''));
+        if ($ak !== '' && $notice === '') {
+            if (!preg_match('/^sk-ant-[A-Za-z0-9_-]{20,}$/', $ak)) $notice = 'That doesn\'t look like a Claude API key. It should start with sk-ant-.';
+            elseif (chirpCheckAnthropicKey($ak) === 'rejected') $notice = 'Claude rejected that key. Copy it again from the Claude Console and paste it here.';
+            else $new['anthropic_api_key'] = $ak;
+        }
         if (isset($_POST['comp_emails'])) {
             $emails = preg_split('/[\s,;]+/', strtolower((string) $_POST['comp_emails']), -1, PREG_SPLIT_NO_EMPTY);
             $new['comp_emails'] = array_values(array_unique(array_filter($emails, fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL))));
@@ -236,6 +242,9 @@ if ($notice) $body .= '<div class="err">' . $h($notice) . '</div>';
 $body .= '<p><b>Stripe:</b> ' . ($stripeOk ? '<span style="color:#0f7a47;font-weight:800">✓ ' : '<span style="color:#c8321e;font-weight:800">') . $h($stripeState) . '</span> &nbsp; <span class="sub">Trialing: ' . $members['trialing'] . ' · Paying: ' . $members['active'] . ' · Started sign-up: ' . $members['pending'] . '</span></p>';
 $body .= '<form method="post"><input type="hidden" name="csrf" value="' . $h($_SESSION['csrf']) . '"><input type="hidden" name="do" value="settings">';
 $body .= '<label><b>Paste your Stripe secret key</b> <span class="sub">(starts with sk_live_ or rk_live_' . ($stripeOk ? '; leave empty to keep the current one' : '') . ')</span><input class="field" type="password" name="stripe_key" autocomplete="off" placeholder="rk_live_…"></label>';
+$aiState = chirpCheckAnthropicKey(chirpAnthropicKey());
+$body .= '<p><b>Claude (chat, Chirp Pro, press drafts):</b> ' . ($aiState === 'ok' ? '<span style="color:#0f7a47;font-weight:800">✓ Key works</span>' : ($aiState === 'rejected' ? '<span style="color:#c8321e;font-weight:800">✗ Claude is rejecting the current key, so chats can’t answer. Paste a new key below.</span>' : '<span style="color:#8a5a00;font-weight:800">Couldn’t check the key right now.</span>')) . '</p>';
+$body .= '<label><b>Paste a new Claude API key</b> <span class="sub">(from console.anthropic.com, starts with sk-ant-; leave empty to keep the current one)</span><input class="field" type="password" name="anthropic_key" autocomplete="off" placeholder="sk-ant-…"></label>';
 $body .= '<label><b>Free access for these emails</b> <span class="sub">(testers; one per line)</span><textarea class="field" name="comp_emails" rows="4">' . $h(implode("\n", (array) ($ls['comp_emails'] ?? []))) . '</textarea></label>';
 $body .= '<button class="btn">Save</button></form></div>';
 $body .= '<div class="grid">';

@@ -75,7 +75,7 @@ if ($method === 'GET' && $do === 'selftest') {
     header('Content-Type: application/json; charset=utf-8');
     if (chirpThrottle('proself', 2)) proJson(['error' => 'slow'], 429);
     $settings = proPrivateSettings();
-    $apiKey = $settings['anthropic_api_key'] ?? getenv('ANTHROPIC_API_KEY') ?: '';
+    $apiKey = chirpAnthropicKey();
     if ($apiKey === '' || !is_file(__DIR__ . '/vendor/autoload.php')) proJson(['ok' => false, 'error' => 'offline']);
     require __DIR__ . '/vendor/autoload.php';
     @set_time_limit(120);
@@ -276,7 +276,7 @@ function proChat(): never
     $validIds = array_flip(array_column($catalog['skills'], 'id'));
 
     $settings = proPrivateSettings();
-    $apiKey = $settings['anthropic_api_key'] ?? getenv('ANTHROPIC_API_KEY') ?: '';
+    $apiKey = chirpAnthropicKey();
     $autoload = __DIR__ . '/vendor/autoload.php';
     if ($apiKey === '' || !is_file($autoload)) proJson(['error' => 'offline'], 503);
     require $autoload;
