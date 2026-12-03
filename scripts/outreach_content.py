@@ -82,7 +82,7 @@ So my team at NewPath Innovations and I built Chirp.
 
 Chirp is a DBT skills app. It isn't a mood tracker and it isn't a diary. You open it and you tell it what's going on, in your own words. Something like, "I'm furious and I'm about to send a text I'll regret." Chirp meets you right there. It helps you pick a skill that fits, and it walks you through it, step by step, while that text is still in drafts.
 
-Inside, there are 26 skill cards, more than 100 quick tools for calming your body, a guided chain analysis for understanding what happened, and a short plan each day shaped by how you feel.
+Inside, there are skill cards for core skills in all four DBT modules, more than 100 quick tools for calming your body, a guided chain analysis for understanding what happened, and a short plan each day shaped by how you feel.
 
 And privacy matters to us. Every chat starts fresh and is never saved. There are no ads. It's made for ages 13 and up.
 
@@ -193,7 +193,7 @@ I'm Lisa Davis, creator of Chirp, and that gap is what we built Chirp to help wi
 
 Chirp is a DBT skills app that people use in their own words. Your client opens it and says what's happening, and Chirp suggests a skill that fits and walks them through it, step by step. It includes all four DBT skill areas: mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness.
 
-A few things clinicians tell us they appreciate. There's a guided chain analysis, so clients can work through what led up to a hard moment and bring that to session. There's a role-play feature for practicing DEAR MAN and other conversations before the real one. And there are 26 skill cards and more than 100 quick tools, all short enough to use in the moment.
+A few things clinicians tell us they appreciate. There's a guided chain analysis, so clients can work through what led up to a hard moment and bring that to session. There's a role-play feature for practicing DEAR MAN and other conversations before the real one. And there are skill cards for core skills in all four DBT modules and more than 100 quick tools, all short enough to use in the moment.
 
 Chirp is an educational skills app. It isn't treatment, and it's designed to work alongside the care you give, not instead of it. Every chat starts fresh and is never saved, and there's a Get help now button on every page.
 
@@ -210,7 +210,7 @@ AMBASSADOR = {
         ("What it is", "A DBT skills app that guides people to the right skill in the moment, then walks them through it."),
         ("What it isn't", "Not a mood tracker, not a diary, and not therapy or a crisis service."),
         ("Who it's for", "Ages 13 and up: people learning DBT, people in therapy, and anyone who wants better tools for big emotions."),
-        ("Inside", "26 skill cards, 100+ quick tools, guided chain analysis, conversation practice and a daily plan."),
+        ("Inside", "skill cards for core skills in all four DBT modules, 100+ quick tools, guided chain analysis, conversation practice and a daily plan."),
         ("Privacy", "Every chat starts fresh and is never saved. No ads."),
         ("Price", "$4.99 a month or $49.99 a year, with every feature free for the first 14 days."),
         ("Link", "playchirp.com"),

@@ -1,6 +1,6 @@
 """Media library: 24 articles for the Chirp Internal press kit, from the owner's title list (Dec 3, 2026).
 
-Rules: verified features only (26 skill cards, 100+ quick tools, Joy finder with 150+
+Rules: verified features only (skill cards for core skills in all four DBT modules, never a skill count, 100+ quick tools, Joy finder with 150+
 ideas, everyday words or DBT terms, feature on/off switches, web app with Add to Home
 Screen, chats never saved, Get help now on every page, ages 13+). No partner or
 endorsement claims: partnership pieces are DRAFTS to publish only once signed. Never
@@ -73,7 +73,7 @@ Chirp is a web app for practicing skills from Dialectical Behavior Therapy (DBT)
 
 DBT is one of the most studied approaches to big emotions. Randomized trials have found that it reduces self-harm and suicide attempts in adults and teens [2][3], and research suggests that people who use their skills more tend to improve more [4]. Psychologists call support that reaches people during daily life an "ecological momentary intervention," and studies of mobile versions have shown promise [5][6].
 
-Chirp brings that idea to everyday moments. Inside, there are 26 skill cards, more than 100 quick tools for calming your body, a guided chain analysis, practice conversations and a short daily plan shaped by how you feel.
+Chirp brings that idea to everyday moments. Inside, there are skill cards for core skills in all four DBT modules, more than 100 quick tools for calming your body, a guided chain analysis, practice conversations and a short daily plan shaped by how you feel.
 
 **Built to be easy to reach for**
 
@@ -85,11 +85,11 @@ Chirp is for ages 13 and up and costs $4.99 a month or $49.99 a year, with every
  "sources": [LINEHAN_MANUAL, LINEHAN_2015, MCCAULEY_2018, NEACSIU_2010, HERON_2010, RIZVI_2011]},
 
 {"slug": "inside-chirp-skills", "group": "Feature stories", "status": "ready",
- "title": "Inside Chirp: The 26 DBT Skills and 100+ Quick Tools Changing How People Cope",
+ "title": "Inside Chirp: The DBT Skills and 100+ Quick Tools Changing How People Cope",
  "dek": "A tour of what's inside Chirp, from Wise Mind to DEAR MAN, and why short, repeatable practice is the point.",
  "body": """DBT teaches skills in four areas: mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness [1]. Chirp gathers them into one place that's quick to use when life is moving fast.
 
-**26 skill cards**
+**Skill cards for all four DBT modules**
 
 Each skill has its own card with what it is, when to use it and a step-by-step practice. There's Wise Mind for finding your calm center, TIPP for cooling down a body in overdrive, Check the Facts for a mind spinning a story, Opposite Action for urges that won't help, and DEAR MAN for asking for what you need. Prefer plain language? Switch Chirp to everyday words and the same skills appear with friendly names, like "Find your calm center" or "Do the opposite of the urge."
 
@@ -255,7 +255,7 @@ Find your next small win with a 14-day free trial at playchirp.com.""",
 {"slug": "adaptive-skill-matching", "group": "Feature stories", "status": "ready",
  "title": "What You Need, When You Need It: How Chirp Matches the Skill to the Moment",
  "dek": "Instead of asking you to search a library, Chirp listens to what's happening and suggests a skill that fits.",
- "body": """Most skills apps are libraries. That's useful for learning, but in a hard moment, scrolling through 26 skills to find the right one is a lot to ask. Chirp works the other way around.
+ "body": """Most skills apps are libraries. That's useful for learning, but in a hard moment, scrolling through dozens of skills to find the right one is a lot to ask. Chirp works the other way around.
 
 **Start with your own words**
 
@@ -487,7 +487,7 @@ DBT skills were designed to be taught, and much of DBT's teaching happens in ski
 
 **What Chirp offers**
 
-You say what's happening in your own words, and Chirp suggests a skill that fits and walks you through it. There are 26 skill cards, more than 100 quick tools, guided chain analysis, practice conversations and a short daily plan. You can choose everyday words if therapy terms feel unfamiliar.
+You say what's happening in your own words, and Chirp suggests a skill that fits and walks you through it. There are skill cards for core skills in all four DBT modules, more than 100 quick tools, guided chain analysis, practice conversations and a short daily plan. You can choose everyday words if therapy terms feel unfamiliar.
 
 **A step, not the whole path**
 

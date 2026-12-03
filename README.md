@@ -7,7 +7,7 @@ A mobile-first web app where people 13+ practice DBT skills with Chirp, a friend
 - Mood check-in
 - Lobby (from the Chirp mockups)
 - Chat with Chirp: suggests skills as flip flashcards (← Chat / Next →), quick replies
-- Skills library: 26 skills across the four DBT modules
+- Skills library: 26 skill cards covering core skills from the four DBT modules (copy never states the count; DBT has 60+ skills)
 - Mindful exercises: 2-Minute Distraction, 3-Minute Grounding, 5-Minute Wise Mind (guided timers)
 - Joy finder from the Joyous Activities list
 - FAQ, terms and medical disclaimer, Get Help page, quick exit

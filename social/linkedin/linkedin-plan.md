@@ -126,7 +126,7 @@ I leaned on everything that helped: my therapists, workbooks, skill apps, diary 
 
 **Building Chirp**
 
-In 2016 my team at NewPath Innovations and I started building that tool. Today it's Chirp. You tell Chirp what's happening in your own words, and it suggests a skill and walks you through it, usually in about a minute. Inside are 26 skill cards, more than 100 quick tools, guided chain analysis and a daily plan shaped by how you feel.
+In 2016 my team at NewPath Innovations and I started building that tool. Today it's Chirp. You tell Chirp what's happening in your own words, and it suggests a skill and walks you through it, usually in about a minute. Inside are skill cards for core skills in all four DBT modules, more than 100 quick tools, guided chain analysis and a daily plan shaped by how you feel.
 
 We made a few promises along the way. Every chat starts fresh and is never saved. There are no ads. Crisis lines are one tap away on every page. It costs $4.99 a month, because skills practice shouldn't be a luxury. And we're honest about what it is: an educational skills app that works alongside therapy and other support, never instead of it.
 

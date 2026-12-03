@@ -10,7 +10,7 @@ Key facts:
 
 - What it is: an educational DBT skills practice app with a conversational coach. Members describe what is going on in their own words and Chirp guides them to a DBT skill that fits, step by step.
 - Top uses: emotion regulation (Check the Facts, Opposite Action, naming emotions, PLEASE), distress tolerance (TIPP, paced breathing, Self-Soothe, Radical Acceptance), and behavior chain analysis (a guided, link-by-link worksheet that suggests a skill for each weak spot).
-- Also includes: flashcards for 26 DBT skills across all four DBT modules, 100+ short interactive tools, role-play practice for hard conversations (DEAR MAN, GIVE, FAST), guided meditations, daily steps, a skills bingo card, printable cue cards, and free plain-language guides to every skill.
+- Also includes: flashcards for core skills from all four DBT modules, 100+ short interactive tools, role-play practice for hard conversations (DEAR MAN, GIVE, FAST), guided meditations, daily steps, a skills bingo card, printable cue cards, and free plain-language guides to every skill.
 - Who it is for: anyone 13 or older who wants practical ways to handle stress, big emotions and tricky relationships, on their own or alongside therapy.
 - Price: 14-day free trial, then $4.99 per month or $49.99 per year. Cancel anytime.
 - Privacy: no ads and no third-party trackers. Chats start fresh each time and are not saved. Progress stays on the member's own device. The account holds only an email address and membership status.

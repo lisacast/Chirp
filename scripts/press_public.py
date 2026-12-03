@@ -49,7 +49,7 @@ DBT is a well-researched approach that teaches practical skills in four areas: m
 
 What's inside Chirp:
 • A chat guide that listens first, then suggests a DBT skill that fits the situation
-• 26 skill cards covering all four DBT skill areas
+• Skill cards for core skills in all four DBT skill areas
 • More than 100 quick tools for hard moments, from paced breathing to grounding
 • Guided chain analysis that helps people understand what led to a rough moment and where the chain could break next time
 • A short daily plan shaped by a mood check-in, plus streaks and small rewards that make practice feel doable
@@ -95,7 +95,7 @@ Skills are learned in session and built in everyday life. Chirp gives people a s
 "We built Chirp to work alongside therapy, workbooks and everything else people use," said Lisa Davis, creator of Chirp. "Think of it as the practice partner that lives in your pocket. I'd love professionals to try it and tell us honestly what would make it more useful."
 
 What professionals will find in Chirp:
-• Coverage of all four DBT skill areas, with 26 skill cards written in plain, friendly language
+• Coverage of all four DBT skill areas, with skill cards written in plain, friendly language
 • Guided chain analysis that walks through vulnerabilities, triggers, thoughts, feelings, urges and consequences, then looks for places the chain could break
 • More than 100 quick tools for distress tolerance and calming the body
 • A daily plan shaped by mood check-ins, with small rewards that support steady practice
@@ -130,7 +130,7 @@ Knowing a skill and using it during a hard moment are different things. Strong e
 
 Chirp starts with what's happening, not a menu. You type what's going on in your own words, such as "I'm furious and about to send a text I'll regret." Chirp suggests a skill that fits and walks you through it step by step, usually in about a minute.
 
-Inside the app are 26 skill cards across all four DBT areas, more than 100 quick tools for hard moments, guided chain analysis and a short daily plan shaped by a mood check-in. Streaks and small rewards help practice become routine, because skills that are practiced on calmer days are easier to reach for on hard ones.
+Inside the app are skill cards for core skills in all four DBT areas, more than 100 quick tools for hard moments, guided chain analysis and a short daily plan shaped by a mood check-in. Streaks and small rewards help practice become routine, because skills that are practiced on calmer days are easier to reach for on hard ones.
 
 **What Chirp is, and isn't**
 
@@ -227,7 +227,7 @@ MEDIA = [
     ("chirp-square-03-calm-down.png", "Calm your body down", "More than 100 quick tools for hard moments."),
     ("chirp-square-04-chain-analysis.png", "Chain analysis", "Figure out what happened, one link at a time."),
     ("chirp-square-06-daily-plan.png", "A daily plan", "A short plan shaped by how you feel."),
-    ("chirp-square-07-skill-cards.png", "26 DBT skill cards", "Every skill on a card you can flip."),
+    ("chirp-square-07-skill-cards.png", "DBT skill cards", "Core skills on cards you can flip."),
     ("chirp-square-09-privacy.png", "Privacy first", "Every chat starts fresh and is never saved."),
 ]
 

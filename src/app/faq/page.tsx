@@ -17,7 +17,7 @@ const FAQ = [
   },
   {
     q: "Which DBT skills can I practice in Chirp?",
-    a: "All four DBT skill areas. That includes 26 skills such as Wise Mind, TIPP, STOP-style pausing, Self-Soothe, Radical Acceptance, Check the Facts, Opposite Action, PLEASE and DEAR MAN, along with more than 100 short interactive tools, guided meditations and printable cue cards.",
+    a: "All four DBT skill areas. Chirp has skill cards for core skills such as Wise Mind, TIPP, STOP-style pausing, Self-Soothe, Radical Acceptance, Check the Facts, Opposite Action, PLEASE and DEAR MAN, along with more than 100 short interactive tools, guided meditations and printable cue cards.",
   },
   {
     q: "Can Chirp help me with a chain analysis?",

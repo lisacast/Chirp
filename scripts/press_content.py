@@ -8,7 +8,7 @@ CONTACT = "Press: support@playchirp.com · Partnerships: partners@playchirp.com 
 ONE_LINER = "Chirp is a friendly DBT skills app that helps people find the right skill right when they need it, and walks them through it in about a minute."
 
 BOILERPLATE = """About Chirp
-Chirp is a mobile-friendly app for practicing Dialectical Behavior Therapy (DBT) skills, made by NewPath Innovations, a digital therapeutics company in Sacramento, California. People tell Chirp what's going on in their own words, and it guides them to a skill that fits, from calming down in a hard moment to working through what led up to it. Chirp includes 26 skill cards, more than 100 quick tools, guided chain analysis and a daily plan shaped by how you feel. It's for ages 13 and up, costs $4.99 a month or $49.99 a year with a 14-day free trial, and every chat starts fresh and is never saved. Chirp is an educational skills app, not a medical service. Learn more at playchirp.com."""
+Chirp is a mobile-friendly app for practicing Dialectical Behavior Therapy (DBT) skills, made by NewPath Innovations, a digital therapeutics company in Sacramento, California. People tell Chirp what's going on in their own words, and it guides them to a skill that fits, from calming down in a hard moment to working through what led up to it. Chirp includes skill cards for core skills in all four DBT modules, more than 100 quick tools, guided chain analysis and a daily plan shaped by how you feel. It's for ages 13 and up, costs $4.99 a month or $49.99 a year with a 14-day free trial, and every chat starts fresh and is never saved. Chirp is an educational skills app, not a medical service. Learn more at playchirp.com."""
 
 BOILERPLATE_SHORT = "Chirp is a DBT skills app from NewPath Innovations that helps people ages 13 and up find and practice the right skill in the moment they need it. $4.99 a month or $49.99 a year, with a 14-day free trial, at playchirp.com."
 
@@ -28,7 +28,7 @@ FACTS = [
     ("In development since", "2016"),
     ("Who it's for", "Ages 13 and up: people learning DBT on their own, people in therapy who want to practice between sessions, and anyone who wants better tools for big emotions"),
     ("Core skill areas", "Emotion regulation, distress tolerance, mindfulness, interpersonal effectiveness, plus guided chain analysis"),
-    ("Inside the app", "Chat-guided skill coaching, 26 skill cards, 100+ quick tools, guided chain analysis, a daily plan shaped by mood check-ins, guided meditations, streaks and small rewards"),
+    ("Inside the app", "Chat-guided skill coaching, skill cards for core skills in all four DBT modules, 100+ quick tools, guided chain analysis, a daily plan shaped by mood check-ins, guided meditations, streaks and small rewards"),
     ("Price", "$4.99 a month or $49.99 a year; every feature included"),
     ("Free trial", "14 days, cancel anytime from the account page"),
     ("Privacy", "Every chat starts fresh and is never saved; no ads; anonymous usage counts only"),
@@ -167,7 +167,7 @@ In 2016, Davis started building that tool with her team at NewPath Innovations, 
 
 You tell Chirp what's going on in your own words. It suggests a skill that fits and walks you through it, usually in about a minute. If you're spiraling about an unanswered text, that might be Check the Facts. If a feeling is at a 9 out of 10, it might be TIPP, a set of body-based skills that starts with cold water. If you want to understand why a night went sideways, Chirp can guide you through a chain analysis, link by link.
 
-Inside the app are 26 skill cards, more than 100 quick tools, guided meditations and a daily plan shaped by how you feel that day.
+Inside the app are skill cards for core skills in all four DBT modules, more than 100 quick tools, guided meditations and a daily plan shaped by how you feel that day.
 
 Davis is clear about what Chirp is and isn't. It's an educational skills app, not therapy or a medical service, and it's designed to work alongside the support people already have.
 
@@ -212,7 +212,7 @@ Clients open Chirp and say what's happening in their own words. Chirp suggests a
 
 Alongside the guided chat, Chirp includes:
 
-• 26 skill cards with plain-language steps and examples
+• Skill cards for core skills in all four DBT modules, with plain-language steps and examples
 • More than 100 quick tools for high-distress moments
 • Guided chain analysis that walks through vulnerabilities, prompting events, links and consequences
 • Mood check-ins and a daily plan shaped by how someone feels
@@ -291,7 +291,7 @@ DBT teachers often say the secret is practice: use skills when you're only a lit
 • Notice which skills work best for you, and when.
 • Lean on your support: a therapist, a skills group, a workbook, or a friend who knows what you're working on.
 
-That's the idea behind Chirp. Instead of searching a library in the middle of a hard moment, you tell Chirp what's going on in your own words, and it walks you through a skill that fits, usually in about a minute. It includes 26 skill cards, more than 100 quick tools and a guided chain analysis for understanding what led up to a hard moment.
+That's the idea behind Chirp. Instead of searching a library in the middle of a hard moment, you tell Chirp what's going on in your own words, and it walks you through a skill that fits, usually in about a minute. It includes skill cards for core skills in all four DBT modules, more than 100 quick tools and a guided chain analysis for understanding what led up to a hard moment.
 
 Davis built Chirp to work alongside therapy, workbooks and other tools, not instead of them.
 
@@ -338,7 +338,7 @@ Chirp is designed to support, not replace, the people and tools teens already ha
 
 Practice that feels doable
 
-Chirp includes 26 skill cards, more than 100 quick tools, guided meditations, mood check-ins and a daily plan shaped by how someone feels. Streaks and small rewards help practice feel like progress rather than homework.
+Chirp includes skill cards for core skills in all four DBT modules, more than 100 quick tools, guided meditations, mood check-ins and a daily plan shaped by how someone feels. Streaks and small rewards help practice feel like progress rather than homework.
 
 "In DBT training they tell you to practice, practice, practice," Davis says. "Then one day a skill kicks in on its own."
 

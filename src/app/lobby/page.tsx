@@ -90,7 +90,7 @@ export default function Today() {
     { href: "/tools/chain-analysis", tint: "#F1EAFF", art: "🔗", title: "Chain analysis", text: "Trace what happened, link by link, and find where a skill could help.", cta: "Start worksheet" },
     ...(on("roleplay")
       ? [{ href: "/chat?mode=practice", tint: "#E8F1FF", art: "mascot", title: "Practice a talk", text: "Role-play a hard conversation with Chirp before the real one.", cta: "Pick a scenario" }]
-      : [{ href: "/skills", tint: "#E8F1FF", art: "🃏", title: "Skill cards", text: "Flip through all 26 DBT skills, one card at a time.", cta: "Open cards" }]),
+      : [{ href: "/skills", tint: "#E8F1FF", art: "🃏", title: "Skill cards", text: "Flip through core skills from all four DBT modules, one card at a time.", cta: "Open cards" }]),
   ];
 
   const aside = (

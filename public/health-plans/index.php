@@ -104,7 +104,7 @@ footer{margin-top:26px;border-top:1px solid var(--hair);padding:14px 0 34px;font
   </div>
   <div class="card glance"><h2>Chirp at a glance</h2><dl>
     <dt>What</dt><dd>A DBT skills practice app with a friendly AI guide, built on Claude by Anthropic</dd>
-    <dt>Skills</dt><dd>26 DBT skill cards across all four modules, 100+ short tools, chain analysis and role-play practice</dd>
+    <dt>Skills</dt><dd>Skill cards for core skills in all four DBT modules, 100+ short tools, chain analysis and role-play practice</dd>
     <dt>Who</dt><dd>Ages 13 and up, on any phone or computer, with no download needed</dd>
     <dt>Privacy</dt><dd>Chats are never saved. No ads, no trackers, and no data sales</dd>
     <dt>Safety</dt><dd>Crisis support on every screen: 988, text HOME to 741741, and 911</dd>

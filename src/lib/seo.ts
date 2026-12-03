@@ -99,7 +99,7 @@ const APP = {
     "Distress tolerance tools like TIPP and paced breathing",
     "Emotion regulation skills like Check the Facts and Opposite Action",
     "Rehearse hard conversations with DEAR MAN",
-    "Flashcards for 26 DBT skills",
+    "Flashcards for core skills from all four DBT modules",
     "Guided meditations and daily steps",
     "Crisis lines on every page",
     "No ads, chats never saved",

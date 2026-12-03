@@ -18,7 +18,7 @@ social = [
     ("Invitations", "Rough day", "Facebook, Instagram, Threads", "01",
      "Rough day? Chirp helps you find the right DBT skill right when you need it, whether that's calming down, working through a hard moment, or practicing a tough conversation.\n\nTry it free for 14 days at playchirp.com 🐦"),
     ("Invitations", "No manual", "Facebook, Instagram, LinkedIn", "07",
-     "Feelings don't come with a manual. Chirp gives you a pocket coach for the moments that matter, with 26 DBT skills and more than 100 quick tools ready on your phone.\n\nStart your free trial at playchirp.com"),
+     "Feelings don't come with a manual. Chirp gives you a pocket coach for the moments that matter, with core DBT skills and more than 100 quick tools ready on your phone.\n\nStart your free trial at playchirp.com"),
     ("Invitations", "Between sessions", "Facebook, Instagram, LinkedIn", "05",
      "Learning DBT in therapy? Keep practicing between sessions with Chirp. It's short, kind, and there whenever you need it, even at 2 a.m.\n\nplaychirp.com"),
     ("Invitations", "One breath, one skill", "Instagram, Threads, Facebook", "08",
@@ -68,7 +68,7 @@ images = [
     ("chirp-fb-post-ask-chirp.png", "Ask Chirp: speaks fluent idk (Dec 3 post)",
      "You don't need the perfect words. 💬\n\nType \"idk, I'm just off\" and Chirp takes it from there. It asks a gentle question or two, then walks you through a DBT skill that fits the moment you're actually having.\n\nEvery chat starts fresh and is never saved, so you can say it messy.\n\nTry every part of Chirp free for 14 days at playchirp.com"),
     ("chirp-fb-post-cue-cards.png", "Printable cue cards (Dec 3 post)",
-     "Pocket-sized DBT. ✂️\n\nPrint a cue card for any of Chirp's 26 skills, four to a page. Keep STOP in your wallet, TIPP in your locker and DEAR MAN on the fridge for the next family negotiation.\n\nplaychirp.com"),
+     "Pocket-sized DBT. ✂️\n\nPrint a cue card for any of Chirp's skill cards, four to a page. Keep STOP in your wallet, TIPP in your locker and DEAR MAN on the fridge for the next family negotiation.\n\nplaychirp.com"),
     ("chirp-fb-post-daily-reflection.png", "Daily reflection (Dec 3 post)",
      "Some days you don't need a whole lesson. You need one sentence that lands. 💭\n\nToday's, from Chirp: \"A feeling is information, not an instruction. Anger can tell you a line was crossed without telling you to cross one back.\"\n\nSave this one for the next time someone cuts in line at the coffee shop. ☕\n\nEvery day, Chirp's Today page gives you a short reflection like this, plus a quick tool to try right after reading it. There are 50 of them, all written by us.\n\nTry every part of Chirp free for 14 days at playchirp.com"),
     ("chirp-fb-post-tools-menu.png", "Quick tools menu (Dec 3 post)",
@@ -76,7 +76,7 @@ images = [
     ("chirp-fb-post-mindful-timers.png", "Mindful timers (Dec 3 post)",
      "Love the idea of mindfulness, but secretly worried you'll be sitting there forever? 😅\n\nChirp's mindful exercises come with a timer: 2 minutes to distract, 3 minutes to ground yourself, or 5 minutes to find your Wise Mind. Simple steps on screen and a finish line you can see.\n\nTry every part of Chirp free for 14 days at playchirp.com"),
     ("chirp-fb-post-gift-socks.png", "Gift Chirp vs socks (Dec 3 post)",
-     "Socks: worn twice, lost in the dryer by February. 🧦\nChirp: skills for big feelings they can use all year. 🐦\n\nWith Gift Chirp, you pay and they simply use it: 26 DBT skills, 100+ quick tools and a Joy finder for the blah days. Nothing is charged until they open it, every bill comes to you, and you never see their chats.\n\nFor anyone 13 and up: playchirp.com/gift"),
+     "Socks: worn twice, lost in the dryer by February. 🧦\nChirp: skills for big feelings they can use all year. 🐦\n\nWith Gift Chirp, you pay and they simply use it: core DBT skills, 100+ quick tools and a Joy finder for the blah days. Nothing is charged until they open it, every bill comes to you, and you never see their chats.\n\nFor anyone 13 and up: playchirp.com/gift"),
     ("chirp-square-01-how-it-works.png", "How it works in 3 steps",
      "Big feeling? Here's how Chirp helps you through it: check in, practice a skill that fits, and keep growing one small win at a time. 🐦\n\nTry it free for 14 days at playchirp.com"),
     ("chirp-square-02-left-on-read.png", "Left on read",
@@ -88,7 +88,7 @@ images = [
     ("chirp-square-06-daily-plan.png", "Your daily plan",
      "A short plan every day, shaped by how you feel. Check in, try a tool, practice one skill, and you're done. ✅\n\nStart free at playchirp.com"),
     ("chirp-square-07-skill-cards.png", "Skill cards",
-     "26 DBT skills, each on a card you can flip: Wise Mind, TIPP, Opposite Action, DEAR MAN and more. Learn one in under a minute. 🃏\n\nplaychirp.com"),
+     "Core DBT skills, each on a card you can flip: Wise Mind, TIPP, Opposite Action, DEAR MAN and more. Learn one in under a minute. 🃏\n\nplaychirp.com"),
     ("chirp-square-08-small-wins.png", "Small wins",
      "Small wins add up, one day at a time. Build a streak, earn badges and collect feathers as you practice. 🔥🪶\n\nTry it free for 14 days at playchirp.com"),
     ("chirp-square-09-privacy.png", "Your privacy",
@@ -234,7 +234,7 @@ Want to switch plans or cancel? Open Chirp, go to Settings, and tap "Manage plan
 Before your trial wraps up, here are three things worth trying if you haven't yet:
 • Practice a talk: rehearse a hard conversation with Chirp playing the other person.
 • Chain analysis: figure out what led to a tough moment, link by link.
-• Skill cards: flip through all 26 DBT skills in a few minutes.
+• Skill cards: flip through core skills from all four DBT modules.
 
 Questions? Reply here or write to support@playchirp.com.
 
@@ -269,7 +269,7 @@ Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell and 1 you taste.
 5. DEAR MAN (for asking for what you need)
 Describe, Express, Assert, Reinforce, then stay Mindful, Appear confident and Negotiate. It's a simple script for hard conversations.
 
-Want help remembering which skill fits which moment? That's exactly why we built Chirp. Tell Chirp what's going on, and it walks you through a skill that fits, with more than 100 quick tools and 26 skill cards ready on your phone.
+Want help remembering which skill fits which moment? That's exactly why we built Chirp. Tell Chirp what's going on, and it walks you through a skill that fits, with more than 100 quick tools and skill cards from all four DBT modules ready on your phone.
 
 Try every part of Chirp free for 14 days at playchirp.com.
 
