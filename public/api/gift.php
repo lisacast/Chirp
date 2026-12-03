@@ -264,6 +264,12 @@ switch ($action) {
             error_log('Chirp gift: billing failed on redeem for sponsor ' . $s['id'] . ': ' . $e->getMessage());
             chirpJson(['error' => 'We couldn\'t start this membership right now. Please try again in a few minutes, or ask the person who gave you the code to check with support@playchirp.com.'], 503);
         }
+        if (!giftSponsorCovers($s)) {
+            // The payer's card was declined (subscription incomplete): don't hand out access.
+            $db->prepare('UPDATE seats SET user_id = NULL, redeemed_at = NULL WHERE id = ?')->execute([$seat['id']]);
+            if ($s['kind'] === 'group') { try { giftSetQuantity($s, giftJoinedCount((int) $s['id'])); } catch (Throwable $e) {} }
+            chirpJson(['error' => 'The payment for this code didn\'t go through. Please ask the person who gave it to you to update their card, then try again.'], 402);
+        }
         if (!empty($u['seat_id']) && (int) $u['seat_id'] !== (int) $seat['id']) {
             // Their old gift or group ended: free that old seat.
             $db->prepare('UPDATE seats SET user_id = NULL, redeemed_at = NULL WHERE id = ? AND user_id = ?')->execute([$u['seat_id'], $u['id']]);
