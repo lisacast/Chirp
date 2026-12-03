@@ -329,7 +329,7 @@ function opsSheetRows(string $tab): array
             $sum = fn(string $k) => array_sum(array_column($daily, $k));
             return [
                 ['Item', 'Value', 'Notes'],
-                ['Updated', (new DateTime('now', opsTz()))->format('Y-m-d H:i'), 'Pacific time. Google refreshes this about once an hour.'],
+                ['Updated', (new DateTime('now', opsTz()))->format('D M j, g:i a'), 'Pacific time. Google refreshes this about once an hour.'],
                 ['Paying members', opsCount($m, 'Paying'), 'Monthly and yearly plans being charged'],
                 ['In free trial', opsCount($m, 'Free trial'), '14-day trials with a card on file'],
                 ['Payment failed', opsCount($m, 'Payment failed'), 'Stripe is retrying; access continues for now'],
