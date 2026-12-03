@@ -2,6 +2,7 @@
 // Run: node --experimental-strip-types scripts/pro-skills.mjs
 import { writeFileSync } from "node:fs";
 const { SKILLS, MODULES } = await import("../src/data/skills.ts");
+const { RECOMMENDED_ORGS } = await import("../src/lib/crisis.ts");
 // Extra DBT skills clinicians ask about that the member app doesn't have as cards yet.
 // Short descriptions written for Chirp, in our own words.
 const EXTRA = [
@@ -18,6 +19,13 @@ const EXTRA = [
 ];
 const out = {
   modules: MODULES.map(({ id, name, tagline, color }) => ({ id, name, tagline, color })),
+  // Organizations Chirp recommends, plus ones clinicians asked for. Chirp is not affiliated with them.
+  orgs: [
+    ...RECOMMENDED_ORGS,
+    { name: "The Salvation Army", detail: "Recovery programs, shelter, food and family services in your community.", href: "https://www.salvationarmyusa.org", logo: "/logos/salvation-army.png" },
+    { name: "Behavioral Tech", detail: "DBT training for clinicians and teams, from introductory to intensive.", href: "https://behavioraltech.org" },
+    { name: "DBT-Linehan Board of Certification", detail: "Certification for DBT clinicians and programs, and a directory of certified providers.", href: "https://dbt-lbc.org" },
+  ],
   skills: [...SKILLS, ...EXTRA].map(({ id, module, name, tagline, what, steps }) => ({ id, module, name, tagline, what, steps })),
 };
 writeFileSync(new URL("../src/pro/skills.json", import.meta.url), JSON.stringify(out, null, 1) + "\n");
