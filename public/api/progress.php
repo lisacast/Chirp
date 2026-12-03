@@ -2,6 +2,7 @@
 // Member side of progress sharing (see share-lib.php).
 //   GET  ?action=status            -> {sharing, viewers:[{id,name,org,kind,since}], defaults:{talk,by}|null}
 //   POST ?action=code              -> {code, expires}  (member gives it to their clinician)
+//   POST ?action=group             -> {ok, viewers}  (share with the group that covers this member)
 //   POST ?action=unlink {id}       -> {ok}
 //   POST ?action=ping   {seconds}  -> {ok, sharing}    (active time, only stored while sharing)
 //   POST ?action=skill  {id}       -> {ok, sharing}    (a completed skill, only stored while sharing)
@@ -41,6 +42,17 @@ switch ($action) {
         if ($method !== 'POST') chirpJson(['error' => 'POST only'], 405);
         if (chirpThrottle('sharecode', 6)) chirpJson(['error' => 'Please wait a minute before making another code.'], 429);
         chirpJson(shareCreateCode($id));
+
+    case 'group':
+        // Start sharing time and skills with the group or partner that covers this member.
+        if ($method !== 'POST') chirpJson(['error' => 'POST only'], 405);
+        require_once __DIR__ . '/gift-lib.php';
+        $s = !empty($u['seat_id']) ? giftSponsorForUser($u) : null;
+        if (!$s || $s['kind'] === 'gift' || !giftSponsorCovers($s)) chirpJson(['error' => 'There\'s no group to share with.'], 400);
+        $st = giftDb()->prepare('SELECT label FROM seats WHERE id = ?');
+        $st->execute([$u['seat_id']]);
+        giftShareStart($s, $id, (string) $st->fetchColumn());
+        chirpJson(['ok' => true, 'viewers' => array_map(function ($v) { unset($v['prefs']); return $v; }, shareViewersFor($id))]);
 
     case 'unlink':
         if ($method !== 'POST') chirpJson(['error' => 'POST only'], 405);

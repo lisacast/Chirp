@@ -25,6 +25,7 @@ export default function Redeem() {
   const [nickname, setNickname] = useState("");
   const [age, setAge] = useState(false);
   const [terms, setTerms] = useState(false);
+  const [share, setShare] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -57,7 +58,7 @@ export default function Redeem() {
     setBusy(true);
     setError("");
     if (nickname.trim()) updateProfile({ nickname: nickname.trim().slice(0, 30) });
-    const r = await giftPost<{ ok?: boolean; next?: string }>("redeem", { code: found.code, email, password: pass, age13: age, terms });
+    const r = await giftPost<{ ok?: boolean; next?: string }>("redeem", { code: found.code, email, password: pass, age13: age, terms, share: found.kind === "group" && share });
     forgetAccount();
     if (r.ok && r.next) {
       track(`redeem_done_${found.kind}`);
@@ -151,13 +152,23 @@ export default function Redeem() {
                   <Link href="/privacy" className="font-bold text-purple underline">Privacy Policy</Link>. I understand Chirp is not a medical app, therapy or an emergency service.
                 </span>
               </label>
+              {found.kind === "group" && (
+                <label className="flex items-start gap-3">
+                  <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-purple" />
+                  <span>
+                    Share my minutes in Chirp and the skills I complete with {found.from}. Never my chats. I can stop anytime in Settings.
+                  </span>
+                </label>
+              )}
             </div>
             {error && <p role="alert" className="rounded-[14px] bg-p-blush px-4 py-3 text-sm font-bold text-coral-ink">{error}</p>}
             <button type="submit" disabled={!ready} className="btn btn-primary">
               {busy ? "One moment…" : "Start using Chirp"}
             </button>
             <p className="text-center text-xs text-soft">
-              {found.from} won&apos;t see your chats, moods or progress. Chats start fresh every time and are never saved.
+              {found.kind === "group" && share
+                ? `${found.from} will see your minutes and completed skills, never your chats, moods or notes. Chats start fresh every time and are never saved.`
+                : `${found.from} won't see your chats, moods or progress. Chats start fresh every time and are never saved.`}
             </p>
           </form>
         )}

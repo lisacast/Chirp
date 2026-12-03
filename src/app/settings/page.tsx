@@ -82,7 +82,7 @@ export default function SettingsPage() {
         <p className="font-extrabold">{acct?.email ?? "…"}</p>
         {acct?.sponsor?.active && (
           <p className="mt-2 rounded-[14px] bg-p-mint px-3 py-2 text-sm">
-            {acct.sponsor.kind === "gift" ? `🎁 A gift from ${acct.sponsor.from}.` : `🎟️ Provided by ${acct.sponsor.from}.`} They take care of billing, so you&apos;ll never get a bill from Chirp, and they can&apos;t see your chats or progress.
+            {acct.sponsor.kind === "gift" ? `🎁 A gift from ${acct.sponsor.from}.` : `🎟️ Provided by ${acct.sponsor.from}.`} They take care of billing, so you&apos;ll never get a bill from Chirp. They never see your chats{acct.sponsor.kind === "gift" ? " or progress" : ", and see your minutes and skills only if you share them below"}.
           </p>
         )}
         {acct?.sponsor && !acct.sponsor.active && !acct.access && (
@@ -126,7 +126,7 @@ export default function SettingsPage() {
       </div>
 
       <h2 className="mt-8 font-display text-xl font-extrabold">Share my progress</h2>
-      <ShareProgress />
+      <ShareProgress group={acct?.sponsor?.active && acct.sponsor.canShare ? acct.sponsor.from : undefined} />
 
       <h2 className="mt-8 font-display text-xl font-extrabold">You</h2>
       <div className="card mt-3 p-5">
