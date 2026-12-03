@@ -24,7 +24,7 @@ interface Seat {
   usage?: Usage | null;
 }
 
-const skillName = (id: string) => getSkill(id)?.name ?? id.replace(/-/g, " ");
+const skillName = (id: string) => getSkill(id)?.name ?? id.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
 const lastSeen = (d: string | null) => {
   if (!d) return "Not active yet";
   const days = Math.round((Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(d)) / 86400000);
