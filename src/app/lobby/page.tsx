@@ -4,6 +4,7 @@ import AddToHomeScreen from "@/components/AddToHomeScreen";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Shell from "@/components/Shell";
+import { TalkWelcome } from "@/components/TalkSwitch";
 import Mascot from "@/components/Mascot";
 import ToolCard from "@/components/ToolCard";
 import { SectionHeader, SeeAll } from "@/components/PageHeader";
@@ -146,6 +147,7 @@ export default function Today() {
       </section>
 
       <AddToHomeScreen dismissible className="mt-4" />
+      <TalkWelcome />
 
       {/* Shortcut cards */}
       <section className="mt-5 grid gap-3 sm:grid-cols-3" data-help="shortcuts" aria-label="Quick starts">

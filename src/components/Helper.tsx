@@ -26,7 +26,7 @@ const PAGE_TIPS: [string, Tip[]][] = [
   [
     "/chat",
     [
-      { target: "chat-talk", title: "Everyday or DBT", text: "Everyday keeps Chirp's words plain and friendly. DBT uses skill names like TIPP, to help you learn them." },
+      { target: "chat-talk", title: "Plain or DBT", text: "Plain talk keeps Chirp's words simple and friendly. DBT uses skill names like TIPP, to help you learn them." },
       { target: "chat-start", title: "Pick a way to start", text: "Talk it through, or practice a hard conversation with Chirp playing the other person." },
       { target: "chat-input", title: "Type here", text: "Chirp is an AI guide, not a therapist. Nothing is saved after you leave." },
       { target: "chat-help", title: "Help while you chat", text: "Skills Chirp suggests show up here. Tap one to open its card." },

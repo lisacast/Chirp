@@ -11,7 +11,7 @@ import { getSkill, getModule, SKILLS } from "@/data/skills";
 import { checkMessage, crisisTopics, maxRisk, type CrisisTopic } from "@/lib/crisis";
 import { loadProfile, logToday, todaysMood } from "@/lib/profile";
 import { isOn } from "@/lib/features";
-import TalkSwitch, { TalkStart, getTalk, syncTalkDefault, useTalk } from "@/components/TalkSwitch";
+import TalkSwitch, { getTalk, syncTalkDefault, useTalk } from "@/components/TalkSwitch";
 import { skillLabel, type Talk } from "@/lib/talk";
 import type { ChatMessage, ChatResponse } from "@/lib/types";
 
@@ -182,7 +182,7 @@ export default function ChatPage() {
       ...m,
       {
         role: "assistant",
-        content: t === "dbt" ? "Got it! From now on I'll use DBT terms and skill names, so you can learn them as we go." : "Got it! From now on I'll keep it in everyday words, no therapy terms.",
+        content: t === "dbt" ? "Got it! From now on I'll use DBT terms and skill names, so you can learn them as we go." : "Got it! From now on I'll keep it to plain talk, no therapy terms.",
       },
     ]);
   }
@@ -294,7 +294,6 @@ export default function ChatPage() {
             </span>
             <h2 className="mt-3 font-display text-2xl font-extrabold">How would you like to start?</h2>
             <p className="text-sm text-soft">Talk something through, or practice a hard conversation.</p>
-            <TalkStart />
             <p className="mx-auto mt-3 flex max-w-md items-start gap-2 rounded-[16px] bg-p-mint px-3.5 py-2.5 text-left text-sm">
               <span aria-hidden>🔒</span>
               <span>

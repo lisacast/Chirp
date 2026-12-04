@@ -25,6 +25,7 @@ export interface Profile {
   talk?: "everyday" | "dbt"; // How Chirp talks, as the member chose it (settings, chat start or chat shortcut)
   talkSuggested?: "everyday" | "dbt"; // Default from a linked clinician's Default settings, used until the member chooses
   talkBy?: string; // Who suggested it (clinician name or practice)
+  talkAsked?: boolean; // The one-time "How should Chirp chat with you?" question was shown and answered or closed
   log?: Record<string, string[]>; // YYYY-MM-DD -> kinds of things done that day (mood, tool, skill, meditate, read, chat)
 }
 

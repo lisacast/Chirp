@@ -1,4 +1,4 @@
-// "How Chirp talks": everyday words (no therapy terms) or DBT terms (skill names and
+// "How Chirp talks": plain talk (everyday words, no therapy terms) or DBT terms (skill names and
 // acronyms, for people learning DBT and for clinicians who want clients to learn them).
 // The same wording is used by Chirp Pro and Pro+ (see scripts/pro-skills.mjs and plus-build.mjs).
 
@@ -7,9 +7,9 @@ export type Talk = "everyday" | "dbt";
 export const TALK_OPTIONS: { id: Talk; label: string; short: string; desc: string; example: string }[] = [
   {
     id: "everyday",
-    label: "Everyday words",
-    short: "Everyday",
-    desc: "Plain, friendly talk with no therapy terms.",
+    label: "Plain talk",
+    short: "Plain",
+    desc: "Friendly, everyday words with no therapy terms.",
     example: "“Let’s try something to calm your body down.”",
   },
   {

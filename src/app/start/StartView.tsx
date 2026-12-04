@@ -48,7 +48,7 @@ const STEPS: Step[] = [
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm leading-[1.35] text-soft">You don&apos;t need to know DBT. Pick everyday words or DBT terms when you start a chat.</p>
+        <p className="mt-3 text-sm leading-[1.35] text-soft">You don&apos;t need to know DBT. Chirp uses plain, everyday words unless you ask for DBT terms.</p>
       </>
     ),
   },

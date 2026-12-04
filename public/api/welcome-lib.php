@@ -36,7 +36,7 @@ function welcomeBuild(string $kind, array $v = []): array
     ];
     $memberSteps = [
         ['Add a Chirp shortcut to your phone', 'It goes on your home screen and opens the Chirp website, where you log in. iPhone: in Safari, tap Share, then Add to Home Screen. Android: in Chrome, tap ⋮, then Add to Home screen.'],
-        ['Choose how Chirp talks', 'Pick everyday words or DBT terms when you start a chat. You don’t need to know DBT to begin.'],
+        ['Choose how Chirp talks', 'Chirp uses plain talk, with no therapy terms, unless you pick DBT terms. Change it any time in Settings.'],
         ['Try one skill today', 'Even one minute counts. Small, regular practice is what makes skills show up when you need them.'],
     ];
     $memberTrust = ['🔒 Chats are never saved', '🚫 No ads or trackers', '🧭 Built on DBT skills'];

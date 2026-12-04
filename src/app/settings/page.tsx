@@ -50,7 +50,7 @@ export default function SettingsPage() {
         <TalkSwitch />
         {p?.talkSuggested && p.talkBy && (
           <p className="mt-2 text-xs text-soft">
-            {p.talkBy} suggests {p.talkSuggested === "dbt" ? "DBT terms" : "everyday words"}.{p.talk ? " Your own choice comes first." : " Chirp uses that until you pick one."}
+            {p.talkBy} suggests {p.talkSuggested === "dbt" ? "DBT terms" : "plain talk"}.{p.talk ? " Your own choice comes first." : " Chirp uses that until you pick one."}
           </p>
         )}
       </section>
