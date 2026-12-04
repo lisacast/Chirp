@@ -138,3 +138,20 @@ body.lp { line-height: 1.35; }
 .lp-feats h3, .lp-card h3, .lp-steps h3, .lp-plan h3 { line-height: 1.2; }
 .lp-card ul, .lp-plan ul { gap: 0.25rem; }
 .xs { line-height: 1.35; }
+
+/* Clinician Program (/clinicians) and its two-month survey */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lp-terms { background: #fff; border: 1px solid var(--hair); border-radius: 18px; padding: 0.9rem 1.1rem; }
+.lp-terms summary { cursor: pointer; }
+.lp-terms ul { margin: 0.6rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; font-size: 0.92rem; color: #3b4048; line-height: 1.35; }
+.sv fieldset { border: 0; padding: 0; margin: 0; }
+.sv-opts { display: grid; gap: 0.35rem; margin-top: 0.35rem; }
+.sv-opts label { display: flex; gap: 0.55rem; align-items: flex-start; line-height: 1.3; }
+.sv-opts input { width: 1.1rem; height: 1.1rem; margin-top: 0.1rem; accent-color: var(--accent); flex: none; }
+.sv-scale { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+.sv-scale label { position: relative; }
+.sv-scale input { position: absolute; opacity: 0; inset: 0; }
+.sv-scale span { display: inline-flex; align-items: center; justify-content: center; min-width: 2.4rem; height: 2.4rem; border-radius: 12px; border: 1px solid var(--hair); background: #fff; font-weight: 800; cursor: pointer; }
+.sv-scale input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sv-scale input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sv-ends { display: flex; justify-content: space-between; max-width: 30rem; margin-top: 0.2rem; }

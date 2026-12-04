@@ -11,7 +11,8 @@
 // chose to share (pro-clients.php). Per clinician we keep only a message count for support.
 //
 //   GET  /pro                    -> sales page; status page or workspace when signed in
-//   GET  /pro?page=signin|guide
+//   GET  /pro?page=signin|guide|program (Clinician Program, also at /clinicians)|survey (program members)
+//   POST /pro  do=apply (Clinician Program application) | do=survey (two-month survey)
 //   GET  /pro?asset=css|sitecss|site|tidy (public) | js|skills|clients (signed in)
 //   POST /pro  do=request|signin|signout|checkout|billing (forms)
 //   GET  /pro?do=paid&session_id=   (back from Stripe Checkout)
@@ -25,6 +26,7 @@ const PRO_VERSION = '6';
 if (!defined('CHIRP_PRO')) define('CHIRP_PRO', true);
 require_once __DIR__ . '/pro-account.php';
 require_once __DIR__ . '/pro-site.php';
+require_once __DIR__ . '/pro-program-site.php';
 
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
@@ -77,6 +79,40 @@ if ($method === 'POST' && $do === 'request') {
     exit;
 }
 
+// Clinician Program application (playchirp.com/clinicians). No codes: every place is approved by hand.
+if ($method === 'POST' && $do === 'apply') {
+    if (!empty($_POST['company_site'])) progPublicPage('', [], 'thanks'); // bots fill the hidden field; show nothing useful
+    $t = (string) ($_POST['t'] ?? '');
+    $p = explode('.', $t);
+    if (count($p) !== 2 || !hash_equals(progHash('form' . $p[0]), $p[1]) || time() - (int) $p[0] < 8 || time() - (int) $p[0] > 86400) {
+        progPublicPage('Please take a moment to fill in the form, then send it again.', $_POST);
+    }
+    if (chirpThrottle('progapply', 3)) progPublicPage('Too many applications from here. Please wait a minute and try again.', $_POST);
+    try {
+        $r = progApply($_POST);
+    } catch (\Throwable $e) {
+        error_log('Chirp Pro program apply: ' . $e->getMessage());
+        $r = ['error' => 'Something went wrong on our side. Please try again, or email support@playchirp.com.'];
+    }
+    if (!empty($r['ineligible'])) { chirpCount(['prog_ineligible' => 1]); progPublicPage('', $_POST, 'ineligible'); }
+    if (empty($r['ok'])) progPublicPage((string) ($r['error'] ?? ''), $_POST);
+    chirpCount(['prog_apply' => 1]);
+    shareViewerSignIn((int) $r['ok']['id']);
+    header('Location: /pro', true, 303);
+    exit;
+}
+
+// Two-month survey (program members, signed in, any state but requested/declined).
+if ($method === 'POST' && $do === 'survey') {
+    $v = proAcctCurrent();
+    if (!$v || (int) ($v['program'] ?? 0) !== 1 || !in_array($v['status'], ['approved', 'paused'], true)) { header('Location: /pro', true, 303); exit; }
+    $err = progSurveySave($v, $_POST);
+    if ($err !== '') progSurveyPage($v, $err, $_POST);
+    chirpCount(['prog_survey' => 1]);
+    header('Location: /pro?survey=thanks', true, 303);
+    exit;
+}
+
 if ($method === 'POST' && $do === 'signin') {
     $email = (string) ($_POST['email'] ?? '');
     if (chirpThrottle('prosignin', 8)) proSignInPage('Too many tries. Please wait a minute.', $email);
@@ -102,7 +138,7 @@ if (($method === 'POST' && in_array($do, ['checkout', 'billing'], true)) || ($me
     $v = proAcctCurrent();
     if (!$v || $v['status'] !== 'approved') { header('Location: /pro', true, 303); exit; }
     try {
-        if ($do === 'checkout' && $v['billing'] === 'card') { header('Location: ' . proAcctCheckout($v, (string) ($_POST['plan'] ?? 'monthly')), true, 303); exit; }
+        if ($do === 'checkout' && in_array($v['billing'], ['card', 'program'], true)) { header('Location: ' . proAcctCheckout($v, (string) ($_POST['plan'] ?? 'monthly')), true, 303); exit; }
         if ($do === 'billing' && ($u = proAcctPortal($v)) !== '') { header('Location: ' . $u, true, 303); exit; }
         if ($do === 'paid') { header('Location: /pro?plan=' . (proAcctPaid($v, (string) ($_GET['session_id'] ?? '')) ? 'ok' : 'check'), true, 303); exit; }
     } catch (\Throwable $e) {
@@ -128,6 +164,8 @@ if ($method === 'GET' && $do === 'selftest') {
 if ($method === 'POST' && $do === 'chat') {
     header('Content-Type: application/json; charset=utf-8');
     if (!proSignedIn()) proJson(['error' => 'signin'], 401);
+    progTouchDevice(proSignedIn());
+    if (!progAllowMessage(proSignedIn())) proJson(['error' => 'daily_limit'], 429);
     proAcctCountMessage((int) proSignedIn()['id']);
     proChat();
 }
@@ -142,8 +180,13 @@ if ($method === 'POST' && $do === 'clients') {
 }
 
 $page = (string) ($_GET['page'] ?? '');
+if ($method === 'GET') {
+    try { progReminders(); } catch (\Throwable $e) { error_log('Chirp Pro program reminders: ' . $e->getMessage()); }
+}
 if ($method === 'GET' && $page === 'guide') proPublicGuide();
+if ($method === 'GET' && $page === 'program') progPublicPage();
 $me = proAcctCurrent();
+if ($me && $page === 'survey' && (int) ($me['program'] ?? 0) === 1 && in_array($me['status'], ['approved', 'paused'], true)) progSurveyPage($me);
 if (!$me) {
     if ($page === 'signin') proSignInPage();
     proPublicPage();
@@ -218,7 +261,9 @@ function proAppPlanBox(array $v): string
     if (!$v) return '';
     $state = proAcctState($v);
     $msg = ['ok' => 'Thank you! Your plan is set up.', 'canceled' => 'No plan was chosen. You can pick one any time before your trial ends.', 'check' => 'We couldn’t confirm the payment yet. If you were charged, email support@playchirp.com.', 'error' => 'Billing isn’t available right now. Please try again, or email support@playchirp.com.'][(string) ($_GET['plan'] ?? '')] ?? '';
+    if (($_GET['survey'] ?? '') === 'thanks') $msg = 'Thank you for the survey! Your answers went straight to Lisa at Chirp Support.';
     $flash = $msg !== '' ? '<p class="note t-sand" role="status">' . htmlspecialchars($msg) . '</p>' : '';
+    if ($state === 'program') return '<div class="card plan-box">' . $flash . progAppBox($v) . '</div>';
     if ($state === 'trial') {
         $d = proAcctTrialDays($v);
         return '<div class="card plan-box">' . $flash . '<p><b>Free trial: ' . $d . ' day' . ($d === 1 ? '' : 's') . ' left.</b> Choose a plan whenever you’re ready.</p>' . proPlanButtons($v) . '</div>';
@@ -238,9 +283,10 @@ function proAppPage(): never
     $me = proSignedIn();
     $meName = htmlspecialchars((string) ($me['name'] ?? ''));
     $plan = proAppPlanBox($me ?? []);
+    $progAttr = progLimited($me) ? ' data-program="' . PROG_CLIENT_LIMIT . '"' : '';
     echo proHead('Chirp Pro');
     echo <<<HTML
-<body data-view="start">
+<body data-view="start"{$progAttr}>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="phone-top">

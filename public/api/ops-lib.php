@@ -468,6 +468,21 @@ function opsPost(): string
                 return "Saved setup notes for {$v['name']}.";
         }
     }
+    if (in_array($do, ['ops_prog_approve', 'ops_prog_decline', 'ops_prog_survey_skip'], true)) {
+        require_once __DIR__ . '/pro-account.php';
+        $id = (int) ($_POST['viewer'] ?? 0);
+        $v = proAcctGet($id);
+        if (!$v) return 'That clinician wasn’t found.';
+        if ($do === 'ops_prog_approve') return progApprove($id);
+        if ($do === 'ops_prog_decline') return progDecline($id, !empty($_POST['send']));
+        progDb()->prepare('UPDATE share_viewers SET survey_due = ? WHERE id = ?')->execute([time() + 14 * 86400, $id]);
+        return "Gave {$v['name']} two more weeks for the survey.";
+    }
+    if ($do === 'ops_prog_remind') {
+        require_once __DIR__ . '/pro-account.php';
+        $n = progReminders(true);
+        return $n ? "Sent {$n} reminder email" . ($n === 1 ? '' : 's') . '.' : 'Nobody needs a reminder right now.';
+    }
     if ($do === 'ops_pro_remove') {
         if (!$sure) return 'Tick “Yes, I’m sure” first.';
         require_once __DIR__ . '/share-lib.php';
@@ -708,8 +723,8 @@ function opsProView(): string
 {
     require_once __DIR__ . '/pro-account.php';
     $all = proAcctList();
-    $waiting = array_values(array_filter($all, fn($v) => $v['status'] === 'requested'));
-    $working = array_values(array_filter($all, fn($v) => $v['status'] !== 'requested'));
+    $waiting = array_values(array_filter($all, fn($v) => $v['status'] === 'requested' && (int) $v['program'] !== 1));
+    $working = array_values(array_filter($all, fn($v) => $v['status'] !== 'requested' && $v['status'] !== 'declined'));
     $o = hubIntro('Chirp Pro clinicians', 'Therapists, counselors and clinics using Chirp Pro. You set up each one before they consult, link clients or pay.', '<div class="row"><a class="btn sm" href="/pro" target="_blank" rel="noopener">Open the Chirp Pro page ↗</a><a class="btn ghost sm" href="/pro?do=selftest" target="_blank" rel="noopener">Check Pro is working ↗</a></div>');
     $o .= opsNotice();
     $trials = count(array_filter($working, fn($v) => proAcctState($v) === 'trial'));
@@ -721,6 +736,7 @@ function opsProView(): string
         $state = proAcctState($v);
         $setup = json_decode((string) $v['setup'], true) ?: [];
         $hid = '<input type="hidden" name="viewer" value="' . (int) $v['id'] . '">';
+        if ($state === 'program' || $state === 'survey' || ((int) $v['program'] === 1 && $state === 'ended' && $v['billing'] === 'program')) return opsProgCard($v, $state);
         $tag = ['requested' => 'Waiting for setup', 'paused' => 'Paused', 'trial' => 'Trial, ' . proAcctTrialDays($v) . ' days left', 'active' => $v['billing'] === 'comp' ? 'Free' : ($v['billing'] === 'invoice' ? 'Invoice' : 'Paying by card'), 'ended' => 'Trial ended, no plan'][$state];
         $tone = ['requested' => 'blush', 'paused' => 'yellow', 'trial' => 'sky', 'active' => 'mint', 'ended' => 'yellow'][$state];
         $o = '<article class="card tone-' . $tone . '" style="margin:12px 0"><div class="top"><h3>' . opsH($v['name']) . '</h3><span class="tag">' . opsH($tag) . '</span></div>';
@@ -744,10 +760,94 @@ function opsProView(): string
         $o .= opsForm('ops_pro_remove', 'Remove', $hid, 'btn sm danger', true) . '</div></article>';
         return $o;
     };
+    $o .= opsProgSection($all);
     $o .= '<h2>Waiting for setup</h2>';
     $o .= $waiting ? implode('', array_map($card, $waiting)) : '<p class="sub">No new requests right now.</p>';
     $o .= '<h2>Clinicians</h2>';
     $o .= $working ? implode('', array_map($card, $working)) : '<p class="sub">No approved clinicians yet.</p>';
+    return $o;
+}
+
+/** Clinician Program: applications to review, members, survey results. */
+function opsProgSection(array $all): string
+{
+    $apps = array_values(array_filter($all, fn($v) => (int) $v['program'] === 1 && $v['status'] === 'requested'));
+    $members = array_values(array_filter($all, fn($v) => (int) $v['program'] === 1 && in_array($v['status'], ['approved', 'paused'], true)));
+    $declined = array_values(array_filter($all, fn($v) => (int) $v['program'] === 1 && $v['status'] === 'declined'));
+    $done = array_values(array_filter($members, fn($v) => !empty($v['survey_at'])));
+    $due = array_values(array_filter($members, fn($v) => progSurveyDue($v)));
+    $o = '<h2>Clinician Program</h2><p class="sub">A free year of Chirp Pro for vetted clinicians, with a survey at two months. Public page: <a href="/clinicians" target="_blank" rel="noopener">playchirp.com/clinicians ↗</a>. There are no codes: you approve every place here.</p>';
+    $o .= '<div class="grid">' . opsTile('Applications to review', count($apps), 'Read, check license, decide', count($apps) ? 'blush' : '') . opsTile('In the program', count($members)) . opsTile('Surveys due', count($due), 'Reminders go out by themselves', count($due) ? 'yellow' : '') . opsTile('Surveys back', count($done)) . '</div>';
+    $o .= '<div class="card tone-yellow" style="margin:16px 0"><h3>How to review an application</h3><ol><li>Look at the fit and any warnings. They come from the answers, so treat them as hints, not verdicts.</li><li>Press <b>Check license</b> and confirm the name and number on the state lookup. Open their website or profile.</li><li><b>Approve free year</b> sends the welcome email and starts the 12 months. <b>Decline</b> can send a kind note offering a regular trial.</li></ol></div>';
+    $card = function (array $v): string {
+        $a = json_decode((string) $v['app'], true) ?: [];
+        $flags = json_decode((string) $v['flags'], true) ?: [];
+        $fit = (string) ($a['fit'] ?? 'check');
+        $tone = ['strong' => 'mint', 'check' => 'sky', 'weak' => 'blush'][$fit] ?? 'sky';
+        $hid = '<input type="hidden" name="viewer" value="' . (int) $v['id'] . '">';
+        $site = (string) ($a['website'] ?? '');
+        $href = $site !== '' ? (preg_match('~^https?://~i', $site) ? $site : 'https://' . $site) : '';
+        $look = 'https://www.google.com/search?q=' . rawurlencode(trim(($a['state'] ?? '') . ' license lookup ' . ($a['license'] ?? '') . ' ' . $v['name']));
+        $o = '<article class="card tone-' . $tone . '" style="margin:12px 0"><div class="top"><h3>' . opsH($v['name']) . (!empty($a['creds']) ? ', ' . opsH($a['creds']) : '') . '</h3><span class="tag">' . opsH(PROG_FIT_LABELS[$fit] ?? '') . ' · ' . (int) $v['score'] . '</span></div>';
+        $o .= '<p class="sub">' . opsH(PROG_ROLES[$a['role'] ?? '']['0'] ?? '') . ' · ' . opsH(PROG_DBT[$a['dbt'] ?? ''][0] ?? '') . '</p>';
+        $o .= '<p class="sub">' . opsH(implode(' · ', array_filter([$v['org'], PROG_SETTINGS[$a['setting'] ?? ''][0] ?? '', isset(PROG_LOAD[$a['load'] ?? '']) ? PROG_LOAD[$a['load']] . ' people a month' : '']))) . '</p>';
+        $o .= '<p>License: <b>' . opsH(($a['license'] ?? '') ?: 'none given') . '</b>' . (!empty($a['state']) ? ' (' . opsH($a['state']) . ')' : '') . (!empty($a['supervisor']) ? ' · Supervisor: ' . opsH($a['supervisor']) : '') . '</p>';
+        $o .= '<p><a href="mailto:' . opsH($v['email']) . '?subject=' . rawurlencode('Your Chirp Pro Clinician Program application') . '">' . opsH($v['email']) . '</a>' . ($href ? ' · <a href="' . opsH($href) . '" target="_blank" rel="noopener noreferrer">' . opsH($site) . ' ↗</a>' : '') . ' · applied ' . opsDate((int) $v['created_at'], 'M j') . (!empty($a['heard']) ? ' · heard via ' . opsH($a['heard']) : '') . '</p>';
+        $o .= '<p class="sub">“' . opsH((string) ($a['plan'] ?? $v['note'])) . '”</p>';
+        if ($flags) $o .= '<ul class="sub">' . implode('', array_map(fn($f) => '<li>⚠️ ' . opsH($f) . '</li>', $flags)) . '</ul>';
+        else $o .= '<p class="sub">✓ No warning flags.</p>';
+        $o .= '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><a class="btn sm ghost" href="' . opsH($look) . '" target="_blank" rel="noopener noreferrer">Check license ↗</a>'
+            . opsForm('ops_prog_approve', 'Approve free year', $hid, 'btn sm')
+            . opsForm('ops_prog_decline', 'Decline', $hid . '<label class="sure"><input type="checkbox" name="send" value="1" checked> Send a kind note</label>')
+            . opsForm('ops_pro_remove', 'Remove', $hid, 'btn sm danger', true) . '</div></article>';
+        return $o;
+    };
+    $o .= '<h3 style="margin-top:12px">Applications to review</h3>' . ($apps ? implode('', array_map($card, $apps)) : '<p class="sub">No new applications right now.</p>');
+    if ($due) $o .= '<div class="row" style="margin:8px 0">' . opsForm('ops_prog_remind', 'Send survey reminders now', '', 'btn sm ghost') . '</div>';
+    if ($done) $o .= opsProgSurveys($done);
+    if ($declined) $o .= '<details style="margin:10px 0"><summary><b>Declined (' . count($declined) . ')</b></summary><ul class="sub">' . implode('', array_map(fn($v) => '<li>' . opsH($v['name']) . ' · ' . opsH($v['email']) . ' · ' . opsDate((int) $v['created_at'], 'M j') . '</li>', $declined)) . '</ul></details>';
+    return $o;
+}
+
+/** A program member in the Clinicians list. */
+function opsProgCard(array $v, string $state): string
+{
+    $hid = '<input type="hidden" name="viewer" value="' . (int) $v['id'] . '">';
+    $tag = $state === 'survey' ? 'Program · survey overdue' : ($state === 'ended' ? 'Program year ended' : 'Program · free until ' . opsDate((int) $v['program_end'], 'M j, Y'));
+    $tone = $state === 'survey' ? 'yellow' : 'lilac';
+    $o = '<article class="card tone-' . $tone . '" style="margin:12px 0"><div class="top"><h3>' . opsH($v['name']) . '</h3><span class="tag">' . opsH($tag) . '</span></div>';
+    $o .= '<p class="sub">' . opsH(implode(' · ', array_filter([$v['role'], $v['org']]))) . '</p>';
+    $o .= '<p><a href="mailto:' . opsH($v['email']) . '">' . opsH($v['email']) . '</a> · approved ' . ($v['approved_at'] ? opsDate((int) $v['approved_at'], 'M j') : '-') . ' · survey ' . (!empty($v['survey_at']) ? '<b>sent ' . opsDate((int) $v['survey_at'], 'M j') . '</b>' : 'due ' . opsDate((int) $v['survey_due'], 'M j')) . '</p>';
+    $o .= '<p class="sub">Clients linked: <b>' . (int) $v['clients'] . '</b> · practicing this week: <b>' . (int) $v['active7'] . '</b> · consult messages: <b>' . (int) $v['msgs'] . '</b> · last signed in: <b>' . ($v['last_seen'] ? opsDate((int) $v['last_seen'], 'M j') : 'not yet') . '</b></p>';
+    foreach (progUsageFlags($v) as $f) $o .= '<p class="sub">⚠️ ' . opsH($f) . '</p>';
+    $o .= '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">';
+    $o .= $v['status'] === 'paused' ? opsForm('ops_pro_resume', 'Resume', $hid, 'btn sm') : opsForm('ops_pro_pause', 'Pause', $hid);
+    if (empty($v['survey_at'])) $o .= opsForm('ops_prog_survey_skip', 'Give 2 more weeks for the survey', $hid);
+    $o .= opsForm('ops_pro_remove', 'Remove', $hid, 'btn sm danger', true) . '</div></article>';
+    return $o;
+}
+
+/** Survey results: averages, then every answer. */
+function opsProgSurveys(array $done): string
+{
+    $rows = array_map(fn($v) => ['v' => $v, 's' => json_decode((string) $v['survey'], true) ?: []], $done);
+    $avg = fn(string $k) => round(array_sum(array_map(fn($r) => (float) ($r['s'][$k] ?? 0), $rows)) / max(1, count($rows)), 1);
+    $n = count($rows);
+    $prom = count(array_filter($rows, fn($r) => ($r['s']['nps'] ?? 0) >= 9));
+    $det = count(array_filter($rows, fn($r) => ($r['s']['nps'] ?? 10) <= 6));
+    $nps = (int) round(($prom - $det) / max(1, $n) * 100);
+    $pay = count(array_filter($rows, fn($r) => in_array($r['s']['next'] ?? '', ['pay', 'org'], true)));
+    $o = '<h3 style="margin-top:16px">Survey results</h3><div class="grid">' . opsTile('Useful for their work', $avg('useful') . ' / 5') . opsTile('Faithful to DBT', $avg('faithful') . ' / 5') . opsTile('Recommend score', $nps, 'From −100 to 100') . opsTile('Likely to pay', $pay . ' of ' . $n, 'Themselves or their clinic') . '</div>';
+    foreach ($rows as $r) {
+        $s = $r['s'];
+        $v = $r['v'];
+        $line = fn($l, $t) => $t !== '' && $t !== null ? '<p><b>' . opsH($l) . ':</b> ' . opsH((string) $t) . '</p>' : '';
+        $o .= '<details class="card" style="margin:8px 0"><summary><b>' . opsH($v['name']) . '</b> · ' . opsDate((int) $v['survey_at'], 'M j') . ' · useful ' . (int) ($s['useful'] ?? 0) . '/5 · recommend ' . (int) ($s['nps'] ?? 0) . '/10</summary>'
+            . $line('How often', PROG_SURVEY_OFTEN[$s['often'] ?? ''] ?? '') . $line('Used', implode(', ', (array) ($s['used'] ?? []))) . $line('Faithful to DBT', ($s['faithful'] ?? '') . '/5')
+            . $line('Clients using Chirp', PROG_SURVEY_CLIENTS[$s['clients'] ?? ''] ?? '') . $line('Helped most', $s['best'] ?? '') . $line('Would make it essential', $s['essential'] ?? '')
+            . $line('Concerns', $s['concerns'] ?? '') . $line('After the free year', PROG_SURVEY_NEXT[$s['next'] ?? ''] ?? '') . $line('Fair price', PROG_SURVEY_PRICE[$s['price'] ?? ''] ?? '')
+            . $line('Quote permission', PROG_SURVEY_QUOTE[$s['quote_ok'] ?? ''] ?? 'Not answered') . $line('Quote', $s['quote'] ?? '') . '</details>';
+    }
     return $o;
 }
 

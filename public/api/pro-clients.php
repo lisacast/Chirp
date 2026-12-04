@@ -43,6 +43,7 @@ function proClientsApi(): never
     switch ($act) {
         case 'redeem':
             if (chirpThrottle('proredeem', 10)) proJson(['error' => 'Too many tries. Please wait a minute.'], 429);
+            if (progLimited(proAcctCurrent()) && count(shareClients($vid)) >= PROG_CLIENT_LIMIT) proJson(['error' => 'Your free Clinician Program year includes up to ' . PROG_CLIENT_LIMIT . ' linked clients. Choose a plan on the Start page to link your whole caseload.'], 400);
             [$ok, $msg] = shareRedeem($vid, (string) ($in['code'] ?? ''), (string) ($in['label'] ?? ''));
             if (!$ok) proJson(['error' => $msg], 400);
             chirpCount(['pro_client_linked' => 1]);
@@ -51,6 +52,7 @@ function proClientsApi(): never
             shareViewerUnlink($vid, (int) ($in['id'] ?? 0));
             break;
         case 'prefs':
+            if (progLimited(proAcctCurrent())) proJson(['error' => 'Default settings come with a paid plan. Choose one on the Start page to unlock them.'], 400);
             $me['prefs'] = json_encode(shareViewerSetPrefs($vid, is_array($in['prefs'] ?? null) ? $in['prefs'] : []));
             break;
         case 'relabel':

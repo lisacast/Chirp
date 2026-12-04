@@ -707,7 +707,9 @@ CHIRP_PRO_END,
   }
 
   // ---------- scenarios
-  $("scenGrid").innerHTML = SCENARIOS.map((sc, i) => `<button type="button" class="scen" data-scen="${i}"><span class="tile ${sc.tint}" aria-hidden="true">${sc.emoji}</span><span><strong>${esc(sc.title)}</strong><span class="meta">${esc(sc.age)} · ${esc(sc.setting)}</span><span class="mode">${esc(MODES.find((m) => m.id === sc.mode).label)}</span></span></button>`).join("");
+  // Clinician Program (free year): training scenarios come with a paid plan.
+  if (document.body.dataset.program) $("scenGrid").innerHTML = `<p class="note t-sand"><span><b>Training scenarios come with a paid plan.</b> Choose a plan in the box above to unlock eight made-up clients for trying Chirp Pro and training staff.</span></p>`;
+  else $("scenGrid").innerHTML = SCENARIOS.map((sc, i) => `<button type="button" class="scen" data-scen="${i}"><span class="tile ${sc.tint}" aria-hidden="true">${sc.emoji}</span><span><strong>${esc(sc.title)}</strong><span class="meta">${esc(sc.age)} · ${esc(sc.setting)}</span><span class="mode">${esc(MODES.find((m) => m.id === sc.mode).label)}</span></span></button>`).join("");
   function loadScenario(sc) {
     const f = $("caseForm");
     f.reset();
@@ -826,6 +828,7 @@ CHIRP_PRO_END,
 
   // ---------- send
   const ERRORS = {
+    daily_limit: "You’ve reached today’s consult limit for the Clinician Program. It resets tomorrow, or a paid plan on the Start page removes the limit. Your message is still in the box.",
     slow: "That was a lot of messages in a minute. Please wait a moment, then press Send again.",
     offline: "Chirp Pro can’t reach the AI right now. Your message is still in the box. Please try again in a few minutes.",
     auth: "Chirp Pro’s connection to Claude needs attention, so replies are paused. Your message is still in the box. The site owner can fix this on the admin page.",
@@ -1813,9 +1816,9 @@ CHIRP_PRO_END,
   "options": [
    {
     "id": "everyday",
-    "label": "Everyday words",
-    "short": "Everyday",
-    "desc": "Plain, friendly talk with no therapy terms.",
+    "label": "Plain talk",
+    "short": "Plain",
+    "desc": "Friendly, everyday words with no therapy terms.",
     "example": "“Let’s try something to calm your body down.”"
    },
    {
@@ -2141,7 +2144,13 @@ CHIRP_PRO_END,
     </article>`;
   }
   // Default settings for every linked client. Clients still see the choice and can switch.
+  // Clinician Program (free year): defaults and a full caseload unlock with a paid plan.
+  const PROGRAM = Number(document.body.dataset.program || 0);
+  function upgradeNote(what) {
+    return `<p class="note t-sand"><span><b>${esc(what)}</b> Choose a plan on the Start page to unlock it. Your free year covers everything else.</span></p>`;
+  }
   function defaultsView() {
+    if (PROGRAM) return `<div class="sh"><span class="tile t-lav" aria-hidden="true">⚙️</span><div><h2>Default settings</h2><p>For every client who shares with you.</p></div></div>${upgradeNote("Default settings come with a paid plan.")}`;
     const cur = (st.me.prefs && st.me.prefs.talk) || "";
     const opts = [
       ["", "Let each client choose", "Chirp asks when they start chatting."],
@@ -2163,6 +2172,7 @@ CHIRP_PRO_END,
         <div><label class="label" for="cl-label">Private label</label><input class="field" id="cl-label" maxlength="40" placeholder="Initials or a group, like J.R. · Tuesday group"><span class="help">Only you see this. Please don’t use full names.</span></div>
         ${st.err ? `<p class="phi-warn" role="alert">${esc(st.err)}</p>` : ""}
         <button type="submit" class="btn btn-primary">Link client</button>
+        ${PROGRAM ? `<p class="help">Your free year includes up to ${PROGRAM} linked clients. A paid plan adds your whole caseload.</p>` : ""}
       </form>
       <div class="sh"><span class="tile t-sky" aria-hidden="true">📈</span><div><h2>Clients sharing with you</h2><p>${st.clients.length ? `${st.clients.length} linked. Times are active minutes in Chirp.` : "No clients yet."}</p></div></div>
       ${st.clients.length ? `<div class="cl-list">${st.clients.map(clientCard).join("")}</div>` : `<div class="empty-box"><p><b>No clients are sharing yet.</b> When a client gives you their code, add it above and their progress appears here.</p></div>${howItWorks()}`}
@@ -2367,6 +2377,23 @@ body.lp { line-height: 1.35; }
 .lp-feats h3, .lp-card h3, .lp-steps h3, .lp-plan h3 { line-height: 1.2; }
 .lp-card ul, .lp-plan ul { gap: 0.25rem; }
 .xs { line-height: 1.35; }
+
+/* Clinician Program (/clinicians) and its two-month survey */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lp-terms { background: #fff; border: 1px solid var(--hair); border-radius: 18px; padding: 0.9rem 1.1rem; }
+.lp-terms summary { cursor: pointer; }
+.lp-terms ul { margin: 0.6rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; font-size: 0.92rem; color: #3b4048; line-height: 1.35; }
+.sv fieldset { border: 0; padding: 0; margin: 0; }
+.sv-opts { display: grid; gap: 0.35rem; margin-top: 0.35rem; }
+.sv-opts label { display: flex; gap: 0.55rem; align-items: flex-start; line-height: 1.3; }
+.sv-opts input { width: 1.1rem; height: 1.1rem; margin-top: 0.1rem; accent-color: var(--accent); flex: none; }
+.sv-scale { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+.sv-scale label { position: relative; }
+.sv-scale input { position: absolute; opacity: 0; inset: 0; }
+.sv-scale span { display: inline-flex; align-items: center; justify-content: center; min-width: 2.4rem; height: 2.4rem; border-radius: 12px; border: 1px solid var(--hair); background: #fff; font-weight: 800; cursor: pointer; }
+.sv-scale input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sv-scale input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sv-ends { display: flex; justify-content: space-between; max-width: 30rem; margin-top: 0.2rem; }
 
 CHIRP_PRO_END,
   'site' => <<<'CHIRP_PRO_END'

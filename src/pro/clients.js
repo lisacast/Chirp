@@ -115,7 +115,13 @@
     </article>`;
   }
   // Default settings for every linked client. Clients still see the choice and can switch.
+  // Clinician Program (free year): defaults and a full caseload unlock with a paid plan.
+  const PROGRAM = Number(document.body.dataset.program || 0);
+  function upgradeNote(what) {
+    return `<p class="note t-sand"><span><b>${esc(what)}</b> Choose a plan on the Start page to unlock it. Your free year covers everything else.</span></p>`;
+  }
   function defaultsView() {
+    if (PROGRAM) return `<div class="sh"><span class="tile t-lav" aria-hidden="true">⚙️</span><div><h2>Default settings</h2><p>For every client who shares with you.</p></div></div>${upgradeNote("Default settings come with a paid plan.")}`;
     const cur = (st.me.prefs && st.me.prefs.talk) || "";
     const opts = [
       ["", "Let each client choose", "Chirp asks when they start chatting."],
@@ -137,6 +143,7 @@
         <div><label class="label" for="cl-label">Private label</label><input class="field" id="cl-label" maxlength="40" placeholder="Initials or a group, like J.R. · Tuesday group"><span class="help">Only you see this. Please don’t use full names.</span></div>
         ${st.err ? `<p class="phi-warn" role="alert">${esc(st.err)}</p>` : ""}
         <button type="submit" class="btn btn-primary">Link client</button>
+        ${PROGRAM ? `<p class="help">Your free year includes up to ${PROGRAM} linked clients. A paid plan adds your whole caseload.</p>` : ""}
       </form>
       <div class="sh"><span class="tile t-sky" aria-hidden="true">📈</span><div><h2>Clients sharing with you</h2><p>${st.clients.length ? `${st.clients.length} linked. Times are active minutes in Chirp.` : "No clients yet."}</p></div></div>
       ${st.clients.length ? `<div class="cl-list">${st.clients.map(clientCard).join("")}</div>` : `<div class="empty-box"><p><b>No clients are sharing yet.</b> When a client gives you their code, add it above and their progress appears here.</p></div>${howItWorks()}`}

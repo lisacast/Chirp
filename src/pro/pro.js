@@ -185,7 +185,9 @@
   }
 
   // ---------- scenarios
-  $("scenGrid").innerHTML = SCENARIOS.map((sc, i) => `<button type="button" class="scen" data-scen="${i}"><span class="tile ${sc.tint}" aria-hidden="true">${sc.emoji}</span><span><strong>${esc(sc.title)}</strong><span class="meta">${esc(sc.age)} · ${esc(sc.setting)}</span><span class="mode">${esc(MODES.find((m) => m.id === sc.mode).label)}</span></span></button>`).join("");
+  // Clinician Program (free year): training scenarios come with a paid plan.
+  if (document.body.dataset.program) $("scenGrid").innerHTML = `<p class="note t-sand"><span><b>Training scenarios come with a paid plan.</b> Choose a plan in the box above to unlock eight made-up clients for trying Chirp Pro and training staff.</span></p>`;
+  else $("scenGrid").innerHTML = SCENARIOS.map((sc, i) => `<button type="button" class="scen" data-scen="${i}"><span class="tile ${sc.tint}" aria-hidden="true">${sc.emoji}</span><span><strong>${esc(sc.title)}</strong><span class="meta">${esc(sc.age)} · ${esc(sc.setting)}</span><span class="mode">${esc(MODES.find((m) => m.id === sc.mode).label)}</span></span></button>`).join("");
   function loadScenario(sc) {
     const f = $("caseForm");
     f.reset();
@@ -304,6 +306,7 @@
 
   // ---------- send
   const ERRORS = {
+    daily_limit: "You’ve reached today’s consult limit for the Clinician Program. It resets tomorrow, or a paid plan on the Start page removes the limit. Your message is still in the box.",
     slow: "That was a lot of messages in a minute. Please wait a moment, then press Send again.",
     offline: "Chirp Pro can’t reach the AI right now. Your message is still in the box. Please try again in a few minutes.",
     auth: "Chirp Pro’s connection to Claude needs attention, so replies are paused. Your message is still in the box. The site owner can fix this on the admin page.",

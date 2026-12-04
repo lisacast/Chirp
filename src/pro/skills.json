@@ -643,9 +643,9 @@
   "options": [
    {
     "id": "everyday",
-    "label": "Everyday words",
-    "short": "Everyday",
-    "desc": "Plain, friendly talk with no therapy terms.",
+    "label": "Plain talk",
+    "short": "Plain",
+    "desc": "Friendly, everyday words with no therapy terms.",
     "example": "“Let’s try something to calm your body down.”"
    },
    {

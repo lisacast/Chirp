@@ -99,6 +99,7 @@ function proPublicPage(string $error = '', array $form = []): never
     <div class="lp-card"><h3>Small groups and skills groups</h3><p>Two or three clinicians, or one leader with a weekly skills group. Small groups are welcome, and setup is the same.</p></div>
     <div class="lp-card"><h3>Clinics and DBT centers</h3><p>Five or more clinicians get a lower seat price and one invoice. We set up every clinician with you before anyone pays.</p></div>
   </div>
+  <p class="lp-note">Teach DBT skills as a licensed clinician or in a DBT program? You can <a href="/clinicians">apply for the Chirp Pro Clinician Program</a>, a free year of Chirp Pro in return for your honest feedback.</p>
   <p class="lp-note">Running a program, agency or community organization that wants its own branded app and a staff dashboard? See <a href="/plus">Chirp for organizations</a>.</p>
 </div></section>
 
@@ -217,7 +218,9 @@ function proStatusPage(array $v): never
     $first = htmlspecialchars(trim(explode(' ', preg_replace('/^(dr|mr|mrs|ms|mx)\.?\s+/i', '', (string) $v['name']) ?? '')[0] ?? '') ?: 'there');
     $out = '<form method="post" action="/pro"><input type="hidden" name="do" value="signout"><button class="btn btn-secondary btn-sm" type="submit">Sign out</button></form>';
     echo '<body class="lp">' . proSiteTop($out) . '<main class="lp-sec"><div class="lp-wrap lp-status">';
-    if ($state === 'requested') {
+    if ($state === 'requested' && (int) ($v['program'] ?? 0) === 1) {
+        echo progWaitingCard($v, $first);
+    } elseif ($state === 'requested') {
         $when = date('F j', (int) $v['created_at']);
         echo <<<HTML
 <div class="card lp-stat-card">
@@ -232,10 +235,15 @@ function proStatusPage(array $v): never
   <div class="lp-cta"><a class="btn btn-primary" href="/pro?page=guide">Read the Chirp Pro guide</a><a class="btn btn-secondary" href="mailto:support@playchirp.com?subject=Chirp%20Pro%20setup">Email Chirp Support</a></div>
 </div>
 HTML;
+    } elseif ($state === 'survey') {
+        progSurveyPage($v, '', [], true);
+    } elseif ($state === 'declined') {
+        echo '<div class="card lp-stat-card"><span class="tile t-sand" aria-hidden="true">💛</span><h1>Thank you for applying</h1><p class="lead">We weren’t able to offer you a Clinician Program place this time. You’re still welcome to try Chirp Pro with a regular 14-day free trial. Email <a href="mailto:support@playchirp.com?subject=Chirp%20Pro%20trial">support@playchirp.com</a> and Lisa will set it up with you.</p></div>';
     } elseif ($state === 'paused') {
         echo '<div class="card lp-stat-card"><span class="tile t-sand" aria-hidden="true">⏸️</span><h1>Your Chirp Pro account is paused</h1><p class="lead">Chirp Support paused this account. Your linked clients are safe and will be here when it’s back on. Please email <a href="mailto:support@playchirp.com">support@playchirp.com</a> and we’ll sort it out with you.</p></div>';
     } else { // ended: trial over, no plan yet
-        echo '<div class="card lp-stat-card"><span class="tile t-sky" aria-hidden="true">✨</span><h1>Your free trial has ended</h1><p class="lead">Choose a plan to keep using Chirp Pro. Your linked clients and settings are all still here.</p>' . proPlanButtons($v) . '</div>';
+        if (($v['billing'] ?? '') === 'program') echo '<div class="card lp-stat-card"><span class="tile t-sky" aria-hidden="true">✨</span><h1>Your free year has ended</h1><p class="lead">Thank you for being part of the Chirp Pro Clinician Program. Choose a plan to keep going. Your linked clients and settings are all still here.</p>' . proPlanButtons($v) . '</div>';
+        else echo '<div class="card lp-stat-card"><span class="tile t-sky" aria-hidden="true">✨</span><h1>Your free trial has ended</h1><p class="lead">Choose a plan to keep using Chirp Pro. Your linked clients and settings are all still here.</p>' . proPlanButtons($v) . '</div>';
     }
     echo '</div></main>' . proSiteFoot() . proTidyScript() . '</body></html>';
     exit;

@@ -6,6 +6,7 @@
 // Not reachable directly (api/.htaccess allowlist); used by pro.php and ops-lib.php.
 declare(strict_types=1);
 require_once __DIR__ . '/share-lib.php';
+require_once __DIR__ . '/pro-program.php';
 
 const PRO_TRIAL_DAYS = 14;
 const PRO_PRICES = [ // cents; approved by the owner on 2026-12-03
@@ -34,6 +35,7 @@ function proAcctDb(): PDO
             ->execute([time(), time() + PRO_TRIAL_DAYS * 86400]);
     }
     $ok = true;
+    progDb(); // Clinician Program columns (pro-program.php)
     return $db;
 }
 
@@ -75,16 +77,17 @@ function proAcctRefresh(array $v): array
 function proAcctState(array $v): string
 {
     $s = (string) ($v['status'] ?? 'requested');
-    if ($s === 'requested' || $s === 'paused') return $s;
+    if ($s === 'requested' || $s === 'paused' || $s === 'declined') return $s;
     if (in_array($v['billing'], ['comp', 'invoice'], true)) return 'active';
     if (in_array($v['sub_status'] ?? '', ['active', 'trialing', 'past_due'], true)) return 'active';
+    if ($v['billing'] === 'program') return progState($v); // Clinician Program: program | survey | ended
     if ((int) ($v['trial_end'] ?? 0) > time()) return 'trial';
     return 'ended';
 }
 
 function proAcctCanWork(array $v): bool
 {
-    return in_array(proAcctState($v), ['trial', 'active'], true);
+    return in_array(proAcctState($v), ['trial', 'active', 'program'], true);
 }
 
 function proAcctTrialDays(array $v): int
@@ -188,7 +191,7 @@ function proAcctList(): array
     $st = proAcctDb()->prepare("SELECT v.*,
         (SELECT COUNT(*) FROM share_links l WHERE l.viewer_id = v.id) AS clients,
         (SELECT COUNT(DISTINCT u.member_id) FROM share_links l JOIN share_usage u ON u.member_id = l.member_id WHERE l.viewer_id = v.id AND u.day >= ?) AS active7
-        FROM share_viewers v WHERE v.kind = 'pro' ORDER BY CASE v.status WHEN 'requested' THEN 0 ELSE 1 END, v.id DESC");
+        FROM share_viewers v WHERE v.kind = 'pro' ORDER BY CASE v.status WHEN 'requested' THEN 0 WHEN 'declined' THEN 2 ELSE 1 END, v.id DESC");
     $st->execute([$since]);
     return $st->fetchAll();
 }
@@ -248,6 +251,7 @@ function proAcctPaid(array $v, string $sessionId): bool
     $s = chirpStripe('GET', 'checkout/sessions/' . rawurlencode($sessionId));
     if (($s['client_reference_id'] ?? '') !== 'pro-' . $v['id'] || empty($s['subscription'])) return false;
     $sub = is_array($s['subscription']) ? $s['subscription']['id'] : (string) $s['subscription'];
+    // A Clinician Program member who upgrades becomes a regular card customer (the survey still counts).
     proAcctDb()->prepare("UPDATE share_viewers SET customer = ?, subscription = ?, checked_at = 0, billing = 'card' WHERE id = ?")
         ->execute([(string) $s['customer'], $sub, $v['id']]);
     return true;
