@@ -23,17 +23,25 @@
           "Gift Chirp"
         ],
         [
+          "/families",
+          "Chirp for Families"
+        ],
+        [
           "/join/",
           "Start free trial"
         ]
       ]
     },
     {
-      "title": "Pros and partners",
+      "title": "Programs and partners",
       "links": [
         [
           "/pro",
           "Chirp Pro for clinicians"
+        ],
+        [
+          "/programs",
+          "Schools, work and more"
         ],
         [
           "/plus",

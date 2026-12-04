@@ -6,7 +6,7 @@ html,body{width:1200px;height:630px;overflow:hidden}
 body{font-family:Fig;color:#14121F;background:
  radial-gradient(700px 500px at 85% 15%, var(--g1) 0, transparent 70%),
  radial-gradient(700px 500px at 75% 100%, #FFF6D6 0, transparent 70%),
- linear-gradient(120deg,#EEEAFB,#EAF0FB);position:relative}
+ linear-gradient(120deg,var(--b1,#EEEAFB),var(--b2,#EAF0FB));position:relative}
 .wrap{position:absolute;left:72px;top:0;bottom:0;width:700px;display:flex;flex-direction:column;justify-content:center}
 .brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .word{font-family:Baloo;font-weight:800;font-size:50px;line-height:1;color:#7B3FF2}
@@ -31,9 +31,15 @@ const V={
  gift:{tag:'GIFT',tc:'#B83D0B',g1:'#FFE0D2',h:'Give someone calmer days with DBT skills.',p:'A friendly guide for stress and big feelings, in a space that’s all their own.',c:[]},
  groups:{tag:'GROUPS',tc:'#1A56C4',g1:'#D8E6FF',h:'Cover DBT skills practice for the people you serve.',p:'Chirp codes for counselors, DBT programs and community groups. Pay only for people who join.',c:['Pay per person','Never shows chats','Ages 13+']},
  learn:{tag:'LEARN',tc:'#0B7285',g1:'#D3F0F3',h:'Free, plain-language guides to DBT skills.',p:'TIPP, chain analysis, DEAR MAN, Wise Mind and more, with real examples to try.',c:['Free to read','Real examples','Ways to practice']},
+ programs:{tag:'PROGRAMS',tc:'#0B7A75',g1:'#D6F1EC',b1:'#F4FBF9',b2:'#FFF8EC',h:'Everyday skills for families, schools, work and more.',p:'Chirp programs for families, educators, first responders, workplaces and college campuses.',c:[]},
+ families:{tag:'FAMILIES',tc:'#B4541A',g1:'#FDE3CF',b1:'#FFF8F1',b2:'#FFF3E6',h:'Calmer moments at home, for every kind of family.',p:'Shared words for hard moments, and a space for each person 13 and up to practice.',c:[]},
+ education:{tag:'EDUCATION',tc:'#2563EB',g1:'#D8E6FF',b1:'#F3F7FF',b2:'#FFF8EC',h:'Be ready for the hard moments with students.',p:'A free year of Chirp Pro for school counselors, teachers and youth staff.',c:[]},
+ frontline:{tag:'FRONTLINE',tc:'#0E6E8C',g1:'#D3EEF6',b1:'#F2FAFC',b2:'#FFF8EC',h:'For the people who show up first.',p:'Stay steady in hard moments with the people you serve, and come back down after the call.',c:[]},
+ work:{tag:'WORK',tc:'#8A5A00',g1:'#FBE7BE',b1:'#FFFAF0',b2:'#F3F7FF',h:'Better conversations at work, in every direction.',p:'Managers who handle hard talks calmly, and teams who can ask for what they need.',c:[]},
+ campus:{tag:'CAMPUS',tc:'#0F7A47',g1:'#D5F2E3',b1:'#F3FBF6',b2:'#FFF8EC',h:'Skills for the years when everything changes at once.',p:'For college students, and a free year of Chirp Pro for the staff who support them.',c:[]},
  news:{tag:'PRESS ROOM',tc:'#14121F',g1:'#E6E2F3',h:'Chirp news, articles and images, ready for your next story.',p:'Releases, articles, logos and photos about Chirp, free to use with credit and a link.',c:['News releases','Free logos','Photos and video']},
 };
 const k=decodeURIComponent(location.hash.slice(1));const v=k.startsWith('{')?JSON.parse(k):V[k];
-document.documentElement.style.setProperty('--tc',v.tc);document.documentElement.style.setProperty('--g1',v.g1);
+document.documentElement.style.setProperty('--tc',v.tc);document.documentElement.style.setProperty('--g1',v.g1);if(v.b1){document.documentElement.style.setProperty('--b1',v.b1);document.documentElement.style.setProperty('--b2',v.b2);document.querySelector('.word').style.color=v.tc;}
 tag.textContent=v.tag;h.textContent=v.h;p.textContent=v.p;c.innerHTML=v.c.map(x=>'<span class=chip>'+x+'</span>').join('');
 </script></body></html>

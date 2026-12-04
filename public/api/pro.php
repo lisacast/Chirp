@@ -12,7 +12,8 @@
 //
 //   GET  /pro                    -> sales page; status page or workspace when signed in
 //   GET  /pro?page=signin|guide|program (Clinician Program, also at /clinicians)|survey (program members)
-//   POST /pro  do=apply (Clinician Program application) | do=survey (two-month survey)
+//   GET  /pro?page=audience&a=families|education|frontline|work|campus|hub (programs-site.php, also at /families etc.)
+//   POST /pro  do=apply (Clinician Program application, optional track) | do=survey (two-month survey) | do=prequest (program org request)
 //   GET  /pro?asset=css|sitecss|site|tidy (public) | js|skills|clients (signed in)
 //   POST /pro  do=request|signin|signout|checkout|billing (forms)
 //   GET  /pro?do=paid&session_id=   (back from Stripe Checkout)
@@ -22,11 +23,12 @@ require_once __DIR__ . '/metrics-lib.php';
 
 const PRO_MAX_INPUT = 4000;
 const PRO_MAX_HISTORY = 30;
-const PRO_VERSION = '6';
+const PRO_VERSION = '7';
 if (!defined('CHIRP_PRO')) define('CHIRP_PRO', true);
 require_once __DIR__ . '/pro-account.php';
 require_once __DIR__ . '/pro-site.php';
 require_once __DIR__ . '/pro-program-site.php';
+require_once __DIR__ . '/programs-site.php';
 
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
@@ -81,27 +83,30 @@ if ($method === 'POST' && $do === 'request') {
 
 // Clinician Program application (playchirp.com/clinicians). No codes: every place is approved by hand.
 if ($method === 'POST' && $do === 'apply') {
-    if (!empty($_POST['company_site'])) progPublicPage('', [], 'thanks'); // bots fill the hidden field; show nothing useful
+    if (!empty($_POST['company_site'])) apBack([], '', 'thanks'); // bots fill the hidden field; show nothing useful
     $t = (string) ($_POST['t'] ?? '');
     $p = explode('.', $t);
     if (count($p) !== 2 || !hash_equals(progHash('form' . $p[0]), $p[1]) || time() - (int) $p[0] < 8 || time() - (int) $p[0] > 86400) {
-        progPublicPage('Please take a moment to fill in the form, then send it again.', $_POST);
+        apBack($_POST, 'Please take a moment to fill in the form, then send it again.');
     }
-    if (chirpThrottle('progapply', 3)) progPublicPage('Too many applications from here. Please wait a minute and try again.', $_POST);
+    if (chirpThrottle('progapply', 3)) apBack($_POST, 'Too many applications from here. Please wait a minute and try again.');
     try {
         $r = progApply($_POST);
     } catch (\Throwable $e) {
         error_log('Chirp Pro program apply: ' . $e->getMessage());
         $r = ['error' => 'Something went wrong on our side. Please try again, or email support@playchirp.com.'];
     }
-    if (!empty($r['ineligible'])) { chirpCount(['prog_ineligible' => 1]); progPublicPage('', $_POST, 'ineligible'); }
-    if (empty($r['ok'])) progPublicPage((string) ($r['error'] ?? ''), $_POST);
+    if (!empty($r['ineligible'])) { chirpCount(['prog_ineligible' => 1]); apBack($_POST, '', 'ineligible'); }
+    if (empty($r['ok'])) apBack($_POST, (string) ($r['error'] ?? ''));
     chirpCount(['prog_apply' => 1]);
     shareViewerSignIn((int) $r['ok']['id']);
     progTrack($r['ok'], 's');
     header('Location: /pro', true, 303);
     exit;
 }
+
+// Organization requests from the program pages (/families, /education, /frontline, /work, /campus).
+if ($method === 'POST' && $do === 'prequest') apHandleRequest($_POST);
 
 // Two-month survey (program members, signed in, any state but requested/declined).
 if ($method === 'POST' && $do === 'survey') {
@@ -197,6 +202,7 @@ if ($method === 'GET') {
 }
 if ($method === 'GET' && $page === 'guide') proPublicGuide();
 if ($method === 'GET' && $page === 'program') progPublicPage();
+if ($method === 'GET' && $page === 'audience') apPage((string) ($_GET['a'] ?? 'hub'));
 $me = proAcctCurrent();
 if ($me && $page === 'survey' && (int) ($me['program'] ?? 0) === 1 && in_array($me['status'], ['approved', 'paused'], true)) progSurveyPage($me);
 if (!$me) {

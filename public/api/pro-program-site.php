@@ -159,7 +159,7 @@ function progPublicPage(string $error = '', array $form = [], string $mode = '')
 </div></section>
 
 <section class="lp-sec"><div class="lp-wrap">
-  <details class="lp-terms"><summary><b>Program terms</b></summary>
+  <details class="lp-terms" id="terms"><summary><b>Program terms</b></summary>
   <ul>
     <li>One place per person. No professional license is needed. Places are approved by Chirp Support and limited in number. There are no codes, and places can’t be transferred, sold or shared.</li>
     <li>Your free year starts on the day of approval and ends 12 months later. Nothing is charged automatically when it ends.</li>

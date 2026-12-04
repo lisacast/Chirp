@@ -220,6 +220,7 @@ switch ($action) {
             'from' => $s['kind'] === 'gift' ? $s['name'] : ($s['group_name'] ?: $s['name']),
             'name' => $s['kind'] === 'gift' ? (string) $s['recipient_name'] : '',
             'message' => $s['kind'] === 'gift' ? (string) $s['message'] : '',
+            'canShare' => $s['kind'] !== 'gift' && empty($s['totals_only']),
         ]);
 
     case 'redeem':

@@ -15,6 +15,7 @@ interface Found {
   from: string;
   name: string;
   message: string;
+  canShare?: boolean;
 }
 
 export default function Redeem() {
@@ -58,7 +59,7 @@ export default function Redeem() {
     setBusy(true);
     setError("");
     if (nickname.trim()) updateProfile({ nickname: nickname.trim().slice(0, 30) });
-    const r = await giftPost<{ ok?: boolean; next?: string }>("redeem", { code: found.code, email, password: pass, age13: age, terms, share: found.kind === "group" && share });
+    const r = await giftPost<{ ok?: boolean; next?: string }>("redeem", { code: found.code, email, password: pass, age13: age, terms, share: found.kind === "group" && found.canShare !== false && share });
     forgetAccount();
     if (r.ok && r.next) {
       track(`redeem_done_${found.kind}`);
@@ -152,7 +153,7 @@ export default function Redeem() {
                   <Link href="/privacy" className="font-bold text-purple underline">Privacy Policy</Link>. I understand Chirp is not a medical app, therapy or an emergency service.
                 </span>
               </label>
-              {found.kind === "group" && (
+              {found.kind === "group" && found.canShare !== false && (
                 <label className="flex items-start gap-3">
                   <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-purple" />
                   <span>
@@ -166,7 +167,7 @@ export default function Redeem() {
               {busy ? "One moment…" : "Start using Chirp"}
             </button>
             <p className="text-center text-xs text-soft">
-              {found.kind === "group" && share
+              {found.kind === "group" && found.canShare !== false && share
                 ? `${found.from} will see your minutes and completed skills, never your chats, moods or notes. Chats start fresh every time and are never saved.`
                 : `${found.from} won't see your chats, moods or progress. Chats start fresh every time and are never saved.`}
             </p>

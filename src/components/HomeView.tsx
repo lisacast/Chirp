@@ -215,6 +215,23 @@ export default function Welcome() {
             <span className="mt-auto pt-2 font-bold text-purple">Partner with Chirp →</span>
           </a>
         </div>
+        <div className="mx-auto mt-4 max-w-4xl text-center">
+          <p className="font-bold">Chirp programs for families, schools, frontline teams, workplaces and campuses:</p>
+          <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
+            {[
+              ["/families", "Families"],
+              ["/education", "Education"],
+              ["/frontline", "Frontline"],
+              ["/work", "Work"],
+              ["/campus", "Campus"],
+              ["/programs", "All programs"],
+            ].map(([href, label]) => (
+              <a key={href} href={href} className="font-bold text-[#0b7a75] underline underline-offset-4">
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Our story */}

@@ -63,6 +63,10 @@ function giftDb(): PDO
     )');
     $cols = array_column($db->query('PRAGMA table_info(users)')->fetchAll(), 'name');
     if (!in_array('seat_id', $cols, true)) $db->exec('ALTER TABLE users ADD COLUMN seat_id INTEGER');
+    // Workplace and first-responder codes (Chirp for Work, Chirp Frontline, owner 2026-12-04): the payer
+    // sees how many joined, and members are never offered per-person sharing with that group.
+    $scols = array_column($db->query('PRAGMA table_info(sponsors)')->fetchAll(), 'name');
+    if (!in_array('totals_only', $scols, true)) $db->exec('ALTER TABLE sponsors ADD COLUMN totals_only INTEGER NOT NULL DEFAULT 0');
     $ready = true;
     return $db;
 }
@@ -237,7 +241,7 @@ function giftPublicSponsor(array $s): array
         'kind' => $s['kind'] === 'gift' ? 'gift' : 'group',
         'from' => $s['kind'] === 'gift' ? $s['name'] : ($s['group_name'] ?: $s['name']),
         'active' => giftSponsorCovers($s),
-        'canShare' => $s['kind'] !== 'gift',
+        'canShare' => $s['kind'] !== 'gift' && empty($s['totals_only']),
     ];
 }
 
@@ -286,12 +290,13 @@ function giftAdminPost(): string
     $group = trim(strip_tags((string) ($_POST['group'] ?? '')));
     $email = chirpNormEmail((string) ($_POST['email'] ?? ''));
     $n = (int) ($_POST['seats'] ?? 0);
+    $totals = !empty($_POST['totals']) ? 1 : 0;
     if ($group === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $n < 1 || $n > GIFT_MAX_SEATS) {
         return 'Please fill in the partner name, a billing email and between 1 and ' . GIFT_MAX_SEATS . ' codes.';
     }
     $token = bin2hex(random_bytes(24));
-    giftDb()->prepare('INSERT INTO sponsors (kind, plan, name, email, group_name, seats_max, status, manage_hash, created_at) VALUES ("invoice", "monthly", ?, ?, ?, ?, "ready", ?, ?)')
-        ->execute([mb_substr($name !== '' ? $name : $group, 0, 60), $email, mb_substr($group, 0, 60), $n, hash('sha256', $token), time()]);
+    giftDb()->prepare('INSERT INTO sponsors (kind, plan, name, email, group_name, seats_max, status, manage_hash, created_at, totals_only) VALUES ("invoice", "monthly", ?, ?, ?, ?, "ready", ?, ?, ?)')
+        ->execute([mb_substr($name !== '' ? $name : $group, 0, 60), $email, mb_substr($group, 0, 60), $n, hash('sha256', $token), time(), $totals]);
     giftAddSeats((int) giftDb()->lastInsertId(), $n);
     $GLOBALS['giftNewLink'] = giftManageUrl($token);
     require_once __DIR__ . '/welcome-lib.php';
@@ -346,6 +351,7 @@ function giftAdminView(string $notice): string
         . '<label>Contact person<input class="field" name="name" maxlength="60" placeholder="Program manager"></label>'
         . '<label>Billing contact email<input class="field" type="email" name="email" required></label>'
         . '<label>How many codes<input class="field" type="number" name="seats" min="1" max="' . GIFT_MAX_SEATS . '" value="25" required></label>'
+        . '<label class="row" style="gap:8px;align-items:flex-start"><input type="checkbox" name="totals" value="1"> <span>Workplace or first responders (Chirp for Work, Chirp Frontline staff): they only see how many joined. Members are never asked to share their progress with this group.</span></label>'
         . '<button class="btn">Make codes and a private link</button></form></div>';
     return $o;
 }
@@ -440,7 +446,7 @@ function giftShareLinkId(array $s, int $userId): ?int
 /** The member chose to share with their group. Only for groups, never gifts. */
 function giftShareStart(array $s, int $userId, string $label): void
 {
-    if ($s['kind'] === 'gift') return;
+    if ($s['kind'] === 'gift' || !empty($s['totals_only'])) return;
     require_once __DIR__ . '/share-lib.php';
     shareDb()->prepare('INSERT OR IGNORE INTO share_links (member_id, viewer_id, label, created_at) VALUES (?, ?, ?, ?)')
         ->execute([$userId, giftShareViewer($s), mb_substr($label, 0, 40), time()]);

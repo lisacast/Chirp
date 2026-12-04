@@ -9,7 +9,7 @@ const NX_MIN = 10;          // fewest visits before a page or source gets a verd
 const NX_JOURNEY_START = '2026-12-04'; // the visit-journey counts began on this day
 
 // Pages meant for something other than a member sign-up (clinicians, partners, press, help...).
-const NX_OTHER_GOAL = ['pro', 'plus', 'press', 'newsroom', 'health-plans', 'ambassadors', 'contact', 'help', 'legal', 'login', 'app', 'signup', 'groups', 'redeem', 'gift'];
+const NX_OTHER_GOAL = ['pro', 'plus', 'press', 'newsroom', 'health-plans', 'ambassadors', 'contact', 'help', 'legal', 'login', 'app', 'signup', 'groups', 'redeem', 'gift', 'clinicians', 'programs', 'education', 'frontline', 'work', 'campus'];
 
 const NX_GROUPS = [
     'home' => 'Home page', 'how-it-works' => 'How Chirp works', 'faq' => 'FAQ', 'about' => 'About',
@@ -17,7 +17,9 @@ const NX_GROUPS = [
     'help' => 'Help now', 'signup' => 'Sign-up page', 'login' => 'Log in', 'gift' => 'Gift Chirp',
     'groups' => 'Group codes', 'redeem' => 'Redeem a code', 'pro' => 'Chirp Pro', 'plus' => 'Partner with Chirp',
     'newsroom' => 'Newsroom', 'press' => 'Press kit', 'contact' => 'Contact', 'legal' => 'Terms or Privacy',
-    'health-plans' => 'Health plans', 'ambassadors' => 'Ambassador kit', 'app' => 'Inside the app', 'other' => 'Other pages',
+    'health-plans' => 'Health plans', 'ambassadors' => 'Ambassador kit',
+    'clinicians' => 'Clinician Program', 'programs' => 'All Chirp programs', 'families' => 'Chirp for Families', 'education' => 'Chirp for Education',
+    'frontline' => 'Chirp Frontline', 'work' => 'Chirp for Work', 'campus' => 'Chirp Campus', 'app' => 'Inside the app', 'other' => 'Other pages',
     'unknown' => 'Not recorded',
 ];
 const NX_SOURCES = [

@@ -22,8 +22,12 @@ const PIPE_STAGES = [
     'live'     => ['Live', '#B5E8C9'],
     'paused'   => ['Not now', '#EEEEEE'],
 ];
-const PIPE_TYPES = ['therapist' => 'Therapist or small practice', 'clinic' => 'Clinic or counseling center', 'program' => 'Program or agency', 'group' => 'Small group', 'school' => 'School or college', 'health' => 'Health plan', 'other' => 'Something else'];
-const PIPE_PRODUCTS = ['pro' => 'Chirp Pro', 'plus' => 'Chirp+', 'proplus' => 'Chirp Pro+ partner', 'codes' => 'Group codes', 'unsure' => 'Not sure yet'];
+const PIPE_TYPES = ['therapist' => 'Therapist or small practice', 'clinic' => 'Clinic or counseling center', 'program' => 'Program or agency', 'group' => 'Small group', 'school' => 'School or college', 'health' => 'Health plan',
+    // Program pages (owner 2026-12-04): /families, /education, /frontline, /work, /campus
+    'family' => 'Family program or parenting group', 'k12' => 'School or district', 'college' => 'College or university',
+    'frontline' => 'Police, fire, EMS or dispatch', 'shelter' => 'Shelter, housing or outreach program', 'employer' => 'Employer or workplace',
+    'other' => 'Something else'];
+const PIPE_PRODUCTS = ['pro' => 'Chirp Pro', 'plus' => 'Chirp+', 'proplus' => 'Chirp Pro+ partner', 'codes' => 'Group codes', 'work' => 'Chirp for Work (team codes, totals only)', 'unsure' => 'Not sure yet'];
 // Setup steps Chirp Support finishes before a partner pays or invites anyone.
 const PIPE_STEPS = ['call' => 'Intro call', 'agreement' => 'Partner agreement signed', 'details' => 'Logo, stages, goals and contacts received', 'built' => 'App built and checked by partner', 'training' => 'Staff training done', 'billing' => 'Billing set up'];
 
@@ -115,19 +119,19 @@ function pipeRequest(array $in): string
         'id' => 'r' . date('ymd') . '-' . bin2hex(random_bytes(3)), 'org' => $org, 'city' => pipeClean($in['city'] ?? '', 80),
         'type' => $type, 'product' => $product, 'stage' => 'new', 'contact' => $name, 'title' => pipeClean($in['role'] ?? '', 80),
         'email' => $email, 'phone' => pipeClean($in['phone'] ?? '', 40), 'people' => pipeClean($in['people'] ?? '', 12), 'staff' => pipeClean($in['staff'] ?? '', 12),
-        'demo' => '', 'source' => 'Request setup form', 'next' => 'Reply within one business day to book an intro call', 'nextDate' => date('Y-m-d', time() + 86400),
+        'demo' => '', 'source' => pipeClean($in['source'] ?? '', 60) ?: 'Request setup form', 'next' => 'Reply within one business day to book an intro call', 'nextDate' => date('Y-m-d', time() + 86400),
         'steps' => [], 'created' => time(), 'updated' => time(), 'notes' => [],
     ];
     $msg = pipeClean($in['message'] ?? '', 1000);
     if ($msg !== '') $p['notes'][] = ['at' => time(), 'text' => 'They wrote: ' . $msg];
     pipeUpdate(function (array &$d) use ($p) { $d['partners'][$p['id']] = $p; });
     chirpCount(['partner_request' => 1]);
-    $body = "New partner setup request on playchirp.com/plus\n\n"
+    $body = "New setup request from " . ($p['source'] === 'Request setup form' ? 'playchirp.com/plus' : 'the ' . $p['source']) . "\n\n"
         . "Organization: {$p['org']}" . ($p['city'] ? " ({$p['city']})" : '') . "\nType: " . PIPE_TYPES[$type] . "\nInterested in: " . PIPE_PRODUCTS[$product]
         . "\nContact: {$p['contact']}" . ($p['title'] ? ", {$p['title']}" : '') . "\nEmail: {$p['email']}" . ($p['phone'] ? "\nPhone: {$p['phone']}" : '')
         . "\nPeople served: " . ($p['people'] ?: 'not given') . "\nStaff: " . ($p['staff'] ?: 'not given') . ($msg !== '' ? "\n\nMessage:\n$msg" : '')
         . "\n\nOpen Chirp Internal → Partners to follow up: https://playchirp.com/admin?view=partners\n";
-    @mail('partners@playchirp.com', '=?UTF-8?B?' . base64_encode('Partner request: ' . $p['org']) . '?=', $body, "From: Chirp <support@playchirp.com>\r\nReply-To: {$p['email']}\r\nContent-Type: text/plain; charset=utf-8");
+    @mail('partners@playchirp.com', '=?UTF-8?B?' . base64_encode(($p['source'] === 'Request setup form' ? 'Partner request: ' : $p['source'] . ' request: ') . $p['org']) . '?=', $body, "From: Chirp Support <support@playchirp.com>\r\nReply-To: {$p['email']}\r\nContent-Type: text/plain; charset=utf-8");
     return '';
 }
 
@@ -198,7 +202,7 @@ function pipeView(): string
     $order = array_flip(array_keys(PIPE_STAGES));
     usort($list, fn($a, $b) => [$order[$a['stage']] ?? 99, -($a['updated'] ?? 0)] <=> [$order[$b['stage']] ?? 99, -($b['updated'] ?? 0)]);
     $counts = array_count_values(array_column($list, 'stage'));
-    $o = '<h2>Partner pipeline</h2><p class="sub">Everyone you’re talking to, from first request to live. Requests from the “Request setup” form on playchirp.com/plus arrive here as New request and in the partners@ inbox. Nobody pays or invites their people until you move them to Approved to launch.</p>';
+    $o = '<h2>Partner pipeline</h2><p class="sub">Everyone you’re talking to, from first request to live. Requests from the “Request setup” form on playchirp.com/plus and the program pages (Families, Education, Frontline, Work, Campus) arrive here as New request and in the partners@ inbox. Nobody pays or invites their people until you move them to Approved to launch.</p>';
     $o .= '<div class="row" style="flex-wrap:wrap;gap:6px;margin:8px 0 14px">';
     foreach (PIPE_STAGES as $k => [$label, $bg]) $o .= '<span class="tag" style="background:' . $bg . ';color:#14121F">' . pipeH($label) . ': ' . (int) ($counts[$k] ?? 0) . '</span>';
     $o .= '</div><div class="cards">';
@@ -209,7 +213,7 @@ function pipeView(): string
         $o .= '<article class="card item" style="border-top:6px solid ' . $bg . '"><div class="top"><h3>' . pipeH($p['org']) . '</h3><span class="tag" style="background:' . $bg . ';color:#14121F">' . pipeH($stageLabel) . '</span></div>'
             . '<p class="sub">' . pipeH(trim(($p['contact'] ? $p['contact'] . ($p['title'] ? ', ' . $p['title'] : '') : 'No contact yet') . ' · ' . (PIPE_TYPES[$p['type']] ?? '') . ($p['city'] ? ' · ' . $p['city'] : ''))) . '</p>'
             . '<p><b>Next:</b> ' . pipeH($p['next'] ?: 'Add a next step') . ($p['nextDate'] ? ' <span class="sub">by ' . pipeH(date('M j', strtotime($p['nextDate']))) . '</span>' : '') . '</p>'
-            . '<p class="sub">Setup ' . $done . ' of ' . count(PIPE_STEPS) . ' done · ' . pipeH(PIPE_PRODUCTS[$p['product']] ?? '') . ($p['email'] ? ' · <a href="mailto:' . pipeH($p['email']) . '">' . pipeH($p['email']) . '</a>' : '') . '</p>';
+            . '<p class="sub">' . (!empty($p['source']) && !in_array($p['source'], ['Request setup form', 'Added by Lisa'], true) ? 'From the ' . pipeH($p['source']) . ' · ' : '') . 'Setup ' . $done . ' of ' . count(PIPE_STEPS) . ' done · ' . pipeH(PIPE_PRODUCTS[$p['product']] ?? '') . ($p['email'] ? ' · <a href="mailto:' . pipeH($p['email']) . '">' . pipeH($p['email']) . '</a>' : '') . '</p>';
         if (!empty($p['demo'])) {
             $o .= '<p class="sub"><b>Private demo:</b> opened ' . count($act) . ' time' . (count($act) === 1 ? '' : 's') . ($act ? ', last ' . pipeH(pipeWhen((int) $act[0]['at'])) . ' (' . pipeH($act[0]['what']) . ')' : ' so far') . '. <a href="/plus/' . pipeH($p['demo']) . '?view=guide" target="_blank" rel="noopener">Team guide ↗</a></p>';
         }

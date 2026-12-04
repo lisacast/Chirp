@@ -36,6 +36,10 @@ const PROG_ROLES = [ // value => [label, eligible, points]
     'staff' => ['Program staff at a clinic, agency, school or nonprofit', true, 2],
     'leader' => ['Leader of a support, recovery, youth, family or community group', true, 1],
     'coach' => ['Coach or peer supporter who works with a group', true, 1],
+    // Added for the Education, Frontline and Campus programs (owner 2026-12-04).
+    'teacher' => ['Teacher, coach or school staff who supports students', true, 2],
+    'responder' => ['Officer, firefighter, EMT, dispatcher or peer support member', true, 2],
+    'outreach' => ['Shelter, housing or street outreach staff', true, 2],
     'other' => ['I don’t work with a group right now', false, 0],
 ];
 const PROG_DBT = [
@@ -54,7 +58,15 @@ const PROG_SETTINGS = [
     'family' => ['Family, parenting or youth program', 1],
     'recovery' => ['Recovery or support group', 1],
     'community' => ['Faith or community group', 1],
+    'k12' => ['Middle or high school', 1],
+    'frontline' => ['Police, fire, EMS or dispatch', 1],
+    'shelter' => ['Shelter, housing or outreach program', 1],
 ];
+// Which page an application came from (programs-site.php). '' = the Clinician Program at /clinicians.
+const PROG_TRACK_NAMES = ['' => 'Chirp Pro Clinician Program', 'education' => 'Chirp for Education', 'frontline' => 'Chirp Frontline', 'campus' => 'Chirp Campus'];
+function progTrackName(array $a): string { return PROG_TRACK_NAMES[(string) ($a['track'] ?? '')] ?? PROG_TRACK_NAMES['']; }
+/** Same, with "the" for the Clinician Program, for use mid-sentence. */
+function progTrackThe(array $a): string { $n = progTrackName($a); return ($n === PROG_TRACK_NAMES[''] ? 'the ' : '') . $n; }
 const PROG_LOAD = ['1-5' => '1 to 5', '6-15' => '6 to 15', '16-40' => '16 to 40', '40+' => 'More than 40'];
 const PROG_LICENSED = ['licensed', 'psychologist', 'prescriber'];
 const PROG_FREE_MAIL = ['gmail.com', 'googlemail.com', 'yahoo.com', 'ymail.com', 'hotmail.com', 'outlook.com', 'live.com', 'msn.com', 'aol.com', 'icloud.com', 'me.com', 'mac.com', 'proton.me', 'protonmail.com', 'gmx.com', 'mail.com', 'zoho.com', 'yandex.com', 'comcast.net', 'att.net', 'verizon.net', 'sbcglobal.net'];
@@ -194,6 +206,7 @@ function progApply(array $in): array
         'setting' => (string) ($in['setting'] ?? ''), 'load' => (string) ($in['load'] ?? ''),
         'plan' => mb_substr(trim((string) ($in['plan'] ?? '')), 0, 1200), 'email' => chirpNormEmail((string) ($in['email'] ?? '')),
         'heard' => $c('heard', 120), 'group' => mb_substr(trim((string) ($in['group'] ?? '')), 0, 600),
+        'track' => isset(PROG_TRACK_NAMES[(string) ($in['track'] ?? '')]) ? (string) $in['track'] : '',
     ];
     $a['org'] = $c('org', 120);
     if (!isset(PROG_ROLES[$a['role']])) return ['error' => 'Please choose your role.'];
@@ -217,7 +230,7 @@ function progApply(array $in): array
     $name = $c('name', 80);
     [$v, $err] = shareViewerCreate('pro', $a['email'], (string) ($in['password'] ?? ''), $name, $a['org']);
     if (!$v) return ['error' => $err];
-    $practice = ['dbt' => 'clinic', 'private' => 'solo', 'school' => 'school', 'iop' => 'clinic', 'agency' => 'program', 'college' => 'school', 'family' => 'program', 'recovery' => 'program', 'community' => 'program'][$a['setting']] ?? 'other';
+    $practice = ['dbt' => 'clinic', 'private' => 'solo', 'school' => 'school', 'iop' => 'clinic', 'agency' => 'program', 'college' => 'school', 'family' => 'program', 'recovery' => 'program', 'community' => 'program', 'k12' => 'school', 'frontline' => 'program', 'shelter' => 'program'][$a['setting']] ?? 'other';
     $role = trim(($a['creds'] !== '' ? $a['creds'] . ', ' : '') . PROG_ROLES[$a['role']][0]);
     progDb()->prepare("UPDATE share_viewers SET status = 'requested', billing = 'program', program = 1, role = ?, practice = ?, seats = 1, note = ?, app = ?, score = ?, flags = ?, license_key = ? WHERE id = ?")
         ->execute([mb_substr($role, 0, 80), $practice, $a['plan'], json_encode($a, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $score, json_encode($flags, JSON_UNESCAPED_UNICODE), progLicenseKey($a['state'], $a['license']), $v['id']]);
@@ -245,7 +258,7 @@ const PROG_FIT_LABELS = ['strong' => 'Strong fit', 'check' => 'Check carefully',
 function progNotifyNew(array $v, array $a, int $score, array $flags, string $fit): void
 {
     $lines = [
-        'New Chirp Pro Clinician Program application',
+        'New ' . progTrackName($a) . ' application (free year of Chirp Pro)',
         '',
         'Fit: ' . PROG_FIT_LABELS[$fit] . ' (score ' . $score . ')',
         $flags ? "Check:\n- " . implode("\n- ", $flags) : 'No warning flags.',
@@ -264,11 +277,11 @@ function progNotifyNew(array $v, array $a, int $score, array $flags, string $fit
         '',
         'Approve or decline in Chirp Internal: https://playchirp.com/admin?view=pro',
     ];
-    progMail(PRO_SUPPORT_EMAIL, 'Clinician program application: ' . $v['name'], $lines, (string) $v['email']);
-    progMail((string) $v['email'], 'We got your Chirp Pro Clinician Program application', [
+    progMail(PRO_SUPPORT_EMAIL, ($a['track'] ?? '') !== '' ? progTrackName($a) . ' application: ' . $v['name'] : 'Clinician program application: ' . $v['name'], $lines, (string) $v['email']);
+    progMail((string) $v['email'], 'We got your ' . progTrackName($a) . ' application', [
         'Hi ' . progFirst($v) . ',',
         '',
-        'Thank you for applying to the Chirp Pro Clinician Program. I read every application myself, and I’ll get back to you within three business days.',
+        'Thank you for applying for a free year of Chirp Pro through ' . progTrackThe($a) . '. I read every application myself, and I’ll get back to you within three business days.',
         '',
         'While you wait, you can sign in at https://playchirp.com/pro with the email and password you just chose, and read the Chirp Pro guide.',
         '',
@@ -290,7 +303,13 @@ function progApprove(int $id): string
     $due = $now + PROG_SURVEY_DAYS * 86400;
     progDb()->prepare("UPDATE share_viewers SET status = 'approved', billing = 'program', program = 1, approved_at = COALESCE(approved_at, ?), program_end = ?, survey_due = ?, trial_end = NULL WHERE id = ?")
         ->execute([$now, $end, $due, $id]);
-    progMail((string) $v['email'], 'Welcome to the Chirp Pro Clinician Program', [
+    $a = json_decode((string) ($v['app'] ?? ''), true) ?: [];
+    $pn = progTrackName($a);
+    $tr = ($a['track'] ?? '') !== '';
+    $first = $tr
+        ? ['1. Describe a situation in general terms: who, where and what tends to happen (never names).', '2. Ask Chirp what to say and do, or role-play the conversation first.', '3. Add two skills to a practice plan and print the simple handout.']
+        : ['1. Sketch a client in general terms: age group, setting and what you’re working on (no names).', '2. Ask Chirp to recommend skills, walk a behavior chain or role-play a hard moment.', '3. Add two skills to a practice plan and print the handout.'];
+    progMail((string) $v['email'], 'Welcome to ' . ($tr ? $pn : 'the Chirp Pro Clinician Program'), [
         'Hi ' . progFirst($v) . ',',
         '',
         'You’re in. Your free year of Chirp Pro starts today and runs until ' . date('F j, Y', $end) . '. There’s nothing to pay and no card on file.',
@@ -298,24 +317,22 @@ function progApprove(int $id): string
         'Sign in at https://playchirp.com/pro with the email and password you chose.',
         '',
         'A good first ten minutes:',
-        '1. Sketch a client in general terms: age group, setting and what you’re working on (no names).',
-        '2. Ask Chirp to recommend skills, walk a behavior chain or role-play a hard moment.',
-        '3. Add two skills to a practice plan and print the handout.',
+        ...$first,
         '',
-        'What’s included: the consult chat with all five modes, practice plans and handouts, the skills library, and My clients for up to ' . PROG_CLIENT_LIMIT . ' linked clients.',
-        'A paid plan adds your whole caseload in My clients, default settings for clients who share with you, training scenarios for staff, and no daily limit.',
+        'What’s included: the planning chat with all five modes, practice plans and handouts, the skills library, and up to ' . PROG_CLIENT_LIMIT . ' linked people who choose to share their progress.',
+        'A paid plan adds everyone you support, default settings for people who share with you, training scenarios for staff, and no daily limit.',
         '',
         'The one thing I ask: a short survey around ' . date('F j', $due) . ' (about 10 minutes). Chirp Pro will remind you, and your honest answers shape what we build next.',
         '',
-        'Please keep your login to yourself. Colleagues are welcome to apply for their own place at ' . PROG_URL . '.',
+        'Please keep your login to yourself. Colleagues are welcome to apply for their own place at ' . ($tr ? 'https://playchirp.com/' . $a['track'] : PROG_URL) . '.',
         '',
         'Questions or ideas? Just reply to this email.',
         '',
         'Lisa, Chirp Support',
         '',
-        'Chirp Pro is a planning aid for clinicians, not a medical device or crisis service.',
+        'Chirp Pro is a planning aid, not therapy, a medical device or a crisis service.',
     ]);
-    return "Approved {$v['name']} for the Clinician Program. Free until " . date('M j, Y', $end) . ', survey due ' . date('M j', $due) . '. A welcome email is on its way.';
+    return "Approved {$v['name']} for " . ($tr ? $pn : 'the Clinician Program') . '. Free until ' . date('M j, Y', $end) . ', survey due ' . date('M j', $due) . '. A welcome email is on its way.';
 }
 
 /** Owner declines. The account is kept so the same person can’t re-apply under the same email. */
@@ -324,10 +341,12 @@ function progDecline(int $id, bool $email): string
     $v = proAcctGet($id);
     if (!$v) return 'That clinician wasn’t found.';
     progDb()->prepare("UPDATE share_viewers SET status = 'declined' WHERE id = ?")->execute([$id]);
-    if ($email) progMail((string) $v['email'], 'Your Chirp Pro Clinician Program application', [
+    $pa = json_decode((string) ($v['app'] ?? ''), true) ?: [];
+    $pn = progTrackName($pa);
+    if ($email) progMail((string) $v['email'], 'Your ' . $pn . ' application', [
         'Hi ' . progFirst($v) . ',',
         '',
-        'Thank you for applying to the Chirp Pro Clinician Program. Places are limited, and this time we weren’t able to offer you one. We focus the program on groups, programs and practices we can verify.',
+        'Thank you for applying to ' . progTrackThe($pa) . '. Places are limited, and this time we weren’t able to offer you one. We focus the program on groups, programs and practices we can verify.',
         '',
         'You’re still welcome to try Chirp Pro with a regular 14-day free trial. Just reply to this email and I’ll set it up for you.',
         '',

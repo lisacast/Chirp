@@ -166,6 +166,8 @@ function chirpPathGroup(string $path): string
     $map = ['' => 'home', 'start' => 'how-it-works', 'faq' => 'faq', 'about' => 'about', 'learn' => 'articles', 'practice' => 'tips',
         'guide' => 'guide', 'help' => 'help', 'join' => 'signup', 'login' => 'login', 'gift' => 'gift', 'sponsor' => 'gift', 'groups' => 'groups',
         'redeem' => 'redeem', 'pro' => 'pro', 'plus' => 'plus', 'newsroom' => 'newsroom', 'press' => 'press', 'contact' => 'contact',
-        'terms' => 'legal', 'privacy' => 'legal', 'health-plans' => 'health-plans', 'ambassadors' => 'ambassadors'];
+        'terms' => 'legal', 'privacy' => 'legal', 'health-plans' => 'health-plans', 'ambassadors' => 'ambassadors',
+        'clinicians' => 'clinicians', 'programs' => 'programs', 'families' => 'families', 'education' => 'education',
+        'frontline' => 'frontline', 'work' => 'work', 'campus' => 'campus'];
     return $map[$seg] ?? 'other';
 }

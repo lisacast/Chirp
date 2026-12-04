@@ -777,7 +777,7 @@ function opsProgSection(array $all): string
     $declined = array_values(array_filter($all, fn($v) => (int) $v['program'] === 1 && $v['status'] === 'declined'));
     $done = array_values(array_filter($members, fn($v) => !empty($v['survey_at'])));
     $due = array_values(array_filter($members, fn($v) => progSurveyDue($v)));
-    $o = '<h2>Clinician Program</h2><p class="sub">A free year of Chirp Pro for vetted clinicians, with a survey at two months. Public page: <a href="/clinicians" target="_blank" rel="noopener">playchirp.com/clinicians ↗</a>. There are no codes: you approve every place here.</p>';
+    $o = '<h2>Clinician Program</h2><p class="sub">A free year of Chirp Pro for vetted clinicians, with a survey at two months. Public page: <a href="/clinicians" target="_blank" rel="noopener">playchirp.com/clinicians ↗</a>. There are no codes: you approve every place here. Applications from the Chirp for Education, Chirp Frontline and Chirp Campus pages (<a href="/programs" target="_blank" rel="noopener">playchirp.com/programs ↗</a>) land here too, marked with their program.</p>';
     $o .= '<div class="grid">' . opsTile('Applications to review', count($apps), 'Read, check license, decide', count($apps) ? 'blush' : '') . opsTile('In the program', count($members)) . opsTile('Surveys due', count($due), 'Reminders go out by themselves', count($due) ? 'yellow' : '') . opsTile('Surveys back', count($done)) . '</div>';
     $o .= '<div class="card tone-yellow" style="margin:16px 0"><h3>How to review an application</h3><ol><li>Look at the fit and any warnings. They come from the answers, so treat them as hints, not verdicts.</li><li>Press <b>Check license</b> and confirm the name and number on the state lookup. Open their website or profile.</li><li><b>Approve free year</b> sends the welcome email and starts the 12 months. <b>Decline</b> can send a kind note offering a regular trial.</li></ol></div>';
     $card = function (array $v): string {
@@ -790,6 +790,7 @@ function opsProgSection(array $all): string
         $href = $site !== '' ? (preg_match('~^https?://~i', $site) ? $site : 'https://' . $site) : '';
         $look = 'https://www.google.com/search?q=' . rawurlencode(trim(($a['state'] ?? '') . ' license lookup ' . ($a['license'] ?? '') . ' ' . $v['name']));
         $o = '<article class="card tone-' . $tone . '" style="margin:12px 0"><div class="top"><h3>' . opsH($v['name']) . (!empty($a['creds']) ? ', ' . opsH($a['creds']) : '') . '</h3><span class="tag">' . opsH(PROG_FIT_LABELS[$fit] ?? '') . ' · ' . (int) $v['score'] . '</span></div>';
+        if (!empty($a['track'])) $o .= '<p><span class="tag">' . opsH(progTrackName($a)) . '</span></p>';
         $o .= '<p class="sub">' . opsH(PROG_ROLES[$a['role'] ?? '']['0'] ?? '') . ' · ' . opsH(PROG_DBT[$a['dbt'] ?? ''][0] ?? '') . '</p>';
         $o .= '<p class="sub">' . opsH(implode(' · ', array_filter([$v['org'], PROG_SETTINGS[$a['setting'] ?? ''][0] ?? '', isset(PROG_LOAD[$a['load'] ?? '']) ? PROG_LOAD[$a['load']] . ' people a month' : '']))) . '</p>';
         $o .= '<p>License: <b>' . opsH(($a['license'] ?? '') ?: 'none given') . '</b>' . (!empty($a['state']) ? ' (' . opsH($a['state']) . ')' : '') . (!empty($a['supervisor']) ? ' · Supervisor: ' . opsH($a['supervisor']) : '') . '</p>';
