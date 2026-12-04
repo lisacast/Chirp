@@ -157,11 +157,11 @@ export default function CoverBuy({ kind }: { kind: Kind }) {
           ))}
         </ol>
         <div className="mt-3 rounded-[24px] bg-p-blush p-5">
-          <h3 className="font-display text-xl font-extrabold leading-tight">{kind === "gift" ? "Their practice stays theirs" : "Your members' practice stays theirs"}</h3>
+          <h3 className="font-display text-xl font-extrabold leading-tight">{kind === "gift" ? "A space that's all their own" : "Your members' practice stays theirs"}</h3>
           <p className="mt-1 text-soft">
             {kind === "gift"
-              ? "Paying for Chirp never lets you see someone's chats, moods or progress. Chats start fresh every time and are never saved."
-              : "You see only whether each code has been used and when. Never anyone's email, chats, moods or progress. Chats start fresh every time and are never saved."}
+              ? "Chats start fresh every time, so they can say what's really on their mind and practice at their own pace, day or night."
+              : "You see which codes have been used and when. Members can choose to share their practice time and skills with you, and chats are never shared or saved."}
           </p>
         </div>
       </section>
