@@ -127,7 +127,7 @@ export default function Redeem() {
               <label className="block">
                 <span className="text-sm font-bold">Your email</span>
                 <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="field mt-1" required />
-                <span className="mt-1 block text-xs text-soft">Only for logging in and app news. You&apos;ll never get a bill from Chirp.</span>
+                <span className="mt-1 block text-xs text-soft">Only for logging in and the occasional note about Chirp itself.</span>
               </label>
               <label className="mt-3 block">
                 <span className="text-sm font-bold">Password</span>

@@ -16,24 +16,23 @@ type Plan = "monthly" | "yearly";
 const COPY = {
   gift: {
     steps: [
-      { n: "1", tint: "bg-p-yellow", title: "Pick a plan and save your card", text: "Nothing is charged today. You're the billing contact, so every receipt comes to you." },
+      { n: "1", tint: "bg-p-yellow", title: "Pick a plan and save your card", text: "Choose monthly or yearly. Nothing is charged today, and you can add a personal note." },
       { n: "2", tint: "bg-p-lilac", title: "Send it or print it", text: "We can email the gift with your note, or you can hand over a printed gift card." },
-      { n: "3", tint: "bg-p-mint", title: "They open it and start practicing", text: "Billing starts the day they open it, and it goes to you. They never see a bill." },
+      { n: "3", tint: "bg-p-mint", title: "They open it and start practicing", text: "Chirp is ready the moment they open it, with calming tools and skills for any time of day." },
     ],
     faq: [
-      { q: "Who gets the billing emails?", a: "You do. Receipts, card reminders and renewal notices go only to you. The person you gave Chirp to only hears from Chirp about the app itself." },
-      { q: "Will I see what they write or practice?", a: "No. Chats start fresh every time and are never saved, and Chirp never shows a gift giver anyone's chats, moods or progress." },
+      { q: "What do they get?", a: "All of Chirp: a friendly chat guide for hard moments, 100+ quick calming tools, skill cards and short guides, ready any time of day." },
       { q: "When am I charged?", a: "Not when you buy. Your first payment is the day they open the gift, and then it renews at the plan you chose until you cancel." },
-      { q: "Can I stop paying later?", a: "Yes. Your private gift page has a Billing button where you can change your card or cancel anytime. They keep Chirp until the end of the period you paid for." },
+      { q: "Can I cancel later?", a: "Yes. Your private gift page has a Billing button where you can change your card or cancel anytime. They keep Chirp until the end of the period you paid for." },
       { q: "Who can receive Chirp?", a: "Anyone 13 or older. Chirp is not for children under 13, and everyone confirms their age when they open a gift. Chirp is a skills app, not therapy or a crisis service." },
       { q: "Can I give Chirp to more than one person?", a: "Yes. Each gift is for one person, so start a new gift for each person you'd like to give Chirp to. Each one gets its own code and gift page." },
     ],
   },
   group: {
     steps: [
-      { n: "1", tint: "bg-p-yellow", title: "Save your card and get your codes", text: "Nothing is charged today. You're the billing contact for your whole group." },
+      { n: "1", tint: "bg-p-yellow", title: "Save your card and get your codes", text: "Nothing is charged today. You get one code for each person you invite." },
       { n: "2", tint: "bg-p-lilac", title: "Hand one code to each person", text: "Give codes to clients or group members as they sign up. Print them or copy an invite." },
-      { n: "3", tint: "bg-p-mint", title: "They join and practice skills", text: "You pay for each person from the day they join. They never see a bill." },
+      { n: "3", tint: "bg-p-mint", title: "They join and practice skills", text: "They practice skills between sessions, any time of day, in a space that's all their own." },
     ],
     faq: [
       { q: "Who is this for?", a: "Counselors, therapists, DBT programs, clinics, schools and community groups that want to cover Chirp for the people they serve, so those people can practice skills between sessions." },
@@ -128,8 +127,8 @@ export default function CoverBuy({ kind }: { kind: Kind }) {
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-lg text-soft">
           {kind === "gift"
-            ? "You pay for their Chirp, and they simply use it. Every bill and receipt comes to you, so they only ever hear from Chirp about practicing skills."
-            : "Invite your clients or group members with codes. You handle billing, and they practice DBT skills between sessions without ever seeing a bill."}
+            ? "A friendly guide for stress, worries and hard conversations. They can practice calming skills any time, in a space that's all their own."
+            : "Invite your clients or group members with codes, so they can practice DBT skills between sessions, any time of day."}
         </p>
         <div className="mx-auto mt-5 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <a href="#give" className="btn btn-primary sm:!w-auto sm:px-8">
@@ -137,7 +136,7 @@ export default function CoverBuy({ kind }: { kind: Kind }) {
           </a>
         </div>
         <ul className="mt-5 flex flex-wrap justify-center gap-2" aria-label="Highlights">
-          {(kind === "gift" ? ["No charge until it's opened", "Bills go to you", "Their chats stay private", "Ages 13+"] : ["Pay only for people who join", "Bills go to you", "Chats stay private", "Ages 13+"]).map((t) => (
+          {(kind === "gift" ? ["Ready when they open it", "Practice any time", "For ages 13+"] : ["Pay only for people who join", "Chats stay private", "Ages 13+"]).map((t) => (
             <li key={t} className="chip h-9 border border-hair bg-white px-4 text-sm">
               {t}
             </li>
