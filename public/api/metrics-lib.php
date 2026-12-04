@@ -155,3 +155,17 @@ function chirpSaveSignupSource(int $uid, array $v): void
     fclose($fh);
     @chmod($f, 0600);
 }
+
+/** The same page groups /chirp-t.js uses, for a path like "/faq" or "/learn/wise-mind". */
+function chirpPathGroup(string $path): string
+{
+    $p = strtolower(rtrim(strtok($path, '?') ?: '/', '/'));
+    $seg = explode('/', $p)[1] ?? '';
+    if (in_array($seg, ['lobby', 'chat', 'tools', 'skills', 'meditate', 'mood', 'progress', 'settings', 'joy', 'listen', 'mindful'], true)) return 'app';
+    if ($seg === 'learn' && substr_count($p, '/') >= 2) return 'article';
+    $map = ['' => 'home', 'start' => 'how-it-works', 'faq' => 'faq', 'about' => 'about', 'learn' => 'articles', 'practice' => 'tips',
+        'guide' => 'guide', 'help' => 'help', 'join' => 'signup', 'login' => 'login', 'gift' => 'gift', 'sponsor' => 'gift', 'groups' => 'groups',
+        'redeem' => 'redeem', 'pro' => 'pro', 'plus' => 'plus', 'newsroom' => 'newsroom', 'press' => 'press', 'contact' => 'contact',
+        'terms' => 'legal', 'privacy' => 'legal', 'health-plans' => 'health-plans', 'ambassadors' => 'ambassadors'];
+    return $map[$seg] ?? 'other';
+}

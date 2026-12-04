@@ -8,9 +8,12 @@ declare(strict_types=1);
 const NX_MIN = 10;          // fewest visits before a page or source gets a verdict
 const NX_JOURNEY_START = '2026-12-04'; // the visit-journey counts began on this day
 
+// Pages meant for something other than a member sign-up (clinicians, partners, press, help...).
+const NX_OTHER_GOAL = ['pro', 'plus', 'press', 'newsroom', 'health-plans', 'ambassadors', 'contact', 'help', 'legal', 'login', 'app', 'signup', 'groups', 'redeem', 'gift'];
+
 const NX_GROUPS = [
     'home' => 'Home page', 'how-it-works' => 'How Chirp works', 'faq' => 'FAQ', 'about' => 'About',
-    'articles' => 'Articles list', 'article' => 'An article', 'tips' => 'Tips', 'guide' => 'How to use Chirp',
+    'articles' => 'Articles list', 'article' => 'Article pages', 'tips' => 'Tips', 'guide' => 'How to use Chirp',
     'help' => 'Help now', 'signup' => 'Sign-up page', 'login' => 'Log in', 'gift' => 'Gift Chirp',
     'groups' => 'Group codes', 'redeem' => 'Redeem a code', 'pro' => 'Chirp Pro', 'plus' => 'Partner with Chirp',
     'newsroom' => 'Newsroom', 'press' => 'Press kit', 'contact' => 'Contact', 'legal' => 'Terms or Privacy',
@@ -89,7 +92,7 @@ function nxCss(): string
 .nx{line-height:1.35}.nx p,.nx li,.nx td{line-height:1.35}.nx h2{margin:26px 0 4px;line-height:1.2}.nx h2+.sub{margin-bottom:10px}
 .nx .lead{margin:2px 0 0}.nx .card{gap:6px;padding:14px 16px;border-radius:18px}
 .nx .tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-.nx .tile .k{font-size:11px}.nx .tile .big{font-size:30px;line-height:1.05}.nx .tile .def{font-size:13.5px;color:var(--soft)}
+.nx .tile .k{font-size:11px}.nx .tile .big{font-size:30px;line-height:1.05}.nx .tile .def{font-size:13.5px;color:var(--soft);text-wrap:pretty}
 .nx .tile.web{border-top:5px solid #4b8bff}.nx .tile.trial{border-top:5px solid var(--yellow)}.nx .tile.pay{border-top:5px solid var(--green)}.nx .tile.mem{border-top:5px solid var(--purple)}.nx .tile.safe{border-top:5px solid #ff527b}.nx .tile.tech{border-top:5px solid var(--hair)}
 .nx .funnel{display:flex;flex-direction:column;gap:2px}
 .nx .step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end;padding:8px 0}
@@ -105,11 +108,12 @@ function nxCss(): string
 .nx .tablewrap{border:0;border-radius:0}.nx .card>.tablewrap{margin:0 -4px}
 .nx .v{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;white-space:nowrap}
 .nx .v.up{background:var(--p-mint);color:var(--green-ink)}.nx .v.down{background:var(--p-blush);color:var(--coral-ink)}.nx .v.mid{background:var(--field);color:var(--soft)}
-.nx .pair2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
-.nx .barcell{min-width:120px}.nx .bar{height:6px;margin-top:3px}
+.nx .stack{display:grid;gap:12px}.nx .pair2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.nx .barcell{min-width:120px;width:55%}.nx .lab{margin-right:4px}.nx small.pc{display:inline-block;min-width:3.2em;color:var(--soft);font-size:12px;margin-left:5px}.nx .bar{height:6px;margin-top:3px}
 .nx dl{margin:0;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;font-size:14px}.nx dt{font-weight:800}.nx dd{margin:0;color:var(--soft)}
+.nx .hours{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:6px}.nx .hours div{flex:1;background:var(--purple);border-radius:3px 3px 0 0;min-height:2px}.nx .hlab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--soft)}
 .nx .legend{font-size:13px;color:var(--soft)}.nx .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
-@media (max-width:600px){.nx .pair2,.nx .notes{grid-template-columns:1fr}.nx dl{grid-template-columns:1fr}.nx dd{margin-bottom:6px}.nx .tiles{grid-template-columns:1fr 1fr}.nx .tile .big{font-size:26px}.nx .barcell{min-width:90px}}
+@media (max-width:600px){.nx small.pc{display:block;margin:0;min-width:0}.nx .barcell{width:auto}.nx th,.nx td{padding:7px 5px}.nx table{font-size:13px}.nx .pair2,.nx .notes{grid-template-columns:1fr}.nx dl{grid-template-columns:1fr}.nx dd{margin-bottom:6px}.nx .tiles{grid-template-columns:1fr 1fr}.nx .tile .big{font-size:26px}.nx .barcell{min-width:90px}}
 </style>';
 }
 
@@ -121,10 +125,10 @@ function nxTile(string $cls, string $label, $value, string $def): string
 /** A verdict chip comparing a rate with the site-wide average. */
 function nxVerdict(?float $rate, ?float $avg, int $n): string
 {
-    if ($n < NX_MIN || $rate === null || !$avg) return '<span class="v mid">Too few visits</span>';
-    if ($rate >= $avg * 1.3) return '<span class="v up">Better than average</span>';
-    if ($rate <= $avg * 0.7) return '<span class="v down">Below average</span>';
-    return '<span class="v mid">About average</span>';
+    if ($n < NX_MIN || $rate === null || !$avg) return '<span class="v mid">Too few</span>';
+    if ($rate >= $avg * 1.3) return '<span class="v up">Better</span>';
+    if ($rate <= $avg * 0.7) return '<span class="v down">Worse</span>';
+    return '<span class="v mid">Average</span>';
 }
 
 /**
@@ -136,9 +140,11 @@ function nxJourneyTable(string $title, string $what, string $baseLabel, array $r
     $o = '<div class="card"><h3>' . nxH($title) . '</h3><p class="sub" style="font-size:13.5px">' . $what . '</p>';
     if (!$rows) return $o . '<p class="sub">' . $empty . '</p></div>';
     $max = max(array_column($rows, 1)) ?: 1;
-    $o .= '<div class="tablewrap"><table><tr><th>' . nxH($baseLabel) . '</th><th class="r">Visits</th><th class="r">Went to sign-up</th><th class="r">Trials</th><th class="r">Paid</th><th>Compared with average</th></tr>';
-    foreach (array_slice($rows, 0, 14) as [$label, $n, $reach, $trials, $paid]) {
-        $o .= '<tr><td class="barcell">' . nxH($label) . '<div class="bar" style="width:' . round(100 * $n / $max) . '%"></div></td><td class="r">' . nxN($n) . '</td><td class="r">' . nxN($reach) . ' <small>(' . nxPct($reach, $n) . ')</small></td><td class="r">' . nxN($trials) . '</td><td class="r">' . ($paid === null ? '–' : nxN($paid)) . '</td><td>' . nxVerdict(nxRate($reach, $n), $avg, $n) . '</td></tr>';
+    $o .= '<div class="tablewrap"><table><tr><th>' . nxH($baseLabel) . '</th><th class="r">Visits</th><th class="r">To sign-up</th><th class="r">Trials</th><th class="r">Paid</th></tr>';
+    foreach (array_slice($rows, 0, 14) as $r) {
+        [$label, $n, $reach, $trials, $paid] = $r;
+        $chip = !empty($r[5]) ? '<span class="v mid">Other goal</span>' : nxVerdict(nxRate($reach, $n), $avg, $n);
+        $o .= '<tr><td class="barcell"><span class="lab">' . nxH($label) . '</span> ' . $chip . '<div class="bar" style="width:' . round(100 * $n / $max) . '%"></div></td><td class="r">' . nxN($n) . '</td><td class="r">' . nxN($reach) . '<small class="pc">' . nxPct($reach, $n) . '</small></td><td class="r">' . nxN($trials) . '</td><td class="r">' . ($paid === null ? '–' : nxN($paid)) . '</td></tr>';
     }
     return $o . '</table></div></div>';
 }
@@ -209,7 +215,7 @@ function numbersView(): string
     $o .= '<div class="tiles">';
     $o .= nxTile('web', 'Website visits', $journeyFrom ? nxN($visits) : '–', 'Visits to playchirp.com by people who weren’t signed in. One visit = one browser tab, until it closes or sits idle 30 minutes.' . ($journeyFrom && $journeyFrom > $from ? ' Counted since ' . date('M j', strtotime($journeyFrom)) . '.' : ''));
     $o .= nxTile('trial', 'Free trials started', nxN($trials), 'People who made an account and entered a card, which starts the 14-day free trial.' . ($tr['ok'] ? '' : ' (Stripe not reachable, so this is the site’s own count.)'));
-    $o .= nxTile('pay', 'Trials that paid', $tr['ok'] ? nxN($paid) : '–', 'Of those trials, how many have been charged at least once. ' . ($running ? nxN($running) . ' trial' . ($running === 1 ? ' is' : 's are') . ' still running, so this can still grow.' : 'No trials are still running.'));
+    $o .= nxTile('pay', 'Trials that paid', $tr['ok'] ? nxN($paid) : '–', 'Of those trials, how many have been charged at least once. ' . (!$tr['ok'] ? 'Shows once Stripe is connected in Settings and keys.' : ($running ? nxN($running) . ' trial' . ($running === 1 ? ' is' : 's are') . ' still in the free 14 days, so this can still grow.' : 'None are still in the free 14 days.')));
     $o .= nxTile('mem', 'Members using Chirp today', nxN((int) ($today['m_day'] ?? 0)), 'Signed-in members who opened the app today (each phone or computer counts once).');
     $o .= '</div>';
 
@@ -248,12 +254,12 @@ function numbersView(): string
     $o .= '<div class="card bad"><h3>Not working yet</h3>' . ($bad ? '<ul><li>' . implode('</li><li>', $bad) . '</li></ul>' : '<p class="sub">Nothing stands out yet.</p>') . '</div></div>';
 
     // ---------- 4. Pages and sources ----------
-    $o .= '<h2>Which pages and sources bring sign-ups</h2><p class="sub">“Went to sign-up” means the visit later opened the sign-up page. “Trials” and “Paid” are people who signed up after that visit. Average for the whole site: <b>' . ($avgReach === null ? '–' : round(100 * $avgReach) . '%') . '</b> of visits go to the sign-up page.</p>';
+    $o .= '<h2>Which pages and sources bring sign-ups</h2><p class="sub">“To sign-up” = visits that later opened the sign-up page. “Trials” and “Paid” are people who signed up after that visit. “Other goal” marks pages for clinicians, partners, press or help, which aren’t meant to lead to a member sign-up. “Better” or “Worse” compares with the whole site, where <b>' . ($avgReach === null ? '–' : round(100 * $avgReach) . '%') . '</b> of visits go to the sign-up page.</p>';
     $pb = $paidBy('land');
     $trialLand = nxPrefix($t, 'trial_land');
     $rows = [];
-    foreach (nxPrefix($t, 'v_land') as $k => $n) $rows[] = [nxGroup($k), $n, $g('v_signup_land:' . $k), max((int) ($trialLand[$k] ?? 0), $pb[$k]['t'] ?? 0), $tr['ok'] ? (int) ($pb[$k]['p'] ?? 0) : null];
-    $o .= '<div class="pair2">' . nxJourneyTable('First page of the visit', 'The page people arrived on.', 'Arrived on', $rows, $avgReach, 'No visits counted yet.');
+    foreach (nxPrefix($t, 'v_land') as $k => $n) $rows[] = [nxGroup($k), $n, $g('v_signup_land:' . $k), max((int) ($trialLand[$k] ?? 0), $pb[$k]['t'] ?? 0), $tr['ok'] ? (int) ($pb[$k]['p'] ?? 0) : null, in_array($k, NX_OTHER_GOAL, true)];
+    $o .= '<div class="stack">' . nxJourneyTable('First page of the visit', 'The page people arrived on.', 'Arrived on', $rows, $avgReach, 'No visits counted yet.');
     $pb = $paidBy('src');
     $trialSrc = nxPrefix($t, 'trial_src');
     $rows = [];
@@ -264,8 +270,8 @@ function numbersView(): string
     $trialSeen = nxPrefix($t, 'trial_seen');
     $cta = nxPrefix($t, 'v_cta');
     $rows = [];
-    foreach ($seen as $k => $n) if ($k !== 'signup' && $k !== 'app') $rows[] = [nxGroup($k), $n, $g('v_signup_seen:' . $k), max((int) ($trialSeen[$k] ?? 0), $pb[$k]['t'] ?? 0), $tr['ok'] ? (int) ($pb[$k]['p'] ?? 0) : null];
-    $o .= '<div class="pair2" style="margin-top:12px">' . nxJourneyTable('Pages that help people decide', 'Every page a visit looked at before the sign-up page, anywhere in the visit.', 'Looked at', $rows, $avgReach, 'No visits counted yet.');
+    foreach ($seen as $k => $n) if (!in_array($k, ['signup', 'app', 'login'], true)) $rows[] = [nxGroup($k), $n, $g('v_signup_seen:' . $k), max((int) ($trialSeen[$k] ?? 0), $pb[$k]['t'] ?? 0), $tr['ok'] ? (int) ($pb[$k]['p'] ?? 0) : null, in_array($k, NX_OTHER_GOAL, true)];
+    $o .= '<div class="stack" style="margin-top:12px">' . nxJourneyTable('Pages that help people decide', 'Every page a visit looked at before the sign-up page, anywhere in the visit.', 'Looked at', $rows, $avgReach, 'No visits counted yet.');
 
     $exits = [];
     foreach (nxPrefix($t, 'v_exit') as $k => $n) {
@@ -275,11 +281,11 @@ function numbersView(): string
     arsort($exits);
     $ex = '<div class="card"><h3>Where visits end</h3><p class="sub" style="font-size:13.5px">The last page before the visitor closed the tab or went elsewhere. “Of visits” = share of visits that saw the page and ended there.</p>';
     if ($exits) {
-        $ex .= '<div class="tablewrap"><table><tr><th>Left from</th><th class="r">Visits ended</th><th class="r">Of visits</th><th class="r">Start-trial clicks</th></tr>';
+        $ex .= '<div class="tablewrap"><table><tr><th>Left from</th><th class="r">Ended here</th><th class="r">Of visits</th><th class="r">Trial clicks</th></tr>';
         foreach (array_slice($exits, 0, 14, true) as $k => $n) $ex .= '<tr><td>' . nxH(nxGroup($k)) . '</td><td class="r">' . nxN($n) . '</td><td class="r">' . nxPct($n, (int) ($seen[$k] ?? 0)) . '</td><td class="r">' . nxN($cta[$k] ?? 0) . '</td></tr>';
-        $ex .= '</table></div><p class="sub" style="font-size:12.5px">“Start-trial clicks” = visits that pressed a button or link to the sign-up page on that page.</p>';
+        $ex .= '</table></div><p class="sub" style="font-size:12.5px">“Trial clicks” = visits that pressed a button or link to the sign-up page on that page.</p>';
     } else $ex .= '<p class="sub">No visits counted yet.</p>';
-    $o .= $ex . '</div></div>';
+    $o .= '</div><div class="pair2" style="margin-top:12px">' . $ex . '</div>';
 
     // Next steps + devices
     $next = [];
@@ -289,18 +295,20 @@ function numbersView(): string
     }
     $dev = [];
     foreach (nxPrefix($t, 'v_dev') as $k => $n) $dev[] = [ucfirst($k), $n, $g('v_signup_dev:' . $k), $g('trial_dev:' . $k), null];
-    $o .= '<div class="pair2" style="margin-top:12px">' . nxSimpleTable('Most common next clicks', 'Where people went from one page to the next, within a visit.', $next, 12, 'No visits counted yet.', 'Times')
-        . nxJourneyTable('Phone, tablet or computer', 'Screen size at the start of the visit (phone = under 640 pixels wide).', 'Device', $dev, $avgReach, 'No visits counted yet.') . '</div>';
+    $o .= nxSimpleTable('Most common next clicks', 'Where people went from one page to the next, within a visit.', $next, 12, 'No visits counted yet.', 'Times') . '</div>';
+    $o .= '<div class="stack" style="margin-top:12px">' . nxJourneyTable('Phone, tablet or computer', 'Screen size at the start of the visit (phone = under 640 pixels wide).', 'Device', $dev, $avgReach, 'No visits counted yet.') . '</div>';
 
     // Other goals
     $goals = [
-        ['Gift Chirp: visits that saw the gift page', (int) ($seen['gift'] ?? 0), 'Went to pay for a gift', $g('gift_start'), 'Gift paid', $g('gift_done')],
-        ['Chirp Pro: visits that saw /pro', (int) ($seen['pro'] ?? 0), 'Sent “Request setup”', $g('pro_request'), 'Clinicians signed in', $g('pro_signin')],
-        ['Partners: visits that saw /plus', (int) ($seen['plus'] ?? 0), 'Sent a partner request', $g('partner_request'), '', null],
-        ['Press: visits that saw the press pages', (int) ($seen['press'] ?? 0) + (int) ($seen['newsroom'] ?? 0), 'Sent a press request', $g('press_request'), '', null],
+        ['Gift Chirp', [[(int) ($seen['gift'] ?? 0), 'visits saw the gift page'], [$g('gift_start'), 'went on to pay'], [$g('gift_done'), 'gifts paid']]],
+        ['Chirp Pro', [[(int) ($seen['pro'] ?? 0), 'visits saw /pro'], [$g('pro_request'), 'sent “Request setup”'], [$g('pro_signin'), 'clinician sign-ins']]],
+        ['Partners', [[(int) ($seen['plus'] ?? 0), 'visits saw /plus'], [$g('partner_request'), 'partner requests sent']]],
+        ['Press', [[(int) ($seen['press'] ?? 0) + (int) ($seen['newsroom'] ?? 0), 'visits saw the newsroom or press kit'], [$g('press_request'), 'press requests sent']]],
     ];
-    $gt = '<div class="card" style="margin-top:12px"><h3>Other goals</h3><p class="sub" style="font-size:13.5px">Not member sign-ups, but things you want visitors to do.</p><div class="tablewrap"><table><tr><th></th><th class="r">Visits</th><th>Then</th><th class="r">Count</th><th>Then</th><th class="r">Count</th></tr>';
-    foreach ($goals as [$a, $n, $b, $bn, $c, $cn]) $gt .= '<tr><td>' . nxH($a) . '</td><td class="r">' . nxN($n) . '</td><td>' . nxH($b) . '</td><td class="r">' . nxN($bn) . '</td><td>' . nxH($c) . '</td><td class="r">' . ($cn === null ? '' : nxN($cn)) . '</td></tr>';
+    $gt = '<div class="card" style="margin-top:12px"><h3>Other goals</h3><p class="sub" style="font-size:13.5px">Not member sign-ups, but other things you want visitors to do.</p><div class="tablewrap"><table>';
+    foreach ($goals as [$name, $parts]) {
+        $gt .= '<tr><td><b>' . nxH($name) . '</b></td><td>' . implode(' <span style="color:var(--soft)">→</span> ', array_map(fn($p) => '<b>' . nxN($p[0]) . '</b> ' . nxH($p[1]), $parts)) . '</td></tr>';
+    }
     $o .= $gt . '</table></div></div>';
 
     // ---------- 5. Members ----------
@@ -314,12 +322,11 @@ function numbersView(): string
     $o .= nxTile('mem', 'Today', nxN((int) ($today['m_day'] ?? 0)), 'Members who opened the app today.');
     $o .= nxTile('mem', 'This week', nxN($sum($wk, 'm_week')), 'Members who opened the app since Monday, ' . date('M j', strtotime($mon)) . '.');
     $o .= nxTile('mem', 'This month', nxN($sum($mo, 'm_month')), 'Members who opened the app since ' . date('M j', strtotime($month1)) . '.');
-    $o .= nxTile('mem', 'Average per day', number_format($g('m_day') / $range, 1), 'Members using the app on an average day, over the ' . $range . ' days shown.');
     $o .= nxTile('mem', 'Chats started', nxN($g('chat_start')), nxN($g('chat_msg')) . ' messages sent to Chirp in total. A chat = a new conversation with Ask Chirp.');
     $o .= nxTile('mem', 'Skills practiced', nxN(array_sum(nxPrefix($t, 'practiced'))), 'Times a member marked a skill card as practiced.');
-    $o .= nxTile('mem', 'Meditations', nxN($g('listen_start_all')), 'Meditations started. ' . nxPct($g('listen_done_all'), $g('listen_start_all')) . ' were played to the end.');
-    $o .= nxTile('mem', 'Moods logged', nxN(array_sum(nxPrefix($t, 'mood'))), nxN($g('mood_skip')) . ' times someone skipped the mood check.');
-    $o .= nxTile('safe', 'Safety alerts', nxN($g('chat_risk:urgent') + $g('chat_ai_risk:urgent')), 'Chats where Chirp showed the crisis card (988, text 741741, 911). ' . nxN($g('chat_risk:concern') + $g('chat_ai_risk:concern')) . ' more showed a gentler check-in.');
+    $o .= nxTile('mem', 'Meditations', nxN($g('listen_start_all')), $g('listen_start_all') ? 'Meditations started. ' . nxPct($g('listen_done_all'), $g('listen_start_all')) . ' were played to the end.' : 'Meditations started. None were started in this period.');
+    $o .= nxTile('mem', 'Moods logged', nxN(array_sum(nxPrefix($t, 'mood'))), 'Times a member picked a mood in the mood check' . ($g('mood_skip') ? ' (' . nxN($g('mood_skip')) . ' skipped it).' : '.'));
+    $o .= nxTile('safe', 'Safety alerts', nxN($g('chat_risk:urgent') + $g('chat_ai_risk:urgent')), 'Chats where Chirp showed the crisis card (988, text 741741, 911). ' . nxN($g('chat_risk:concern') + $g('chat_ai_risk:concern')) . ' more chats got a gentler check-in.');
     $o .= '</div>';
 
     // Daily chart
@@ -344,23 +351,44 @@ function numbersView(): string
     $svg .= '</svg>';
     $o .= '<div class="card" style="margin-top:12px"><h3>Day by day</h3><p class="legend"><i style="background:#4b8bff"></i>Website visits<i style="background:#7b3ff2"></i>Members using the app<i style="background:#e0b000"></i>Free trials started</p>' . $svg . '</div>';
 
-    // Details
-    $hours = [];
-    for ($x = 0; $x < 24; $x++) $hours[date('g a', mktime($x, 0))] = (int) ($t['hour:' . $x] ?? 0);
+    // Details (empty lists are named in one line instead of showing empty cards)
+    $nice = function (array $rows): array {
+        $o = [];
+        foreach ($rows as $k => $n) $o[ucfirst(str_replace(['-', '_'], ' ', (string) $k))] = $n;
+        return $o;
+    };
     $medRows = [];
     $listens = nxPrefix($t, 'listen_done');
-    foreach (nxPrefix($t, 'listen_start') as $id => $s) $medRows[$id . ' (' . nxPct($listens[$id] ?? 0, $s) . ' finished)'] = $s;
+    foreach (nxPrefix($t, 'listen_start') as $id => $s) $medRows[ucfirst(str_replace('-', ' ', $id)) . ' (' . nxPct($listens[$id] ?? 0, $s) . ' finished)'] = $s;
+    $pages = [];
+    foreach (nxPrefix($t, 'pv') as $path => $n) $pages[nxGroup(chirpPathGroup($path)) . '  ' . $path] = $n;
+    $lists = [
+        ['Skills marked practiced', 'Skill cards members marked as practiced.', $nice(nxPrefix($t, 'practiced'))],
+        ['Skills Chirp suggested in chat', 'Skills Chirp named in its chat replies (up to 3 per reply).', $nice(nxPrefix($t, 'chat_skill'))],
+        ['Moods members picked', 'From the mood check.', $nice(nxPrefix($t, 'mood'))],
+        ['Meditations started', 'With the share that played to the end.', $medRows],
+        ['Articles opened', 'Anyone who opened an article, members and visitors.', $nice(nxPrefix($t, 'article'))],
+        ['Right-now finder picks', 'Choices on the Help now page.', $nice(nxPrefix($t, 'sos'))],
+        ['Practices used', 'Breathing and other practices started.', $nice(nxPrefix($t, 'practice'))],
+        ['Page views (everyone)', 'Every time a page of the app or main site opened, by members and visitors together. /pro, /plus and press pages are counted in the journey above.', $pages],
+    ];
     $o .= '<h2>Details</h2><p class="sub">What members chose inside the app, plus page views for the whole site.</p><div class="cols" style="margin-top:0">';
-    $o .= nxSimpleTable('Skills marked practiced', 'Skill cards members marked as practiced.', nxPrefix($t, 'practiced'), 15);
-    $o .= nxSimpleTable('Skills Chirp suggested in chat', 'Skills Chirp named in its chat replies (up to 3 per reply).', nxPrefix($t, 'chat_skill'), 15);
-    $o .= nxSimpleTable('Moods members picked', 'From the mood check.', nxPrefix($t, 'mood'));
-    $o .= nxSimpleTable('Meditations started', 'With the share that played to the end.', $medRows, 15);
-    $o .= nxSimpleTable('Articles opened', 'Anyone who opened an article, members and visitors.', nxPrefix($t, 'article'), 15);
-    $o .= nxSimpleTable('Right-now finder picks', 'Choices on the Help now page.', nxPrefix($t, 'sos'));
-    $o .= nxSimpleTable('Practices used', 'Breathing and other practices started.', nxPrefix($t, 'practice'));
-    $o .= nxSimpleTable('Page views (everyone)', 'Every time any page of the Chirp app or site opened, by members and visitors together. Pages like /pro and /plus are counted in the journey above instead.', nxPrefix($t, 'pv'), 15, 'Nothing counted yet in this period.', 'Views');
-    $o .= nxSimpleTable('Time of day', 'When browsers first opened Chirp each day, in the visitor’s own local time.', $hours, 24);
+    $none = [];
+    foreach ($lists as [$title, $what, $rows]) {
+        if (!$rows) { $none[] = $title; continue; }
+        $o .= nxSimpleTable($title, $what, $rows, 12, '', $title === 'Page views (everyone)' ? 'Views' : 'Count');
+    }
+    $hours = [];
+    for ($x = 0; $x < 24; $x++) $hours[$x] = (int) ($t['hour:' . $x] ?? 0);
+    if (array_sum($hours)) {
+        $hm = max($hours) ?: 1;
+        $bars = '';
+        foreach ($hours as $x => $n) $bars .= '<div style="height:' . max(2, round(100 * $n / $hm)) . '%" title="' . date('g a', mktime($x, 0)) . ': ' . $n . '"></div>';
+        $busiest = array_search(max($hours), $hours, true);
+        $o .= '<div class="card"><h3>Time of day</h3><p class="sub" style="font-size:13.5px">When browsers first opened Chirp each day, in each person’s own local time. Busiest: <b>' . date('g a', mktime($busiest, 0)) . ' to ' . date('g a', mktime(($busiest + 1) % 24, 0)) . '</b>.</p><div class="hours">' . $bars . '</div><div class="hlab"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>11 pm</span></div></div>';
+    } else $none[] = 'Time of day';
     $o .= '</div>';
+    if ($none) $o .= '<p class="sub" style="font-size:13.5px;margin-top:8px">Nothing counted yet in this period for: ' . nxH(implode(', ', $none)) . '.</p>';
 
     // Whole site + behind the scenes
     $o .= '<h2>Whole site and behind the scenes</h2><div class="tiles">';
@@ -421,7 +449,7 @@ function nxInsights(array $t, int $visits, int $two, int $reach, int $accounts, 
         foreach ([['v_seen', 'v_signup_seen', 'Visits that look at <b>%s</b>', 'nxGroup'], ['v_land', 'v_signup_land', 'Visits that start on <b>%s</b>', 'nxGroup'], ['v_src', 'v_signup_src', 'Visitors from <b>%s</b>', 'nxSource']] as [$base, $hit, $txt, $fn]) {
             $best = null; $worst = null;
             foreach (nxPrefix($t, $base) as $k => $n) {
-                if ($n < NX_MIN || in_array($k, ['signup', 'app', 'login'], true)) continue;
+                if ($n < NX_MIN || ($base !== 'v_src' && in_array($k, NX_OTHER_GOAL, true))) continue;
                 $r = $g($hit . ':' . $k) / $n;
                 if ($r >= $avg * 1.3 && (!$best || $r > $best[1])) $best = [$k, $r];
                 if ($r <= $avg * 0.7 && (!$worst || $r < $worst[1])) $worst = [$k, $r];
@@ -435,7 +463,7 @@ function nxInsights(array $t, int $visits, int $two, int $reach, int $accounts, 
     foreach (nxPrefix($t, 'v_exit') as $k => $n) {
         $seen = $g('v_seen:' . $k);
         $left = max(0, $n - $g('v_back:' . $k));
-        if ($seen >= NX_MIN && $k !== 'signup') $exits[$k] = $left / $seen;
+        if ($seen >= NX_MIN && !in_array($k, NX_OTHER_GOAL, true)) $exits[$k] = $left / $seen;
     }
     if ($exits) {
         arsort($exits);
