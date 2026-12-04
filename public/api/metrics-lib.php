@@ -113,3 +113,59 @@ function chirpCheckAnthropicKey(string $key): string
     curl_close($ch);
     return $code === 200 ? 'ok' : (in_array($code, [401, 403], true) ? 'rejected' : 'unreachable');
 }
+
+// ---------- Sign-up sources (which pages a visit saw before signing up) ----------
+// Only page groups and a referrer category (e.g. "faq", "google") are kept, linked to the
+// account number so trials that later pay can be traced back to the pages that helped.
+// No URLs with personal details, IP addresses or device IDs. File: chirp-data/signup-sources.json
+
+/** Keep only safe, short page-group words from the visit info the browser sent. */
+function chirpCleanVisit($v): ?array
+{
+    if (!is_array($v)) return null;
+    $w = fn($s) => is_string($s) && preg_match('/^[a-z0-9][a-z0-9.\-]{0,39}$/', $s) ? $s : '';
+    $seen = [];
+    foreach (array_slice(is_array($v['seen'] ?? null) ? $v['seen'] : [], 0, 20) as $s) if ($w($s) !== '') $seen[] = $w($s);
+    $land = $w($v['land'] ?? '');
+    if ($land === '') return null;
+    return ['land' => $land, 'src' => $w($v['src'] ?? '') ?: 'direct', 'dev' => in_array($v['dev'] ?? '', ['phone', 'tablet', 'desktop'], true) ? $v['dev'] : '', 'seen' => array_values(array_unique($seen))];
+}
+
+function chirpSignupSources(): array
+{
+    $f = chirpDataDir() . '/signup-sources.json';
+    return is_file($f) ? (json_decode((string) @file_get_contents($f), true) ?: []) : [];
+}
+
+function chirpSaveSignupSource(int $uid, array $v): void
+{
+    $f = chirpDataDir() . '/signup-sources.json';
+    $fh = @fopen($f, 'c+');
+    if (!$fh) return;
+    if (flock($fh, LOCK_EX)) {
+        $raw = stream_get_contents($fh);
+        $all = $raw ? (json_decode($raw, true) ?: []) : [];
+        $all[(string) $uid] = $v + ['t' => time()];
+        ftruncate($fh, 0);
+        rewind($fh);
+        fwrite($fh, json_encode($all));
+        fflush($fh);
+        flock($fh, LOCK_UN);
+    }
+    fclose($fh);
+    @chmod($f, 0600);
+}
+
+/** The same page groups /chirp-t.js uses, for a path like "/faq" or "/learn/wise-mind". */
+function chirpPathGroup(string $path): string
+{
+    $p = strtolower(rtrim(strtok($path, '?') ?: '/', '/'));
+    $seg = explode('/', $p)[1] ?? '';
+    if (in_array($seg, ['lobby', 'chat', 'tools', 'skills', 'meditate', 'mood', 'progress', 'settings', 'joy', 'listen', 'mindful'], true)) return 'app';
+    if ($seg === 'learn' && substr_count($p, '/') >= 2) return 'article';
+    $map = ['' => 'home', 'start' => 'how-it-works', 'faq' => 'faq', 'about' => 'about', 'learn' => 'articles', 'practice' => 'tips',
+        'guide' => 'guide', 'help' => 'help', 'join' => 'signup', 'login' => 'login', 'gift' => 'gift', 'sponsor' => 'gift', 'groups' => 'groups',
+        'redeem' => 'redeem', 'pro' => 'pro', 'plus' => 'plus', 'newsroom' => 'newsroom', 'press' => 'press', 'contact' => 'contact',
+        'terms' => 'legal', 'privacy' => 'legal', 'health-plans' => 'health-plans', 'ambassadors' => 'ambassadors'];
+    return $map[$seg] ?? 'other';
+}

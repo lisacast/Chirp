@@ -7,7 +7,7 @@ import Mascot from "@/components/Mascot";
 import PlanPicker, { PLANS, type Plan } from "@/components/PlanPicker";
 import { accountPost, forgetAccount } from "@/lib/account";
 import { updateProfile } from "@/lib/profile";
-import { track } from "@/lib/track";
+import { track, visitInfo } from "@/lib/track";
 
 export default function Join() {
   const [plan, setPlan] = useState<Plan>("monthly");
@@ -45,7 +45,7 @@ export default function Join() {
     setError("");
     if (nickname.trim()) updateProfile({ nickname: nickname.trim().slice(0, 30) });
     track("join_submit");
-    const r = await accountPost<{ url?: string; next?: string; ok?: boolean }>("signup", { email, password: pass, plan, age13: age, terms });
+    const r = await accountPost<{ url?: string; next?: string; ok?: boolean }>("signup", { email, password: pass, plan, age13: age, terms, visit: visitInfo() });
     forgetAccount();
     if (r.url) location.href = r.url;
     else if (r.next) location.href = r.next;
