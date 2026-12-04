@@ -2,6 +2,7 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import { artEmoji } from "@/components/Art";
 import Mascot from "@/components/Mascot";
+import JoinNudge from "@/components/JoinNudge";
 import PageHeader, { SectionHeader } from "@/components/PageHeader";
 import { ART, articleTheme, sectionTheme, THEMES } from "@/data/art";
 import { ARTICLES, readMinutes, SECTIONS } from "@/data/articles";
@@ -20,7 +21,7 @@ export default function LearnPage() {
   const picks = [ARTICLES[9], ARTICLES[17], ARTICLES[13]];
   return (
     <Shell gated={false} width="wide">
-      <PageHeader art={ART.learn} kicker={`${ARTICLES.length} short guides to DBT skills`} title="Learn DBT skills" />
+      <PageHeader art={ART.learn} kicker={`${ARTICLES.length} free guides to DBT skills. Read and share any of them.`} title="Articles" />
 
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <Link href={`/learn/${lead.slug}`} className="flex flex-col justify-between gap-6 rounded-[28px] bg-p-yellow p-6 hover:ring-2 hover:ring-yellow sm:flex-row sm:items-center sm:p-8">
@@ -73,6 +74,20 @@ export default function LearnPage() {
           </section>
         );
       })}
+
+      <section className="mt-10 grid gap-3 sm:grid-cols-2">
+        <a href="/newsroom/#articles" className="card flex flex-col gap-1 p-5 hover:border-[#d9d6ce]">
+          <span className="kicker">Newsroom</span>
+          <span className="font-display text-xl font-extrabold leading-[1.2]">Stories about Chirp and DBT research</span>
+          <span className="text-sm leading-[1.35] text-soft">Feature stories and news releases, free to share or republish with a link back to Chirp.</span>
+        </a>
+        <a href="/practice/" className="card flex flex-col gap-1 p-5 hover:border-[#d9d6ce]">
+          <span className="kicker">Tips and practices</span>
+          <span className="font-display text-xl font-extrabold leading-[1.2]">Quick tips and a breathing pacer</span>
+          <span className="text-sm leading-[1.35] text-soft">Small habits for hard days and a guided breath you can use right now, no account needed.</span>
+        </a>
+      </section>
+      <JoinNudge title="Ready to practice these skills in real life?" text="Tell Chirp what's going on and it walks you through a skill that fits, one step at a time. Free for 14 days." />
     </Shell>
   );
 }

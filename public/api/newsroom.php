@@ -31,6 +31,39 @@ foreach (array_merge($p['releases'] ?? [], $p['features'] ?? [], $library) as $d
 if (isset($_GET['dl'])) pressTextDownload((string) $_GET['dl'], $docs);
 if (isset($_GET['img'])) pressImage((string) $_GET['img'], isset($_GET['save']));
 
+// One article or release on its own page, so it can be shared with a proper link preview.
+if (isset($_GET['a']) && isset($docs[(string) $_GET['a']])) {
+    $d = $docs[(string) $_GET['a']];
+    $url = 'https://playchirp.com/newsroom/?a=' . rawurlencode($d['slug']);
+    $isRelease = in_array($d, $p['releases'] ?? [], true);
+    $src = '';
+    if (!empty($d['sources'])) {
+        $src = '<h2 class="srch">Sources</h2><ol class="src">';
+        foreach ($d['sources'] as $x) $src .= '<li>' . $h($x) . '</li>';
+        $src .= '</ol>';
+    }
+    $e = 'rawurlencode';
+    $share = '<div class="row share"><a class="btn sm" href="https://www.facebook.com/sharer/sharer.php?u=' . $e($url) . '" target="_blank" rel="noopener">Share on Facebook</a>'
+        . '<a class="btn sm ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=' . $e($url) . '" target="_blank" rel="noopener">LinkedIn</a>'
+        . '<a class="btn sm ghost" href="mailto:?subject=' . $e($d['title']) . '&amp;body=' . $e($d['title'] . "\n" . $url) . '">Email</a>'
+        . '<button class="btn sm ghost" type="button" data-copy="' . $h($d['slug']) . '">Copy text</button></div>';
+    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        . '<title>' . $h($d['title']) . ' · Chirp</title><meta name="description" content="' . $h($d['dek']) . '">'
+        . '<link rel="icon" href="/chirp-icon-v3.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><link rel="canonical" href="' . $h($url) . '">'
+        . chirpOgTags($url, $d['title'], $d['dek'], 'chirp-og-news.png', 'Chirp press room')
+        . '<style>' . pressCss() . '.one{max-width:720px;margin:0 auto;padding:18px 0 8px}.one h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:6px 0 10px}.one .dek{font-size:18px;line-height:1.35}.one .body{font-size:17px;line-height:1.5}.one .body h4{font-size:18px}.srch{font-size:18px;margin:22px 0 8px}.share{margin:14px 0 18px}.back{font-weight:700;font-size:15px}</style></head><body>'
+        . '<header class="bar"><a class="brand" href="/"><img src="/mascot-128.png" alt="" width="36" height="36"><b>Chirp</b></a><a class="btn ghost sm" href="/learn/">Read free DBT articles</a></header><main><article class="one">'
+        . '<a class="back" href="/newsroom/#' . ($isRelease ? 'releases' : 'articles') . '">← All news and articles</a>'
+        . '<div class="kind" style="margin-top:14px">' . ($isRelease ? 'News release' : 'Article') . (!empty($d['date']) ? ' · ' . $h($d['date']) : '') . '</div>'
+        . '<h1>' . $h($d['title']) . '</h1><p class="dek">' . $h($d['dek']) . '</p>' . $share
+        . '<div class="body">' . pressFormat($h, $d['body']) . $src . '</div>' . $share
+        . '<p class="note">' . $h($usage) . '</p>'
+        . '<textarea hidden id="t-' . $h($d['slug']) . '">' . $h($d['full']) . '</textarea>'
+        . '<section class="card tint" style="margin-top:22px"><h2>Want to try the skills?</h2><p>Chirp is a friendly DBT skills coach for ages 13 and up. Tell it what\'s going on and it walks you through a skill that fits.</p><div class="row"><a class="btn sm" href="/start/">See how Chirp works</a><a class="btn sm ghost" href="/join/">Start a 14-day free trial</a></div></section>'
+        . '</article></main>' . pressFoot() . pressScript() . '<script src="/pro?asset=tidy&amp;v=3"></script></body></html>';
+    exit;
+}
+
 $facts = '';
 foreach (array_slice($p['facts'] ?? [], 0, 10) as $f) $facts .= '<div class="fact"><b>' . $h($f['k']) . '</b><span>' . $h($f['v']) . '</span></div>';
 

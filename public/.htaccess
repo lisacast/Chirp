@@ -21,10 +21,10 @@ RewriteRule ^plus/([a-z0-9-]+)/?$ api/plus.php?org=$1 [L,QSA]
 # Press page and request form at /press
 RewriteRule ^press/?$ api/press.php [L,QSA]
 
-# Members-only pages: without a sign-in cookie, go to the log in page.
-# /learn is public on purpose: the articles are what Google and AI assistants read.
+# Members-only pages: without a sign-in cookie, go to /start (how Chirp works, then the free trial).
+# /learn (articles) and /practice (tips) are public on purpose.
 RewriteCond %{HTTP_COOKIE} !(^|;\s*)chirp_s= [NC]
-RewriteRule ^(lobby|chat|tools|skills|meditate|mood|practice|progress|settings|mindful|joy|listen)(/.*)?$ /login/ [R=302,L]
+RewriteRule ^(lobby|chat|tools|skills|meditate|mood|progress|settings|mindful|joy|listen)(/.*)?$ /start/?from=members [R=302,L]
 
 # Block the vendor folder entirely
 RewriteRule ^api/vendor(/|$) - [F,L]

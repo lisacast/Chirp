@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import Shell from "@/components/Shell";
+import MemberLink, { MembersChip } from "@/components/MemberLink";
+import JoinNudge from "@/components/JoinNudge";
 import BreathScene from "@/components/BreathScene";
 import PageHeader from "@/components/PageHeader";
 import { ART } from "@/data/art";
@@ -20,31 +21,31 @@ const PATTERNS = [
 
 export default function PracticePage() {
   return (
-    <Shell width="wide">
+    <Shell gated={false} width="wide">
       <PageHeader art={ART.practice} kicker="Small habits that make hard days easier" title="Tips & practices" />
       <Breathe />
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        <Link href="/mindful" className="card flex items-center gap-4 p-5 hover:border-[#d9d6ce]">
+        <MemberLink href="/mindful" className="card flex items-center gap-4 p-5 hover:border-[#d9d6ce]">
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-p-sky text-ink">
             <LeafIcon />
           </span>
           <span className="flex-1">
-            <span className="block text-lg font-bold text-oxford">Timed mindful exercises</span>
+            <span className="block text-lg font-bold text-oxford">Timed mindful exercises<MembersChip /></span>
             <span className="text-sm text-muted">2-minute distraction, 3-minute grounding, 5-minute Wise Mind</span>
           </span>
           <ChevronIcon />
-        </Link>
-        <Link href="/joy" className="card flex items-center gap-4 p-5 hover:border-[#d9d6ce]">
+        </MemberLink>
+        <MemberLink href="/joy" className="card flex items-center gap-4 p-5 hover:border-[#d9d6ce]">
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-sun text-oxford">
             <SunIcon />
           </span>
           <span className="flex-1">
-            <span className="block text-lg font-bold text-oxford">Joy finder</span>
+            <span className="block text-lg font-bold text-oxford">Joy finder<MembersChip /></span>
             <span className="text-sm text-muted">Hundreds of ideas for something pleasant to do today</span>
           </span>
           <ChevronIcon />
-        </Link>
+        </MemberLink>
       </div>
 
       {TIP_GROUPS.map((g) => (
@@ -59,9 +60,9 @@ export default function PracticePage() {
                   <span className="mt-1 font-extrabold text-oxford">{t.title}</span>
                   <span className="mt-1 flex-1 text-[0.95rem] text-ink">{t.body}</span>
                   {s && (
-                    <Link href={`/skills/${s.id}`} className="mt-3 text-sm font-bold text-blue underline">
+                    <MemberLink href={`/skills/${s.id}`} className="mt-3 text-sm font-bold text-blue underline" tag>
                       Skill: {s.name}
-                    </Link>
+                    </MemberLink>
                   )}
                 </li>
               );
@@ -69,6 +70,7 @@ export default function PracticePage() {
           </ul>
         </section>
       ))}
+      <JoinNudge title="Want help picking the right skill in the moment?" text="Tell Chirp what's going on and it suggests a skill that fits, then walks you through it step by step. Free for 14 days." />
     </Shell>
   );
 }

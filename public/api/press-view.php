@@ -15,7 +15,7 @@ function pressDocs(callable $h, string $id, string $title, string $intro, array 
         }
         $o .= '<article class="card doc"><div class="kind">' . $h($kind) . (!empty($d['date']) ? ' · ' . $h($d['date']) : '') . '</div><h3>' . $h($d['title']) . '</h3><p class="dek">' . $h($d['dek']) . '</p>'
             . '<details><summary>Read it here</summary><div class="body">' . pressFormat($h, $d['body']) . $src . '</div></details>'
-            . '<div class="row"><button class="btn sm" type="button" data-copy="' . $h($d['slug']) . '">Copy text</button><a class="btn sm ghost" href="' . $base . '?dl=' . $h($d['slug']) . '">Download .txt</a></div>'
+            . '<div class="row">' . ($base === '/newsroom/' ? '<a class="btn sm" href="/newsroom/?a=' . $h($d['slug']) . '">Open and share</a>' : '') . '<button class="btn sm' . ($base === '/newsroom/' ? ' ghost' : '') . '" type="button" data-copy="' . $h($d['slug']) . '">Copy text</button><a class="btn sm ghost" href="' . $base . '?dl=' . $h($d['slug']) . '">Download .txt</a></div>'
             . '<textarea hidden id="t-' . $h($d['slug']) . '">' . $h($d['full']) . '</textarea></article>';
     }
     return $o . '</div></section>';

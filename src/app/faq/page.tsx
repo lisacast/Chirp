@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
+import MemberLink from "@/components/MemberLink";
 import PageHeader from "@/components/PageHeader";
 import { ART } from "@/data/art";
 import { faqGraph, ldJson, pageMeta } from "@/lib/seo";
@@ -131,9 +132,9 @@ export default function FaqPage() {
         </Link>
         .
       </p>
-      <Link href="/lobby" className="btn btn-coral mt-6">
+      <MemberLink href="/lobby/" className="btn btn-coral mt-6">
         I&apos;m ready now
-      </Link>
+      </MemberLink>
     </Shell>
   );
 }

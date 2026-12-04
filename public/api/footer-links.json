@@ -7,12 +7,16 @@
       "title": "Chirp",
       "links": [
         [
-          "/guide/",
+          "/start/",
           "How Chirp works"
         ],
         [
           "/learn/",
-          "Learn DBT skills"
+          "Articles"
+        ],
+        [
+          "/practice/",
+          "Tips and practices"
         ],
         [
           "/gift/",
@@ -49,8 +53,8 @@
       "title": "Help",
       "links": [
         [
-          "/practice/",
-          "Tips and practices"
+          "/guide/",
+          "User guide"
         ],
         [
           "/faq/",

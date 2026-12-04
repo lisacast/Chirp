@@ -53,6 +53,13 @@ const NAV: NavItem[] = [
   { href: "/progress", label: "Progress", Icon: StarIcon, feature: "progress" },
 ];
 
+// Public pages anyone can open, shown in the signed-out header.
+const PUBLIC_NAV: [string, string][] = [
+  ["/start/", "How it works"],
+  ["/learn/", "Articles"],
+  ["/practice/", "Tips"],
+];
+
 const TABS = ["/lobby", "/tools", "/chat", "/skills"];
 
 const WIDTHS = { narrow: "max-w-2xl", medium: "max-w-4xl", wide: "max-w-none" };
@@ -92,7 +99,8 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
       setMember(a.access);
       if (a.access) trackMember();
       if (!gated) return;
-      if (!a.access) router.replace(a.signedIn ? "/login/?renew=1" : "/login/");
+      // Visitors without an account get the friendly "how Chirp works" page, not a bare log-in screen.
+      if (!a.access) router.replace(a.signedIn ? "/login/?renew=1" : "/start/?from=members");
       else {
         if (!hasAgreed(p)) updateProfile({ agreedAt: new Date().toISOString(), termsVersion: TERMS_VERSION });
         setReady(true);
@@ -115,6 +123,7 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
 
 
   const signedIn = member;
+  const onPage = (href: string) => path === href || path === href.replace(/\/$/, "") || path.startsWith(href);
   const showNav = !hideNav && signedIn;
   const nav = NAV.filter((n) => !n.feature || isOn(profile, n.feature));
   const active = (href: string) => path === href || path === `${href}/` || (href !== "/lobby" && path.startsWith(`${href}/`));
@@ -128,20 +137,39 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-full focus:bg-yellow focus:px-4 focus:py-2 focus:font-bold">
           Skip to content
         </a>
-        <header className="print:hidden">
+        <header className="print:hidden border-b border-hair bg-white">
           <div className="mx-auto flex h-16 w-full max-w-[1100px] items-center gap-3 px-4">
             <Link href="/" aria-label="Chirp home">
               <Wordmark />
             </Link>
+            <nav aria-label="Main" className="ml-4 hidden items-center gap-1 md:flex">
+              {PUBLIC_NAV.map(([href, label]) => (
+                <Link key={href} href={href} aria-current={onPage(href) ? "page" : undefined} className={`rounded-full px-3.5 py-2 text-[0.95rem] font-extrabold hover:bg-page ${onPage(href) ? "bg-p-lilac text-purple" : "text-ink"}`}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
             <div className="ml-auto flex items-center gap-2">
               <Link href={member ? "/lobby/" : "/login/"} className="flex h-10 items-center rounded-full border border-hair bg-white px-4 text-sm font-extrabold">
                 {member ? "Open Chirp" : "Log in"}
               </Link>
+              {!member && (
+                <Link href="/join/" className="hidden h-10 items-center rounded-full bg-yellow px-4 text-sm font-extrabold text-ink lg:flex">
+                  Start free trial
+                </Link>
+              )}
               <Link href="/help" className="flex h-10 items-center gap-1.5 rounded-full border border-[#ffc2d1] bg-white px-3.5 text-sm font-extrabold text-coral-ink">
                 <LifebuoyIcon className="h-5 w-5" /> Help now
               </Link>
             </div>
           </div>
+          <nav aria-label="Main" className="flex border-t border-hair md:hidden">
+            {PUBLIC_NAV.map(([href, label]) => (
+              <Link key={href} href={href} aria-current={onPage(href) ? "page" : undefined} className={`flex h-11 flex-1 items-center justify-center text-sm font-extrabold ${onPage(href) ? "bg-p-lilac text-purple" : "text-ink"}`}>
+                {label}
+              </Link>
+            ))}
+          </nav>
         </header>
         <main id="main" className={`mx-auto flex w-full flex-1 flex-col px-4 pb-10 pt-2 ${width === "wide" ? "max-w-[1100px]" : "max-w-2xl"}`}>
           {ready ? children : null}

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { ARTICLES, getArticle, type Article } from "@/data/articles";
-import { ldJson, OG_IMAGE, pageMeta, SITE_URL } from "@/lib/seo";
+import { ldJson, pageMeta, SITE_URL } from "@/lib/seo";
 import ArticleView from "./ArticleView";
 
 export function generateStaticParams() {
@@ -13,7 +13,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const a = getArticle((await params).slug);
   if (!a) return {};
   const m = pageMeta(`/learn/${a.slug}`, seoTitle(a), a.dek);
-  return { ...m, openGraph: { ...m.openGraph, type: "article" } };
+  // Each article has its own share image (scripts/og/render-articles.js).
+  const img = { url: `/og/learn/${a.slug}.jpg`, width: 1200, height: 630, alt: a.title };
+  return { ...m, openGraph: { ...m.openGraph, type: "article", images: [img] }, twitter: { ...m.twitter, images: [{ url: img.url, alt: img.alt }] } };
 }
 
 function articleGraph(a: Article) {
@@ -29,7 +31,7 @@ function articleGraph(a: Article) {
         description: a.dek,
         url,
         mainEntityOfPage: url,
-        image: `${SITE_URL}${OG_IMAGE}`,
+        image: `${SITE_URL}/og/learn/${a.slug}.jpg`,
         articleSection: a.section,
         wordCount: text.split(/\s+/).length,
         inLanguage: "en-US",
@@ -45,7 +47,7 @@ function articleGraph(a: Article) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Chirp", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Learn DBT skills", item: `${SITE_URL}/learn/` },
+          { "@type": "ListItem", position: 2, name: "Articles", item: `${SITE_URL}/learn/` },
           { "@type": "ListItem", position: 3, name: seoTitle(a), item: url },
         ],
       },
