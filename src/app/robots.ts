@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/seo";
 export const dynamic = "force-static";
 
 // Members-only app screens and the PHP backend have nothing to index.
-const PRIVATE = ["/api/", "/admin", "/lobby/", "/chat/", "/tools/", "/skills/", "/meditate/", "/listen/", "/practice/", "/progress/", "/settings/", "/mood/", "/joy/", "/mindful/", "/login/"];
+const PRIVATE = ["/api/", "/admin", "/lobby/", "/chat/", "/tools/", "/skills/", "/meditate/", "/listen/", "/progress/", "/settings/", "/mood/", "/joy/", "/mindful/", "/login/"];
 
 // Search engines and AI assistants named on purpose, so Chirp can show up in AI answers.
 const AI_AND_SEARCH = [

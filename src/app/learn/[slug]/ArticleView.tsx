@@ -11,6 +11,8 @@ import { getSkill, MODULES } from "@/data/skills";
 import { markRead } from "@/lib/profile";
 import { track } from "@/lib/track";
 import JoinNudge from "@/components/JoinNudge";
+import MemberLink, { MembersChip } from "@/components/MemberLink";
+import ShareBar from "@/components/ShareBar";
 
 export default function ArticleView({ slug }: { slug: string }) {
   const a = getArticle(slug)!;
@@ -35,7 +37,7 @@ export default function ArticleView({ slug }: { slug: string }) {
       <article className="mx-auto w-full max-w-[42rem]">
         <nav className="text-sm font-bold">
           <Link href="/learn" className="text-purple hover:underline">
-            Learn
+            Articles
           </Link>
           <span className="text-muted"> / {a.section}</span>
         </nav>
@@ -53,9 +55,13 @@ export default function ArticleView({ slug }: { slug: string }) {
           <p className="mt-3 text-lg leading-snug text-soft">{a.dek}</p>
         </header>
 
+        <ShareBar title={a.title} path={`/learn/${a.slug}/`} className="mt-5" />
+
         <div className="mt-7">
           <ArticleBody body={a.body} />
         </div>
+
+        <ShareBar title={a.title} path={`/learn/${a.slug}/`} className="mt-8" label="Found this useful? Share it with someone." />
 
         {skills.length > 0 && (
           <section className="mt-10">
@@ -65,10 +71,10 @@ export default function ArticleView({ slug }: { slug: string }) {
                 const m = MODULES.find((x) => x.id === s!.module)!;
                 return (
                   <li key={s!.id}>
-                    <Link href={`/skills/${s!.id}`} className="block rounded-[20px] p-4 hover:ring-2 hover:ring-inset" style={{ background: THEMES[articleTheme({ section: "", module: m.id })].tint, ["--tw-ring-color" as string]: m.color }}>
-                      <span className="block font-extrabold text-oxford">{s!.name}</span>
+                    <MemberLink href={`/skills/${s!.id}`} className="block rounded-[20px] p-4 hover:ring-2 hover:ring-inset" style={{ background: THEMES[articleTheme({ section: "", module: m.id })].tint, ["--tw-ring-color" as string]: m.color }}>
+                      <span className="block font-extrabold text-oxford">{s!.name}<MembersChip /></span>
                       <span className="block text-sm text-muted">{s!.tagline}</span>
-                    </Link>
+                    </MemberLink>
                   </li>
                 );
               })}

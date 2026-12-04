@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
+import MemberLink from "@/components/MemberLink";
 import PageHeader, { SectionHeader } from "@/components/PageHeader";
 import { ART } from "@/data/art";
 import { pageMeta } from "@/lib/seo";
@@ -101,7 +102,7 @@ const SECTIONS: { id: string; icon: string; tint: string; title: string; body: R
           <li>Afterwards, notice what helped. Your progress and bingo card fill in as you go.</li>
         </ol>
         <p>
-          For a moment that keeps repeating, try a <Link href="/tools/chain-analysis" className="font-bold text-purple underline">chain analysis</Link>. It walks you link by link from what set things off to what happened after, then helps you choose a skill to break the chain next time.
+          For a moment that keeps repeating, try a <MemberLink href="/tools/chain-analysis" className="font-bold text-purple underline">chain analysis</MemberLink>. It walks you link by link from what set things off to what happened after, then helps you choose a skill to break the chain next time.
         </p>
       </>
     ),

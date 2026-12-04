@@ -6,9 +6,12 @@ import { SOS } from "@/data/tips";
 import { getSkill } from "@/data/skills";
 import { getMeditation } from "@/data/meditations";
 import { track } from "@/lib/track";
+import { useMember } from "@/lib/useMember";
 
 export default function SosFinder() {
   const [pick, setPick] = useState<string | null>(null);
+  // Members get links into the app. Visitors only get what they can open right now, never a log-in wall.
+  const member = useMember() === true;
   const o = SOS.find((s) => s.id === pick);
   const med = o?.listen ? getMeditation(o.listen) : undefined;
 
@@ -54,12 +57,12 @@ export default function SosFinder() {
             <Link href="/practice#breathe" className="rounded-full bg-ink px-4 py-2 text-sm font-bold text-white">
               Breathing pacer
             </Link>
-            {med && (
+            {member && med && (
               <Link href={`/meditate?play=${med.id}`} className="rounded-full bg-blue px-4 py-2 text-sm font-bold text-white">
                 Meditate: {med.title}
               </Link>
             )}
-            {o.skillIds.map((id) => {
+            {member && o.skillIds.map((id) => {
               const sk = getSkill(id);
               return sk ? (
                 <Link key={id} href={`/skills/${id}`} className="rounded-full border border-[#d9d6ce] px-4 py-1.5 text-sm font-bold text-oxford hover:bg-sun">
@@ -67,9 +70,15 @@ export default function SosFinder() {
                 </Link>
               ) : null;
             })}
-            <Link href="/chat" className="rounded-full bg-red px-4 py-2 text-sm font-bold text-white">
-              Talk to Chirp
-            </Link>
+            {member ? (
+              <Link href="/chat" className="rounded-full bg-red px-4 py-2 text-sm font-bold text-white">
+                Talk to Chirp
+              </Link>
+            ) : (
+              <a href="tel:988" className="rounded-full bg-red px-4 py-2 text-sm font-bold text-white">
+                Call or text 988
+              </a>
+            )}
           </div>
         </div>
       )}
