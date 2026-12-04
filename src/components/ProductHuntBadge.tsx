@@ -10,7 +10,7 @@ export default function ProductHuntBadge({ className = "" }: { className?: strin
   return (
     <div className={`flex flex-wrap items-center justify-center gap-3 ${className}`}>
       <a href={PRODUCT_HUNT_URL} target="_blank" rel="noopener noreferrer" className={link}>
-        <img src="/badges/product-hunt.svg" alt="Find Chirp on Product Hunt" width={206} height={54} className="h-[40px] w-auto sm:h-[46px]" loading="lazy" />
+        <img src="/badges/product-hunt-neutral.svg" alt="Find Chirp on Product Hunt" width={206} height={54} className="h-[40px] w-auto sm:h-[46px]" loading="lazy" />
       </a>
       <a href={TRUSTPILOT_URL} target="_blank" rel="noopener noreferrer" className={link}>
         <img src="/badges/trustpilot.svg" alt="Review Chirp on Trustpilot" width={196} height={54} className="h-[40px] w-auto sm:h-[46px]" loading="lazy" />
