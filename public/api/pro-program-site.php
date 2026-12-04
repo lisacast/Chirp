@@ -27,13 +27,13 @@ function progPublicPage(string $error = '', array $form = [], string $mode = '')
     };
     $chk = fn(string $k) => !empty($form[$k]) ? ' checked' : '';
     $err = $error !== '' ? '<p class="lp-err" role="alert">' . progH($error) . '</p>' : '';
-    echo proSiteHead('Chirp Pro Clinician Program: a free year for DBT clinicians', 'Licensed clinicians and DBT programs can apply for a free year of Chirp Pro, the DBT skills planning partner, in return for honest feedback after two months.', true, PROG_URL);
+    echo proSiteHead('Chirp Pro Clinician Program: a free year for people who help groups practice DBT skills', 'Therapists, counselors, group leaders and program staff can apply for a free year of Chirp Pro, the DBT skills planning partner. No professional license needed. In return, one honest survey after two months.', true, PROG_URL);
     $top = proSiteTop('<a class="btn btn-secondary btn-sm" href="/pro?page=signin">Sign in</a><a class="btn btn-primary btn-sm hide-sm" href="#apply">Apply</a>');
     echo '<body class="lp">' . $top . '<main>';
     if ($mode === 'ineligible') {
         echo '<section class="lp-sec"><div class="lp-wrap lp-status"><div class="card lp-stat-card"><span class="tile t-sand" aria-hidden="true">💛</span><h1>Thank you for your interest</h1>'
-            . '<p class="lead">The Clinician Program is for licensed clinicians, supervised associates and DBT program staff, because we ask each one to judge Chirp Pro against their clinical work. Your application wasn’t sent, and nothing was saved.</p>'
-            . '<p class="lead">You’re still very welcome to use Chirp. <a href="/pro#request">Request a regular Chirp Pro trial</a>, or try <a href="/">Chirp for yourself</a> with a 14-day free trial.</p></div></div></section></main>'
+            . '<p class="lead">Chirp Pro is for people who support a group, because we ask each one to judge it against real work with that group. Your application wasn’t sent, and nothing was saved.</p>'
+            . '<p class="lead">You’re very welcome to try <a href="/">Chirp for yourself</a> with a 14-day free trial. And if you start working with a group later, we’d love to hear from you.</p></div></div></section></main>'
             . proSiteFoot() . proTidyScript() . '</body></html>';
         exit;
     }
@@ -52,8 +52,9 @@ function progPublicPage(string $error = '', array $form = [], string $mode = '')
 <section class="lp-hero"><div class="lp-wrap lp-hero-in">
   <div>
     <p class="kicker">Chirp Pro Clinician Program</p>
-    <h1>A free year of Chirp Pro for clinicians who teach DBT skills</h1>
-    <p class="lead">Use Chirp Pro with your real work for a year, at no cost. In return, we ask for one thing: a short, honest survey after two months, so we build what clinicians actually need.</p>
+    <h1>A free year of Chirp Pro for people who help others practice DBT skills</h1>
+    <p class="lead">Use Chirp Pro with your group for a year, at no cost. In return, we ask for one thing: a short, honest survey after two months, so we build what you actually need.</p>
+    <p class="lp-nolic"><b>No professional license needed.</b> Chirp Pro is for anyone connected with a group they feel will benefit from Chirp: therapists, counselors, group leaders, coaches and program staff.</p>
     <div class="lp-cta"><a class="btn btn-primary" href="#apply">Apply in about 3 minutes</a><a class="btn btn-secondary" href="/pro">What Chirp Pro does</a></div>
     <p class="xs soft">Places are limited, and Lisa from Chirp Support reads every application herself. No card, no codes, nothing to pay.</p>
   </div>
@@ -90,19 +91,20 @@ function progPublicPage(string $error = '', array $form = [], string $mode = '')
 
 <section class="lp-sec lp-who"><div class="lp-wrap">
   <h2>Who the program is for</h2>
+  <p class="lp-sub">Anyone connected with a group that could benefit from Chirp. A license is welcome but never required.</p>
   <div class="lp-grid3">
-    <div class="lp-card t-sky"><span class="em" aria-hidden="true">🧭</span><h3>DBT clinics and programs</h3><p>Comprehensive DBT teams, adolescent programs and skills groups. Each clinician applies for their own place.</p></div>
-    <div class="lp-card t-mint"><span class="em" aria-hidden="true">🎓</span><h3>DBT-trained therapists</h3><p>Licensed therapists, counselors, psychologists and prescribers who teach DBT skills in their practice.</p></div>
-    <div class="lp-card t-sand"><span class="em" aria-hidden="true">🌱</span><h3>Supervised associates</h3><p>Pre-licensed clinicians learning DBT under supervision. We ask for your supervisor’s name when you apply.</p></div>
+    <div class="lp-card t-sky"><span class="em" aria-hidden="true">🧭</span><h3>DBT clinics and therapists</h3><p>DBT teams, skills groups and therapists who teach DBT skills. Our ideal fit, and each person applies for their own place.</p></div>
+    <div class="lp-card t-mint"><span class="em" aria-hidden="true">🎓</span><h3>Schools, colleges and youth programs</h3><p>Counselors, advisors and staff supporting students, young people and families.</p></div>
+    <div class="lp-card t-sand"><span class="em" aria-hidden="true">🤝</span><h3>Group leaders and programs</h3><p>Support, recovery, peer and community groups, and the agencies and nonprofits that run them.</p></div>
   </div>
-  <p class="lp-note">The program isn’t a fit for coaching businesses, wellness brands, students without clinical supervision, or anyone hoping to resell access. They’re welcome to try a regular <a href="/pro">Chirp Pro trial</a> instead.</p>
+  <p class="lp-note">The program isn’t a fit if you don’t work with a group yet, or if you hope to resell access. You’re welcome to try <a href="/">Chirp for yourself</a> instead.</p>
 </div></section>
 
 <section class="lp-sec"><div class="lp-wrap">
   <h2>How it works</h2>
   <ol class="lp-steps">
-    <li><span class="n">1</span><div><h3>Apply</h3><p>A short form about your license, your practice and how you’d use Chirp Pro. You choose your login as you apply.</p></div></li>
-    <li><span class="n">2</span><div><h3>We check and reply</h3><p>Within three business days. We look up your license and practice before approving, so every place goes to a real clinician.</p></div></li>
+    <li><span class="n">1</span><div><h3>Apply</h3><p>A short form about you, the group you work with and how you’d use Chirp Pro. You choose your login as you apply.</p></div></li>
+    <li><span class="n">2</span><div><h3>We check and reply</h3><p>Within three business days. We look up your group or organization before approving, so every place goes to someone real.</p></div></li>
     <li><span class="n">3</span><div><h3>Your free year begins</h3><p>Sign in, sketch a client in general terms, and ask Chirp for skills that fit. Keep client details general, always.</p></div></li>
     <li><span class="n">4</span><div><h3>Survey at two months</h3><p>About 10 minutes, right inside Chirp Pro. We send a reminder, and it keeps your place for the rest of the year.</p></div></li>
     <li><span class="n">5</span><div><h3>Month twelve</h3><p>Choose a plan to keep going, or simply stop. No card was ever on file, so nothing charges by surprise.</p></div></li>
@@ -112,10 +114,10 @@ function progPublicPage(string $error = '', array $form = [], string $mode = '')
 <section class="lp-sec lp-req" id="apply"><div class="lp-wrap lp-req-in">
   <div>
     <h2>Apply for a place</h2>
-    <p>It takes about three minutes. We only use your license details to confirm you’re licensed, and we never share them.</p>
-    <ul class="lp-checks"><li>Free for 12 months, no card</li><li>One short survey after two months</li><li>Your own login, just for you</li></ul>
+    <p>It takes about three minutes. We use what you share only to confirm who you are and the group you work with, and we never share it.</p>
+    <ul class="lp-checks"><li>No professional license needed</li><li>Free for 12 months, no card</li><li>One short survey after two months</li><li>Your own login, just for you</li></ul>
     <p class="xs soft">Already applied? <a href="/pro?page=signin">Sign in</a> to see where things stand.</p>
-    <p class="xs soft">Chirp Pro is a planning aid for clinicians. It isn’t therapy, a medical device or a crisis service, and you make every clinical decision.</p>
+    <p class="xs soft">Chirp Pro is a planning aid. It isn’t therapy, a medical device or a crisis service, and you make every decision about your group.</p>
   </div>
   <form class="card lp-form" method="post" action="/pro" id="applyForm">
     <input type="hidden" name="do" value="apply"><input type="hidden" name="t" value="{$tok}">
@@ -124,16 +126,17 @@ function progPublicPage(string $error = '', array $form = [], string $mode = '')
     <div class="two"><div><label class="label" for="a-name">Your name, as clients will see it</label><input class="field" id="a-name" name="name" maxlength="80" required autocomplete="name" value="{$f('name')}" placeholder="For example: Dr. Rivera"></div>
     <div><label class="label" for="a-creds">Credentials</label><input class="field" id="a-creds" name="creds" maxlength="60" value="{$f('creds')}" placeholder="For example: LCSW, PhD, LPC-A"></div></div>
     <div><label class="label" for="a-role">Your role</label><select class="field" id="a-role" name="prole" required>{$roles}</select></div>
-    <div class="two"><div><label class="label" for="a-lic">License or registration number</label><input class="field" id="a-lic" name="license" maxlength="40" value="{$f('license')}" placeholder="Skills group leaders can skip this"></div>
-    <div><label class="label" for="a-state">Issued by (state or country)</label><input class="field" id="a-state" name="lstate" maxlength="40" value="{$f('lstate')}" placeholder="For example: California"></div></div>
-    <div><label class="label" for="a-sup">Clinical supervisor <span class="soft">(pre-licensed only: name and license)</span></label><input class="field" id="a-sup" name="supervisor" maxlength="120" value="{$f('supervisor')}"></div>
-    <div class="two"><div><label class="label" for="a-org">Practice or program</label><input class="field" id="a-org" name="org" maxlength="120" autocomplete="organization" value="{$f('org')}"></div>
-    <div><label class="label" for="a-web">Practice website or professional profile</label><input class="field" id="a-web" name="website" maxlength="200" required value="{$f('website')}" placeholder="Your site, Psychology Today or LinkedIn"></div></div>
-    <div class="two"><div><label class="label" for="a-dbt">Your DBT training</label><select class="field" id="a-dbt" name="dbt" required>{$dbt}</select></div>
+    <div class="two"><div><label class="label" for="a-org">Group, program or organization</label><input class="field" id="a-org" name="org" maxlength="120" required autocomplete="organization" value="{$f('org')}"></div>
+    <div><label class="label" for="a-web">Its website, or your professional profile</label><input class="field" id="a-web" name="website" maxlength="200" required value="{$f('website')}" placeholder="Website, LinkedIn or Psychology Today"></div></div>
+    <div><label class="label" for="a-group">Tell us about the group you work with</label><textarea class="field" id="a-group" name="group" rows="2" maxlength="600" required placeholder="For example: a weekly support group for first-year college students">{$f('group')}</textarea></div>
+    <div class="two"><div><label class="label" for="a-lic">License number <span class="soft">(optional)</span></label><input class="field" id="a-lic" name="license" maxlength="40" value="{$f('license')}" placeholder="Only if you have one"></div>
+    <div><label class="label" for="a-state">Issued by <span class="soft">(if licensed)</span></label><input class="field" id="a-state" name="lstate" maxlength="40" value="{$f('lstate')}" placeholder="For example: California"></div></div>
+    <div><label class="label" for="a-sup">Clinical supervisor <span class="soft">(pre-licensed clinicians only)</span></label><input class="field" id="a-sup" name="supervisor" maxlength="120" value="{$f('supervisor')}"></div>
+    <div class="two"><div><label class="label" for="a-dbt">Your DBT background</label><select class="field" id="a-dbt" name="dbt" required>{$dbt}</select></div>
     <div><label class="label" for="a-set">Where you use DBT skills</label><select class="field" id="a-set" name="setting" required>{$settings}</select></div></div>
-    <div><label class="label" for="a-load">About how many people do you teach DBT skills to each month?</label><select class="field" id="a-load" name="load" required>{$load}</select></div>
-    <div><label class="label" for="a-plan">How would you use Chirp Pro in the next two months?</label><textarea class="field" id="a-plan" name="plan" rows="3" maxlength="1200" required placeholder="For example: planning homework for my adolescent skills group, and role-playing DEAR MAN before sessions">{$f('plan')}</textarea></div>
-    <div><label class="label" for="a-email">Work email</label><input class="field" id="a-email" name="email" type="email" required autocomplete="email" value="{$f('email')}"><span class="xs soft">A practice email helps us approve you faster than a personal one.</span></div>
+    <div><label class="label" for="a-load">About how many people are in the groups you support?</label><select class="field" id="a-load" name="load" required>{$load}</select></div>
+    <div><label class="label" for="a-plan">How would you use Chirp Pro in the next two months?</label><textarea class="field" id="a-plan" name="plan" rows="3" maxlength="1200" required placeholder="For example: planning a skill for each week of my group, and practicing how to coach it">{$f('plan')}</textarea></div>
+    <div><label class="label" for="a-email">Email</label><input class="field" id="a-email" name="email" type="email" required autocomplete="email" value="{$f('email')}"><span class="xs soft">An email from your group or organization helps us approve you faster.</span></div>
     <div><label class="label" for="a-pw">Choose a password</label><input class="field" id="a-pw" name="password" type="password" minlength="10" required autocomplete="new-password"><span class="xs soft">At least 10 characters. You’ll use it to sign in to Chirp Pro.</span></div>
     <div><label class="label" for="a-heard">How did you hear about the program? <span class="soft">(optional)</span></label><input class="field" id="a-heard" name="heard" maxlength="120" value="{$f('heard')}"></div>
     <label class="lp-agree"><input type="checkbox" name="survey" value="1" required{$chk('survey')}> <span>I’ll complete a short survey (about 10 minutes) two months after I’m approved.</span></label>
@@ -145,24 +148,26 @@ function progPublicPage(string $error = '', array $form = [], string $mode = '')
 </div></section>
 
 <section class="lp-sec lp-faq"><div class="lp-wrap">
-  <h2>Questions clinicians ask</h2>
+  <h2>Questions people ask</h2>
+  <details><summary>Do I need a professional license?</summary><p>No. Chirp Pro is for anyone connected with a group they feel will benefit from Chirp, from therapists and counselors to group leaders, coaches and program staff. If you are licensed, adding your number helps us approve you faster.</p></details>
   <details><summary>Is it really free for a whole year?</summary><p>Yes. Your program year starts the day we approve you and lasts 12 months. There’s no card on file, so nothing can charge you by surprise.</p></details>
   <details><summary>What happens if I don’t fill in the survey?</summary><p>We send a reminder when it’s due and another a week later. If it still isn’t done two weeks after the due date, Chirp Pro opens to the survey first. Send it, and everything picks up right where you left it.</p></details>
-  <details><summary>Can my whole clinic join?</summary><p>Yes, and DBT teams are our favorite applicants. Each clinician applies for their own place, because every login belongs to one person. If you’d rather set up the whole team on a paid plan, <a href="/pro#request">request setup</a> and we’ll talk it through.</p></details>
-  <details><summary>Why do you ask for my license number?</summary><p>Places are limited, so we confirm each applicant is a real clinician before approving. We check it against the public license lookup, never share it, and use it only for this.</p></details>
+  <details><summary>Can my whole team join?</summary><p>Yes, and DBT teams are our favorite applicants. Each person applies for their own place, because every login belongs to one person. If you’d rather set up the whole team on a paid plan, <a href="/pro#request">request setup</a> and we’ll talk it through.</p></details>
+  <details><summary>How do you decide who gets a place?</summary><p>Places are limited, so we look at the group you work with, your organization and its website before approving. DBT clinics and therapists are the ideal fit, and every kind of group is welcome to apply.</p></details>
   <details><summary>Do my clients need to pay for Chirp?</summary><p>Clients practice in Chirp, the member app, which has its own 14-day free trial. They decide whether to share their minutes and skills with you, and they can stop sharing at any time. Their chats are never shared.</p></details>
-  <details><summary>Is Chirp Pro therapy or a medical tool?</summary><p>No. Chirp Pro is a planning aid that suggests standard DBT skills, out of more than 60, in its own words. You make every clinical decision, alongside your training, supervision and your agency’s protocols.</p></details>
+  <details><summary>Is Chirp Pro therapy or a medical tool?</summary><p>No. Chirp Pro is a planning aid that suggests standard DBT skills, out of more than 60, in its own words. You make every decision about your group, alongside your training and your organization’s guidelines.</p></details>
 </div></section>
 
 <section class="lp-sec"><div class="lp-wrap">
   <details class="lp-terms"><summary><b>Program terms</b></summary>
   <ul>
-    <li>One place per clinician. Places are approved by Chirp Support and limited in number. There are no codes, and places can’t be transferred, sold or shared.</li>
+    <li>One place per person. No professional license is needed. Places are approved by Chirp Support and limited in number. There are no codes, and places can’t be transferred, sold or shared.</li>
     <li>Your free year starts on the day of approval and ends 12 months later. Nothing is charged automatically when it ends.</li>
     <li>You agree to complete one short survey two months after approval. If it’s more than two weeks overdue, Chirp Pro asks for it before you continue.</li>
     <li>During the program, consult messages are limited to {$daily} a day and My clients to {$lim} linked clients. A paid plan removes these limits.</li>
     <li>Describe clients in general terms only. Never enter names, contact details, dates of birth or other identifying details.</li>
-    <li>We may pause or end a place that is shared, misused or used for something other than clinical work, and we’ll always email you first to talk it through.</li>
+    <li>We may pause or end a place that is shared, misused or used for something other than supporting your group, and we’ll always email you first to talk it through.</li>
+    <li>To keep places fair, we see when you sign in and how much you use Chirp Pro (counts and minutes only). We never see what you type.</li>
     <li>With your permission only, we may quote your survey answers. You choose whether your name is included.</li>
     <li>The Chirp <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a> apply. We may change or close the program for new applicants at any time; places already approved keep their full year.</li>
   </ul></details>
@@ -184,7 +189,7 @@ function progWaitingCard(array $v, string $first): string
   <p class="lead">We got your Clinician Program application on {$when}. Lisa from Chirp Support reads every one herself and will email you within three business days.</p>
   <ol class="lp-steps tight">
     <li class="done"><span class="n">✓</span><div><h3>Application sent</h3><p>Your login is ready. Keep it handy for when you’re approved.</p></div></li>
-    <li><span class="n">2</span><div><h3>We check your license and practice</h3><p>It’s how we keep every place for a real clinician.</p></div></li>
+    <li><span class="n">2</span><div><h3>We check your group or organization</h3><p>It’s how we keep every place for someone real.</p></div></li>
     <li><span class="n">3</span><div><h3>Your free year begins</h3><p>Consults, practice plans and My clients open the day you’re approved.</p></div></li>
   </ol>
   <div class="lp-cta"><a class="btn btn-primary" href="/pro?page=guide">Read the Chirp Pro guide</a><a class="btn btn-secondary" href="mailto:support@playchirp.com?subject=Clinician%20Program">Email Chirp Support</a></div>

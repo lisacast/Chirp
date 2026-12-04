@@ -675,6 +675,7 @@ function opsMembersView(): string
     foreach ($labels as $l) $o .= '<span class="chip">' . opsH($l) . ' <b>' . opsCount($m, $l) . '</b></span>';
     $o .= '</div>';
     if ($q !== '') $o .= '<p class="sub">Showing accounts matching “' . opsH($q) . '”. <a href="/admin?view=members">Show everyone</a></p>';
+    if ($q === '') $o .= opsWatchSection();
     if (!$m) return $o . '<div class="card" style="margin-top:16px"><p>' . ($q !== '' ? 'No account with that email.' : 'No member accounts yet.') . '</p></div>';
     $o .= '<div class="mlist">';
     foreach ($m as $x) {
@@ -818,12 +819,58 @@ function opsProgCard(array $v, string $state): string
     $o = '<article class="card tone-' . $tone . '" style="margin:12px 0"><div class="top"><h3>' . opsH($v['name']) . '</h3><span class="tag">' . opsH($tag) . '</span></div>';
     $o .= '<p class="sub">' . opsH(implode(' · ', array_filter([$v['role'], $v['org']]))) . '</p>';
     $o .= '<p><a href="mailto:' . opsH($v['email']) . '">' . opsH($v['email']) . '</a> · approved ' . ($v['approved_at'] ? opsDate((int) $v['approved_at'], 'M j') : '-') . ' · survey ' . (!empty($v['survey_at']) ? '<b>sent ' . opsDate((int) $v['survey_at'], 'M j') . '</b>' : 'due ' . opsDate((int) $v['survey_due'], 'M j')) . '</p>';
-    $o .= '<p class="sub">Clients linked: <b>' . (int) $v['clients'] . '</b> · practicing this week: <b>' . (int) $v['active7'] . '</b> · consult messages: <b>' . (int) $v['msgs'] . '</b> · last signed in: <b>' . ($v['last_seen'] ? opsDate((int) $v['last_seen'], 'M j') : 'not yet') . '</b></p>';
+    $u = progUsageSummary($v, 30);
+    $last = max((int) $u['last'], (int) $v['last_seen']);
+    $o .= '<p class="sub">Clients linked: <b>' . (int) $v['clients'] . '</b> · practicing this week: <b>' . (int) $v['active7'] . '</b> · last signed in: <b>' . ($last ? opsDate($last, 'M j, g:i a') : 'not yet') . '</b></p>';
+    $o .= '<p class="sub">Last 30 days: <b>' . $u['signins'] . '</b> sign-ins · active on <b>' . $u['days'] . '</b> days · <b>' . $u['msgs'] . '</b> consult messages · about <b>' . $u['mins'] . '</b> min in Chirp Pro · <b>' . $u['all_signins'] . '</b> sign-ins in all</p>';
+    $o .= opsUsageStrip(array_map(fn($x) => ['on' => ($x['m'] ?? 0) || ($x['t'] ?? 0) || ($x['s'] ?? 0), 'tip' => (int) ($x['m'] ?? 0) . ' messages, ' . (int) round(($x['t'] ?? 0) / 60) . ' min'], $u['by_day']));
     foreach (progUsageFlags($v) as $f) $o .= '<p class="sub">⚠️ ' . opsH($f) . '</p>';
     $o .= '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">';
     $o .= $v['status'] === 'paused' ? opsForm('ops_pro_resume', 'Resume', $hid, 'btn sm') : opsForm('ops_pro_pause', 'Pause', $hid);
     if (empty($v['survey_at'])) $o .= opsForm('ops_prog_survey_skip', 'Give 2 more weeks for the survey', $hid);
     $o .= opsForm('ops_pro_remove', 'Remove', $hid, 'btn sm danger', true) . '</div></article>';
+    return $o;
+}
+
+/** 28 small squares, one per day, filled on days the person used Chirp. $days: ['Y-m-d' => ['on'=>bool,'tip'=>string]]. */
+function opsUsageStrip(array $days): string
+{
+    $o = '<div class="ustrip" aria-label="Days used in the last 4 weeks">';
+    for ($i = 27; $i >= 0; $i--) {
+        $d = gmdate('Y-m-d', time() - $i * 86400);
+        $x = $days[$d] ?? null;
+        $on = $x && $x['on'];
+        $o .= '<span class="' . ($on ? 'on' : '') . '" title="' . opsH(gmdate('M j', time() - $i * 86400) . ($on ? ': ' . $x['tip'] : ': not used')) . '"></span>';
+    }
+    static $css = false;
+    if ($css) return $o . '</div>';
+    $css = true;
+    return $o . '</div><style>.ustrip{display:flex;gap:3px;margin:6px 0 2px}.ustrip span{width:12px;height:12px;border-radius:3px;background:#e7e2d8}.ustrip span.on{background:#2f7d5b}</style>';
+}
+
+/** Free access members (testers, judges, reviewers): how much they use Chirp. Counts only, never chats. */
+function opsWatchSection(): string
+{
+    require_once __DIR__ . '/watch-lib.php';
+    $rows = watchList();
+    if (!$rows) return '';
+    $o = '<h3 style="margin-top:16px">Free access use</h3><p class="sub">Sign-ins, days used, chat messages and rough time for everyone on the Free access list. Chirp never shows what anyone typed. Add a note after an email in Settings and keys (for example “judge@site.org | Reviewer: Webby”) and reviewers and judges are listed first.</p>';
+    foreach (['reviewer' => 'Reviewers and judges', 'tester' => 'Testers and other free access'] as $g => $label) {
+        $list = array_values(array_filter($rows, fn($r) => $r['group'] === $g));
+        if (!$list) continue;
+        $o .= '<h4 style="margin:12px 0 4px">' . opsH($label) . ' (' . count($list) . ')</h4>';
+        foreach ($list as $r) {
+            $state = !$r['user'] ? 'Hasn’t joined yet' : ($r['last_seen'] ? 'Last used ' . opsDate($r['last_seen'], 'M j, g:i a') : 'Joined, not used yet');
+            $o .= '<div class="card" style="margin:6px 0;padding:10px 14px"><p><b>' . opsH($r['email']) . '</b>' . ($r['note'] !== '' ? ' · ' . opsH($r['note']) : '') . ' · <span class="sub">' . opsH($state) . '</span></p>';
+            if ($r['user']) {
+                $o .= '<p class="sub">This week: active <b>' . $r['week']['days'] . '</b> days · <b>' . $r['week']['chats'] . '</b> chat messages · about <b>' . $r['week']['mins'] . '</b> min. Since they joined: <b>' . $r['signins'] . '</b> sign-ins · <b>' . $r['days'] . '</b> days · <b>' . $r['chats'] . '</b> messages · about <b>' . $r['mins'] . '</b> min.</p>';
+                $o .= opsUsageStrip(array_map(fn($x) => ['on' => true, 'tip' => $x['chats'] . ' messages, ' . $x['mins'] . ' min'], $r['by_day']));
+            } else {
+                $o .= '<p class="sub">They can join at playchirp.com/join with this email and go straight in.</p>';
+            }
+            $o .= '</div>';
+        }
+    }
     return $o;
 }
 
@@ -922,7 +969,7 @@ function opsSettingsView(): string
         . '<label><b>When the new key expires</b> <span class="sub">(shown in the Claude Console when you make the key)</span><input class="field" type="date" name="anthropic_key_expires" value="' . opsH($exp) . '"></label></article>';
     $o .= '<article class="card ' . ($stripeOk ? 'tone-mint' : 'urgent') . '"><h3>Stripe (payments)</h3><p>' . ($stripeOk ? '<b class="good">✓ ' : '<b class="bad">') . opsH($stripeState) . '</b></p>'
         . '<label><b>Paste your Stripe secret key</b> <span class="sub">(starts with sk_live_ or rk_live_' . ($stripeOk ? '; leave empty to keep the current one' : '') . ')</span><input class="field" type="password" name="stripe_key" autocomplete="off" placeholder="rk_live_…"></label></article>';
-    $o .= '<article class="card tone-yellow"><h3>Free access (testers)</h3><p class="sub">People on this list use every part of Chirp without paying. One email per line. You can also give or remove free access from Members.</p><textarea class="field" name="comp_emails" rows="6">' . opsH(implode("\n", (array) ($ls['comp_emails'] ?? []))) . '</textarea></article>';
+    $o .= '<article class="card tone-yellow"><h3>Free access (testers)</h3><p class="sub">People on this list use every part of Chirp without paying. One email per line. To label someone, add a note after a bar, like “judge@site.org | Reviewer: Webby”. Their use shows in Members.</p><textarea class="field" name="comp_emails" rows="6">' . opsH(implode("\n", array_map(fn($e) => $e . (!empty($ls['comp_notes'][$e]) ? ' | ' . $ls['comp_notes'][$e] : ''), (array) ($ls['comp_emails'] ?? [])))) . '</textarea></article>';
     $o .= '<article class="card tone-sky"><h3>Your business spreadsheet</h3><p class="sub">Paste the web address of your Google Sheet so the Open button on Business spreadsheet takes you straight to it.</p><input class="field" type="url" name="sheet_url" value="' . opsH((string) ($ls['sheet_url'] ?? '')) . '" placeholder="https://docs.google.com/spreadsheets/…"></article>';
     $o .= '<div><button class="btn">Save settings</button></div></form>';
     $o .= '<p class="note">Admin password forgotten? Ask Claude to reset it. You’ll then pick a new one the next time you open playchirp.com/admin.</p>';

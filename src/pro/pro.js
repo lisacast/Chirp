@@ -185,6 +185,15 @@
   }
 
   // ---------- scenarios
+  // Clinician Program: one ping a minute while the tab is visible and used in the last 2 minutes,
+  // so Chirp Support can see minutes used. Counts only, never what anyone types.
+  if (document.body.dataset.track) {
+    let lastUse = Date.now();
+    ["pointerdown", "keydown", "scroll"].forEach((ev) => document.addEventListener(ev, () => { lastUse = Date.now(); }, { passive: true }));
+    setInterval(() => {
+      if (document.visibilityState === "visible" && Date.now() - lastUse < 120000) fetch("/pro?do=ping", { method: "POST", credentials: "same-origin" }).catch(() => {});
+    }, 60000);
+  }
   // Clinician Program (free year): training scenarios come with a paid plan.
   if (document.body.dataset.program) $("scenGrid").innerHTML = `<p class="note t-sand"><span><b>Training scenarios come with a paid plan.</b> Choose a plan in the box above to unlock eight made-up clients for trying Chirp Pro and training staff.</span></p>`;
   else $("scenGrid").innerHTML = SCENARIOS.map((sc, i) => `<button type="button" class="scen" data-scen="${i}"><span class="tile ${sc.tint}" aria-hidden="true">${sc.emoji}</span><span><strong>${esc(sc.title)}</strong><span class="meta">${esc(sc.age)} · ${esc(sc.setting)}</span><span class="mode">${esc(MODES.find((m) => m.id === sc.mode).label)}</span></span></button>`).join("");

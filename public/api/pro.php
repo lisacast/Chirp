@@ -98,6 +98,7 @@ if ($method === 'POST' && $do === 'apply') {
     if (empty($r['ok'])) progPublicPage((string) ($r['error'] ?? ''), $_POST);
     chirpCount(['prog_apply' => 1]);
     shareViewerSignIn((int) $r['ok']['id']);
+    progTrack($r['ok'], 's');
     header('Location: /pro', true, 303);
     exit;
 }
@@ -120,6 +121,7 @@ if ($method === 'POST' && $do === 'signin') {
     $v = shareViewerLogin('pro', $email, (string) ($_POST['password'] ?? ''));
     if (!$v) proSignInPage('That email and password don’t match. Please try again.', $email);
     shareViewerSignIn((int) $v['id']);
+    try { progTrack($v, 's'); progTouchDevice($v); } catch (\Throwable $e) { error_log('Chirp Pro track: ' . $e->getMessage()); }
     chirpCount(['pro_signin' => 1]);
     header('Location: /pro', true, 303);
     exit;
@@ -166,8 +168,18 @@ if ($method === 'POST' && $do === 'chat') {
     if (!proSignedIn()) proJson(['error' => 'signin'], 401);
     progTouchDevice(proSignedIn());
     if (!progAllowMessage(proSignedIn())) proJson(['error' => 'daily_limit'], 429);
+    progTrack(proSignedIn(), 'm');
     proAcctCountMessage((int) proSignedIn()['id']);
     proChat();
+}
+
+// ping: a minute of active use (Clinician Program accounts only; counts, never content)
+if ($method === 'POST' && $do === 'ping') {
+    header('Content-Type: application/json; charset=utf-8');
+    $v = proSignedIn();
+    if (!$v) proJson(['error' => 'signin'], 401);
+    if (!chirpThrottle('proping', 3)) progTrack($v, 't', 60);
+    proJson(['ok' => true]);
 }
 
 // clients: a clinician's own account and linked clients' progress (time and skills only)
@@ -283,7 +295,7 @@ function proAppPage(): never
     $me = proSignedIn();
     $meName = htmlspecialchars((string) ($me['name'] ?? ''));
     $plan = proAppPlanBox($me ?? []);
-    $progAttr = progLimited($me) ? ' data-program="' . PROG_CLIENT_LIMIT . '"' : '';
+    $progAttr = (progLimited($me) ? ' data-program="' . PROG_CLIENT_LIMIT . '"' : '') . ((int) ($me['program'] ?? 0) === 1 ? ' data-track="1"' : '');
     echo proHead('Chirp Pro');
     echo <<<HTML
 <body data-view="start"{$progAttr}>

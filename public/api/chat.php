@@ -66,6 +66,7 @@ if (!$last || $last['role'] !== 'user' || trim($last['content']) === '') {
 // Layer 1: deterministic crisis keyword check, independent of the AI.
 $keywordRisk = checkRisk($last['content'], $config);
 chirpCount(['chat_msg' => 1] + ($keywordRisk !== 'none' ? ['chat_risk:' . $keywordRisk => 1] : []) + (count(array_filter($history, fn($h) => $h['role'] === 'user')) === 1 ? ['chat_start' => 1] : []));
+if (chirpIsComp((string) $member['email'])) { require_once __DIR__ . '/watch-lib.php'; watchHit($member, 'chat'); }
 
 if (rateLimited(clientIp())) {
     respond(safeFallback($keywordRisk, "Whoa, that's a lot of chirping! Let's take a breath and try again in a minute.", $config));

@@ -51,9 +51,10 @@ function proPublicPage(string $error = '', array $form = []): never
 <main>
 <section class="lp-hero"><div class="lp-wrap lp-hero-in">
   <div>
-    <p class="kicker">For therapists, DBT teams, counselors and clinics</p>
+    <p class="kicker">For therapists, counselors, group leaders and programs</p>
     <h1>Help clients practice DBT skills between sessions, and see that it’s working</h1>
     <p class="lead">Chirp Pro is your skills planning partner. Describe who you’re helping, choose skills together with Chirp, print a practice plan, then see how much your clients practiced and which skills they used. Never their chats.</p>
+    <p class="lp-nolic"><b>No professional license needed.</b> Chirp Pro is for anyone connected with a group they feel will benefit from Chirp, from DBT therapists to school counselors, group leaders, coaches and program staff.</p>
     <div class="lp-cta"><a class="btn btn-primary" href="#request">Request setup</a><a class="btn btn-secondary" href="#pricing">See pricing</a></div>
     <p class="xs soft">Every practice is set up personally by Chirp Support. Your 14-day free trial starts after setup. Nothing to pay today.</p>
   </div>
@@ -99,7 +100,7 @@ function proPublicPage(string $error = '', array $form = []): never
     <div class="lp-card"><h3>Small groups and skills groups</h3><p>Two or three clinicians, or one leader with a weekly skills group. Small groups are welcome, and setup is the same.</p></div>
     <div class="lp-card"><h3>Clinics and DBT centers</h3><p>Five or more clinicians get a lower seat price and one invoice. We set up every clinician with you before anyone pays.</p></div>
   </div>
-  <p class="lp-note">Teach DBT skills as a licensed clinician or in a DBT program? You can <a href="/clinicians">apply for the Chirp Pro Clinician Program</a>, a free year of Chirp Pro in return for your honest feedback.</p>
+  <p class="lp-note">Support a group that could benefit from Chirp? You can <a href="/clinicians">apply for the Chirp Pro Clinician Program</a>, a free year of Chirp Pro in return for your honest feedback. No license needed.</p>
   <p class="lp-note">Running a program, agency or community organization that wants its own branded app and a staff dashboard? See <a href="/plus">Chirp for organizations</a>.</p>
 </div></section>
 
@@ -152,7 +153,8 @@ function proPublicPage(string $error = '', array $form = []): never
 </div></section>
 
 <section class="lp-sec lp-faq"><div class="lp-wrap">
-  <h2>Questions therapists ask</h2>
+  <h2>Questions people ask</h2>
+  <details><summary>Do I need to be a licensed therapist?</summary><p>No. Chirp Pro is for anyone connected with a group they feel will benefit from Chirp: therapists, counselors, DBT skills trainers, group leaders, coaches, teachers and program staff. DBT clinics and therapists use it most, and everyone is welcome.</p></details>
   <details><summary>Is Chirp Pro a medical device or a replacement for DBT training?</summary><p>No. Chirp Pro is a planning aid that suggests standard DBT skills in its own words. You make every clinical decision. Use it alongside your training, supervision and your agency’s protocols.</p></details>
   <details><summary>Do I enter client names or health records?</summary><p>No. Describe clients in general terms only, like “a 15-year-old in a skills group”. Chirp warns you about names, emails, phone numbers and dates, and consults are never saved. Linked clients appear under a private label you choose, such as initials.</p></details>
   <details><summary>Do my clients need to pay for Chirp?</summary><p>Clients need a Chirp membership to practice and share progress. They can join on their own, or you can cover them with group codes, paying only for clients who join.</p></details>
@@ -172,7 +174,7 @@ function proPublicPage(string $error = '', array $form = []): never
     <input type="hidden" name="do" value="request">
     {$err}
     <div class="two"><div><label class="label" for="r-name">Your name, as clients will see it</label><input class="field" id="r-name" name="name" maxlength="80" required autocomplete="name" value="{$f('name')}" placeholder="For example: Dr. Rivera"></div>
-    <div><label class="label" for="r-role">Your role</label><input class="field" id="r-role" name="role" maxlength="80" value="{$f('role')}" placeholder="For example: LCSW, DBT skills trainer"></div></div>
+    <div><label class="label" for="r-role">Your role</label><input class="field" id="r-role" name="role" maxlength="80" value="{$f('role')}" placeholder="For example: LCSW, group leader, school counselor"></div></div>
     <div class="two"><div><label class="label" for="r-org">Practice or organization</label><input class="field" id="r-org" name="org" maxlength="120" autocomplete="organization" value="{$f('org')}" placeholder="Optional for solo practices"></div>
     <div><label class="label" for="r-practice">Kind of practice</label><select class="field" id="r-practice" name="practice" required><option value="">Choose one</option>{$practices}</select></div></div>
     <div class="two"><div><label class="label" for="r-seats">How many clinicians?</label><input class="field" id="r-seats" name="seats" type="number" min="1" max="500" value="{$f('seats')}" placeholder="1" inputmode="numeric"></div>
@@ -180,7 +182,7 @@ function proPublicPage(string $error = '', array $form = []): never
     <div><label class="label" for="r-email">Work email</label><input class="field" id="r-email" name="email" type="email" required autocomplete="email" value="{$f('email')}"></div>
     <div><label class="label" for="r-pw">Choose a password</label><input class="field" id="r-pw" name="password" type="password" minlength="10" required autocomplete="new-password"><span class="xs soft">At least 10 characters. You’ll use it to sign in to Chirp Pro.</span></div>
     <div><label class="label" for="r-note">Anything we should know? <span class="soft">(optional)</span></label><textarea class="field" id="r-note" name="note" rows="3" maxlength="1500" placeholder="Who you work with, best times for a call, questions">{$f('note')}</textarea></div>
-    <label class="lp-agree"><input type="checkbox" name="agree" value="1" required> <span>I’m a clinician or program staff member, and I agree to the <a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+    <label class="lp-agree"><input type="checkbox" name="agree" value="1" required> <span>I support a group (as a clinician, counselor, group leader, coach or program staff member), and I agree to the <a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
     <button type="submit" class="btn btn-primary btn-block">Request setup</button>
   </form>
 </div></section>

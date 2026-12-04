@@ -128,6 +128,10 @@ function chirpStartSession(int $userId): void
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
+    // Free access members: count the sign-in for Chirp Internal (counts only, never content).
+    $st = chirpDb()->prepare('SELECT id, email FROM users WHERE id = ?');
+    $st->execute([$userId]);
+    if ($u = $st->fetch()) { require_once __DIR__ . '/watch-lib.php'; watchHit($u, 'signin'); }
 }
 
 function chirpEndSession(): void
@@ -149,6 +153,7 @@ function chirpCurrentUser(bool $refresh = true): ?array
     if ($refresh && $u['subscription'] && time() - (int) $u['checked_at'] > CHIRP_RECHECK_SECONDS) {
         $u = chirpRefreshSubscription($u);
     }
+    if (chirpIsComp((string) $u['email'])) { require_once __DIR__ . '/watch-lib.php'; watchHit($u, 'seen'); }
     return $u;
 }
 

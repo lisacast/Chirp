@@ -707,6 +707,15 @@ CHIRP_PRO_END,
   }
 
   // ---------- scenarios
+  // Clinician Program: one ping a minute while the tab is visible and used in the last 2 minutes,
+  // so Chirp Support can see minutes used. Counts only, never what anyone types.
+  if (document.body.dataset.track) {
+    let lastUse = Date.now();
+    ["pointerdown", "keydown", "scroll"].forEach((ev) => document.addEventListener(ev, () => { lastUse = Date.now(); }, { passive: true }));
+    setInterval(() => {
+      if (document.visibilityState === "visible" && Date.now() - lastUse < 120000) fetch("/pro?do=ping", { method: "POST", credentials: "same-origin" }).catch(() => {});
+    }, 60000);
+  }
   // Clinician Program (free year): training scenarios come with a paid plan.
   if (document.body.dataset.program) $("scenGrid").innerHTML = `<p class="note t-sand"><span><b>Training scenarios come with a paid plan.</b> Choose a plan in the box above to unlock eight made-up clients for trying Chirp Pro and training staff.</span></p>`;
   else $("scenGrid").innerHTML = SCENARIOS.map((sc, i) => `<button type="button" class="scen" data-scen="${i}"><span class="tile ${sc.tint}" aria-hidden="true">${sc.emoji}</span><span><strong>${esc(sc.title)}</strong><span class="meta">${esc(sc.age)} · ${esc(sc.setting)}</span><span class="mode">${esc(MODES.find((m) => m.id === sc.mode).label)}</span></span></button>`).join("");
@@ -2394,6 +2403,7 @@ body.lp { line-height: 1.35; }
 .sv-scale input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
 .sv-scale input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 .sv-ends { display: flex; justify-content: space-between; max-width: 30rem; margin-top: 0.2rem; }
+.lp-nolic { margin-top: 0.9rem; background: var(--p-sand); border-left: 4px solid var(--accent); border-radius: 12px; padding: 0.6rem 0.85rem; line-height: 1.35; color: #2b2f36; }
 
 CHIRP_PRO_END,
   'site' => <<<'CHIRP_PRO_END'

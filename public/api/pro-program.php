@@ -23,13 +23,20 @@ const PROG_DAILY_MSGS = 40;     // consult messages a day while on the free prog
 const PROG_CLIENT_LIMIT = 2;    // linked clients while on the free program
 const PROG_URL = 'https://playchirp.com/clinicians';
 
+// Owner (2026-12-04): a professional license is NOT needed. Chirp Pro is for anyone connected with
+// a group they feel will benefit from Chirp. DBT clinics and therapists are still the ideal fit.
+// Credibility comes from the group, organization and website; a license only adds points.
 const PROG_ROLES = [ // value => [label, eligible, points]
     'licensed' => ['Licensed therapist or counselor (LCSW, LMFT, LPC, LMHC or similar)', true, 3],
     'psychologist' => ['Psychologist', true, 3],
     'prescriber' => ['Psychiatrist or psychiatric nurse practitioner', true, 3],
     'associate' => ['Pre-licensed clinician working under supervision', true, 2],
-    'skills' => ['DBT skills group leader at a clinic or program', true, 1],
-    'other' => ['Coach, peer supporter, student or something else', false, 0],
+    'skills' => ['DBT skills group leader or facilitator', true, 2],
+    'counselor' => ['School, college or university counselor or advisor', true, 2],
+    'staff' => ['Program staff at a clinic, agency, school or nonprofit', true, 2],
+    'leader' => ['Leader of a support, recovery, youth, family or community group', true, 1],
+    'coach' => ['Coach or peer supporter who works with a group', true, 1],
+    'other' => ['I don’t work with a group right now', false, 0],
 ];
 const PROG_DBT = [
     'certified' => ['DBT-Linehan Board certified, or intensively trained with a DBT team', 3],
@@ -43,8 +50,13 @@ const PROG_SETTINGS = [
     'school' => ['School or college counseling', 1],
     'iop' => ['Intensive outpatient, partial hospital or residential', 1],
     'agency' => ['Community agency or nonprofit', 1],
+    'college' => ['College or university program', 1],
+    'family' => ['Family, parenting or youth program', 1],
+    'recovery' => ['Recovery or support group', 1],
+    'community' => ['Faith or community group', 1],
 ];
 const PROG_LOAD = ['1-5' => '1 to 5', '6-15' => '6 to 15', '16-40' => '16 to 40', '40+' => 'More than 40'];
+const PROG_LICENSED = ['licensed', 'psychologist', 'prescriber'];
 const PROG_FREE_MAIL = ['gmail.com', 'googlemail.com', 'yahoo.com', 'ymail.com', 'hotmail.com', 'outlook.com', 'live.com', 'msn.com', 'aol.com', 'icloud.com', 'me.com', 'mac.com', 'proton.me', 'protonmail.com', 'gmx.com', 'mail.com', 'zoho.com', 'yandex.com', 'comcast.net', 'att.net', 'verizon.net', 'sbcglobal.net'];
 const PROG_THROWAWAY = ['mailinator.com', 'guerrillamail.com', 'tempmail.com', 'temp-mail.org', '10minutemail.com', 'yopmail.com', 'trashmail.com', 'sharklasers.com', 'getnada.com', 'dispostable.com', 'maildrop.cc', 'throwawaymail.com', 'fakeinbox.com'];
 const PROG_DIRECTORIES = ['psychologytoday.com', 'therapyden.com', 'goodtherapy.org', 'zencare.co', 'headway.co', 'alma.com', 'helloalma.com', 'growtherapy.com', 'linkedin.com', 'behavioraltech.org', 'dbt-lbc.org', 'npiregistry.cms.hhs.gov', 'npino.com'];
@@ -65,6 +77,11 @@ function progDb(): PDO
             'reminded_at INTEGER', 'end_notice_at INTEGER', 'day TEXT NOT NULL DEFAULT ""', 'day_msgs INTEGER NOT NULL DEFAULT 0',
             'cap_hits INTEGER NOT NULL DEFAULT 0', 'devices TEXT NOT NULL DEFAULT "{}"',
         ] as $c) $db->exec('ALTER TABLE share_viewers ADD COLUMN ' . $c);
+    }
+    if (!in_array('usage', $cols, true)) { // sign-in and usage tracking (owner, 2026-12-04)
+        $db->exec('ALTER TABLE share_viewers ADD COLUMN usage TEXT NOT NULL DEFAULT "{}"');
+        $db->exec('ALTER TABLE share_viewers ADD COLUMN signins INTEGER NOT NULL DEFAULT 0');
+        $db->exec('ALTER TABLE share_viewers ADD COLUMN last_signin INTEGER');
     }
     $ok = true;
     return $db;
@@ -117,14 +134,16 @@ function progScreen(array $a): array
     $score += PROG_DBT[$a['dbt']][1] ?? 0;
     $score += PROG_SETTINGS[$a['setting']][1] ?? 0;
     if ($a['license'] !== '' && $a['state'] !== '') $score += 2;
-    elseif ($a['role'] !== 'skills') $flags[] = 'No license number given.';
+    elseif (in_array($a['role'], PROG_LICENSED, true)) $flags[] = 'Says they’re licensed, but gave no license number.';
+    if (trim((string) ($a['org'] ?? '')) !== '') $score += 1;
+    else $flags[] = 'No group or organization named.';
     if ($a['role'] === 'associate' && $a['supervisor'] === '') $flags[] = 'Pre-licensed, but no supervisor named.';
     $mail = substr(strrchr($a['email'], '@') ?: '', 1);
     $site = progDomain($a['website']);
     if (in_array($mail, PROG_THROWAWAY, true)) { $score -= 5; $flags[] = 'Throwaway email address (' . $mail . ').'; }
     elseif (in_array($mail, PROG_FREE_MAIL, true)) $flags[] = 'Personal email (' . $mail . '), not a practice address.';
     else $score += 2;
-    if ($site === '') { $score -= 1; $flags[] = 'No practice website or directory profile.'; }
+    if ($site === '') { $score -= 1; $flags[] = 'No website or profile for the group or organization.'; }
     else {
         $score += 1;
         $dir = false;
@@ -134,6 +153,7 @@ function progScreen(array $a): array
         elseif (!in_array($mail, PROG_FREE_MAIL, true)) $flags[] = 'Email domain doesn’t match the website.';
     }
     $len = mb_strlen($a['plan']);
+    if (mb_strlen($a['group'] ?? '') >= 60) $score += 1;
     if ($len >= 120) $score += 1;
     elseif ($len < 40) $flags[] = 'Very short answer about how they’d use Chirp Pro.';
     if (preg_match('~https?://|www\.~i', $a['plan'])) $flags[] = 'Put a link in the “how would you use it” answer (common in spam).';
@@ -173,16 +193,19 @@ function progApply(array $in): array
         'supervisor' => $c('supervisor', 120), 'website' => $c('website', 200), 'dbt' => (string) ($in['dbt'] ?? ''),
         'setting' => (string) ($in['setting'] ?? ''), 'load' => (string) ($in['load'] ?? ''),
         'plan' => mb_substr(trim((string) ($in['plan'] ?? '')), 0, 1200), 'email' => chirpNormEmail((string) ($in['email'] ?? '')),
-        'heard' => $c('heard', 120),
+        'heard' => $c('heard', 120), 'group' => mb_substr(trim((string) ($in['group'] ?? '')), 0, 600),
     ];
+    $a['org'] = $c('org', 120);
     if (!isset(PROG_ROLES[$a['role']])) return ['error' => 'Please choose your role.'];
     if (!PROG_ROLES[$a['role']][1]) return ['ineligible' => true];
     if (!isset(PROG_DBT[$a['dbt']])) return ['error' => 'Please tell us about your DBT training.'];
     if (!isset(PROG_SETTINGS[$a['setting']])) return ['error' => 'Please choose where you use DBT skills.'];
     if (!isset(PROG_LOAD[$a['load']])) return ['error' => 'Please choose roughly how many people you teach DBT skills to.'];
-    if ($a['role'] !== 'skills' && ($a['license'] === '' || $a['state'] === '')) return ['error' => 'Please add your license or registration number and the state or country that issued it. We only use it to confirm you’re licensed.'];
-    if ($a['role'] === 'associate' && $a['supervisor'] === '') return ['error' => 'Please add your clinical supervisor’s name and license.'];
-    if ($a['website'] === '') return ['error' => 'Please add your practice website or a professional profile, such as Psychology Today or LinkedIn.'];
+    if ($a['org'] === '') return ['error' => 'Please add the name of the group, program or organization you work with.'];
+    if ($a['license'] !== '' && $a['state'] === '') return ['error' => 'Please add the state or country that issued your license, or leave the license number empty.'];
+    if ($a['role'] === 'associate' && $a['supervisor'] === '') return ['error' => 'Please add your clinical supervisor’s name.'];
+    if ($a['website'] === '') return ['error' => 'Please add a website for your group or organization, or a professional profile such as LinkedIn.'];
+    if (mb_strlen($a['group']) < 10) return ['error' => 'Please tell us a little about the group you work with.'];
     if (mb_strlen($a['plan']) < 20) return ['error' => 'Please tell us in a sentence or two how you’d use Chirp Pro.'];
     foreach (['survey' => 'Please agree to the two-month survey. It’s the one thing we ask in return.', 'own' => 'Please confirm the account is for you only.', 'nophi' => 'Please confirm you won’t enter client names or identifying details.', 'agree' => 'Please agree to the program terms, the Terms and the Privacy Policy.'] as $k => $msg) {
         if (empty($in[$k])) return ['error' => $msg];
@@ -192,9 +215,9 @@ function progApply(array $in): array
     $a['ua'] = mb_substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 160);
     $a['fit'] = $fit;
     $name = $c('name', 80);
-    [$v, $err] = shareViewerCreate('pro', $a['email'], (string) ($in['password'] ?? ''), $name, $c('org', 120));
+    [$v, $err] = shareViewerCreate('pro', $a['email'], (string) ($in['password'] ?? ''), $name, $a['org']);
     if (!$v) return ['error' => $err];
-    $practice = ['dbt' => 'clinic', 'private' => 'solo', 'school' => 'school', 'iop' => 'clinic', 'agency' => 'program'][$a['setting']];
+    $practice = ['dbt' => 'clinic', 'private' => 'solo', 'school' => 'school', 'iop' => 'clinic', 'agency' => 'program', 'college' => 'school', 'family' => 'program', 'recovery' => 'program', 'community' => 'program'][$a['setting']] ?? 'other';
     $role = trim(($a['creds'] !== '' ? $a['creds'] . ', ' : '') . PROG_ROLES[$a['role']][0]);
     progDb()->prepare("UPDATE share_viewers SET status = 'requested', billing = 'program', program = 1, role = ?, practice = ?, seats = 1, note = ?, app = ?, score = ?, flags = ?, license_key = ? WHERE id = ?")
         ->execute([mb_substr($role, 0, 80), $practice, $a['plan'], json_encode($a, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $score, json_encode($flags, JSON_UNESCAPED_UNICODE), progLicenseKey($a['state'], $a['license']), $v['id']]);
@@ -229,8 +252,9 @@ function progNotifyNew(array $v, array $a, int $score, array $flags, string $fit
         '',
         'Name: ' . $v['name'] . ($a['creds'] ? ', ' . $a['creds'] : ''),
         'Role: ' . PROG_ROLES[$a['role']][0],
-        'License: ' . ($a['license'] ?: '-') . ' (' . ($a['state'] ?: '-') . ')' . ($a['supervisor'] ? ' · Supervisor: ' . $a['supervisor'] : ''),
-        'Practice: ' . ($v['org'] ?: '-') . ' · ' . PROG_SETTINGS[$a['setting']][0],
+        'License (optional): ' . ($a['license'] ?: '-') . ' (' . ($a['state'] ?: '-') . ')' . ($a['supervisor'] ? ' · Supervisor: ' . $a['supervisor'] : ''),
+        'Group or organization: ' . ($v['org'] ?: '-') . ' · ' . PROG_SETTINGS[$a['setting']][0],
+        'About the group: ' . ($a['group'] ?: '-'),
         'Website: ' . $a['website'],
         'DBT training: ' . PROG_DBT[$a['dbt']][0],
         'People taught DBT skills each month: ' . PROG_LOAD[$a['load']],
@@ -303,7 +327,7 @@ function progDecline(int $id, bool $email): string
     if ($email) progMail((string) $v['email'], 'Your Chirp Pro Clinician Program application', [
         'Hi ' . progFirst($v) . ',',
         '',
-        'Thank you for applying to the Chirp Pro Clinician Program. Places are limited, and this time we weren’t able to offer you one. We focus the program on licensed clinicians and DBT programs we can verify.',
+        'Thank you for applying to the Chirp Pro Clinician Program. Places are limited, and this time we weren’t able to offer you one. We focus the program on groups, programs and practices we can verify.',
         '',
         'You’re still welcome to try Chirp Pro with a regular 14-day free trial. Just reply to this email and I’ll set it up for you.',
         '',
@@ -358,6 +382,40 @@ function progTouchDevice(array $v): void
     $d[$today] = array_slice($list, 0, 20);
     $d = array_filter($d, fn($k) => $k >= gmdate('Y-m-d', time() - 7 * 86400), ARRAY_FILTER_USE_KEY);
     progDb()->prepare('UPDATE share_viewers SET devices = ? WHERE id = ?')->execute([json_encode($d), $v['id']]);
+}
+
+/**
+ * Sign-in and usage tracking for program accounts, so the owner can monitor each free place.
+ * Per day: s = sign-ins, m = consult messages, t = active seconds (a ping each minute while the
+ * Chirp Pro tab is open and in use). Counts only, never what anyone types. Kept for 120 days.
+ */
+function progTrack(array $v, string $what, int $n = 1): void
+{
+    if ((int) ($v['program'] ?? 0) !== 1) return;
+    $st = progDb()->prepare('SELECT usage FROM share_viewers WHERE id = ?');
+    $st->execute([$v['id']]);
+    $u = json_decode((string) $st->fetchColumn(), true) ?: [];
+    $day = gmdate('Y-m-d');
+    $u[$day][$what] = (int) ($u[$day][$what] ?? 0) + $n;
+    if ($what === 't') $u[$day]['t'] = min(86400, $u[$day]['t']);
+    $u = array_filter($u, fn($k) => $k >= gmdate('Y-m-d', time() - 120 * 86400), ARRAY_FILTER_USE_KEY);
+    ksort($u);
+    if ($what === 's') progDb()->prepare('UPDATE share_viewers SET usage = ?, signins = signins + 1, last_signin = ? WHERE id = ?')->execute([json_encode($u), time(), $v['id']]);
+    else progDb()->prepare('UPDATE share_viewers SET usage = ? WHERE id = ?')->execute([json_encode($u), $v['id']]);
+}
+
+/** Totals for the owner: [signins, last sign-in, active days, messages, minutes] over $days days. */
+function progUsageSummary(array $v, int $days = 30): array
+{
+    $u = json_decode((string) ($v['usage'] ?? '{}'), true) ?: [];
+    $from = gmdate('Y-m-d', time() - $days * 86400);
+    $s = $m = $t = $active = 0;
+    foreach ($u as $d => $x) {
+        if ($d < $from) continue;
+        $s += (int) ($x['s'] ?? 0); $m += (int) ($x['m'] ?? 0); $t += (int) ($x['t'] ?? 0);
+        if (($x['m'] ?? 0) || ($x['t'] ?? 0) || ($x['s'] ?? 0)) $active++;
+    }
+    return ['signins' => $s, 'all_signins' => (int) ($v['signins'] ?? 0), 'last' => (int) ($v['last_signin'] ?? 0), 'days' => $active, 'msgs' => $m, 'mins' => (int) round($t / 60), 'by_day' => $u];
 }
 
 /** Usage warnings for the owner (shared login, hitting the limit). */

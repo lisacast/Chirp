@@ -61,8 +61,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_SESSION['admin']) && ($_PO
             elseif ($notice === '') $notice = 'The spreadsheet address should start with https://docs.google.com/.';
         }
         if (isset($_POST['comp_emails'])) {
-            $emails = preg_split('/[\s,;]+/', strtolower((string) $_POST['comp_emails']), -1, PREG_SPLIT_NO_EMPTY);
-            $new['comp_emails'] = array_values(array_unique(array_filter($emails, fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL))));
+            // One person per line: "email" or "email | note" (e.g. "judge@site.org | Reviewer: Webby").
+            // Lines without a "|" may still hold several emails separated by commas or spaces.
+            $emails = []; $notes = [];
+            foreach (preg_split('/\r\n|\r|\n/', (string) $_POST['comp_emails']) as $line) {
+                $parts = explode('|', $line, 2);
+                $found = preg_split('/[\s,;]+/', strtolower(trim($parts[0])), -1, PREG_SPLIT_NO_EMPTY);
+                $found = array_values(array_filter($found, fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL)));
+                foreach ($found as $e) $emails[] = $e;
+                $note = trim(mb_substr(strip_tags($parts[1] ?? ''), 0, 120));
+                if ($note !== '' && count($found) === 1) $notes[$found[0]] = $note;
+            }
+            $new['comp_emails'] = array_values(array_unique($emails));
+            $new['comp_notes'] = $notes;
         }
         if ($notice === '') {
             chirpSaveLocalSettings($new);
