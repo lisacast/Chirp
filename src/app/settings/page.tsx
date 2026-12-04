@@ -9,7 +9,7 @@ import TalkSwitch, { syncTalkDefault } from "@/components/TalkSwitch";
 import { FEATURES, isOn, setFeature } from "@/lib/features";
 import { accountPost, getAccount, logOut, type Account } from "@/lib/account";
 import { clearProfile, loadProfile, updateProfile, type Profile } from "@/lib/profile";
-import { PRODUCT_HUNT_URL } from "@/components/ProductHuntBadge";
+import { PRODUCT_HUNT_URL, TRUSTPILOT_URL } from "@/components/ProductHuntBadge";
 
 function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
@@ -158,11 +158,16 @@ export default function SettingsPage() {
         <div className="mt-5 flex items-center gap-3 border-t border-hair pt-5">
           <span className="min-w-0 flex-1">
             <span className="block font-extrabold">Enjoying Chirp?</span>
-            <span className="block text-sm text-soft">A short review on Product Hunt helps other people find the skills too.</span>
+            <span className="block text-sm text-soft">A short review helps other people find these skills when they need them too.</span>
+            <span className="mt-2.5 flex flex-wrap gap-2">
+              <a href={TRUSTPILOT_URL} target="_blank" rel="noopener noreferrer" className="chip border border-hair bg-white px-4 text-sm">
+                Trustpilot
+              </a>
+              <a href={PRODUCT_HUNT_URL} target="_blank" rel="noopener noreferrer" className="chip border border-hair bg-white px-4 text-sm">
+                Product Hunt
+              </a>
+            </span>
           </span>
-          <a href={PRODUCT_HUNT_URL} target="_blank" rel="noopener noreferrer" className="chip shrink-0 border border-hair bg-white px-4 text-sm">
-            Review
-          </a>
         </div>
       </div>
 
