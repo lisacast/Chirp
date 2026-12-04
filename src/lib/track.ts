@@ -89,3 +89,63 @@ export function trackPage(path: string) {
   } catch {}
   send(events);
 }
+
+// ---- Visit journey (public site) and member use (signed-in app) ----
+// The journey logic lives in /chirp-t.js so the PHP pages (/pro, /plus, /newsroom...) share it.
+type VisitInfo = { land: string; src: string; dev: string; seen: string[] } | null;
+type ChirpWin = Window & { chirpVisit?: (path: string, member: boolean) => void; chirpVisitInfo?: () => VisitInfo };
+const T_SRC = "/chirp-t.js?v=1";
+let queued: [string, boolean][] = [];
+
+/** Count this page in the visitor journey. member = a signed-in member is using the app. */
+export function trackVisit(path: string, member: boolean) {
+  if (!allowed()) return;
+  const w = window as ChirpWin;
+  if (w.chirpVisit) return w.chirpVisit(path, member);
+  queued.push([path, member]);
+  if (document.querySelector(`script[src="${T_SRC}"]`)) return;
+  const s = document.createElement("script");
+  s.src = T_SRC;
+  s.async = true;
+  s.onload = () => {
+    const q = queued;
+    queued = [];
+    q.forEach(([p, m]) => w.chirpVisit?.(p, m));
+  };
+  document.head.appendChild(s);
+}
+
+/** Pages this visit saw before signing up (no personal data), sent with the sign-up. */
+export function visitInfo(): VisitInfo {
+  try {
+    return (window as ChirpWin).chirpVisitInfo?.() ?? null;
+  } catch {
+    return null;
+  }
+}
+
+const MSEEN = "chirp.mseen.v1";
+/** Once a day / week / month per signed-in member's browser: "members who used Chirp". */
+export function trackMember() {
+  if (!allowed()) return;
+  // Local dates; a week starts on Monday (matches the Numbers page).
+  const now = new Date();
+  const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const day = ymd(now);
+  const mon = new Date(now);
+  mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  const week = ymd(mon);
+  let s: { d?: string; w?: string; m?: string } = {};
+  try {
+    s = JSON.parse(localStorage.getItem(MSEEN) || "{}");
+  } catch {}
+  const ev: string[] = [];
+  if (s.d !== day) { s.d = day; ev.push("m_day"); }
+  if (s.w !== week) { s.w = week; ev.push("m_week"); }
+  if (s.m !== day.slice(0, 7)) { s.m = day.slice(0, 7); ev.push("m_month"); }
+  if (!ev.length) return;
+  try {
+    localStorage.setItem(MSEEN, JSON.stringify(s));
+  } catch {}
+  send(ev);
+}

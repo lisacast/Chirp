@@ -35,5 +35,7 @@ function chirpSiteFooter(string $css = 'inline', bool $badge = false): string
         . $cols . '</div>'
         . '<div class="cf-crisis"><p>' . $crisis . '</p><a class="cf-help" href="/help/">Get help now</a></div>'
         . '<div class="cf-bottom"><p>© ' . date('Y') . ' ' . $h($f['owner']) . '. All rights reserved.</p><p>' . $h($f['legal']) . '</p></div>'
-        . '</div></footer>';
+        . '</div></footer>'
+        // Anonymous visit-journey counts (same script as the Next pages; see /chirp-t.js).
+        . '<script src="/chirp-t.js?v=1" data-auto="1" defer></script>';
 }

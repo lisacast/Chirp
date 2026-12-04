@@ -69,7 +69,7 @@ function kitZip(array $allowed, string $dir): never {
 
 $nonce = base64_encode(random_bytes(12));
 header('Cache-Control: no-cache');
-header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-$nonce'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'nonce-$nonce'; connect-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
 
 $u = fn($f, $save = false) => '/ambassadors/?f=' . rawurlencode($f) . ($save ? '&amp;save=1' : '');
 $titles = [];

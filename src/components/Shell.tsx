@@ -24,7 +24,7 @@ import { hasAgreed, loadProfile, streak, TERMS_VERSION, updateProfile, type Prof
 import { getAccount } from "@/lib/account";
 import { isOn } from "@/lib/features";
 import { bingoState } from "@/data/bingo";
-import { trackPage } from "@/lib/track";
+import { trackMember, trackPage, trackVisit } from "@/lib/track";
 import { startActiveTime } from "@/lib/share"; // clients
 
 interface ShellProps {
@@ -90,6 +90,7 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
     getAccount().then((a) => {
       if (!live) return;
       setMember(a.access);
+      if (a.access) trackMember();
       if (!gated) return;
       if (!a.access) router.replace(a.signedIn ? "/login/?renew=1" : "/login/");
       else {
@@ -108,6 +109,7 @@ export default function Shell({ children, gated = true, fill = false, hideNav = 
 
   useEffect(() => {
     trackPage(path);
+    getAccount().then((a) => trackVisit(path, a.access));
     setMenu(false);
   }, [path]);
 

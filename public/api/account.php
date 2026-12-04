@@ -104,6 +104,8 @@ switch ($action) {
             $u = findUser($email);
             chirpCount(['signup_start' => 1, 'signup_plan:' . $plan => 1]);
         }
+        $visit = chirpCleanVisit($in['visit'] ?? null);
+        if ($visit && $u && empty($u['subscription'])) chirpSaveSignupSource((int) $u['id'], $visit);
         if (chirpIsComp($email)) {
             chirpStartSession((int) $u['id']);
             chirpJson(['ok' => true, 'next' => '/lobby/']);
@@ -136,7 +138,11 @@ switch ($action) {
         $firstTime = empty($u['subscription']) || $u['subscription'] !== ($s['subscription']['id'] ?? '');
         $u = chirpSaveSub($uid, $s['subscription']);
         if ($firstTime) {
-            chirpCount(['signup_done' => 1]);
+            $src = chirpSignupSources()[(string) $uid] ?? null;
+            $c = ['signup_done' => 1, 'trial_land:' . ($src['land'] ?? 'unknown') => 1, 'trial_src:' . ($src['src'] ?? 'unknown') => 1];
+            if (!empty($src['dev'])) $c['trial_dev:' . $src['dev']] = 1;
+            foreach ($src['seen'] ?? [] as $g) if ($g !== 'signup') $c['trial_seen:' . $g] = 1;
+            chirpCount($c);
             chirpWelcomeEmail($u);
         }
         chirpStartSession($uid);
