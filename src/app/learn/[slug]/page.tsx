@@ -8,8 +8,9 @@ export function generateStaticParams() {
 }
 
 // Search snippets read best at 120-160 characters; most deks are shorter, so add a plain line about the guide.
+const EVERYDAY_SECTIONS = ["Hard Moments", "Overthinking and Worry", "People in Your Life", "Being Kind to Yourself"];
 const seoDesc = (a: Article) => {
-  const long = " A free, plain-language guide from Chirp, the DBT skills app.";
+  const long = EVERYDAY_SECTIONS.includes(a.section) ? " Free, plain-language steps from Chirp, a skills app for everyday feelings." : " A free, plain-language guide from Chirp, the DBT skills app.";
   const short = " A free guide from Chirp.";
   return a.dek.length + long.length <= 160 ? a.dek + long : a.dek.length + short.length <= 160 ? a.dek + short : a.dek;
 };
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function articleGraph(a: Article) {
   const url = `${SITE_URL}/learn/${a.slug}/`;
-  const text = a.body.map((b) => b.replace(/^(## |- |> |\d+\. )/, "")).join(" ");
+  const text = [a.answer ?? "", ...a.body].map((b) => b.replace(/^(## |- |> |\d+\. )/, "")).join(" ");
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -43,13 +44,24 @@ function articleGraph(a: Article) {
         wordCount: text.split(/\s+/).length,
         inLanguage: "en-US",
         isAccessibleForFree: true,
-        datePublished: "2026-11-27",
-        dateModified: "2026-12-01",
+        datePublished: a.date ?? "2026-11-27",
+        dateModified: a.date ?? "2026-12-01",
         author: { "@id": `${SITE_URL}/#org` },
         publisher: { "@id": `${SITE_URL}/#org` },
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@type": "Thing", name: "Dialectical behavior therapy skills" },
+        ...(a.answer ? { abstract: a.answer } : {}),
+        ...(a.sources?.some((s) => s.url) ? { citation: a.sources.filter((s) => s.url).map((s) => s.url) } : {}),
       },
+      ...(a.faq?.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [

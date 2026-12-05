@@ -69,6 +69,10 @@ export const MODULE_THEME: Record<string, ThemeKey> = {
 };
 
 export const SECTION_THEME: Record<string, ThemeKey> = {
+  "Hard Moments": "distress",
+  "Overthinking and Worry": "practice",
+  "People in Your Life": "relationships",
+  "Being Kind to Yourself": "joy",
   Foundations: "learn",
   Mindfulness: "mindfulness",
   "Distress Tolerance": "distress",

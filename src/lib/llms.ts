@@ -26,7 +26,7 @@ Key facts:
 - [FAQ](${SITE_URL}/faq/): skills covered, chain analysis, privacy, price, crisis help
 - [Start a free trial](${SITE_URL}/join/): 14 days free, then $4.99 a month or $49.99 a year
 - [Get help now](${SITE_URL}/help/): crisis lines and trusted support organizations
-- [Learn DBT skills](${SITE_URL}/learn/): free guides to every DBT skill
+- [Articles](${SITE_URL}/learn/): free plain-language articles for everyday hard moments (calming down fast, panic, overthinking, 2 a.m. worry, being left on read, breakups, loneliness, burnout, self-criticism) and guides to every DBT skill, each with sources
 - [How Chirp works](${SITE_URL}/start/): a four-step walkthrough of what members do in Chirp
 - [Tips and practices](${SITE_URL}/practice/): free everyday practices to try
 - [Help guide](${SITE_URL}/guide/): how to use every Chirp feature, with screenshots
@@ -46,7 +46,7 @@ Key facts:
 export function llmsTxt() {
   const guides = SECTIONS.map((sec) => {
     const items = ARTICLES.filter((a) => a.section === sec.name).map((a) => `- [${a.title}](${SITE_URL}/learn/${a.slug}/): ${a.dek}`);
-    return items.length ? `\n## ${sec.name} guides\n\n${items.join("\n")}\n` : "";
+    return items.length ? `\n## ${sec.name}\n\n${items.join("\n")}\n` : "";
   }).join("");
   return `${FACTS}${guides}\n## Optional\n\n- [Full text of every guide](${SITE_URL}/llms-full.txt)\n`;
 }
@@ -54,7 +54,10 @@ export function llmsTxt() {
 export function llmsFullTxt() {
   const body = ARTICLES.map((a) => {
     const text = a.body.map((b) => (b.startsWith("## ") ? `\n### ${b.slice(3)}\n` : b.startsWith("> ") ? `Tip: ${b.slice(2)}` : b)).join("\n");
-    return `\n## ${a.title}\n\nURL: ${SITE_URL}/learn/${a.slug}/\nSection: ${a.section}\nSummary: ${a.dek}\n\n${text}\n`;
+    const short = a.answer ? `Short answer: ${a.answer}\n\n` : "";
+    const faq = a.faq?.length ? `\n### Common questions\n\n${a.faq.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n")}\n` : "";
+    const src = a.sources?.length ? `\n### Sources\n\n${a.sources.map((s) => `- ${s.label}${s.url ? ` ${s.url}` : ""}`).join("\n")}\n` : "";
+    return `\n## ${a.title}\n\nURL: ${SITE_URL}/learn/${a.slug}/\nSection: ${a.section}\nSummary: ${a.dek}\n\n${short}${text}\n${faq}${src}`;
   }).join("");
-  return `${FACTS}\n# Chirp DBT skills guides (full text)\n${body}`;
+  return `${FACTS}\n# Chirp articles and DBT skills guides (full text)\n${body}`;
 }

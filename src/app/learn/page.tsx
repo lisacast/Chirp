@@ -5,23 +5,23 @@ import Mascot from "@/components/Mascot";
 import JoinNudge from "@/components/JoinNudge";
 import PageHeader, { SectionHeader } from "@/components/PageHeader";
 import { ART, articleTheme, sectionTheme, THEMES } from "@/data/art";
-import { ARTICLES, readMinutes, SECTIONS } from "@/data/articles";
+import { ARTICLES, getArticle, readMinutes, SECTIONS } from "@/data/articles";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/learn",
-  "Learn DBT skills: free guides to every skill",
-  "Free, plain-language guides to DBT skills: emotion regulation, distress tolerance, TIPP, chain analysis, DEAR MAN, Wise Mind and more, with real examples and ways to practice.",
+  "Articles: calm down, stop overthinking, and learn DBT skills",
+  "Free, plain-language articles for real life: how to calm down fast, stop overthinking, handle being left on read, sleep with racing thoughts, plus guides to every DBT skill.",
 );
 
 const th = (a: (typeof ARTICLES)[number]) => articleTheme(a);
 
 export default function LearnPage() {
-  const lead = ARTICLES[0];
-  const picks = [ARTICLES[9], ARTICLES[17], ARTICLES[13]];
+  const lead = getArticle("how-to-calm-down-fast") ?? ARTICLES[0];
+  const picks = ["stop-overthinking", "left-on-read", "2am-anxiety"].map((s) => getArticle(s) ?? ARTICLES[1]);
   return (
     <Shell gated={false} width="wide">
-      <PageHeader art={ART.learn} kicker={`${ARTICLES.length} free guides to DBT skills. Read and share any of them.`} title="Articles" />
+      <PageHeader art={ART.learn} kicker={`${ARTICLES.length} free articles for hard moments, everyday feelings and DBT skills. Read and share any of them.`} title="Articles" />
 
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <Link href={`/learn/${lead.slug}`} className="flex flex-col justify-between gap-6 rounded-[28px] bg-p-yellow p-6 hover:ring-2 hover:ring-yellow sm:flex-row sm:items-center sm:p-8">

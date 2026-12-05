@@ -381,9 +381,9 @@ export const GUIDE: GuideArticle[] = [
     group: "practice",
     icon: "📚",
     title: "Read articles and tips",
-    summary: "Free plain-language guides to DBT skills, open to everyone.",
-    intro: "Articles explain the skills and ideas behind Chirp, starting with What is DBT? Tips and practices has small habits that make hard days easier. Both are free to read and share, even without an account.",
-    steps: ["Open Menu, then Learn, or Articles at the top of the website.", "Tap an article to read it. Use the share buttons to send it to someone."],
+    summary: "Free plain-language articles for hard moments and guides to DBT skills, open to everyone.",
+    intro: "Articles cover everyday moments, like calming down fast, overthinking at night or being left on read, plus guides to every DBT skill. Each starts with a short answer and lists its sources. Tips and practices has small habits that make hard days easier. Both are free to read and share, even without an account.",
+    steps: ["Open Menu, then Learn, or Articles at the top of the website.", "Tap an article to read it. The short answer at the top gives you the main idea in a few lines.", "Use the share buttons to send it to someone."],
     media: [
       { kind: "shot", src: "learn", alt: "The Articles page", caption: "Articles" },
       { kind: "shot", src: "practice-tips", alt: "The Tips and practices page", caption: "Tips and practices" },

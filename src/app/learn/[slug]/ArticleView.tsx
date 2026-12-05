@@ -55,11 +55,56 @@ export default function ArticleView({ slug }: { slug: string }) {
           <p className="mt-3 text-lg leading-snug text-soft">{a.dek}</p>
         </header>
 
+        {a.answer && (
+          <section className="mt-5 rounded-[22px] border-2 border-hair bg-white p-5" aria-label="The short answer">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em]" style={{ color: THEMES[articleTheme(a)].solid }}>
+              The short answer
+            </p>
+            <p className="mt-1 text-[1.0625rem] font-semibold leading-[1.4] text-ink [text-wrap:pretty]">{a.answer}</p>
+          </section>
+        )}
+
         <ShareBar title={a.title} path={`/learn/${a.slug}/`} className="mt-5" />
 
         <div className="mt-7">
           <ArticleBody body={a.body} />
         </div>
+
+        {a.faq && a.faq.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-xl">Common questions</h2>
+            <div className="mt-3 grid gap-2">
+              {a.faq.map((f) => (
+                <details key={f.q} className="card group p-4">
+                  <summary className="cursor-pointer list-none font-bold leading-[1.3] [text-wrap:pretty]">
+                    {f.q}
+                    <span className="float-right ml-2 text-muted group-open:rotate-45" aria-hidden>+</span>
+                  </summary>
+                  <p className="mt-2 leading-[1.4] text-soft [text-wrap:pretty]">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {a.sources && a.sources.length > 0 && (
+          <section className="mt-8">
+            <h2 className="text-base">Sources</h2>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-[1.35] text-soft">
+              {a.sources.map((s) => (
+                <li key={s.label}>
+                  {s.url ? (
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
+                      {s.label}
+                    </a>
+                  ) : (
+                    s.label
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <ShareBar title={a.title} path={`/learn/${a.slug}/`} className="mt-8" label="Found this useful? Share it with someone." />
 

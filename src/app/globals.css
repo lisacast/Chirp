@@ -256,8 +256,9 @@ h2 {
   .prose-chirp p,
   .prose-chirp li {
     font-size: 1.0625rem;
-    line-height: 1.55;
+    line-height: 1.4;
     color: var(--ink);
+    text-wrap: pretty;
   }
   .prose-chirp p + p {
     margin-top: 1rem;

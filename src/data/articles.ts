@@ -1,9 +1,10 @@
 import { SKILL_GUIDES } from "./skillGuides";
+import { EVERYDAY } from "./everyday/index";
 // Chirp "Learn" library: original plain-language articles about DBT skills.
 // Topics follow the content plan in "Content and Keywords for Chirp" (CHIRP 2.0).
 // Body format: "## " heading, "- " bullet, "1. " numbered step, "> " tip callout, otherwise a paragraph.
 
-export type ArticleSection = "Foundations" | "Skill Guides" | "Mindfulness" | "Distress Tolerance" | "Emotion Regulation" | "Relationships" | "Everyday Life";
+export type ArticleSection = "Hard Moments" | "Overthinking and Worry" | "People in Your Life" | "Being Kind to Yourself" | "Foundations" | "Skill Guides" | "Mindfulness" | "Distress Tolerance" | "Emotion Regulation" | "Relationships" | "Everyday Life";
 
 export interface Article {
   slug: string;
@@ -13,9 +14,17 @@ export interface Article {
   skills?: string[]; // related skill ids
   module?: string; // skill module, for colour coding skill guides
   body: string[];
+  answer?: string; // "The short answer" box under the headline (search snippets, AI answers)
+  faq?: { q: string; a: string }[]; // "Common questions" at the end, also FAQPage data
+  sources?: { label: string; url?: string }[]; // shown under "Sources"
+  date?: string; // first published, YYYY-MM-DD
 }
 
 export const SECTIONS: { name: ArticleSection; blurb: string; color: string }[] = [
+  { name: "Hard Moments", blurb: "What to do when a feeling hits hard, right now.", color: "#B83D0B" },
+  { name: "Overthinking and Worry", blurb: "For racing thoughts, what-ifs and nights you can't switch off.", color: "#1A56C4" },
+  { name: "People in Your Life", blurb: "Texts, friends, family, breakups and feeling left out.", color: "#187A4A" },
+  { name: "Being Kind to Yourself", blurb: "For low days, shame, stuck feelings and running on empty.", color: "#C2410C" },
   { name: "Foundations", blurb: "What DBT is, where it came from, and how it works.", color: "#1A56C4" },
   { name: "Skill Guides", blurb: "An in-depth guide to every skill, with real examples and ways to practice.", color: "#1A56C4" },
   { name: "Mindfulness", blurb: "Coming back to the present moment, on purpose.", color: "#0B7285" },
@@ -758,7 +767,7 @@ const BASE: Article[] = [
   },
 ];
 
-export const ARTICLES: Article[] = [...BASE, ...SKILL_GUIDES];
+export const ARTICLES: Article[] = [...EVERYDAY, ...BASE, ...SKILL_GUIDES];
 
 
 export function getArticle(slug: string): Article | undefined {
@@ -766,6 +775,6 @@ export function getArticle(slug: string): Article | undefined {
 }
 
 export function readMinutes(a: Article): number {
-  const words = a.body.join(" ").split(/\s+/).length;
+  const words = [a.answer ?? "", ...a.body, ...(a.faq ?? []).flatMap((f) => [f.q, f.a])].join(" ").split(/\s+/).length;
   return Math.max(2, Math.round(words / 160));
 }
