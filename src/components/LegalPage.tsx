@@ -6,8 +6,8 @@ export interface LegalSection {
   body: React.ReactNode;
 }
 
-export const EFFECTIVE_DATE = "December 1, 2026";
-export const COMPANY = "NewPath";
+export const EFFECTIVE_DATE = "December 5, 2026";
+export const COMPANY = "NewPath Innovations";
 export const SUPPORT_EMAIL = "support@playchirp.com";
 
 export function Mail({ to }: { to: string }) {

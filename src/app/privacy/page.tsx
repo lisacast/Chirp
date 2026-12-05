@@ -51,8 +51,7 @@ const SECTIONS: LegalSection[] = [
         </P>
         <UL
           items={[
-            "Before anyone can use the Service, we ask for their birth month and year. We use the answer only on the device to check age; it is not sent to us or stored.",
-            "If the answer shows the person is under 13, they cannot enter the Service or use the chat, and the device remembers this so the age check cannot simply be retried.",
+            "Everyone confirms they are 13 or older when they create an account or open a gift or group code, and anyone who buys a gift or group codes confirms that each person they give one to is 13 or older.",
             "If we learn that we have received personal information from a child under 13, we will delete it promptly.",
             "Parents or guardians who believe their child under 13 has used Chirp can contact us at " +
               SUPPORT_EMAIL +
@@ -91,7 +90,8 @@ const SECTIONS: LegalSection[] = [
         </P>
         <UL
           items={[
-            "your optional nickname, that you confirmed you are 13 or older and agreed to the Terms, your daily mood check-ins, which skills you marked as practiced or saved to your coping kit, which meditations you finished and articles you read, and your practice streak (kept until you clear your browser data);",
+            "your optional nickname, your daily mood check-ins, which skills you marked as practiced or saved to your coping kit, which meditations you finished and articles you read, your practice streak, and your settings, such as whether Chirp uses plain talk or DBT terms and which features you turned off (kept until you clear your browser data);",
+            "during a visit, a short list of the kinds of pages you viewed (for example \"articles\" or \"faq\"), kept only in that browser tab and used as described under How visitors find Chirp;",
             "a small note of the first day and the last day, week and month this browser visited, used only to count anonymous daily, weekly and monthly visits as described below; and",
             "your current chat conversation (kept only for your browser session and removed when you close the tab, tap Start over, or use the quick-exit button).",
           ]}
@@ -150,6 +150,8 @@ const SECTIONS: LegalSection[] = [
             "While you share, our server keeps how many minutes you were active in Chirp each day and which skills you completed, and shows them only to the people you shared with, starting from the day you shared.",
             "They never see your chats with Chirp, your moods, diary cards, notes, nickname or anything you type.",
             "They see the label they gave you (for example your initials), not your email address.",
+            "They may suggest a setting, such as plain talk or DBT terms. You will see who suggested it, and your own choice always wins.",
+            "If a group or partner provides your Chirp and offers sharing, you can choose to share with them in one tap. Workplaces and some programs see only how many people joined, never anything about any one person.",
             "You can stop sharing with anyone at any time in Settings. When you stop sharing with everyone, we delete your stored practice totals. Totals older than 120 days are deleted automatically.",
           ]}
         />
@@ -194,6 +196,65 @@ const SECTIONS: LegalSection[] = [
     ),
   },
   {
+    heading: "How visitors find Chirp",
+    body: (
+      <>
+        <P>
+          To learn which pages help people decide whether Chirp is right for them, the website notes,
+          during one visit, the kinds of pages viewed (such as &quot;home&quot;, &quot;articles&quot; or
+          &quot;gift&quot;), the type of device (phone, tablet or computer) and the kind of site you came
+          from (such as &quot;google&quot; or &quot;direct&quot;). These are added to the anonymous totals above.
+        </P>
+        <P>
+          If you start a membership during that visit, that short list is stored with your account so we
+          can see which pages lead to members who stay. It never includes full web addresses, what you
+          typed, your IP address or a device ID, and it is never used for advertising.
+        </P>
+      </>
+    ),
+  },
+  {
+    heading: "Free access and program accounts",
+    body: (
+      <P>
+        Some people use Chirp without paying, such as testers, reviewers, and clinicians or staff in a
+        free program year. For these accounts only, we keep simple daily counts of sign-ins, chats
+        started, visits and approximate minutes, so we can see whether the free access is being used.
+        These counts never include what anyone types or says to Chirp.
+      </P>
+    ),
+  },
+  {
+    heading: "Information you send us",
+    body: (
+      <>
+        <P>When you contact us or apply for something, we keep what you send so we can answer and keep a record:</P>
+        <UL
+          items={[
+            "Support requests, from the contact form or email: your name if you give it, your email and your message, plus our private notes and replies.",
+            "Applications for Chirp Pro or a free program year: your name, work email, role, organization, setting, website or profile, any license details you choose to give, your answers to the application, and later your answers to the program survey.",
+            "Partner, program, press and setup requests: the contact details and organization information you give.",
+          ]}
+        />
+        <P>
+          We use this only to respond, review applications, run the program and improve Chirp. You can
+          ask us to delete it at any time, unless we need to keep it for legal or accounting reasons.
+        </P>
+      </>
+    ),
+  },
+  {
+    heading: "Emails we send",
+    body: (
+      <P>
+        We send emails from Chirp Support (support@playchirp.com) only about your account and the
+        things you asked for: a welcome email when you join or open a code, password reset links,
+        membership and billing notices, replies to your messages, and, for program members, survey
+        reminders. We do not send advertising emails without your permission.
+      </P>
+    ),
+  },
+  {
     heading: "How we use information",
     body: (
       <UL
@@ -214,12 +275,23 @@ const SECTIONS: LegalSection[] = [
         <P>We share information only as needed to run the Service:</P>
         <UL
           items={[
-            "Service providers who work on our behalf under contracts that limit how they use it: our website hosting provider and our AI service provider. If we add paid subscriptions, our payment processor will handle payment details directly; we will not see or store full card numbers.",
+            "Service providers who work on our behalf under contracts that limit how they use it: our website and email hosting provider, our AI service provider (Anthropic), our payment processor (Stripe), which handles card details directly so we never see or store full card numbers, and the business tools we use to keep private membership and payment records, such as a spreadsheet in Google Workspace.",
+            "People you choose to share with: if you share your progress, they see only what is described under Sharing your progress.",
             "Legal and safety reasons: if required by law, court order or other legal process, or when we believe in good faith that disclosure is needed to protect someone's life or safety.",
             "Business transfers: if Chirp is involved in a merger, acquisition or sale of assets, subject to this Privacy Policy.",
           ]}
         />
       </>
+    ),
+  },
+  {
+    heading: "Review sites",
+    body: (
+      <P>
+        Our Trustpilot and Product Hunt badges are plain links kept on our own site, so they load
+        nothing from those companies until you click one. If you leave a review there, that
+        site&apos;s own terms and privacy policy apply.
+      </P>
     ),
   },
   {
@@ -230,8 +302,8 @@ const SECTIONS: LegalSection[] = [
         password. We store your email, a scrambled (hashed) version of your
         password that we can&apos;t read, which plan you chose, and your
         subscription status from our payment processor. We use your email only
-        to run your account, such as password reset emails and important
-        notices about your membership. We do not link your account to your
+        to run your account, such as welcome and password reset
+        emails and important notices about your membership. We do not link your account to your
         chats: conversations are never saved, and each chat starts fresh. You
         can ask us to delete your account at any time by emailing us.
       </P>
@@ -270,7 +342,9 @@ const SECTIONS: LegalSection[] = [
         We keep information only as long as needed for the purposes above. Chat
         conversations are not stored by us. Information on your device stays
         until you clear it. Shared practice totals are kept only while you
-        share, and for at most 120 days. Hosting logs and any subscription records are kept
+        share, and for at most 120 days. Usage counts for free access and program accounts are
+        kept while the account is active and for up to 12 months after. Support requests and
+        applications are kept as long as needed to help you and run the program. Hosting logs and any subscription records are kept
         for limited periods for security, legal and accounting reasons and then
         deleted.
       </P>
@@ -299,8 +373,8 @@ const SECTIONS: LegalSection[] = [
           ]}
         />
         <P>
-          To make a request, email <Mail to={SUPPORT_EMAIL} />. Because we do
-          not keep accounts or chat records, we may have little or no
+          To make a request, email <Mail to={SUPPORT_EMAIL} />. Because we
+          keep very little and never keep chat records, we may have little
           information that can be linked to you. We will respond within the time
           required by law and will not discriminate against you for making a
           request.
@@ -359,9 +433,9 @@ export default function PrivacyPage() {
       intro={
         <p>
           Your privacy matters, especially when you are talking about feelings.
-          In short: Chirp is for ages 13 and up, does not need an account,
-          does not use ads or third-party trackers, does not sell your information, and does
-          not keep your chat conversations.
+          In short: Chirp is for ages 13 and up, your account needs only
+          an email and password, and Chirp does not use ads or third-party trackers, does not sell
+          your information, and does not keep your chat conversations.
         </p>
       }
       sections={SECTIONS}

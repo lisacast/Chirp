@@ -171,11 +171,11 @@ const SECTIONS: LegalSection[] = [
           items={[
             "Automatic renewal: subscriptions renew automatically at the end of each billing period at the then-current price until you cancel. We will tell you in advance about any price change, and you may cancel before it takes effect.",
             "Cancellation: you can cancel at any time from Settings, under Membership. Cancellation takes effect at the end of the current billing period, and you keep access until then.",
-            "Free trials and promotional codes: if we offer a free trial or a code, its terms will be shown when you redeem it. Unless you cancel before a trial ends, the paid subscription starts automatically.",
+            "Free trial: the 14-day free trial is for new members, one per person. Unless you cancel before the trial ends, the paid subscription starts automatically.",
             "Refunds: except where required by law, payments are non-refundable and we do not give refunds or credits for partial billing periods. If you believe you were charged in error, contact us at " +
               SUPPORT_EMAIL +
               " within 30 days.",
-            "Purchases through an app store are also governed by that store's terms, and refunds for them are handled by the store.",
+            
           ]}
         />
       </>
@@ -202,6 +202,37 @@ const SECTIONS: LegalSection[] = [
           ]}
         />
       </>
+    ),
+  },
+  {
+    heading: "Chirp Pro, programs and partners",
+    body: (
+      <>
+        <P>
+          Chirp Pro is for people who support others, such as counselors, clinicians, educators and
+          group leaders. These extra terms apply to Chirp Pro accounts and programs:
+        </P>
+        <UL
+          items={[
+            "Each Chirp Pro account belongs to one person. We review and approve each account before it can link to clients or start a plan, and we may decline any request.",
+            "A free program year (for example for clinicians, educators, campus staff or frontline teams) is offered only to people we approve, lasts up to 12 months, and has limits, such as the number of linked clients and daily messages. Paid plans remove those limits.",
+            "A free program year asks you to complete a short survey about two months in. If the survey isn't completed, access may pause until it is. When the year ends, you can choose a paid plan or stop.",
+            "To keep programs fair, we keep simple counts of sign-ins and use on free program accounts (never what you type), and we may end free access that is misused, shared or obtained with false information.",
+            "Clients and group members always decide what they share. Chirp Pro shows only the time and skills a person chooses to share, never their conversations.",
+            "Partners, schools, workplaces and other organizations billed by invoice are also covered by their signed agreement, which wins if it differs from these Terms.",
+          ]}
+        />
+      </>
+    ),
+  },
+  {
+    heading: "Reviews and feedback",
+    body: (
+      <P>
+        We welcome honest reviews on sites such as Trustpilot and Product Hunt. We never pay for
+        reviews, ask for only positive ones, or make free access depend on a review. If you received
+        Chirp for free, for example as a tester, please say so in any review you write.
+      </P>
     ),
   },
   {
