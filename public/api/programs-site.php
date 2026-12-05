@@ -90,7 +90,7 @@ function apPage(string $key, string $error = '', array $form = [], string $mode 
         apStatus($key, '💛', 'Thank you for your interest', '<p class="lead">The free year is for people who support a group of students, residents, colleagues or clients, because we ask each person to judge Chirp Pro against real work. Your application wasn’t sent, and nothing was saved.</p>'
             . '<p class="lead">You’re very welcome to try <a href="/join/">Chirp for yourself</a> with a 14-day free trial.</p>');
     }
-    $btn = $p['apply'] ? '<a class="btn btn-primary btn-sm" href="#apply">Apply</a>' : '<a class="btn btn-primary btn-sm" href="' . apH($p['cta'][0]) . '">' . ($key === 'families' ? 'Give Chirp' : 'Talk to us') . '</a>';
+    $btn = isset($p['top']) ? '<a class="btn btn-primary btn-sm" href="' . apH($p['top'][0]) . '">' . apH($p['top'][1]) . '</a>' : ($p['apply'] ? '<a class="btn btn-primary btn-sm" href="#apply">Apply</a>' : '<a class="btn btn-primary btn-sm" href="' . apH($p['cta'][0]) . '">' . ($key === 'families' ? 'Give Chirp' : 'Talk to us') . '</a>');
     echo apHead($p['name'] . ': ' . $p['title'], $p['meta'], $key);
     echo '<body class="lp ap ap-' . apH($p['tone']) . '">' . apTop($key, $btn) . '<main>';
 
@@ -119,12 +119,20 @@ function apPage(string $key, string $error = '', array $form = [], string $mode 
     }
     echo '</div><p class="lp-note">' . apH($p['offer_note']) . '</p></div></section>';
 
+    $faq = '<section class="lp-sec lp-faq"><div class="lp-wrap"><h2>Questions people ask</h2>';
+    foreach ($p['faq'] as [$q, $a]) $faq .= '<details><summary>' . apH($q) . '</summary><p>' . apH($a) . '</p></details>';
+    $faq .= '</div></section>';
+    // Pages for individuals first (Campus): questions come before the staff section that closes the page.
+    if (isset($p['staff'])) {
+        echo $faq;
+        [$sh, $ssub, $scards] = $p['staff'];
+        echo '<section class="lp-sec ap-staff" id="college"><div class="lp-wrap"><p class="kicker">For staff and campus leaders</p><h2>' . apH($sh) . '</h2><p class="lp-sub">' . apH($ssub) . '</p><div class="lp-grid3">';
+        foreach ($scards as [$h, $t]) echo '<div class="lp-card"><h3>' . apH($h) . '</h3><p>' . apH($t) . '</p></div>';
+        echo '</div><p class="lp-cta"><a class="btn btn-primary" href="#apply">Apply for a free year</a><a class="btn btn-secondary" href="#school">Ask about covering students</a></p></div></section>';
+    }
     if ($p['apply']) echo apApplyForm($key, $p, $which === 'apply' ? $error : '', $which === 'apply' ? $form : []);
     echo apRequestForm($key, $p, $which === 'request' ? $error : '', $which === 'request' ? $form : []);
-
-    echo '<section class="lp-sec lp-faq"><div class="lp-wrap"><h2>Questions people ask</h2>';
-    foreach ($p['faq'] as [$q, $a]) echo '<details><summary>' . apH($q) . '</summary><p>' . apH($a) . '</p></details>';
-    echo '</div></section>';
+    if (!isset($p['staff'])) echo $faq;
     echo '<section class="lp-sec ap-more"><div class="lp-wrap"><h2>Other Chirp programs</h2>' . apPhoneNav($key) . '</div></section>';
     echo '</main>' . apFoot() . '</body></html>';
     exit;

@@ -2424,6 +2424,9 @@ body.ap { --accent: var(--ap); --accent-deep: var(--ap-deep); --p-mint: var(--ap
 .ap-moments .lp-card { border-top: 5px solid var(--ap); }
 .ap-card-cta { margin-top: 0.8rem; }
 .ap-more { padding-top: 1.5rem; }
+.ap-staff { background: var(--ap-bg); border-top: 1px solid rgba(0,0,0,0.06); }
+.ap-staff .kicker { color: var(--ap-deep); }
+.ap-staff .lp-card h3 { color: var(--ap-deep); }
 .ap-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
 .ap-chips a { display: inline-block; background: #fff; border: 1px solid var(--hair); border-radius: 14px; padding: 0.55rem 0.9rem; font-weight: 800; color: var(--ink); text-decoration: none; }
 .ap-chips a:hover { border-color: var(--ap); color: var(--ap); }
