@@ -1,0 +1,103 @@
+/* Chirp+ usage sharing (About card) and staff dashboard. Appended to plus.css by plus-build.mjs. */
+.sharecard { padding: 16px; border-left: 4px solid var(--org); }
+.sharecard h2 { font-size: 1.25rem; }
+.seelist { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; font-size: .92rem; }
+.seelist li::before { display: inline-block; width: 1.4em; font-weight: 800; }
+.seelist .yes::before { content: "✓"; color: var(--green-ink); }
+.seelist .no::before { content: "✕"; color: var(--coral-ink); }
+
+body.mgr { background: var(--page); }
+.mgrbar { background: #fff; border-bottom: 1px solid var(--hair); position: sticky; top: 0; z-index: 5; }
+.mgrbar .in { max-width: 1080px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mgrbar .cobrand { flex-direction: row; gap: .6rem; text-align: left; }
+.mgrbar .orgname { font-size: 1.05rem; }
+.tag-pro { background: var(--org-soft); color: var(--org-deep); }
+.tag-wait { background: var(--p-yellow); margin-left: 6px; }
+.tag-off { background: var(--p-blush); color: var(--coral-ink); margin-left: 6px; }
+.mgrmain { max-width: 1080px; margin: 0 auto; padding: 16px 16px 40px; }
+.mgrmain h1 { font-size: 1.8rem; margin-top: 6px; }
+.mgrmain h2 { font-size: 1.3rem; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+.kpi { background: #fff; border: 1px solid var(--hair); border-radius: 18px; padding: 12px 14px; border-top: 4px solid var(--org); }
+.kpi b { font-family: var(--disp); font-size: 1.6rem; display: block; line-height: 1.1; }
+.kpi small { color: var(--soft); }
+.addcard { padding: 16px; }
+.codebox { margin-top: 12px; background: var(--p-mint); border: 1px solid #bfe8d2; border-radius: 16px; padding: 12px 14px; }
+.codebox .code { font-family: ui-monospace, Menlo, monospace; font-size: 1.8rem; font-weight: 800; letter-spacing: .08em; margin: 4px 0; }
+.plist { display: grid; gap: 8px; margin-top: 10px; }
+.prow { background: #fff; border: 1px solid var(--hair); border-radius: 16px; }
+.prow summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.4fr .8fr 1.6fr .6fr .9fr; gap: 10px; align-items: center; padding: 12px 14px; }
+.prow summary::-webkit-details-marker { display: none; }
+.prow summary b { display: block; font-weight: 800; }
+.prow summary .pn b { display: inline; }
+.prow summary .pn .tag { margin-left: 6px; vertical-align: 1px; background: var(--page); }
+.prow summary small { display: block; color: var(--soft); font-size: .8rem; line-height: 1.3; }
+.prow[open] summary { border-bottom: 1px solid var(--hair); }
+.pdetail { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px; }
+.pacts { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 44px; margin: 6px 0 2px; }
+.bars span { flex: 1; background: var(--org); border-radius: 4px 4px 0 0; min-width: 6px; }
+.bars span.z { background: var(--hair); }
+.sklist { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 2px; font-size: .9rem; }
+.sklist li { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--hair); padding: 2px 0; }
+.procard { margin-top: 22px; padding: 18px; background: var(--org-soft); border-color: transparent; }
+.procard h2 { margin: 6px 0 4px; }
+.procard .btn { margin-top: 10px; }
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr; }
+  .kpi { display: flex; align-items: baseline; gap: 10px; }
+  .prow summary { grid-template-columns: 1fr 1fr; }
+  .prow summary .pn { grid-column: 1 / -1; }
+  .prow summary .wide { grid-column: 1 / -1; }
+  .pdetail { grid-template-columns: 1fr; }
+}
+
+/* Why Chirp for recovery */
+.whycard { padding: 16px; border-top: 4px solid var(--org); }
+.whycard h2 { font-size: 1.2rem; margin-bottom: 6px; }
+.whycard .inchirp { margin-top: 10px; background: var(--org-soft); border-radius: 12px; padding: 8px 12px; font-size: .92rem; }
+.cite { font-size: .7em; font-weight: 800; white-space: nowrap; }
+.cite a { color: var(--org-deep); text-decoration: none; }
+.refs { padding-left: 1.4em; display: grid; gap: 8px; font-size: .88rem; color: var(--soft); }
+.refs li { scroll-margin: 90px; border-radius: 8px; transition: background .4s; }
+.refs li.flash { background: var(--p-yellow); }
+.refs a { font-weight: 800; color: var(--org-deep); }
+
+/* Partner with Chirp (overview) */
+.ladder { display: grid; gap: 10px; }
+.rung { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--hair); border-radius: 18px; padding: 14px 16px; }
+.rung .rn { flex: none; min-width: 44px; height: 44px; padding: 0 8px; border-radius: 14px; background: var(--p-lilac); color: var(--purple-deep); font-family: var(--disp); font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+.rung b { font-family: var(--disp); font-size: 1.25rem; display: block; line-height: 1.1; }
+.rung .who { display: block; color: var(--purple-deep); font-weight: 800; font-size: .9rem; margin-top: 2px; }
+.rung p { margin: 4px 0 0; font-size: .95rem; }
+.rung.both { background: var(--p-yellow); border-color: #f6e7a6; }
+.rung.both .rn { background: var(--yellow); color: var(--ink); }
+.seebox { padding: 16px 18px; }
+.seebox b { font-family: var(--disp); font-size: 1.15rem; }
+.seebox ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; font-size: .95rem; }
+.seebox li::before { font-weight: 800; display: inline-block; width: 1.4em; }
+.seebox.yes { border-top: 4px solid var(--green); }
+.seebox.yes li::before { content: "✓"; color: var(--green-ink); }
+.seebox.no { border-top: 4px solid var(--coral); }
+.seebox.no li::before { content: "✕"; color: var(--coral-ink); }
+.pricetable th small, .pricetable td small { display: block; color: var(--soft); font-weight: 600; font-size: .82rem; }
+.pricetable td b { font-family: var(--disp); font-size: 1.35rem; }
+.pricetable td:first-child b { font-size: 1.05rem; }
+.pricetable tr.hi td { background: var(--p-yellow); }
+
+/* Default settings */
+.defcard { padding: 16px; margin-top: 16px; }
+.defcard h2 { margin: 0; }
+.defcard fieldset { border: 0; padding: 0; margin: 14px 0 0; }
+.defcard legend { font-weight: 800; margin-bottom: .4rem; }
+.defrow { margin-top: 14px; max-width: 420px; }
+.defopts { display: grid; gap: 8px; }
+@media (min-width: 760px) { .defopts { grid-template-columns: repeat(3, 1fr); } }
+.defchks { display: grid; gap: 8px; margin-top: 8px; }
+@media (min-width: 760px) { .defchks { grid-template-columns: 1fr 1fr; } }
+.defopt, .defchk { display: flex; gap: 10px; align-items: flex-start; border: 2px solid var(--hair); border-radius: 14px; padding: 10px 12px; cursor: pointer; background: #fff; }
+.defopt:has(input:checked), .defchk:has(input:checked) { border-color: var(--org); background: var(--p-yellow); }
+.defopt input, .defchk input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--org); }
+.defopt b, .defchk b { display: block; font-weight: 800; line-height: 1.2; }
+.defopt small, .defchk small { display: block; color: var(--soft); font-size: .85rem; line-height: 1.35; margin-top: 2px; }
+.defcard .row { margin-top: 14px; }

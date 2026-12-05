@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Baloo;src:url(../../public/fonts/baloo2.woff2)}
+@font-face{font-family:Fig;src:url(../../public/fonts/figtree.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:Fig;color:#14121F;background:
+ radial-gradient(700px 500px at 85% 15%, var(--g1) 0, transparent 70%),
+ radial-gradient(700px 500px at 75% 100%, #FFF6D6 0, transparent 70%),
+ linear-gradient(120deg,var(--b1,#EEEAFB),var(--b2,#EAF0FB));position:relative}
+.wrap{position:absolute;left:72px;top:0;bottom:0;width:700px;display:flex;flex-direction:column;justify-content:center}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.word{font-family:Baloo;font-weight:800;font-size:50px;line-height:1;color:#7B3FF2}
+.tag{font-family:Fig;font-weight:800;font-size:20px;letter-spacing:.08em;color:#fff;background:var(--tc);padding:7px 14px 6px;border-radius:10px}
+h1{text-wrap:balance;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-family:Baloo;font-weight:800;font-size:62px;line-height:1.05;letter-spacing:-.01em}
+p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:30px;line-height:1.3;color:#4A4760;margin-top:20px;font-weight:500}
+.chips{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.chip{font-weight:700;font-size:23px;background:#fff;padding:12px 22px;border-radius:999px;box-shadow:0 2px 8px rgba(20,18,31,.06)}
+.chip:first-child{background:#FFCD05}
+.bird{position:absolute;right:36px;top:50%;transform:translateY(-50%);width:370px}
+.shadow{position:absolute;right:120px;bottom:120px;width:220px;height:30px;border-radius:50%;background:rgba(20,18,31,.06)}
+.url{position:absolute;right:56px;bottom:34px;font-weight:700;font-size:24px;color:#6B6880}
+</style></head><body>
+<img class="bird" src="../../public/mascot-512.png">
+<div class="wrap"><div class="brand"><span class="word">Chirp</span><span class="tag" id="tag"></span></div>
+<h1 id="h"></h1><p id="p"></p><div class="chips" id="c"></div></div>
+<div class="url">playchirp.com</div>
+<script>
+const V={
+ pro:{tag:'PRO',tc:'#7B3FF2',g1:'#E3D6FF',h:'Help clients practice the DBT skills you teach.',p:'Plan skills, rehearse together, then see the minutes clients practice. Never their chats.',c:['For therapists','Never shows chats','Simple pricing']},
+ partners:{tag:'PARTNERS',tc:'#187A4A',g1:'#D5F2E3',h:'Chirp for your program, with your own logo on it.',p:'Chirp with your logo, your stages and a staff view that never shows anyone’s chats.',c:['Your logo','Staff dashboard','Simple pricing']},
+ gift:{tag:'GIFT',tc:'#B83D0B',g1:'#FFE0D2',h:'Give someone calmer days with DBT skills.',p:'A friendly guide for stress and big feelings, in a space that’s all their own.',c:[]},
+ groups:{tag:'GROUPS',tc:'#1A56C4',g1:'#D8E6FF',h:'Cover DBT skills practice for the people you serve.',p:'Chirp codes for counselors, DBT programs and community groups. Pay only for people who join.',c:['Pay per person','Never shows chats','Ages 13+']},
+ learn:{tag:'LEARN',tc:'#0B7285',g1:'#D3F0F3',h:'Free, plain-language guides to DBT skills.',p:'TIPP, chain analysis, DEAR MAN, Wise Mind and more, with real examples to try.',c:['Free to read','Real examples','Ways to practice']},
+ programs:{tag:'PROGRAMS',tc:'#2563EB',g1:'#D8E6FF',b1:'#F5F8FF',b2:'#FFF8EC',h:'Everyday skills for families, schools,\u00a0work\u00a0and\u00a0more.',p:'Chirp programs for families, educators, first responders, workplaces and college campuses.',c:[]},
+ families:{tag:'FAMILIES',tc:'#C2571A',g1:'#FDE3CF',b1:'#FFF8F1',b2:'#FFF3E6',h:'Calmer moments at home, for\u00a0every\u00a0kind\u00a0of\u00a0family.',p:'Shared words for hard moments, and a space for each person 13 and up to practice.',c:[]},
+ education:{tag:'EDUCATION',tc:'#2563EB',g1:'#D8E6FF',b1:'#F3F7FF',b2:'#FFF8EC',h:'Be ready for the hard moments with students.',p:'A free year of Chirp Pro for school counselors, teachers and youth staff.',c:[]},
+ frontline:{tag:'FRONTLINE',tc:'#C8414F',g1:'#FBD9DD',b1:'#FFF7F8',b2:'#FFF8EC',h:'For the people who show up first.',p:'Stay steady in hard moments with the people you serve, and come back down after the call.',c:[]},
+ work:{tag:'WORK',tc:'#B45309',g1:'#FBE7BE',b1:'#FFFAF0',b2:'#F3F7FF',h:'Better conversations at work, in every direction.',p:'Managers who handle hard talks calmly, and teams who can ask for what they need.',c:[]},
+ campus:{tag:'CAMPUS',tc:'#15803D',g1:'#D5F2E3',b1:'#F3FBF6',b2:'#FFF8EC',h:'Skills for the years when life\u00a0changes\u00a0all\u00a0at\u00a0once.',p:'For college students, and a free year of Chirp Pro for the staff who support them.',c:[]},
+ news:{tag:'PRESS ROOM',tc:'#14121F',g1:'#E6E2F3',h:'Chirp news, articles and images, ready for your next story.',p:'Releases, articles, logos and photos about Chirp, free to use with credit and a link.',c:['News releases','Free logos','Photos and video']},
+};
+const k=decodeURIComponent(location.hash.slice(1));const v=k.startsWith('{')?JSON.parse(k):V[k];
+document.documentElement.style.setProperty('--tc',v.tc);document.documentElement.style.setProperty('--g1',v.g1);if(v.b1){document.documentElement.style.setProperty('--b1',v.b1);document.documentElement.style.setProperty('--b2',v.b2);document.querySelector('.word').style.color=v.tc;}
+tag.textContent=v.tag;h.textContent=v.h;p.textContent=v.p;c.innerHTML=v.c.map(x=>'<span class=chip>'+x+'</span>').join('');
+</script></body></html>

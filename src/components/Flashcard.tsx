@@ -1,8 +1,12 @@
 "use client";
 
+import { artEmoji } from "./Art";
+
+import { MODULE_THEME, THEMES } from "@/data/art";
 import { useEffect, useState } from "react";
 import { getModule, type Skill } from "@/data/skills";
 import { markPracticed } from "@/lib/profile";
+import { PLAIN_NAMES, type Talk } from "@/lib/talk";
 
 interface Props {
   skill: Skill;
@@ -13,7 +17,15 @@ interface Props {
 
 // Skill flashcard from the spec: name on the front, description on the back,
 // tap to flip, with "← Chat" and "Next →" on the back.
-export default function Flashcard({ skill, onBack, backLabel = "← Chat", onNext }: Props) {
+export default function Flashcard({
+  skill,
+  onBack,
+  backLabel = "← Chat",
+  onNext,
+  talk = "dbt",
+}: Props & { talk?: Talk }) {
+  // Everyday words: lead with a friendly name and keep the DBT name small.
+  const plain = talk === "everyday" ? PLAIN_NAMES[skill.id] : undefined;
   const [flipped, setFlipped] = useState(false);
   const [done, setDone] = useState(false);
   const mod = getModule(skill.module);
@@ -30,33 +42,39 @@ export default function Flashcard({ skill, onBack, backLabel = "← Chat", onNex
           <button
             type="button"
             onClick={() => setFlipped(true)}
-            className="flip-face flex flex-col items-center justify-center rounded-3xl p-6 text-center text-white shadow-lg"
-            style={{ background: mod.color }}
+            className="flip-face flip-front flex flex-col items-center justify-center rounded-[26px] p-6 text-center"
+            style={{ background: THEMES[MODULE_THEME[mod.id]].tint }}
             aria-label={`${skill.name}. Tap to flip.`}
             aria-hidden={flipped}
             tabIndex={flipped ? -1 : 0}
           >
-            <span className="text-sm font-semibold uppercase tracking-wider opacity-85">{mod.name}</span>
-            <span className="mt-3 text-3xl font-bold leading-tight">{skill.name}</span>
-            <span className="mt-4 text-lg opacity-95">&ldquo;{skill.tagline}&rdquo;</span>
-            <span className="mt-8 rounded-full bg-white/25 px-4 py-1 text-sm">Tap to flip</span>
+            <span className="chip bg-white" style={{ color: mod.color }}>
+              {plain ? "Skill card" : mod.name}
+            </span>
+            <span className="mt-4 flex h-24 w-24 items-center justify-center rounded-[26px] bg-white text-6xl" aria-hidden>
+              {artEmoji(MODULE_THEME[mod.id], skill.id)}
+            </span>
+            <span className="mt-4 font-display text-3xl font-extrabold leading-tight">{plain ?? skill.name}</span>
+            <span className="mt-2 text-lg text-soft">&ldquo;{skill.tagline}&rdquo;</span>
+            <span className="chip mt-6 h-9 bg-white px-4 text-sm text-ink">Tap to flip ↻</span>
           </button>
 
           <div
-            className="flip-face flip-back flex flex-col overflow-y-auto rounded-3xl bg-card p-5 shadow-lg"
+            className="flip-face flip-back flex flex-col overflow-y-auto rounded-[26px] border-2 p-5" style={{ borderColor: mod.color, background: "#fff" }}
             aria-hidden={!flipped}
           >
             <button
               type="button"
               onClick={() => setFlipped(false)}
-              className="self-end text-sm font-semibold text-coral"
+              className="chip self-end h-8 border border-hair px-3 text-sm"
               tabIndex={flipped ? 0 : -1}
             >
               Flip back
             </button>
-            <h3 className="text-xl font-bold" style={{ color: mod.color }}>
-              {skill.name}
+            <h3 className="font-display text-2xl font-extrabold" style={{ color: mod.color }}>
+              {plain ?? skill.name}
             </h3>
+            {plain && <p className="text-xs font-bold text-soft">Skill name: {skill.name}</p>}
             <p className="mt-2">{skill.what}</p>
             <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[0.95rem]">
               {skill.steps.map((s) => (
@@ -70,9 +88,11 @@ export default function Flashcard({ skill, onBack, backLabel = "← Chat", onNex
                 markPracticed(skill.id);
                 setDone(true);
               }}
-              className={`mt-auto pt-4 text-sm font-semibold ${done ? "text-green-700" : "text-navy underline"}`}
+              className={`btn mt-auto !min-h-11 text-sm ${done ? "bg-p-mint text-green-ink" : "btn-primary"}`}
             >
-              {done ? "✓ Nice work! Saved to your practice list." : "I practiced this"}
+              {done
+                ? "✓ Nice work! Added to your bingo card."
+                : "I practiced this"}
             </button>
           </div>
         </div>
@@ -86,7 +106,7 @@ export default function Flashcard({ skill, onBack, backLabel = "← Chat", onNex
             </button>
           )}
           {onNext && (
-            <button type="button" onClick={onNext} className="btn btn-coral">
+            <button type="button" onClick={onNext} className="btn btn-primary">
               Next →
             </button>
           )}

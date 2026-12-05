@@ -1,6 +1,6 @@
-// PlayChirp skill library.
+// Chirp skill library.
 // Skill list and taglines follow "Chirp Specification - full" (Skills overview +
-// Flashcard learning approach). Descriptions and steps are written for PlayChirp.
+// Flashcard learning approach). Descriptions and steps are written for Chirp.
 
 export type ModuleId =
   | "mindfulness"
@@ -12,7 +12,7 @@ export interface SkillModule {
   id: ModuleId;
   name: string;
   tagline: string;
-  color: string; // tailwind-friendly hex from the PlayChirp palette
+  color: string; // tailwind-friendly hex from the Chirp palette
 }
 
 export interface Skill {
@@ -29,25 +29,25 @@ export const MODULES: SkillModule[] = [
     id: "mindfulness",
     name: "Core Mindfulness",
     tagline: "Rooted in the present, responsive not reactive.",
-    color: "#4F81E3",
+    color: "#2563EB",
   },
   {
     id: "distress-tolerance",
     name: "Distress Tolerance",
     tagline: "Get through tough moments without making them worse.",
-    color: "#E25945",
+    color: "#C81E4A",
   },
   {
     id: "emotion-regulation",
     name: "Emotion Regulation",
     tagline: "Understand your feelings and steer them.",
-    color: "#B39457",
+    color: "#7B3FF2",
   },
   {
     id: "interpersonal",
     name: "Interpersonal Effectiveness",
     tagline: "Ask for what you need and keep your relationships strong.",
-    color: "#354248",
+    color: "#0F7A47",
   },
 ];
 
@@ -220,7 +220,7 @@ export const SKILLS: Skill[] = [
     steps: [
       "Name the emotion and the urge.",
       "Ask: does acting on this urge help me?",
-      "If not, do the opposite, all the way. Face your face, posture and voice the opposite way too.",
+      "If not, do the opposite, all the way. Let your face, posture and voice show the opposite too.",
     ],
   },
   {
@@ -273,7 +273,7 @@ export const SKILLS: Skill[] = [
       "What happened just before the feeling?",
       "What do you notice in your body?",
       "What do you want to do or say?",
-      "Pick a name: sad, angry, scared, ashamed, jealous, happy, love...",
+      "Pick a name: sad, angry, scared, ashamed, guilty, jealous, happy, love...",
     ],
   },
   {

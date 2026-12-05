@@ -1,114 +1,320 @@
 @import "tailwindcss";
 
-/* PlayChirp palette (playchirp-palette.png) plus the mockup background. */
+/*
+ * Chirp design tokens (UI Style Description, 2026-11-30).
+ * Warm off-white page, white cards with hairline borders, near-black ink,
+ * purple for selection and progress, sunny yellow for main actions, pastel blocks.
+ */
 :root {
-  --sky: #b8cdd2;
-  --sky-deep: #84a7ae;
-  --coral: #e25945;
-  --coral-soft: #e57361;
-  --brick: #b3230c;
-  --sand: #b39457;
-  --slate: #354248;
-  --navy: #3b3a6e;
-  --blue: #4f81e3;
-  --sun: #fed35d;
-  --ink: #16202a;
-  --card: #ffffff;
+  --ink: #14121f;
+  --soft: #625f6e;
+  --page: #f7f6f2;
+  --surface: #ffffff;
+  --hair: #ebe9e3;
+  --purple: #7b3ff2;
+  --purple-2: #8434f5;
+  --purple-deep: #6a2fe0;
+  --yellow: #ffcd05;
+  --green: #1fb26b;
+  --green-ink: #0f7a47;
+  --coral: #ff527b;
+  --coral-ink: #c81e4a;
+  --p-yellow: #fff8dc;
+  --p-lilac: #f1eaff;
+  --p-blush: #ffeaf1;
+  --p-sky: #e8f1ff;
+  --p-mint: #e6f7ee;
+  --field: #faf9f6;
+
+  /* Legacy names used across older screens, mapped onto the new palette. */
+  --oxford: var(--ink);
+  --oxford-2: #2a2638;
+  --red: var(--purple);
+  --red-dark: var(--purple-deep);
+  --sun: var(--yellow);
+  --blue: var(--purple);
+  --gold: #8a6a00;
+  --paper: var(--page);
+  --line: var(--hair);
+  --muted: var(--soft);
+  --card: var(--surface);
+  --brick: var(--coral-ink);
 }
 
 @theme inline {
-  --color-sky: var(--sky);
-  --color-sky-deep: var(--sky-deep);
+  --breakpoint-md: 820px;
+  --breakpoint-wide: 1150px;
+
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-hair: var(--hair);
+  --color-purple: var(--purple);
+  --color-purple-deep: var(--purple-deep);
+  --color-yellow: var(--yellow);
+  --color-green: var(--green);
+  --color-green-ink: var(--green-ink);
   --color-coral: var(--coral);
-  --color-coral-soft: var(--coral-soft);
-  --color-brick: var(--brick);
-  --color-sand: var(--sand);
-  --color-slate: var(--slate);
-  --color-navy: var(--navy);
+  --color-coral-ink: var(--coral-ink);
+  --color-p-yellow: var(--p-yellow);
+  --color-p-lilac: var(--p-lilac);
+  --color-p-blush: var(--p-blush);
+  --color-p-sky: var(--p-sky);
+  --color-p-mint: var(--p-mint);
+  --color-field: var(--field);
+
+  --color-oxford: var(--oxford);
+  --color-oxford-2: var(--oxford-2);
+  --color-red: var(--red);
+  --color-red-dark: var(--red-dark);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
   --color-blue: var(--blue);
   --color-sun: var(--sun);
-  --color-ink: var(--ink);
   --color-card: var(--card);
-  --font-sans: var(--font-lexend), ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-brick: var(--brick);
+
+  --font-display: var(--font-baloo), "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html,
 body {
-  background: var(--sky);
+  background: var(--page);
   color: var(--ink);
 }
 
 body {
   font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
   -webkit-tap-highlight-color: transparent;
 }
 
-.btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 3.25rem;
-  padding: 0.75rem 1.25rem;
-  border-radius: 9999px;
-  font-weight: 700;
-  font-size: 1.05rem;
-  transition: transform 0.1s ease, filter 0.15s ease;
-  text-align: center;
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
-.btn:active {
-  transform: scale(0.98);
-}
-.btn:disabled {
-  opacity: 0.5;
-}
-.btn-coral {
-  background: var(--coral-soft);
-  color: white;
-}
-.btn-coral:hover {
-  filter: brightness(0.95);
-}
-.btn-navy {
-  background: var(--navy);
-  color: white;
-}
-.btn-outline {
-  background: white;
-  color: var(--coral);
-  border: 3px solid var(--coral);
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
-/* Flashcard flip */
-.flip {
-  perspective: 1200px;
+/* Keyboard focus: 3px purple outline everywhere. */
+:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
 }
+
+@layer components {
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.625rem 1.35rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  /* Main action: yellow pill, dark text. */
+  .btn-primary,
+  .btn-coral {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .btn-primary:hover:not(:disabled),
+  .btn-coral:hover:not(:disabled) {
+    background: #f5c400;
+  }
+  /* Dark pill. */
+  .btn-navy,
+  .btn-dark {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-navy:hover:not(:disabled),
+  .btn-dark:hover:not(:disabled) {
+    background: #2a2638;
+  }
+  /* Secondary: white pill, gray border. */
+  .btn-outline,
+  .btn-secondary {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid #d9d6ce;
+  }
+  .btn-outline:hover,
+  .btn-secondary:hover {
+    background: var(--page);
+  }
+  .btn-danger {
+    background: #fff;
+    color: var(--coral-ink);
+    border: 1px solid #ffc2d1;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--hair);
+    border-radius: 1.25rem;
+  }
+  .panel {
+    background: #fff;
+    border: 1px solid var(--hair);
+    border-radius: 1.625rem;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .field {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #dedbd2;
+    background: var(--field);
+    padding: 0.75rem 0.9rem;
+    color: var(--ink);
+  }
+  .field:focus {
+    border-color: var(--purple);
+    outline: 3px solid var(--purple);
+    outline-offset: 0;
+  }
+  .label {
+    display: block;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  /* Small section label, purple. */
+  .kicker {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--purple);
+  }
+  .rule {
+    border-top: 1px solid var(--hair);
+  }
+
+  /* Striped purple meter (main percentage). */
+  .meter {
+    height: 0.75rem;
+    border-radius: 999px;
+    background: var(--p-lilac);
+    overflow: hidden;
+  }
+  .meter > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: repeating-linear-gradient(-45deg, var(--purple) 0 8px, var(--purple-2) 8px 16px);
+  }
+  /* Thin green bar (profile progress). */
+  .bar {
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--hair);
+    overflow: hidden;
+  }
+  .bar > span {
+    display: block;
+    height: 100%;
+    background: var(--green);
+    border-radius: 999px;
+  }
+
+  .prose-chirp p,
+  .prose-chirp li {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .prose-chirp p + p {
+    margin-top: 1rem;
+  }
+  .prose-chirp h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 2rem 0 0.75rem;
+  }
+  .prose-chirp ul,
+  .prose-chirp ol {
+    margin: 0.75rem 0 1rem;
+    padding-left: 1.25rem;
+  }
+  .prose-chirp ul {
+    list-style: disc;
+  }
+  .prose-chirp ol {
+    list-style: decimal;
+  }
+  .prose-chirp li + li {
+    margin-top: 0.3rem;
+  }
+  .prose-chirp a {
+    color: var(--purple);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+}
+
+/* Flashcard flip: instant, no motion. */
 .flip-inner {
   position: relative;
   width: 100%;
   height: 100%;
-  transition: transform 0.5s ease;
-  transform-style: preserve-3d;
-}
-.flip-inner.flipped {
-  transform: rotateY(180deg);
 }
 .flip-face {
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
 .flip-back {
-  transform: rotateY(180deg);
+  visibility: hidden;
+}
+.flip-inner.flipped .flip-front {
+  visibility: hidden;
+}
+.flip-inner.flipped .flip-back {
+  visibility: visible;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner {
-    transition: none;
-  }
-}
-
+/*
+ * Breathing pacers keep their motion: the movement is the exercise itself.
+ * All decorative motion (bird hops, glows, pops) is off.
+ */
 .breathe {
   animation: breathe 16s ease-in-out infinite;
 }
@@ -125,8 +331,121 @@ body {
     transform: scale(0.6);
   }
 }
+@keyframes chirp-wave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes chirp-flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(-1deg);
+  }
+  30% {
+    transform: scale(0.96, 1.06) rotate(1.5deg);
+  }
+  60% {
+    transform: scale(1.03, 0.97) rotate(-2deg);
+  }
+}
+.anim-wave {
+  animation: chirp-wave 6s linear infinite;
+}
+.anim-flicker {
+  animation: chirp-flicker 1.4s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
 @media (prefers-reduced-motion: reduce) {
-  .breathe {
+  .breathe,
+  .anim-wave,
+  .anim-flicker {
     animation: none;
   }
 }
+
+/* Helper highlight */
+.help-target {
+  outline: 3px solid var(--purple) !important;
+  outline-offset: 4px;
+  border-radius: 1rem;
+}
+
+/* Hide scrollbars on horizontal scrollers */
+.no-bar {
+  scrollbar-width: none;
+}
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Welcome page demos (the owner asked for these animations). */
+.demo-in {
+  animation: demo-in 0.35s ease-out both;
+}
+@keyframes demo-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.demo-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  height: 2.25rem;
+}
+.demo-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--soft);
+  opacity: 0.4;
+  animation: demo-dot 1s infinite ease-in-out;
+}
+.demo-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.demo-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes demo-dot {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: none;
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+.demo-caret {
+  animation: demo-caret 0.9s steps(1) infinite;
+  color: var(--purple);
+}
+@keyframes demo-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-in,
+  .demo-dots i,
+  .demo-caret {
+    animation: none;
+  }
+}
+
+/* No lonely words on the last line (owner's rule). */
+/* Short text (up to ~6 lines) is balanced so lines come out even; longer
+   paragraphs fall back to "pretty" so the last line is never a lone word. */
+p, li, summary, dd, figcaption, blockquote, label { text-wrap: pretty; }
+h1, h2, h3, h4, h5, summary, label, li, span, a, button, .balance,
+main p:not(.long), footer p { text-wrap: balance; }

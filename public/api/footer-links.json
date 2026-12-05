@@ -1,0 +1,123 @@
+{
+  "_note": "Owner line shows Chirp only (legal company stays in Terms/Privacy). One list for the site footer. Read by src/components/SiteFooter.tsx (Next pages) and public/api/site-footer.php (PHP pages). Edit here only.",
+  "tagline": "Practice DBT skills for big feelings, one small step at a time.",
+  "email": "support@playchirp.com",
+  "columns": [
+    {
+      "title": "Chirp",
+      "links": [
+        [
+          "/start/",
+          "How it works"
+        ],
+        [
+          "/practice/",
+          "Tips and practices"
+        ],
+        [
+          "/learn/",
+          "Articles"
+        ],
+        [
+          "/gift/",
+          "Gifts"
+        ],
+        [
+          "/join/",
+          "Free trial"
+        ]
+      ]
+    },
+    {
+      "title": "Programs",
+      "links": [
+        [
+          "/families",
+          "Families"
+        ],
+        [
+          "/education",
+          "Education"
+        ],
+        [
+          "/frontline",
+          "Frontline"
+        ],
+        [
+          "/work",
+          "Work"
+        ],
+        [
+          "/campus",
+          "Campus"
+        ]
+      ]
+    },
+    {
+      "title": "Professionals",
+      "links": [
+        [
+          "/pro",
+          "Chirp Pro"
+        ],
+        [
+          "/clinicians",
+          "Clinician Program"
+        ],
+        [
+          "/plus",
+          "Partners"
+        ],
+        [
+          "/groups/",
+          "Group codes"
+        ]
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        [
+          "/guide/",
+          "Help guide"
+        ],
+        [
+          "/faq/",
+          "FAQ"
+        ],
+        [
+          "/contact/",
+          "Contact"
+        ],
+        [
+          "/login/",
+          "Log in"
+        ]
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        [
+          "/about/",
+          "About"
+        ],
+        [
+          "/newsroom/",
+          "Newsroom"
+        ],
+        [
+          "/terms/",
+          "Terms"
+        ],
+        [
+          "/privacy/",
+          "Privacy"
+        ]
+      ]
+    }
+  ],
+  "crisis": "In crisis? Call or text 988, text HOME to 741741, or call 911 in an emergency.",
+  "legal": "Chirp is an educational skills app for ages 13 and up. It is not therapy or a medical service.",
+  "owner": "Chirp"
+}

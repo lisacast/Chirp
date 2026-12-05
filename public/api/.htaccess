@@ -1,0 +1,8 @@
+# Only chat.php, track.php, admin.php, account.php, press.php, pro.php, plus.php, progress.php and gift.php are reachable (hub-files are served through admin.php after sign-in) in this folder.
+Options -Indexes
+<FilesMatch ".*">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(chat|track|admin|account|press|pro|plus|progress|gift)\.php$">
+  Require all granted
+</FilesMatch>
