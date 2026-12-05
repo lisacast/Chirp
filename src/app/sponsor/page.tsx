@@ -132,7 +132,7 @@ export default function Sponsor() {
 
   const inviteText = (code: string) =>
     d?.kind === "gift"
-      ? `I got you Chirp, a friendly guide for practicing DBT skills. It's all paid for. Open it here: ${redeemUrl(code)} (code ${code}). I won't see anything you write.`
+      ? `I got you Chirp, a friendly guide for practicing DBT skills. It's all paid for. Open it here: ${redeemUrl(code)} (code ${code}). It's a space that's all your own.`
       : `${d?.groupName || d?.name} is covering Chirp for you, a friendly guide for practicing DBT skills between sessions. There's nothing to pay. Open it here: ${redeemUrl(code)} (code ${code}). Your chats are private and never saved.`;
 
   // ----- No link, or a bad link -----
@@ -294,7 +294,7 @@ export default function Sponsor() {
                 <li>Add a label to a code, like a first name or initials, so you know whose it is.</li>
                 <li>Hand it over: tap Copy invite and text or email it, or print the cards and give them out in person.</li>
                 <li>They open playchirp.com/redeem, enter the code and make their own login. There&apos;s nothing for them to pay.</li>
-                <li>The code then shows Joined here. If they ticked Share, you see their minutes per day and skills completed.</li>
+                <li>Their code then shows as Joined on this page. If they ticked Share, you see their minutes per day and skills completed.</li>
                 <li>Someone who skipped sharing can turn it on anytime in Chirp under Settings, Share my progress.</li>
               </ol>
               <p className="mt-2 text-soft">You never see chats, moods, diary cards, notes or their email. People can stop sharing at any time, which deletes what you could see.</p>

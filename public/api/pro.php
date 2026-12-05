@@ -601,9 +601,9 @@ function proGuideHtml(): string
   <li><b>DBT terms</b> (the default) names each skill and module and spells out acronyms, for example “TIPP, a distress tolerance skill”. Use it when you want your client to get familiar with the terms.</li>
   <li><b>Everyday words</b> keeps client-facing wording plain, for example “Let’s try something to calm your body down”. The handout leads with a friendly name for each skill and lists the DBT name in small print.</li>
 </ul>
-<p>Chirp still talks to you, colleague to colleague, in standard DBT language either way. Your clients can pick the same setting for themselves in the Chirp app, under All features, or with the Everyday / DBT switch at the top of the chat.</p>
+<p>Chirp still talks to you, colleague to colleague, in standard DBT language either way. Your clients can pick the same setting for themselves in the Chirp app, under Settings, or with the Plain / DBT switch at the top of the chat.</p>
 <h3>Default settings for your clients</h3>
-<p>In <b>My clients</b>, signed in to your clinician account, <b>Default settings</b> lets you pick the word style for every client who shares with you: let each client choose, Everyday words or DBT terms. Clients see “Suggested by” with your name the first time they chat, and their own choice always comes first. Your default also sets the starting <b>Words for this client</b> in Consult.</p>
+<p>In <b>My clients</b>, signed in to your clinician account, <b>Default settings</b> lets you pick the word style for every client who shares with you: let each client choose, Everyday words or DBT terms. Clients see “Suggested by” with your name when Chirp asks how it should talk with them, and their own choice always comes first. Your default also sets the starting <b>Words for this client</b> in Consult.</p>
 
 <h2 id="g-plan">Plans and handouts</h2>
 <p>The handout is built for writing on. Depending on what you tick, it includes a diagram of each skill’s steps, lined space for when the client will use it and what might get in the way, step checkboxes, a seven-day log with large boxes and a 0 to 10 “how much it helped” scale, and an optional review page for the next session.</p>

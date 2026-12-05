@@ -220,7 +220,7 @@ export const SKILLS: Skill[] = [
     steps: [
       "Name the emotion and the urge.",
       "Ask: does acting on this urge help me?",
-      "If not, do the opposite, all the way. Face your face, posture and voice the opposite way too.",
+      "If not, do the opposite, all the way. Let your face, posture and voice show the opposite too.",
     ],
   },
   {

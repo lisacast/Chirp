@@ -87,7 +87,7 @@ function welcomeBuild(string $kind, array $v = []): array
                 !empty($v['redeem']) ? ['Redeem link', (string) $v['redeem']] : null,
                 ['Price', ($v['price'] ?? '$4.99 a month') . ' once opened, until you cancel'],
                 !empty($v['manage']) ? ['Your private page', (string) $v['manage'] . ' (keep this link to yourself)'] : null,
-                ['Their privacy', 'You’re the billing contact only. You never see their chats, moods or progress.'],
+                ['Their privacy', 'Their Chirp is a space that’s all their own. Receipts and billing emails come to you.'],
             ]))];
             $trust = ['🔒 Their chats are never saved', '🧾 Receipts come to you', '✋ Cancel anytime'];
             $cta = ['Open your gift page', (string) ($v['manage'] ?? $b . '/sponsor/')];

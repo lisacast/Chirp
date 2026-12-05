@@ -54,7 +54,7 @@ const SECTIONS: { id: string; icon: string; tint: string; title: string; body: R
       <>
         <p>On a computer, the menu sits on the left. On a phone, the tabs are along the bottom and everything else is under Menu.</p>
         <ul>
-          <li><b>Today</b> is your home page. It suggests a quick skill, a mood check-in and your streak.</li>
+          <li><b>Today</b> is your home page. It shows a quick skill, a mood check-in and your streak.</li>
           <li><b>Ask Chirp</b> is where you talk things through. On a phone, it&apos;s the yellow bird in the middle of the tab bar.</li>
           <li><b>Tools</b> has more than 100 short, hands-on exercises, sorted by skill area. Most take under five minutes.</li>
           <li><b>Skills</b> is the library of skill cards. Each one explains the skill in plain words, with steps you can follow.</li>

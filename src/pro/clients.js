@@ -124,7 +124,7 @@
     if (PROGRAM) return `<div class="sh"><span class="tile t-lav" aria-hidden="true">⚙️</span><div><h2>Default settings</h2><p>For every client who shares with you.</p></div></div>${upgradeNote("Default settings come with a paid plan.")}`;
     const cur = (st.me.prefs && st.me.prefs.talk) || "";
     const opts = [
-      ["", "Let each client choose", "Chirp asks when they start chatting."],
+      ["", "Let each client choose", "Chirp asks them once, right after they sign up."],
       ["everyday", "Everyday words", "Plain, friendly talk, no therapy terms."],
       ["dbt", "DBT terms", "Skill names like TIPP and DEAR MAN, so clients learn them."],
     ];

@@ -74,7 +74,7 @@ if (rateLimited(clientIp())) {
 
 $apiKey = chirpAnthropicKey();
 if ($apiKey === '') {
-    respond(safeFallback($keywordRisk, "Chirp's chat isn't connected yet (no API key is set up). You can still explore the skills library and mindful exercises!", $config));
+    respond(safeFallback($keywordRisk, "Chirp's chat is taking a short break. You can still use the tools, skill cards and meditations, and chat will be back soon.", $config));
 }
 
 $autoload = __DIR__ . '/vendor/autoload.php';

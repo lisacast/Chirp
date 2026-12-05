@@ -779,7 +779,7 @@ function plusGuidePage(array $org, string $base): never
     <li><b>Months 1 to 3:</b> follow usage on the dashboard: who joined, who used it each week, minutes and skills practiced by stage. Never chats. Monthly check-ins with Chirp Support.</li>
     <li><b>End of month 3:</b> a short results summary you can bring to other Salvation Army cities, divisions and funders, with what worked and what to change.</li>
   </ol>
-  <p class="small">Cost for a pilot of up to 50 participants with 5 staff on Chirp Pro: <b>\$249 a month</b> plus a one-time \$500 setup, month to month, with no long-term contract. Each new city or program can have its own app or share this one.</p>
+  <p class="small">Cost for a first program of up to 50 participants with 5 staff on Chirp Pro: <b>\$249 a month</b> plus a one-time \$500 setup, month to month, with no long-term contract. Each new city or program can have its own app or share this one.</p>
 </div>
 
 <h2>Next steps</h2>

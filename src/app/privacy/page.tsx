@@ -51,8 +51,8 @@ const SECTIONS: LegalSection[] = [
         </P>
         <UL
           items={[
-            "Before anyone can use the Service, we ask for their birth month and year. We use the answer only on the device to check age; it is not sent to us or stored.",
-            "If the answer shows the person is under 13, they cannot enter the Service or use the chat, and the device remembers this so the age check cannot simply be retried.",
+            "Everyone must confirm they are 13 or older before they can create an account, open a gift or group code, or use the chat. We do not ask for a birth date.",
+            "Anyone who does not confirm they are 13 or older cannot create an account or use the Service.",
             "If we learn that we have received personal information from a child under 13, we will delete it promptly.",
             "Parents or guardians who believe their child under 13 has used Chirp can contact us at " +
               SUPPORT_EMAIL +
@@ -214,7 +214,7 @@ const SECTIONS: LegalSection[] = [
         <P>We share information only as needed to run the Service:</P>
         <UL
           items={[
-            "Service providers who work on our behalf under contracts that limit how they use it: our website hosting provider and our AI service provider. If we add paid subscriptions, our payment processor will handle payment details directly; we will not see or store full card numbers.",
+            "Service providers who work on our behalf under contracts that limit how they use it: our website hosting provider, our AI service provider and our payment processor (Stripe), which handles card details directly. We never see or store full card numbers.",
             "Legal and safety reasons: if required by law, court order or other legal process, or when we believe in good faith that disclosure is needed to protect someone's life or safety.",
             "Business transfers: if Chirp is involved in a merger, acquisition or sale of assets, subject to this Privacy Policy.",
           ]}
@@ -359,7 +359,7 @@ export default function PrivacyPage() {
       intro={
         <p>
           Your privacy matters, especially when you are talking about feelings.
-          In short: Chirp is for ages 13 and up, does not need an account,
+          In short: Chirp is for ages 13 and up, needs only an email and password,
           does not use ads or third-party trackers, does not sell your information, and does
           not keep your chat conversations.
         </p>
