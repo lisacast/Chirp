@@ -15,6 +15,7 @@ export default function Join() {
   const [pass, setPass] = useState("");
   const [nickname, setNickname] = useState("");
   const [age, setAge] = useState(false);
+  const [payer, setPayer] = useState(false);
   const [terms, setTerms] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -31,6 +32,7 @@ export default function Join() {
     !/\S+@\S+\.\S+/.test(email) && "your email",
     pass.length < 8 && "a password of at least 8 characters",
     !age && "the 13 or older box",
+    !payer && "the 18 or older box",
     !terms && "the Terms box",
   ].filter(Boolean) as string[];
 
@@ -98,6 +100,13 @@ export default function Join() {
             <label className="flex items-start gap-3">
               <input type="checkbox" checked={age} onChange={(e) => setAge(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-purple" />
               <span className="font-bold">I am 13 or older</span>
+            </label>
+            <label className="flex items-start gap-3">
+              <input type="checkbox" checked={payer} onChange={(e) => setPayer(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-purple" />
+              <span>
+                <span className="font-bold">The person paying is 18 or older</span>
+                <span className="block text-sm text-soft">Under 18? A parent, guardian or other adult can pay at checkout.</span>
+              </span>
             </label>
             <label className="flex items-start gap-3">
               <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-purple" />

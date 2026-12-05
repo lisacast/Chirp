@@ -66,7 +66,7 @@ function opsStripe(bool $fresh = false): array
         $c = json_decode((string) file_get_contents($f), true);
         if (is_array($c)) return $c;
     }
-    $res = ['ok' => false, 'error' => '', 'fetched' => time(), 'subs' => [], 'charges' => []];
+    $res = ['ok' => false, 'error' => '', 'fetched' => time(), 'subs' => [], 'charges' => [], 'refunds' => [], 'disputes' => []];
     if ((chirpSettings()['stripe_secret_key'] ?? '') === '') {
         $res['error'] = 'Stripe isn’t connected yet. Paste your Stripe key in Settings and keys.';
         return $res;
@@ -88,6 +88,9 @@ function opsStripe(bool $fresh = false): array
                 'trial_end' => (int) ($s['trial_end'] ?? 0),
                 'created' => (int) $s['created'],
                 'canceled_at' => (int) ($s['canceled_at'] ?? 0),
+                'ended_at' => (int) ($s['ended_at'] ?? 0),
+                'cancel_reason' => (string) ($s['cancellation_details']['feedback'] ?? ''),
+                'cancel_comment' => mb_substr((string) ($s['cancellation_details']['comment'] ?? ''), 0, 300),
             ];
         }
         foreach (opsStripeList('charges', []) as $c) {
@@ -104,6 +107,18 @@ function opsStripe(bool $fresh = false): array
                 'pi' => (string) ($c['payment_intent'] ?? ''),
                 'fail' => (string) ($c['failure_message'] ?? ''),
             ];
+        }
+        // Refunds and disputes (bank chargebacks) for Money > At a glance, the daily email and alerts.
+        // A missing permission on a restricted key only hides these two lists.
+        try {
+            foreach (opsStripeList('refunds', [], 300) as $r) {
+                $res['refunds'][] = ['id' => $r['id'], 'created' => (int) $r['created'], 'amount' => (int) $r['amount'], 'status' => (string) ($r['status'] ?? ''), 'reason' => (string) ($r['reason'] ?? ''), 'charge' => is_array($r['charge'] ?? null) ? $r['charge']['id'] : (string) ($r['charge'] ?? '')];
+            }
+            foreach (opsStripeList('disputes', [], 200) as $d) {
+                $res['disputes'][] = ['id' => $d['id'], 'created' => (int) $d['created'], 'amount' => (int) $d['amount'], 'status' => (string) $d['status'], 'reason' => (string) ($d['reason'] ?? ''), 'due' => (int) ($d['evidence_details']['due_by'] ?? 0), 'charge' => is_array($d['charge'] ?? null) ? $d['charge']['id'] : (string) ($d['charge'] ?? '')];
+            }
+        } catch (Throwable $e) {
+            $res['extras_error'] = true;
         }
         $res['ok'] = true;
         @file_put_contents($f, json_encode($res), LOCK_EX);
@@ -200,6 +215,75 @@ function opsMonthly(array $stripe): array
     }
     krsort($m);
     return $m;
+}
+
+/** Plain words for Stripe's cancellation feedback codes. */
+const OPS_CANCEL_REASONS = [
+    'too_expensive' => 'Too expensive', 'missing_features' => 'Missing something they need', 'switched_service' => 'Switched to something else',
+    'unused' => 'Not using it enough', 'customer_service' => 'Unhappy with support', 'too_complex' => 'Too hard to use',
+    'low_quality' => 'Quality wasn’t right', 'other' => 'Other reason',
+];
+const OPS_DISPUTE_OPEN = ['warning_needs_response', 'needs_response'];
+
+/**
+ * Refunds, disputes and cancellations over the last $days days, in plain words:
+ * the "at a glance" view so the owner rarely needs to open Stripe.
+ */
+function opsGlance(array $st, int $days = 30): array
+{
+    $since = time() - $days * 86400;
+    $who = opsCustomerMap();
+    $chargeWho = [];
+    foreach ($st['charges'] ?? [] as $c) $chargeWho[$c['id']] = $who[$c['customer']]['who'] ?? $c['email'];
+    $out = ['days' => $days, 'refunds' => [], 'refund_total' => 0, 'disputes_open' => [], 'disputes_recent' => [], 'cancels' => [],
+        'trials_ended' => 0, 'trials_paid' => 0, 'paying_now' => 0, 'paying_lost' => 0, 'churn_pct' => null, 'extras_ok' => empty($st['extras_error'])];
+    foreach ($st['refunds'] ?? [] as $r) {
+        if ($r['created'] < $since || $r['status'] === 'failed' || $r['status'] === 'canceled') continue;
+        $out['refunds'][] = $r + ['who' => $chargeWho[$r['charge']] ?? ''];
+        $out['refund_total'] += $r['amount'];
+    }
+    foreach ($st['disputes'] ?? [] as $d) {
+        $d['who'] = $chargeWho[$d['charge']] ?? '';
+        if (in_array($d['status'], OPS_DISPUTE_OPEN, true)) $out['disputes_open'][] = $d;
+        elseif ($d['created'] >= time() - 90 * 86400) $out['disputes_recent'][] = $d;
+    }
+    foreach ($st['subs'] ?? [] as $s) {
+        $trialOver = $s['trial_end'] && $s['trial_end'] <= time();
+        $ended = $s['status'] === 'canceled' ? ($s['ended_at'] ?: $s['canceled_at']) : 0;
+        // Did this plan ever get past its free trial and get paid for?
+        $wasPaying = !$s['trial_end'] || ($ended ? $ended > $s['trial_end'] + 3600 : $trialOver);
+        if (in_array($s['status'], ['active', 'past_due'], true)) $out['paying_now']++;
+        if ($s['trial_end'] >= $since && $trialOver) {
+            $out['trials_ended']++;
+            if ($wasPaying && $s['status'] !== 'incomplete_expired') $out['trials_paid']++;
+        }
+        if ($s['canceled_at'] >= $since && ($s['status'] === 'canceled' || $s['cancel_at_end'])) {
+            $out['cancels'][] = [
+                'who' => $who[$s['customer']]['who'] ?? '',
+                'kind' => $who[$s['customer']]['kind'] ?? 'Membership',
+                'when' => $s['canceled_at'],
+                'plan' => $s['interval'] === 'year' ? 'Yearly' : 'Monthly',
+                'stage' => $wasPaying ? 'Paying' : 'In free trial',
+                'access_ends' => $s['status'] === 'canceled' ? $ended : $s['period_end'],
+                'reason' => OPS_CANCEL_REASONS[$s['cancel_reason']] ?? '',
+                'comment' => $s['cancel_comment'],
+            ];
+            if ($wasPaying && $s['status'] === 'canceled' && $ended >= $since) $out['paying_lost']++;
+        }
+    }
+    usort($out['cancels'], fn($a, $b) => $b['when'] <=> $a['when']);
+    usort($out['disputes_open'], fn($a, $b) => $a['due'] <=> $b['due']);
+    $base = $out['paying_now'] + $out['paying_lost'];
+    if ($base > 0) $out['churn_pct'] = round(100 * $out['paying_lost'] / $base, 1);
+    return $out;
+}
+
+/** A Stripe dispute reason in plain words. */
+function opsDisputeReason(string $r): string
+{
+    return ['fraudulent' => 'They say they didn’t make the payment', 'subscription_canceled' => 'They say they had cancelled', 'product_unacceptable' => 'They weren’t happy with Chirp',
+        'product_not_received' => 'They say they didn’t get access', 'duplicate' => 'They say they were charged twice', 'credit_not_processed' => 'They say a refund never arrived',
+        'unrecognized' => 'They don’t recognize the charge', 'general' => 'General complaint'][$r] ?? 'Other reason';
 }
 
 function opsPlusOrgs(): array
@@ -617,6 +701,8 @@ function opsHome(): string
     if (!$st['ok']) $todo[] = ['urgent', 'Stripe isn’t connected.', 'Sign-ups and payments need it. Paste your Stripe key in Settings and keys.', 'settings'];
     $failed = opsCount($m, 'Payment failed');
     if ($failed) $todo[] = ['warn', $failed . ' member' . ($failed === 1 ? '’s' : 's’') . ' payment failed.', 'Stripe retries for you. If someone writes in, send the “update your card” answer from Support answers.', 'members'];
+    $disp = count(array_filter($st['disputes'] ?? [], fn($d) => in_array($d['status'], OPS_DISPUTE_OPEN, true)));
+    if ($disp) $todo[] = ['urgent', $disp . ' bank dispute' . ($disp === 1 ? ' needs' : 's need') . ' an answer.', 'Someone asked their bank to reverse a payment. Answer in Stripe before the deadline, or the bank decides for them.', 'money'];
     $soon = 0;
     foreach ($st['subs'] ?? [] as $s) if ($s['status'] === 'trialing' && !$s['cancel_at_end'] && $s['trial_end'] > time() && $s['trial_end'] < time() + 3 * 86400) $soon++;
     if ($soon) $todo[] = ['info', $soon . ' free trial' . ($soon === 1 ? ' turns into a paid plan' : 's turn into paid plans') . ' in the next 3 days.', 'Nothing to do unless someone asks. Stripe charges them automatically.', 'members'];
@@ -707,6 +793,7 @@ function opsMoneyView(): string
     $o .= '<div class="grid">' . opsTile('Monthly recurring', opsMoney(opsMrr($st)), 'active plans, yearly ÷ 12', 'mint');
     $thisM = $mon[opsDate(time(), 'Y-m')] ?? ['gross' => 0, 'refunds' => 0, 'count' => 0, 'failed' => 0];
     $o .= opsTile('Collected this month', opsMoney($thisM['gross']), $thisM['count'] . ($thisM['count'] === 1 ? ' payment' : ' payments'), 'mint') . opsTile('Refunded this month', opsMoney($thisM['refunds'])) . opsTile('Failed this month', $thisM['failed'], 'Stripe retries automatically') . '</div>';
+    $o .= opsGlanceSection(opsGlance($st));
     $o .= '<h2>By month</h2><div class="tablewrap"><table><thead><tr><th>Month</th><th>Collected</th><th>Refunded</th><th>Net</th><th>Payments</th><th>Failed</th></tr></thead><tbody>';
     foreach ($mon as $k => $v) $o .= '<tr><td>' . opsH((new DateTime($k . '-01'))->format('F Y')) . '</td><td>' . opsMoney($v['gross']) . '</td><td>' . opsMoney($v['refunds']) . '</td><td><b>' . opsMoney($v['gross'] - $v['refunds']) . '</b></td><td>' . $v['count'] . '</td><td>' . $v['failed'] . '</td></tr>';
     if (!$mon) $o .= '<tr><td colspan="6">No payments yet. Trials turn into the first payments 14 days after people join.</td></tr>';
@@ -718,6 +805,44 @@ function opsMoneyView(): string
     }
     if (!$st['charges']) $o .= '<tr><td colspan="6">No payments yet.</td></tr>';
     return $o . '</tbody></table></div><p class="note">Updated ' . opsDate((int) $st['fetched'], 'M j, g:i a') . ' Pacific. Payouts to your bank, fees and tax forms are in Stripe under Balances and Reports.</p>';
+}
+
+/** Money > At a glance: refunds, disputes and cancellations, so Stripe rarely needs opening. */
+function opsGlanceSection(array $g): string
+{
+    $o = '<h2>At a glance: last ' . $g['days'] . ' days</h2>';
+    if (!$g['extras_ok']) $o .= '<p class="note">Stripe didn’t share refunds and disputes with the saved key. If you use a restricted key, give it read access to Refunds and Disputes in Stripe.</p>';
+    $trialRate = $g['trials_ended'] ? round(100 * $g['trials_paid'] / $g['trials_ended']) . '%' : '–';
+    $o .= '<div class="grid">'
+        . opsTile('Disputes to answer', count($g['disputes_open']), count($g['disputes_open']) ? 'answer by the date shown below' : 'none open', count($g['disputes_open']) ? 'blush' : 'mint')
+        . opsTile('Refunds', count($g['refunds']), opsMoney($g['refund_total']) . ' given back')
+        . opsTile('Cancellations', count($g['cancels']), $g['paying_lost'] . ' paying plan' . ($g['paying_lost'] === 1 ? '' : 's') . ' ended')
+        . opsTile('Paying plans lost', $g['churn_pct'] === null ? '–' : $g['churn_pct'] . '%', 'of paying plans (called churn)')
+        . opsTile('Trials that became paid', $trialRate, $g['trials_paid'] . ' of ' . $g['trials_ended'] . ' trials that ended', 'sky')
+        . '</div>';
+    if ($g['disputes_open']) {
+        $o .= '<div class="err" role="alert" style="margin-top:12px"><b>A bank dispute needs an answer.</b> When someone asks their bank to reverse a payment, Stripe holds the money until you reply. Open it in Stripe, add what you know (sign-up date, trial, their emails), and submit before the date shown. If you don’t answer, the bank decides for them.</div>';
+        $o .= '<div class="tablewrap"><table><thead><tr><th>Answer by</th><th>Amount</th><th>Who</th><th>Why</th><th></th></tr></thead><tbody>';
+        foreach ($g['disputes_open'] as $d) $o .= '<tr><td><b>' . opsH(opsDate($d['due'], 'M j, g:i a')) . '</b></td><td>' . opsMoney($d['amount']) . '</td><td>' . opsH($d['who']) . '</td><td>' . opsH(opsDisputeReason($d['reason'])) . '</td><td><a href="https://dashboard.stripe.com/disputes/' . opsH($d['id']) . '" target="_blank" rel="noopener">Answer in Stripe ↗</a></td></tr>';
+        $o .= '</tbody></table></div>';
+    }
+    $o .= '<div class="glance2"><div class="card"><div class="k">Cancellations</div>';
+    if (!$g['cancels']) $o .= '<p class="sub">Nobody cancelled in the last ' . $g['days'] . ' days.</p>';
+    foreach (array_slice($g['cancels'], 0, 12) as $c) {
+        $o .= '<div class="gl-i"><b>' . opsH($c['who'] ?: 'Someone') . '</b><span class="sub">' . opsH($c['plan'] . ' · ' . $c['stage'] . ' · cancelled ' . opsDate($c['when'], 'M j') . ($c['access_ends'] > time() ? ' · access until ' . opsDate($c['access_ends'], 'M j') : '')) . '</span>'
+            . ($c['reason'] !== '' || $c['comment'] !== '' ? '<span class="gl-why">“' . opsH(trim($c['reason'] . ($c['comment'] !== '' ? ($c['reason'] !== '' ? '. ' : '') . 'They wrote: ' . $c['comment'] : ''))) . '”</span>' : '') . '</div>';
+    }
+    $o .= '</div><div class="card"><div class="k">Refunds</div>';
+    if (!$g['refunds']) $o .= '<p class="sub">No refunds in the last ' . $g['days'] . ' days.</p>';
+    foreach (array_slice($g['refunds'], 0, 12) as $r) {
+        $o .= '<div class="gl-i"><b>' . opsMoney($r['amount']) . ' to ' . opsH($r['who'] ?: 'a customer') . '</b><span class="sub">' . opsH(opsDate($r['created'], 'M j') . ($r['status'] === 'pending' ? ' · on its way' : '') . ($r['reason'] === 'duplicate' ? ' · charged twice' : ($r['reason'] === 'fraudulent' ? ' · fraud' : ''))) . '</span></div>';
+    }
+    if ($g['disputes_recent']) {
+        $o .= '<div class="k" style="margin-top:14px">Closed disputes (90 days)</div>';
+        foreach ($g['disputes_recent'] as $d) $o .= '<div class="gl-i"><b>' . opsMoney($d['amount']) . ' · ' . opsH(['won' => 'You won', 'lost' => 'Bank sided with them', 'warning_closed' => 'Closed', 'under_review' => 'Bank is reviewing', 'warning_under_review' => 'Bank is reviewing'][$d['status']] ?? $d['status']) . '</b><span class="sub">' . opsH($d['who'] . ' · ' . opsDate($d['created'], 'M j')) . '</span></div>';
+    }
+    $o .= '</div></div><p class="note">“Paying plans lost” counts plans that had been paid for and ended in the last ' . $g['days'] . ' days, out of all paying plans. Cancelling during the free trial isn’t counted there; it shows in “Trials that became paid”. Reasons appear when people pick one while cancelling.</p>';
+    return $o;
 }
 
 function opsProView(): string
@@ -1102,7 +1227,11 @@ function opsCss(): string
 .btn.danger{background:#fff;color:var(--coral-ink);box-shadow:inset 0 0 0 2px var(--coral-ink)}
 .okmsg{background:var(--p-mint);border:2px solid var(--green);padding:10px 14px;border-radius:12px;font-weight:700;margin:12px 0}
 .grid.mini{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.grid.mini .card{padding:10px;border-radius:14px;gap:2px}.grid.mini .big{font-size:22px}
+.todo .todo-i.warn{font-weight:400;font-size:inherit;color:inherit;border:1px solid var(--hair);border-left:6px solid var(--yellow);padding:12px 16px;border-radius:14px;margin:0}.todo .todo-i.warn b{font-weight:800}.grid .card .sub{overflow-wrap:anywhere}
+.glance2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.gl-i{display:flex;flex-direction:column;gap:1px;padding:8px 0;border-top:1px solid var(--hair)}.gl-i:first-of-type{border-top:0}.gl-i .sub{font-size:13.5px}.gl-why{font-size:14px;font-style:italic;color:var(--ink)}
+.qr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.qr button{border:1.5px solid var(--hair);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink)}.qr button:hover,.qr button.on{background:var(--p-yellow);border-color:var(--yellow)}
+.mailprev{border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:#fffdf7}.codewrap .copy pre{max-height:260px;overflow:auto;font:12.5px/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
 .settings{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}.settings .field{margin-bottom:4px}.good{color:var(--green-ink)}.bad{color:var(--coral-ink)}
-@media (max-width:860px){.navh{display:none}main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}main .grid .big{font-size:26px}.grid.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.settings{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.navh{display:none}main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}main .grid .big{font-size:26px}.glance2{grid-template-columns:minmax(0,1fr)}.grid.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.settings{grid-template-columns:minmax(0,1fr)}}
 ';
 }

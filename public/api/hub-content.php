@@ -368,18 +368,19 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     },
     {
      "q": "I can't finish signing up",
-     "reply": "Hi there,\n\nSorry about the trouble signing up! A few quick things usually fix it:\n\n1. Make sure you're 13 or older and have ticked both boxes (age and terms).\n2. Use a password with at least 8 characters.\n3. If you see \"That email already has an account,\" tap Log in instead and use the same password.\n4. If the payment page closed before you finished, just log in again and Chirp will take you back to it.\n\nIf none of that works, reply with the email you used and what you see on screen (a screenshot helps), and we'll sort it out.\n\nLisa, Chirp Support\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nSorry about the trouble signing up! A few quick things usually fix it:\n\n1. Make sure you've ticked all the boxes: you're 13 or older, the person paying is 18 or older, and you agree to the terms.\n2. Use a password with at least 8 characters.\n3. If you see \"That email already has an account,\" tap Log in instead and use the same password.\n4. If the payment page closed before you finished, just log in again and Chirp will take you back to it.\n\nIf none of that works, reply with the email you used and what you see on screen (a screenshot helps), and we'll sort it out.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
-      "Look up the email in the admin Memberships box counts, then Stripe.",
+      "Look up the email in Chirp Internal > Members, then Stripe.",
       "Status 'pending' means checkout was never finished. Logging in sends them back to checkout.",
       "If Stripe shows a declined card, ask them to try another card."
      ]
     },
     {
      "q": "Is Chirp right for my age?",
-     "reply": "Hi there,\n\nThanks for asking! Chirp is made for people 13 and older. Everyone who signs up confirms they're at least 13, and we can't offer accounts to anyone younger.\n\nIf you're a parent or a professional looking for something for a younger child, we'd suggest talking with their doctor or school counselor about age-appropriate options.\n\nWarmly,\nLisa, Chirp Support\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nThanks for asking! Anyone 13 or older can use Chirp. The person who pays needs to be 18 or older, so a parent, guardian or another adult can sign up and pay for a teen, or give Chirp as a gift at playchirp.com/gift.\n\nWe can't offer accounts to anyone under 13. If you're looking for something for a younger child, their doctor or school counselor can suggest good options.\n\nWarmly,\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
-      "Never create an account for someone under 13 (COPPA). If you learn a member is under 13, cancel the subscription in Stripe and delete the account."
+      "13+ to use, 18+ to buy. The join page asks for both, and Gift Chirp asks the buyer to confirm they're 18+.",
+      "Never create an account for someone under 13 (COPPA). If you learn a member is under 13, use Members > End plan now, then Delete account."
      ]
     }
    ]
@@ -417,6 +418,16 @@ return json_decode(<<<'CHIRP_HUB_JSON'
      "steps": [
       "If a renewal failed, Stripe retries automatically. Access returns once payment goes through."
      ]
+    },
+    {
+     "q": "Can I get a refund?",
+     "reply": "Hi there,\n\nThanks for getting in touch. Could you reply with the email on your Chirp account and the date of the charge? Then we can take a look.\n\nChirp payments are usually non-refundable, but if something went wrong, like a charge right after a trial you meant to cancel, we'll do our best to make it right. Either way, we can cancel your plan so you're not charged again.\n\nLisa, Chirp Support\nsupport@playchirp.com",
+     "steps": [
+      "Find them in Chirp Internal > Members (search the email). Check Money for the charge.",
+      "Fair to refund: a trial charge within a day or two of renewal, a double charge, or a mistake on our side. Use Members > Refund last payment.",
+      "Always cancel the plan too if they don't want to continue (Cancel at end of paid time, or End plan now after a refund).",
+      "The Terms say payments are non-refundable except where the law requires, so a refund is your choice."
+     ]
     }
    ]
   },
@@ -436,7 +447,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
      "reply": "Hi there,\n\nSorry about that! This usually means a payment didn't go through or the plan was cancelled. When you log in, Chirp should take you to a page where you can restart your membership.\n\nIf you think your plan should be active, reply with the email you signed up with, and we'll check it for you right away.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "In Stripe, check the subscription status (active, trialing, past_due or canceled).",
-      "Testers and friends can get free access: add their email under 'Free access for these emails' on the Numbers page."
+      "Testers and friends can get free access: add their email in Chirp Internal > Settings and keys > Free access."
      ]
     },
     {
@@ -471,7 +482,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
      "reply": "Hi there,\n\nSorry the chat isn't responding! A few quick fixes:\n\n1. Check your internet connection and try again.\n2. Refresh the page, or close and reopen Chirp.\n3. Make sure you're logged in, since the chat is for members.\n\nIf it's still not working, reply with roughly when it happened and what you saw, and we'll look into it.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Check 'Chat replies' and errors on the Numbers page. A jump in errors means the AI key may have a problem.",
-      "The Anthropic API key expires on Dec 26, 2026. After that the chat stops until a new key is added.",
+      "The Claude key's expiry date is in Settings and keys. When it expires the chat stops until a new key is added. Chirp Internal warns you 2 weeks before.",
       "If the Anthropic account runs out of credit, the chat also stops. Check the Anthropic console billing page."
      ]
     },
@@ -524,8 +535,8 @@ return json_decode(<<<'CHIRP_HUB_JSON'
      "q": "Please delete my account",
      "reply": "Hi there,\n\nOf course. We'll delete your Chirp account and the information tied to it. First, please make sure your plan is cancelled (Settings > \"Manage plan, payment or cancel\") so you're not charged again. Or just tell us and we'll cancel it for you.\n\nWe'll confirm by email once your account is deleted.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
-      "Cancel the subscription in Stripe first.",
-      "Ask Claude to delete the account from the accounts database on the server, then confirm to the person."
+      "In Chirp Internal > Members, search their email, press End plan now if they still have a plan, then Delete account.",
+      "Then reply to confirm it's done."
      ]
     },
     {

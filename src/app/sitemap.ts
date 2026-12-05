@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { ARTICLES } from "@/data/articles";
+import { GUIDE } from "@/data/guide";
 import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -36,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/groups/", 0.6),
     page("/help/", 0.6),
     ...ARTICLES.map((a) => page(`/learn/${a.slug}/`, a.section === "Skill Guides" ? 0.7 : 0.8)),
+    ...GUIDE.map((a) => page(`/guide/${a.slug}/`, 0.5)),
     page("/terms/", 0.2, "yearly"),
     page("/privacy/", 0.2, "yearly"),
   ];

@@ -752,7 +752,7 @@ const BASE: Article[] = [
       "- After something went wrong: use the [chain analysis](/tools/chain-analysis) tool to understand what happened and where a skill could help next time.",
       "- On a calm day: read a [skill guide](/learn), try a meditation, or fill a square on your bingo card.",
       "## There's no falling behind",
-      "There are no levels to unlock and no lessons you can miss. Your bingo card fills in whatever order you practice. If you disappear for a month and come back, Chirp just picks up where you are now.",
+      "There are no levels to unlock and no lessons you can miss. Your bingo card fills in, in whatever order you practice. If you disappear for a month and come back, Chirp just picks up where you are now.",
       "> The best skill is the one you'll actually use today. Start there.",
     ],
   },

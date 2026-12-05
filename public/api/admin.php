@@ -10,6 +10,7 @@ require_once __DIR__ . '/hub-press.php';
 require_once __DIR__ . '/gift-lib.php';
 require_once __DIR__ . '/outreach-lib.php';
 require_once __DIR__ . '/payers-lib.php';
+require_once __DIR__ . '/leads-lib.php';
 require_once __DIR__ . '/ops-lib.php';
 require_once __DIR__ . '/support-lib.php';
 
@@ -22,6 +23,8 @@ header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; 
 
 // Business spreadsheet feed: Google Sheets reads these with IMPORTDATA and a secret key (no sign-in).
 if (isset($_GET['sheet'])) opsServeSheet((string) $_GET['sheet'], (string) ($_GET['k'] ?? ''));
+// Site watcher check-in (a free Google Apps Script calls this every 10 minutes with its own key).
+if (isset($_GET['tick'])) { require_once __DIR__ . '/alerts-lib.php'; alertsServeTick((string) ($_GET['k'] ?? '')); }
 
 session_name('chirp_admin');
 session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https', 'httponly' => true, 'samesite' => 'Strict']);
@@ -152,6 +155,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['do'] ?? '') === 'manual_up
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'support_')) {
     $GLOBALS['hubNotice'] = $csrfOk() ? supportAdminPost() : 'Your session expired. Please try again.';
 }
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'alerts_')) {
+    require_once __DIR__ . '/alerts-lib.php';
+    $GLOBALS['hubNotice'] = $csrfOk() ? alertsAdminPost() : 'Your session expired. Please try again.';
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['do'] ?? '') === 'welcome_test') {
     require_once __DIR__ . '/welcome-lib.php';
     $GLOBALS['hubNotice'] = $csrfOk() ? welcomeAdminPost() : 'Your session expired. Please try again.';
@@ -167,6 +174,14 @@ if ($notice !== '') { $GLOBALS['settingsNotice'] = $notice; $_GET['view'] = 'set
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array((string) ($_POST['do'] ?? ''), ['audio_upload', 'audio_remove'], true)) {
     $GLOBALS['hubNotice'] = $csrfOk() ? outreachAudioPost() : 'Your session expired. Please try again.';
 }
+// Leads and outreach: downloads first, then actions (each redirects back so a refresh never repeats it).
+if (($_GET['view'] ?? '') === 'outreach' && ($_GET['xlsx'] ?? '') === '1') leadsXlsx(leadsFilters());
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'lead_')) {
+    if (!$csrfOk()) $GLOBALS['hubNotice'] = 'Your session expired. Please try again.';
+    elseif ($_POST['do'] === 'lead_eml') $GLOBALS['hubNotice'] = leadsEml((array) ($_POST['ids'] ?? []));
+    else { [$msg, $q] = leadsPost(); $_SESSION['lead_notice'] = $msg; header('Location: /admin?view=outreach' . ($q !== '' ? '&' . $q : ''), true, 303); exit; }
+}
+if (!empty($_SESSION['lead_notice'])) { $GLOBALS['hubNotice'] = $_SESSION['lead_notice']; unset($_SESSION['lead_notice']); }
 if (($_GET['view'] ?? '') === 'payers' && ($_GET['csv'] ?? '') === '1') payersCsv();
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'payer_')) {
     if (!$csrfOk()) $GLOBALS['hubNotice'] = 'Your session expired. Please try again.';

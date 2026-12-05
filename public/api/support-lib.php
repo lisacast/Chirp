@@ -11,7 +11,7 @@ require_once __DIR__ . '/site-footer.php';
 const SUPPORT_STATUS = ['new' => 'New', 'progress' => 'In progress', 'done' => 'Done'];
 const SUPPORT_TOPICS = [
     'account' => 'Logging in or my account',
-    'billing' => 'Billing, trial or cancelling',
+    'billing' => 'Billing, trial or canceling',
     'gift' => 'Gift or group code',
     'app' => 'Something isn’t working',
     'idea' => 'An idea or feedback',
@@ -102,18 +102,61 @@ function supportMember(string $email): ?array
 function supportMail(string $to, string $subject, string $body): bool
 {
     $headers = "From: Chirp Support <support@playchirp.com>\r\nReply-To: support@playchirp.com\r\nContent-Type: text/plain; charset=utf-8";
+    if (getenv('CHIRP_MAIL_LOG')) { file_put_contents((string) getenv('CHIRP_MAIL_LOG'), json_encode(['to' => $to, 'subject' => $subject, 'text' => $body]) . "\n", FILE_APPEND); return true; } // local tests only
     $s = '=?UTF-8?B?' . base64_encode($subject) . '?=';
     return @mail($to, $s, $body, $headers, '-f support@playchirp.com') || @mail($to, $s, $body, $headers);
 }
 
-/** Ready replies from Support answers, flattened: [key => [question, reply]]. */
+// One-tap replies shown above the reply box: [question in Support answers => button label].
+const SUPPORT_QUICK = [
+    'I was charged and didn\'t expect it' => 'Unexpected charge',
+    'Can I get a refund?' => 'Refund',
+    'How do I cancel?' => 'Cancel',
+    'How do I update my card?' => 'Update card',
+    'I forgot my password' => 'Password',
+    'Is Chirp therapy?' => 'Is this therapy?',
+    'Is Chirp right for my age?' => 'Age: 13+ to use, 18+ to buy',
+    'Someone writes to support in crisis' => 'Crisis',
+];
+
+function supportTplKey(string $group, string $q): string { return substr(md5($group . $q), 0, 8); }
+
+/** Wording the owner saved over a ready answer from the inbox: [key => reply]. */
+function supportOverrides(): array
+{
+    $f = chirpDataDir() . '/support-replies.json';
+    $v = is_file($f) ? json_decode((string) file_get_contents($f), true) : null;
+    return is_array($v) ? $v : [];
+}
+
+/** Support answers groups with the owner's saved wording applied (also used by the Support answers page). */
+function supportGroups(): array
+{
+    $over = supportOverrides();
+    $groups = (function_exists('hubContent') ? hubContent() : [])['support'] ?? [];
+    foreach ($groups as &$g) foreach ($g['items'] as &$it) {
+        $k = supportTplKey($g['group'], $it['q']);
+        if (isset($over[$k])) { $it['reply'] = $over[$k]; $it['edited'] = true; }
+    }
+    return $groups;
+}
+
+/** Ready replies from Support answers, flattened: [key => [question, reply, short question]]. */
 function supportTemplates(): array
 {
     $out = [];
-    foreach ((function_exists('hubContent') ? hubContent() : [])['support'] ?? [] as $g) {
-        foreach ($g['items'] ?? [] as $i => $it) $out[substr(md5($g['group'] . $it['q']), 0, 8)] = [$g['group'] . ': ' . $it['q'], (string) $it['reply']];
+    foreach (supportGroups() as $g) {
+        foreach ($g['items'] ?? [] as $it) $out[supportTplKey($g['group'], $it['q'])] = [$g['group'] . ': ' . $it['q'], (string) $it['reply'], (string) $it['q']];
     }
     return $out;
+}
+
+/** "Hi there," becomes "Hi Sam," using the first word of the name they gave. */
+function supportGreet(string $text, string $name): string
+{
+    $first = trim((string) preg_split('/\s+/', trim($name))[0]);
+    if ($first === '' || mb_strlen($first) > 30) return $text;
+    return preg_replace('/^Hi( there)?,/u', 'Hi ' . $first . ',', $text, 1);
 }
 
 // ---------- Chirp Internal ----------
@@ -141,21 +184,29 @@ function supportAdminPost(): string
         return 'Saved.';
     }
     if ($do === 'support_reply') {
-        $text = trim((string) ($_POST['reply'] ?? ''));
-        $tpl = supportTemplates()[(string) ($_POST['tpl'] ?? '')][1] ?? '';
+        $text = trim(str_replace("\r\n", "\n", (string) ($_POST['reply'] ?? '')));
+        $tplKey = (string) ($_POST['tpl'] ?? '');
+        $tpl = supportTemplates()[$tplKey][1] ?? '';
         if ($text === '' && $tpl !== '') $text = $tpl;
         if ($text === '') return 'Write a reply or pick a ready answer first.';
-        if ($r['name'] !== '') $text = preg_replace('/^Hi,/', 'Hi ' . $r['name'] . ',', $text, 1);
+        $text = supportGreet($text, $r['name']);
+        // "Save this wording": the edited reply becomes the ready answer next time (greeting put back to "Hi there,").
+        $saved = !empty($_POST['save_tpl']) && $tpl !== '';
         if (!filter_var($r['email'], FILTER_VALIDATE_EMAIL)) return 'This request has no email address to reply to.';
         $subject = 'Re: ' . (SUPPORT_TOPICS[$r['topic']] ?? 'Your message to Chirp');
         $quoted = "\n\n---\nYou wrote:\n> " . str_replace("\n", "\n> ", $r['message']);
         if (!supportMail($r['email'], $subject, $text . $quoted)) return 'The server didn’t accept the email. Try again in a minute.';
+        if ($saved) {
+            $over = supportOverrides();
+            $over[$tplKey] = preg_replace('/^Hi [^,\n]{1,40},/u', 'Hi there,', $text, 1);
+            file_put_contents(chirpDataDir() . '/support-replies.json', json_encode($over, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+        }
         $r['log'][] = ['t' => time(), 'kind' => 'reply', 'text' => $text];
         $keep = !empty($_POST['keep']);
         $r['status'] = $keep ? 'progress' : 'done';
         $r['log'][] = ['t' => time(), 'kind' => 'status', 'text' => 'Marked ' . SUPPORT_STATUS[$r['status']]];
         supportSave($r);
-        return 'Reply sent to ' . $r['email'] . ($keep ? '. The request stays In progress.' : ' and the request is marked Done.');
+        return 'Reply sent to ' . $r['email'] . ($keep ? '. The request stays In progress.' : ' and the request is marked Done.') . ($saved ? ' Your wording is now the ready answer.' : '');
     }
     return '';
 }
@@ -181,8 +232,11 @@ function supportAdminView(string $notice): string
     $o .= '<a class="chip" href="#add">＋ Add a request from email</a><a class="chip" href="https://playchirp.com/contact/" target="_blank" rel="noopener">Contact form ↗</a></div>';
 
     $tpls = supportTemplates();
-    $tplOpts = '<option value="">Pick a ready answer (optional)</option>';
+    $tplOpts = '<option value="">All ready answers…</option>';
     foreach ($tpls as $k => [$q]) $tplOpts .= '<option value="' . $k . '">' . $h($q) . '</option>';
+    $quick = [];
+    foreach ($tpls as $k => $t) if (isset(SUPPORT_QUICK[$t[2]])) $quick[$k] = SUPPORT_QUICK[$t[2]];
+    uksort($quick, fn($a, $b) => array_search($tpls[$a][2], array_keys(SUPPORT_QUICK), true) <=> array_search($tpls[$b][2], array_keys(SUPPORT_QUICK), true));
     $shown = 0;
     foreach ($all as $r) {
         if ($tab === 'open' && $r['status'] === 'done') continue;
@@ -201,10 +255,17 @@ function supportAdminView(string $notice): string
             $o .= '<div class="sub" style="margin:4px 0">' . (function_exists('opsDate') ? $h(opsDate((int) $l['t'], 'M j, g:i a')) : '') . ' · ' . ['reply' => '✉️ Reply sent', 'note' => '📝 Note', 'status' => '•'][$l['kind']] . ' ' . ($l['kind'] === 'status' ? $h($l['text']) : '</div><div style="white-space:pre-wrap;margin:0 0 8px;padding:8px 12px;border:1px solid var(--hair);border-radius:10px">' . $h($l['text'])) . '</div>';
         }
         // reply
-        $o .= '<form method="post" style="margin-top:12px">' . $csrf . $id . '<input type="hidden" name="do" value="support_reply">'
-            . '<label>Reply by email<select class="field" name="tpl">' . (!empty($r['urgent']) ? preg_replace('~<option value="([a-f0-9]{8})">(Crisis[^<]*)~', '<option value="$1" selected>$2', $tplOpts, 1) : $tplOpts) . '</select></label>'
-            . '<textarea class="field" name="reply" rows="5" placeholder="Write your reply, or leave this empty to send the ready answer you picked. “Hi,” becomes “Hi ' . $h($r['name'] ?: 'name') . ',” automatically."></textarea>'
-            . '<div class="row" style="align-items:center;gap:12px;flex-wrap:wrap"><button class="btn">Send reply</button><label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" name="keep" value="1"> Keep it In progress</label></div></form>';
+        $crisisKey = '';
+        foreach ($tpls as $k => $t) if (str_starts_with($t[0], 'Crisis') && $t[2] === 'Someone writes to support in crisis') $crisisKey = $k;
+        $pre = !empty($r['urgent']) && $crisisKey !== '' ? $crisisKey : '';
+        $qr = '';
+        foreach ($quick as $k => $label) $qr .= '<button type="button" data-tpl="' . $k . '"' . ($k === $pre ? ' class="on"' : '') . '>' . $h($label) . '</button>';
+        $o .= '<form method="post" class="replyf" style="margin-top:12px" data-name="' . $h($r['name']) . '">' . $csrf . $id . '<input type="hidden" name="do" value="support_reply">'
+            . '<div class="k" style="margin-bottom:2px">Reply by email · tap a ready answer, then change anything you like</div><div class="qr">' . $qr . '</div>'
+            . '<select class="field" name="tpl" aria-label="All ready answers">' . ($pre !== '' ? str_replace('<option value="' . $pre . '">', '<option value="' . $pre . '" selected>', $tplOpts) : $tplOpts) . '</select>'
+            . '<textarea class="field" name="reply" rows="9" placeholder="Write your reply, or tap a ready answer above to fill this in.">' . ($pre !== '' ? $h(supportGreet($tpls[$pre][1], $r['name'])) : '') . '</textarea>'
+            . '<div class="row" style="align-items:center;gap:12px;flex-wrap:wrap"><button class="btn">Send reply</button><label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" name="keep" value="1"> Keep it In progress</label>'
+            . '<label class="savetpl" style="display:flex;gap:6px;align-items:center;font-weight:600" hidden><input type="checkbox" name="save_tpl" value="1"> Save my changes as the ready answer</label></div></form>';
         // status, assignee, note
         $o .= '<form method="post" class="row" style="margin-top:12px;align-items:flex-end;gap:10px;flex-wrap:wrap">' . $csrf . $id . '<input type="hidden" name="do" value="support_update">'
             . '<label>Status<select class="field" name="status">';
@@ -215,6 +276,7 @@ function supportAdminView(string $notice): string
     }
     if ($shown === 0) $o .= '<div class="card" style="margin-top:12px"><p>' . ($tab === 'done' ? 'Nothing answered yet.' : 'You’re all caught up. 🎉') . '</p></div>';
 
+    $o .= supportReplyScript($tpls);
     $topics = '';
     foreach (SUPPORT_TOPICS as $k => $l) $topics .= '<option value="' . $k . '">' . $h($l) . '</option>';
     $o .= '<div class="card" id="add" style="margin-top:20px"><div class="k">From the support@ mailbox</div><h3>Add a request that came by email</h3><p class="sub">Paste who wrote and what they said, so every request is tracked in one place.</p>'
@@ -222,6 +284,29 @@ function supportAdminView(string $notice): string
         . '<div class="row" style="gap:10px;flex-wrap:wrap"><label style="flex:1;min-width:180px">Their name<input class="field" name="name"></label><label style="flex:1;min-width:220px">Their email<input class="field" type="email" name="email" required></label><label style="flex:1;min-width:200px">Topic<select class="field" name="topic">' . $topics . '</select></label></div>'
         . '<label>Their message<textarea class="field" name="message" rows="4" required></textarea></label><button class="btn">Add to inbox</button></form></div>';
     return $o;
+}
+
+/** Fills the reply box when a ready answer is tapped, so it can be edited before sending. */
+function supportReplyScript(array $tpls): string
+{
+    $data = [];
+    foreach ($tpls as $k => $t) $data[$k] = $t[1];
+    $nonce = (string) ($GLOBALS['cspNonce'] ?? '');
+    return '<script type="application/json" id="tpl-data">' . str_replace('</', '<\\/', json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) . '</script>'
+        . '<script nonce="' . htmlspecialchars($nonce, ENT_QUOTES) . '">(function(){
+var T=JSON.parse(document.getElementById("tpl-data").textContent);
+function greet(t,n){var f=(n||"").trim().split(/\\s+/)[0];return f&&f.length<31?t.replace(/^Hi( there)?,/,"Hi "+f+","):t}
+function fill(form,k){var ta=form.querySelector("textarea[name=reply]");if(!T[k])return;
+ if(ta.value.trim()&&ta.dataset.auto!==ta.value&&!confirm("Replace what you wrote with this ready answer?"))return;
+ ta.value=greet(T[k],form.dataset.name);ta.dataset.auto=ta.value;form.querySelector("select[name=tpl]").value=k;
+ form.querySelectorAll(".qr button").forEach(function(b){b.classList.toggle("on",b.dataset.tpl===k)});
+ var s=form.querySelector(".savetpl");if(s){s.hidden=true;s.querySelector("input").checked=false}ta.focus();ta.setSelectionRange(0,0);ta.scrollTop=0}
+document.querySelectorAll("form.replyf").forEach(function(form){
+ var ta=form.querySelector("textarea[name=reply]");if(ta.value)ta.dataset.auto=ta.value;
+ form.querySelectorAll(".qr button").forEach(function(b){b.addEventListener("click",function(){fill(form,b.dataset.tpl)})});
+ form.querySelector("select[name=tpl]").addEventListener("change",function(e){if(e.target.value)fill(form,e.target.value)});
+ ta.addEventListener("input",function(){var s=form.querySelector(".savetpl");if(s)s.hidden=!(form.querySelector("select[name=tpl]").value&&ta.dataset.auto&&ta.value!==ta.dataset.auto)});
+});})();</script>';
 }
 
 // ---------- Public contact form (playchirp.com/contact) ----------
@@ -246,7 +331,13 @@ function supportContactPage(): never
             $r = supportCreate('form', $v['name'], $v['email'], $v['topic'], $v['message']);
             $urgent = !empty($r['urgent']);
             $base = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'playchirp.com');
-            supportMail('support@playchirp.com', ($urgent ? 'URGENT ' : '') . 'New support request: ' . (SUPPORT_TOPICS[$r['topic']] ?? ''), "From: {$r['name']} <{$r['email']}>\n\n{$r['message']}\n\nAnswer it in Chirp Internal: {$base}/admin?view=inbox");
+            if ($urgent && is_file(__DIR__ . '/alerts-lib.php')) {
+                // Safety words: an urgent alert with what to do (Chirp Internal > Daily email and alerts).
+                require_once __DIR__ . '/alerts-lib.php';
+                alertsSafety($r);
+            } else {
+                supportMail('support@playchirp.com', ($urgent ? 'URGENT ' : '') . 'New support request: ' . (SUPPORT_TOPICS[$r['topic']] ?? ''), "From: {$r['name']} <{$r['email']}>\n\n{$r['message']}\n\nAnswer it in Chirp Internal: {$base}/admin?view=inbox");
+            }
             $done = true;
         }
     }
