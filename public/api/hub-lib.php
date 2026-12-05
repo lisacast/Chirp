@@ -10,6 +10,7 @@ const HUB_VIEWS = [
     'members'  => ['👥', 'Members', 'Accounts, cancels, refunds'],
     'money'    => ['💵', 'Money', 'Payments from Stripe'],
     'gifts'    => ['🎟️', 'Gifts and group codes', 'Who pays for whom'],
+    'outreach' => ['📇', 'Leads and outreach', 'Everyone to reach, one place'],
     'payers'   => ['🏥', 'Health plan outreach', 'Leads, drafts and conversations'],
     'partners' => ['🏛️', 'Partners', 'Chirp+ and Pro+ apps'],
     'pro'      => ['🩺', 'Chirp Pro clinicians', 'Therapist accounts'],
@@ -34,6 +35,8 @@ const HUB_VIEWS = [
     'links'    => ['🧭', 'Where things live', 'Every login and link'],
 ];
 // Headings shown above these menu items.
+// Views reachable by link but left out of the menu (health plan leads now live in Leads and outreach).
+const HUB_HIDDEN = ['payers'];
 const HUB_SECTIONS = ['home' => 'Run the business', 'inbox' => 'Help people', 'social' => 'Marketing', 'settings' => 'Setup'];
 
 
@@ -240,6 +243,8 @@ function hubView(string $view): string {
         case 'giftcampaign':
             return giftCampaignView();
 
+        case 'outreach':
+            return leadsView((string) ($GLOBALS['hubNotice'] ?? ''), (string) ($_SESSION['csrf'] ?? ''));
         case 'payers':
             return payersView((string) ($GLOBALS['hubNotice'] ?? ''), (string) ($_SESSION['csrf'] ?? ''));
         case 'gifts':
@@ -322,6 +327,7 @@ function hubMarkdown(string $md): string {
 function hubShell(string $view, string $content, string $nonce): string {
     $nav = '';
     foreach (HUB_VIEWS as $k => [$icon, $label, $hint]) {
+        if (in_array($k, HUB_HIDDEN, true) && $k !== $view) continue;
         if (isset(HUB_SECTIONS[$k])) $nav .= '<div class="navh">' . HUB_SECTIONS[$k] . '</div>';
         $nav .= '<a class="' . ($k === $view ? 'on' : '') . '" href="/admin?view=' . $k . '"><span class="ic">' . $icon . '</span><span><b>' . $label . '</b><small>' . $hint . '</small></span></a>';
     }
@@ -354,7 +360,7 @@ function hubScript(string $nonce): string {
 }
 
 function hubCss(): string {
-    return (function_exists('hubPressCss') ? hubPressCss() : '') . (function_exists('outreachCss') ? outreachCss() : '') . (function_exists('opsCss') ? opsCss() : '') . (function_exists('payersCss') ? payersCss() : '') . '@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/admin?file=baloo.woff2) format("woff2")}
+    return (function_exists('hubPressCss') ? hubPressCss() : '') . (function_exists('outreachCss') ? outreachCss() : '') . (function_exists('opsCss') ? opsCss() : '') . (function_exists('payersCss') ? payersCss() : '') . (function_exists('leadsCss') ? leadsCss() : '') . '@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(/admin?file=baloo.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:400 800;font-display:swap;src:url(/admin?file=figtree.woff2) format("woff2")}
 :root{--ink:#14121f;--soft:#625f6e;--page:#f7f6f2;--hair:#ebe9e3;--purple:#7b3ff2;--purple-deep:#6a2fe0;--yellow:#ffcd05;--green:#1fb26b;--green-ink:#0f7a47;--coral-ink:#c81e4a;--p-yellow:#fff8dc;--p-lilac:#f1eaff;--p-blush:#ffeaf1;--p-sky:#e8f1ff;--p-mint:#e6f7ee;--field:#faf9f6}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:16px}

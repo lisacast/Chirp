@@ -10,6 +10,7 @@ require_once __DIR__ . '/hub-press.php';
 require_once __DIR__ . '/gift-lib.php';
 require_once __DIR__ . '/outreach-lib.php';
 require_once __DIR__ . '/payers-lib.php';
+require_once __DIR__ . '/leads-lib.php';
 require_once __DIR__ . '/ops-lib.php';
 require_once __DIR__ . '/support-lib.php';
 
@@ -173,6 +174,14 @@ if ($notice !== '') { $GLOBALS['settingsNotice'] = $notice; $_GET['view'] = 'set
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && in_array((string) ($_POST['do'] ?? ''), ['audio_upload', 'audio_remove'], true)) {
     $GLOBALS['hubNotice'] = $csrfOk() ? outreachAudioPost() : 'Your session expired. Please try again.';
 }
+// Leads and outreach: downloads first, then actions (each redirects back so a refresh never repeats it).
+if (($_GET['view'] ?? '') === 'outreach' && ($_GET['xlsx'] ?? '') === '1') leadsXlsx(leadsFilters());
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'lead_')) {
+    if (!$csrfOk()) $GLOBALS['hubNotice'] = 'Your session expired. Please try again.';
+    elseif ($_POST['do'] === 'lead_eml') $GLOBALS['hubNotice'] = leadsEml((array) ($_POST['ids'] ?? []));
+    else { [$msg, $q] = leadsPost(); $_SESSION['lead_notice'] = $msg; header('Location: /admin?view=outreach' . ($q !== '' ? '&' . $q : ''), true, 303); exit; }
+}
+if (!empty($_SESSION['lead_notice'])) { $GLOBALS['hubNotice'] = $_SESSION['lead_notice']; unset($_SESSION['lead_notice']); }
 if (($_GET['view'] ?? '') === 'payers' && ($_GET['csv'] ?? '') === '1') payersCsv();
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'payer_')) {
     if (!$csrfOk()) $GLOBALS['hubNotice'] = 'Your session expired. Please try again.';
