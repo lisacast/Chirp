@@ -97,10 +97,12 @@ const SECTIONS: LegalSection[] = [
           are under 13, please do not use the Service.
         </P>
         <P>
-          If you are 13 to 17 years old (or under the age of majority where you
-          live), you may use Chirp only with the permission of a parent or
-          legal guardian, who agrees to these Terms on your behalf and is
-          responsible for your use. A parent or guardian must make any purchase.
+          <strong>You must be at least 18 years old to buy anything from Chirp</strong>,
+          including a membership, a gift or group codes. If you are 13 to 17 years old (or under
+          the age of majority where you live), a parent, guardian or other adult who is 18 or older
+          must pay for your membership, or you can use a gift or group code that an adult paid for.
+          The adult who pays agrees to these Terms for the purchase and is responsible for the
+          payments.
         </P>
         <P>
           You must also be able to form a binding agreement under the law where

@@ -58,7 +58,7 @@ const FAQ = [
   },
   {
     q: "Who is Chirp for?",
-    a: "Chirp is for anyone 13 or older who wants to get better at handling big feelings, tough moments and tricky conversations. It isn't available to children under 13. If you're under 18, please use it with a parent or guardian's permission.",
+    a: "Chirp is for anyone 13 or older who wants to get better at handling big feelings, tough moments and tricky conversations. It isn't available to children under 13. Anyone 13 or older can use Chirp, but the person who pays must be 18 or older, so a parent, guardian or other adult can pay for a teen or give Chirp as a gift.",
   },
   {
     q: "Is my chat private?",
