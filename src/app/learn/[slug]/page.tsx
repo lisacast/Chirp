@@ -7,12 +7,19 @@ export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
 }
 
+// Search snippets read best at 120-160 characters; most deks are shorter, so add a plain line about the guide.
+const seoDesc = (a: Article) => {
+  const long = " A free, plain-language guide from Chirp, the DBT skills app.";
+  const short = " A free guide from Chirp.";
+  return a.dek.length + long.length <= 160 ? a.dek + long : a.dek.length + short.length <= 160 ? a.dek + short : a.dek;
+};
+
 const seoTitle = (a: Article) => (a.section === "Skill Guides" ? a.title.replace(": a complete guide", " (DBT skill): how to use it") : a.title);
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const a = getArticle((await params).slug);
   if (!a) return {};
-  const m = pageMeta(`/learn/${a.slug}`, seoTitle(a), a.dek);
+  const m = pageMeta(`/learn/${a.slug}`, seoTitle(a), seoDesc(a));
   // Each article has its own share image (scripts/og/render-articles.js).
   const img = { url: `/og/learn/${a.slug}.jpg`, width: 1200, height: 630, alt: a.title };
   return { ...m, openGraph: { ...m.openGraph, type: "article", images: [img] }, twitter: { ...m.twitter, images: [{ url: img.url, alt: img.alt }] } };

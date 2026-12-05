@@ -4,7 +4,7 @@ import Shell from "@/components/Shell";
 import PageHeader from "@/components/PageHeader";
 import GuideMedia from "@/components/GuideMedia";
 import { GUIDE, GUIDE_GROUPS, guideBySlug } from "@/data/guide";
-import { pageMeta } from "@/lib/seo";
+import { ldJson, pageMeta, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   return GUIDE.map((a) => ({ slug: a.slug }));
@@ -15,6 +15,40 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const a = guideBySlug(slug);
   if (!a) return {};
   return pageMeta(`/guide/${a.slug}`, `${a.title} | Chirp help guide`, `${a.summary} ${a.intro}`.slice(0, 160));
+}
+
+/** Article + breadcrumb data so search and AI tools see each help article as part of the guide. */
+function guideGraph(a: NonNullable<ReturnType<typeof guideBySlug>>, groupTitle: string) {
+  const url = `${SITE_URL}/guide/${a.slug}/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": `${url}#article`,
+        headline: a.title,
+        description: a.summary,
+        url,
+        mainEntityOfPage: url,
+        articleSection: `Help guide: ${groupTitle}`,
+        inLanguage: "en-US",
+        isAccessibleForFree: true,
+        dateModified: a.checked,
+        author: { "@id": `${SITE_URL}/#org` },
+        publisher: { "@id": `${SITE_URL}/#org` },
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#app` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Chirp", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Help guide", item: `${SITE_URL}/guide/` },
+          { "@type": "ListItem", position: 3, name: a.title, item: url },
+        ],
+      },
+    ],
+  };
 }
 
 export default async function GuideArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,6 +62,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
 
   return (
     <Shell gated={false} width="wide">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(guideGraph(a, group.title))} />
       <nav aria-label="Breadcrumb" className="mb-2 text-sm font-bold text-soft">
         <Link href="/guide/" className="text-purple underline">
           Help guide

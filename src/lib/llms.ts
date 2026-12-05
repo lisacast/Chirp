@@ -27,6 +27,19 @@ Key facts:
 - [Start a free trial](${SITE_URL}/join/): 14 days free, then $4.99 a month or $49.99 a year
 - [Get help now](${SITE_URL}/help/): crisis lines and trusted support organizations
 - [Learn DBT skills](${SITE_URL}/learn/): free guides to every DBT skill
+- [How Chirp works](${SITE_URL}/start/): a four-step walkthrough of what members do in Chirp
+- [Tips and practices](${SITE_URL}/practice/): free everyday practices to try
+- [Help guide](${SITE_URL}/guide/): how to use every Chirp feature, with screenshots
+- [Gift Chirp](${SITE_URL}/gift/): give someone a membership
+- [Chirp for groups](${SITE_URL}/groups/): codes so a counselor, program or partner can cover Chirp for the people they serve
+- [Press room](${SITE_URL}/newsroom/): news releases, articles, images and logos
+
+## For clinicians, programs and partners
+
+- [Chirp Pro](${SITE_URL}/pro): for clinicians and helpers. Clients practice the skills between sessions; with the client's permission, the clinician sees time spent and skills completed, never conversations.
+- [Free year of Chirp Pro for clinicians](${SITE_URL}/clinicians/): a program for vetted clinicians who try Chirp Pro with clients
+- [Partner with Chirp](${SITE_URL}/plus): Chirp+ is Chirp co-branded for a partner organization, with its logo and program stages and simple monthly pricing
+- [Chirp programs](${SITE_URL}/programs/): Chirp for Families (${SITE_URL}/families/), Chirp for Education (${SITE_URL}/education/), Chirp Frontline for police, fire, EMS, dispatch and shelter teams (${SITE_URL}/frontline/), Chirp for Work (${SITE_URL}/work/) and Chirp Campus for colleges (${SITE_URL}/campus/)
 - [Terms of Use](${SITE_URL}/terms/) and [Privacy Policy](${SITE_URL}/privacy/)
 `;
 
