@@ -2427,6 +2427,9 @@ body.ap { --accent: var(--ap); --accent-deep: var(--ap-deep); --p-mint: var(--ap
 .ap-staff { background: var(--ap-bg); border-top: 1px solid rgba(0,0,0,0.06); }
 .ap-staff .kicker { color: var(--ap-deep); }
 .ap-staff .lp-card h3 { color: var(--ap-deep); }
+.ap-uses .lp-card { border-left: 5px solid var(--ap); }
+.ap-uses .kicker { color: var(--ap-deep); margin-bottom: 0.3rem; }
+.ap-uses h3 { font-size: 1.25rem; }
 .ap-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
 .ap-chips a { display: inline-block; background: #fff; border: 1px solid var(--hair); border-radius: 14px; padding: 0.55rem 0.9rem; font-weight: 800; color: var(--ink); text-decoration: none; }
 .ap-chips a:hover { border-color: var(--ap); color: var(--ap); }

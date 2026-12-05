@@ -105,6 +105,11 @@ function apPage(string $key, string $error = '', array $form = [], string $mode 
         . '<div class="lp-b me">' . apH($me) . '</div><div class="lp-b ai">' . $ai . '</div><div class="lp-tags">' . $tagHtml . '</div></div></div>'
         . '</div></section>';
 
+    if (isset($p['uses'])) {
+        echo '<section class="lp-sec ap-uses" id="uses"><div class="lp-wrap"><h2>Two ways Chirp helps</h2><div class="lp-grid2">';
+        foreach ($p['uses'] as $i => [$em, $k, $h, $t]) echo '<div class="lp-card"><p class="kicker"><span aria-hidden="true">' . $em . '</span> ' . ($i + 1) . '. ' . apH($k) . '</p><h3>' . apH($h) . '</h3><p>' . apH($t) . '</p></div>';
+        echo '</div></div></section>';
+    }
     echo '<section class="lp-sec lp-why" id="moments"><div class="lp-wrap"><h2>' . apH($p['moments_h']) . '</h2><p class="lp-sub">' . apH($p['moments_sub']) . '</p><div class="lp-grid3 ap-moments">';
     foreach ($p['moments'] as [$em, $h, $t]) echo '<div class="lp-card"><span class="em" aria-hidden="true">' . $em . '</span><h3>' . apH($h) . '</h3><p>' . apH($t) . '</p></div>';
     echo '</div></div></section>';
