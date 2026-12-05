@@ -232,6 +232,7 @@ function apRequestForm(string $key, array $p, string $error, array $form): strin
     <div class="two"><div><label class="label" for="r-people">{$peopleLabel}</label><input class="field" id="r-people" name="people" type="number" min="0" max="1000000" inputmode="numeric" value="{$f('people')}"></div>
     <div><label class="label" for="r-phone">Phone <span class="soft">(optional)</span></label><input class="field" id="r-phone" name="phone" maxlength="40" autocomplete="tel" value="{$f('phone')}"></div></div>
     <div><label class="label" for="r-msg">What would you like Chirp to help with? <span class="soft">(optional)</span></label><textarea class="field" id="r-msg" name="message" rows="3" maxlength="1000">{$f('message')}</textarea></div>
+    <p class="soft small">Please, no sales pitches or offers of services (SEO, marketing, design, development and the like). Chirp doesn’t accept solicitations, and those messages are blocked.</p>
     <button type="submit" class="btn btn-primary btn-block">Send</button>
   </form>
 </div></section>

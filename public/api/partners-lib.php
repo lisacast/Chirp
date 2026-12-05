@@ -123,6 +123,12 @@ function pipeRequest(array $in): string
         'steps' => [], 'created' => time(), 'updated' => time(), 'notes' => [],
     ];
     $msg = pipeClean($in['message'] ?? '', 1000);
+    // No sales pitches or service offers: these never reach Partners or partners@ (kept in Chirp Internal > Support inbox > Blocked).
+    require_once __DIR__ . '/pitch-lib.php';
+    if (($why = pitchCheck($msg . "\n" . $org . "\n" . $p['title'], $email, false, true)) !== '') {
+        pitchLog($p['source'], $name, $email, $why, $msg, ['org' => $org, 'role' => $p['title'], 'phone' => $p['phone']]);
+        return pitchBlockedMessage('partners@playchirp.com');
+    }
     if ($msg !== '') $p['notes'][] = ['at' => time(), 'text' => 'They wrote: ' . $msg];
     pipeUpdate(function (array &$d) use ($p) { $d['partners'][$p['id']] = $p; });
     chirpCount(['partner_request' => 1]);

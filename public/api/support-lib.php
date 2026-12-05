@@ -7,6 +7,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/metrics-lib.php';
 require_once __DIR__ . '/auth-lib.php';
 require_once __DIR__ . '/site-footer.php';
+require_once __DIR__ . '/pitch-lib.php';
 
 const SUPPORT_STATUS = ['new' => 'New', 'progress' => 'In progress', 'done' => 'Done'];
 const SUPPORT_TOPICS = [
@@ -171,8 +172,35 @@ function supportAdminPost(): string
         $r = supportCreate('email', (string) ($_POST['name'] ?? ''), $email, (string) ($_POST['topic'] ?? 'other'), $msg);
         return 'Added to the inbox' . ($r['urgent'] ? '. It mentions safety, so it’s marked Urgent.' : '.');
     }
+    if ($do === 'support_pitch_allow') {
+        // A message the filter stopped was real: put it in the inbox (or Partners) and stop blocking that sender.
+        $d = pitchData();
+        foreach ($d['log'] as $i => $l) {
+            if (($l['id'] ?? '') !== (string) ($_POST['pid'] ?? '')) continue;
+            unset($d['senders'][$l['email']], $d['senders']['@' . pitchDomain($l['email'])]);
+            array_splice($d['log'], $i, 1);
+            pitchSaveData($d);
+            $topic = (string) ($l['extra']['topic'] ?? ($l['form'] === 'Contact form' ? 'other' : 'partner'));
+            $extra = '';
+            foreach (($l['extra'] ?? []) as $k => $x) if ($k !== 'topic' && $x !== '') $extra .= "\n" . ucfirst($k) . ': ' . $x;
+            supportCreate('form', $l['name'], $l['email'], $topic, ($l['form'] !== 'Contact form' ? "(Sent from the {$l['form']})" . $extra . "\n\n" : '') . $l['text']);
+            return 'Moved to the inbox. Messages from ' . $l['email'] . ' will come through from now on.';
+        }
+        return 'That blocked message wasn’t found.';
+    }
+    if ($do === 'support_pitch_clear') {
+        $d = pitchData(); $d['log'] = []; pitchSaveData($d);
+        return 'Blocked list cleared. Senders you blocked stay blocked.';
+    }
     $r = supportLoad((string) ($_POST['id'] ?? ''));
     if (!$r) return 'That request wasn’t found.';
+    if ($do === 'support_pitch') {
+        // Owner marks a request as a sales pitch: block the sender, take it out of the inbox.
+        $what = pitchBlockSender($r['email']);
+        pitchLog('Contact form', $r['name'], $r['email'], 'You marked it as a sales pitch', $r['message'], ['topic' => $r['topic']]);
+        @unlink(supportDir() . '/' . $r['id'] . '.json');
+        return 'Removed from the inbox' . ($what !== '' ? ' and blocked ' . $what . '.' : '.') . ' Future messages from them won’t reach you.';
+    }
     $note = trim((string) ($_POST['note'] ?? ''));
     if ($do === 'support_update') {
         $st = (string) ($_POST['status'] ?? $r['status']);
@@ -246,7 +274,8 @@ function supportAdminView(string $notice): string
         $mem = supportMember($r['email']);
         $when = function_exists('opsDate') ? opsDate((int) $r['created'], 'M j, g:i a') : date('M j, g:i a', (int) $r['created']);
         $id = '<input type="hidden" name="id" value="' . $h($r['id']) . '">';
-        $o .= '<details class="card item mrow"' . ($r['status'] === 'new' && $shown <= 3 ? ' open' : '') . '><summary><span class="pill ' . $pill[0] . '">' . $h($pill[1]) . '</span><b class="em">' . $h($r['name'] !== '' ? $r['name'] : $r['email']) . '</b><span class="sub">' . $h(SUPPORT_TOPICS[$r['topic']] ?? '') . ' · ' . $h($when) . ($r['assignee'] !== '' ? ' · ' . $h($r['assignee']) : '') . '</span></summary>';
+        $looks = ($r['status'] !== 'done' && empty($r['urgent']) && !$mem) ? pitchCheck($r['message'], $r['email'], false) : '';
+        $o .= '<details class="card item mrow"' . ($r['status'] === 'new' && $shown <= 3 ? ' open' : '') . '><summary><span class="pill ' . $pill[0] . '">' . $h($pill[1]) . '</span>' . ($looks !== '' ? '<span class="pill warn">Looks like a sales pitch</span>' : '') . '<b class="em">' . $h($r['name'] !== '' ? $r['name'] : $r['email']) . '</b><span class="sub">' . $h(SUPPORT_TOPICS[$r['topic']] ?? '') . ' · ' . $h($when) . ($r['assignee'] !== '' ? ' · ' . $h($r['assignee']) : '') . '</span></summary>';
         $o .= '<div style="padding:4px 2px 2px">';
         $o .= '<p class="sub" style="margin:6px 0">' . $h($r['email']) . ' · ' . ($r['source'] === 'form' ? 'Contact form' : 'Added from email') . ' · '
             . ($mem ? '<a href="' . $h($mem[1]) . '">' . $h($mem[0]) . ' → open in Members</a>' : 'Not a member account') . '</p>';
@@ -272,10 +301,12 @@ function supportAdminView(string $notice): string
         foreach (SUPPORT_STATUS as $k => $l) $o .= '<option value="' . $k . '"' . ($k === $r['status'] ? ' selected' : '') . '>' . $h($l) . '</option>';
         $o .= '</select></label><label>Who’s on it<input class="field" name="assignee" value="' . $h($r['assignee']) . '" placeholder="Lisa"></label>'
             . '<label style="flex:1;min-width:220px">Private note<input class="field" name="note" placeholder="Only you see this"></label><button class="btn ghost">Save</button></form>';
+        $o .= '<form method="post" style="margin-top:10px">' . $csrf . $id . '<input type="hidden" name="do" value="support_pitch"><button class="btn ghost sm" title="Takes it out of the inbox and blocks this sender">🚫 Sales pitch: remove and block sender</button></form>';
         $o .= '</div></details>';
     }
     if ($shown === 0) $o .= '<div class="card" style="margin-top:12px"><p>' . ($tab === 'done' ? 'Nothing answered yet.' : 'You’re all caught up. 🎉') . '</p></div>';
 
+    $o .= supportBlockedView($h, $csrf);
     $o .= supportReplyScript($tpls);
     $topics = '';
     foreach (SUPPORT_TOPICS as $k => $l) $topics .= '<option value="' . $k . '">' . $h($l) . '</option>';
@@ -284,6 +315,25 @@ function supportAdminView(string $notice): string
         . '<div class="row" style="gap:10px;flex-wrap:wrap"><label style="flex:1;min-width:180px">Their name<input class="field" name="name"></label><label style="flex:1;min-width:220px">Their email<input class="field" type="email" name="email" required></label><label style="flex:1;min-width:200px">Topic<select class="field" name="topic">' . $topics . '</select></label></div>'
         . '<label>Their message<textarea class="field" name="message" rows="4" required></textarea></label><button class="btn">Add to inbox</button></form></div>';
     return $o;
+}
+
+/** Messages the no-sales-pitch filter stopped, with a way to let a real one through. */
+function supportBlockedView(callable $h, string $csrf): string
+{
+    $d = pitchData();
+    $log = $d['log'];
+    $recent = count(array_filter($log, fn($l) => (int) $l['t'] > time() - 30 * 86400));
+    $o = '<details class="card" id="blocked" style="margin-top:20px"><summary><b>🚫 Blocked sales pitches</b> <span class="sub">' . $recent . ' in the last 30 days · ' . count($d['senders']) . ' blocked senders</span></summary>'
+        . '<p class="sub" style="margin:8px 0 12px">The Contact, Request setup and Press forms don’t accept sales pitches or service offers (SEO, marketing, design, development, leads and the like). Those never reach your email or this inbox; they wait here for a while in case one was real. Members and anyone mentioning safety are never blocked.</p>';
+    if (!$log) $o .= '<p>Nothing blocked yet.</p>';
+    foreach (array_slice($log, 0, 40) as $l) {
+        $when = function_exists('opsDate') ? opsDate((int) $l['t'], 'M j, g:i a') : date('M j, g:i a', (int) $l['t']);
+        $o .= '<div style="border-top:1px solid var(--hair);padding:10px 0"><div><b>' . $h($l['name'] !== '' ? $l['name'] : $l['email']) . '</b> <span class="sub">' . $h($l['email']) . ' · ' . $h($l['form']) . ' · ' . $h($when) . ' · ' . $h($l['reason']) . '</span></div>'
+            . '<div class="sub" style="white-space:pre-wrap;margin:4px 0 6px">' . $h(mb_strimwidth($l['text'], 0, 400, '…')) . '</div>'
+            . '<form method="post">' . $csrf . '<input type="hidden" name="do" value="support_pitch_allow"><input type="hidden" name="pid" value="' . $h($l['id']) . '"><button class="btn ghost sm">Not a pitch, move it to the inbox</button></form></div>';
+    }
+    if ($log) $o .= '<form method="post" style="margin-top:10px">' . $csrf . '<input type="hidden" name="do" value="support_pitch_clear"><button class="btn ghost sm">Clear this list</button></form>';
+    return $o . '</details>';
 }
 
 /** Fills the reply box when a ready answer is tapped, so it can be edited before sending. */
@@ -320,13 +370,18 @@ function supportContactPage(): never
     header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
     $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
     $v = ['name' => '', 'email' => '', 'topic' => 'account', 'message' => ''];
-    $err = ''; $done = false; $urgent = false;
+    $err = ''; $done = false; $urgent = false; $blocked = false;
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         foreach ($v as $k => $_) $v[$k] = trim((string) ($_POST[$k] ?? ''));
         if (($_POST['website'] ?? '') !== '') { $done = true; } // bots fill the hidden field
         elseif (!filter_var($v['email'], FILTER_VALIDATE_EMAIL)) $err = 'Please enter an email address we can reply to.';
         elseif (mb_strlen($v['message']) < 5) $err = 'Please tell us a little about what you need.';
         elseif (chirpThrottle('contact', 4) || count(array_filter(glob(supportDir() . '/*.json') ?: [], fn($f) => filemtime($f) > time() - 3600)) > 60) $err = 'Too many messages right now. Please wait a few minutes, or email support@playchirp.com.';
+        elseif (($why = pitchCheck($v['message'] . "\n" . $v['name'], $v['email'], supportIsUrgent($v['message']))) !== '') {
+            // Sales pitches and solicitations: not emailed, not in the inbox. Kept in the Blocked list in Chirp Internal.
+            pitchLog('Contact form', $v['name'], $v['email'], $why, $v['message'], ['topic' => $v['topic']]);
+            $blocked = true;
+        }
         else {
             $r = supportCreate('form', $v['name'], $v['email'], $v['topic'], $v['message']);
             $urgent = !empty($r['urgent']);
@@ -344,7 +399,9 @@ function supportContactPage(): never
     $topics = '';
     foreach (SUPPORT_TOPICS as $k => $l) $topics .= '<option value="' . $k . '"' . ($k === $v['topic'] ? ' selected' : '') . '>' . $h($l) . '</option>';
     $crisis = '<div class="crisis"><b>In crisis or not safe right now?</b> Please don’t wait for an email. Call or text <b>988</b>, text <b>HOME</b> to <b>741741</b>, or call <b>911</b>. Chirp is a skills app, not a crisis service.</div>';
-    $body = $done
+    $body = $blocked
+        ? '<div class="ok"><h2>This message wasn’t sent</h2><p>' . $h(pitchBlockedMessage()) . '</p><p><a class="btn" href="/">Back to Chirp</a></p></div>'
+        : ($done
         ? ($urgent ? $crisis : '') . '<div class="ok"><h2>Thanks, we got your message.</h2><p>A real person at Chirp reads every message and will reply by email from support@playchirp.com. If you don’t see it, check your spam folder.</p><p><a class="btn" href="/">Back to Chirp</a></p></div>'
         : $crisis . ($err ? '<p class="bad" role="alert">' . $h($err) . '</p>' : '')
             . '<form method="post" novalidate><label>Your name <span class="opt">(optional)</span><input name="name" maxlength="80" value="' . $h($v['name']) . '" autocomplete="name"></label>'
@@ -353,7 +410,8 @@ function supportContactPage(): never
             . '<label>How can we help?<textarea name="message" rows="6" required maxlength="5000">' . $h($v['message']) . '</textarea></label>'
             . '<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>'
             . '<p class="small">Please don’t include private health details. We only use your email to reply.</p>'
-            . '<button class="btn">Send message</button></form>';
+            . '<p class="small nopitch">' . $h(pitchNote()) . '</p>'
+            . '<button class="btn">Send message</button></form>');
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact Chirp</title><meta name="description" content="Questions about Chirp, your account or billing? Send us a message and a real person will reply."><link rel="icon" href="/chirp-icon-v3.ico"><style>'
         . '*{box-sizing:border-box}body{margin:0;background:#FBF6EC;color:#14121F;font:16px/1.55 Figtree,"Segoe UI",system-ui,sans-serif}main{max-width:560px;margin:0 auto;padding:20px 16px 48px}'
         . '.top{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:#14121F;text-decoration:none;margin-bottom:18px}h1{font-size:30px;line-height:1.15;margin:0 0 8px}.lead{margin:0 0 18px;color:#3D3A48}'

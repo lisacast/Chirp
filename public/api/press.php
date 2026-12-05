@@ -61,6 +61,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if ($v['url'] !== '' && !preg_match('~^https?://~i', $v['url'])) $v['url'] = 'https://' . $v['url'];
 
     if (!$errors && !$bot) {
+        require_once __DIR__ . '/pitch-lib.php';
+        $why = pitchCheck(implode("\n", [$v['outlet'], $v['audience'], $v['topic'], $v['notes']]), $v['email'], false, true);
+        if ($why !== '') { pitchLog('Press form', $v['name'], $v['email'], $why, trim($v['topic'] . "\n\n" . $v['notes']), ['outlet' => $v['outlet'], 'url' => $v['url']]); $errors[] = pitchBlockedMessage(); }
+    }
+    if (!$errors && !$bot) {
         if (chirpThrottle('press', 3) || pressRecentCount(86400) >= 25) {
             $errors[] = 'We’re getting a lot of requests right now. Please email support@playchirp.com and we’ll take it from there.';
         } else {
@@ -146,7 +151,7 @@ function pressPage(callable $h, array $v, array $errors, bool $done): string {
         . '<div class="two"><label>Article length' . $sel('length', PRESS_LENGTHS, $v['length'] ?? 'standard') . '</label>'
         . '<label>Deadline <span class="opt">(optional)</span><input class="field" name="deadline" value="' . $val('deadline') . '" placeholder="For example: January 15"></label></div>'
         . '<label>Anything else? <span class="opt">(optional)</span><textarea class="field" name="notes" rows="3">' . $val('notes') . '</textarea></label>'
-        . '<button class="btn big">Send my request</button><p class="fine">We use your details only to reply to this request. See our <a href="/privacy/">privacy policy</a>.</p></form></section>';
+        . '<button class="btn big">Send my request</button><p class="fine">We use your details only to reply to this request. See our <a href="/privacy/">privacy policy</a>. No sales pitches or offers of services, please: Chirp doesn’t accept solicitations.</p></form></section>';
     return $o . '</main>' . pressFoot() . pressScript() . '<script src="/pro?asset=tidy&amp;v=3"></script></body></html>';
 }
 

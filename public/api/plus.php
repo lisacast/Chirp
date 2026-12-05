@@ -674,6 +674,7 @@ function plusOverviewPage(array $orgs, string $err = '', array $in = []): never
   </div>
   <div><label class="lbl" for="r-msg">Anything we should know? (optional)</label><textarea class="field" id="r-msg" name="message" rows="3" maxlength="1000" placeholder="Your program, who you serve, when you’d like to start">{$val['message']}</textarea></div>
   <p class="muted small">Please don’t include anything about the people you serve. We use your details only to reply to you, never for marketing lists.</p>
+  <p class="muted small">Please, no sales pitches or offers of services (SEO, marketing, design, development and the like). Chirp doesn’t accept solicitations, and those messages are blocked.</p>
   <button class="btn btn-primary" type="submit">Request setup</button>
 </form>
 <p class="muted small" style="margin:28px 0">Questions about Chirp, Chirp Pro or Chirp+? Write to <a href="mailto:partners@playchirp.com">partners@playchirp.com</a>. Chirp is an educational skills app, not medical care, therapy or a crisis service. In a crisis, call or text 988.</p>
