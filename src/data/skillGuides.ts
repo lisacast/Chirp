@@ -191,7 +191,7 @@ const G: Guide[] = [
       "Distraction isn't avoiding forever. It's buying time so the wave of emotion can pass and you don't act on urges you'll regret. Once the intensity drops, you can deal with the problem more wisely.",
     ],
     example: [
-      "After a fight with her mum, Zoe is shaking and wants to send a cruel text. She uses ACCEPTS: a fast walk around the block (Activities), then she texts her little brother a funny meme (Contributing), then watches a comedy clip (Emotions).",
+      "After a fight with her mom, Zoe is shaking and wants to send a cruel text. She uses ACCEPTS: a fast walk around the block (Activities), then she texts her little brother a funny meme (Contributing), then watches a comedy clip (Emotions).",
       "Forty minutes later, she still feels hurt, but the urge to send the text is gone. She writes down what she wants to say for later.",
     ],
     practice: [
@@ -240,7 +240,7 @@ const G: Guide[] = [
       "When you can't fix a situation, like waiting for news or sitting through something painful, IMPROVE helps you get through it without making it worse.",
     ],
     example: [
-      "Lily is waiting in hospital while her grandad has surgery. She can't do anything to change the outcome. She uses IMPROVE: imagines a calm beach (Imagery), reminds herself she's here because she loves him (Meaning), relaxes her shoulders and breathes slowly (Relaxation), and tells herself, \"I can get through these hours\" (Encouragement).",
+      "Lily is waiting at the hospital while her grandpa has surgery. She can't do anything to change the outcome. She uses IMPROVE: imagines a calm beach (Imagery), reminds herself she's here because she loves him (Meaning), relaxes her shoulders and breathes slowly (Relaxation), and tells herself, \"I can get through these hours\" (Encouragement).",
       "The waiting is still hard, but she isn't drowning in it.",
     ],
     practice: [
@@ -601,7 +601,7 @@ const G: Guide[] = [
       "When people feel heard and safe, they're more open to what you're saying.",
     ],
     example: [
-      "Jade's friend cancelled plans again. Jade is annoyed but values the friendship. She's gentle (no attacks), interested (\"What's been going on?\"), validating (\"Sounds like you've had a lot on\") and easy (a smile, light tone).",
+      "Jade's friend canceled plans again. Jade is annoyed but values the friendship. She's gentle (no attacks), interested (\"What's been going on?\"), validating (\"Sounds like you've had a lot going on\") and easy (a smile, light tone).",
       "Her friend opens up about stress at home. They make a new plan, and the friendship feels stronger.",
     ],
     practice: [

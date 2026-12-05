@@ -11,7 +11,7 @@ require_once __DIR__ . '/site-footer.php';
 const SUPPORT_STATUS = ['new' => 'New', 'progress' => 'In progress', 'done' => 'Done'];
 const SUPPORT_TOPICS = [
     'account' => 'Logging in or my account',
-    'billing' => 'Billing, trial or cancelling',
+    'billing' => 'Billing, trial or canceling',
     'gift' => 'Gift or group code',
     'app' => 'Something isn’t working',
     'idea' => 'An idea or feedback',

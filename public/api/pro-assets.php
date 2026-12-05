@@ -840,7 +840,7 @@ CHIRP_PRO_END,
     daily_limit: "You’ve reached today’s consult limit for the Clinician Program. It resets tomorrow, or a paid plan on the Start page removes the limit. Your message is still in the box.",
     slow: "That was a lot of messages in a minute. Please wait a moment, then press Send again.",
     offline: "Chirp Pro can’t reach the AI right now. Your message is still in the box. Please try again in a few minutes.",
-    auth: "Chirp Pro’s connection to Claude needs attention, so replies are paused. Your message is still in the box. The site owner can fix this on the admin page.",
+    auth: "Chirp Pro’s replies are paused for a short while. Your message is still in the box. Please try again later, or email support@playchirp.com if it keeps happening.",
     slow_ai: "Chirp took too long to answer. Your message is still in the box, so you can press Send again, or ask for a shorter answer.",
   };
   async function send() {
@@ -1494,7 +1494,7 @@ CHIRP_PRO_END,
    "steps": [
     "Name the emotion and the urge.",
     "Ask: does acting on this urge help me?",
-    "If not, do the opposite, all the way. Face your face, posture and voice the opposite way too."
+    "If not, do the opposite, all the way. Let your face, posture and voice show the opposite too."
    ]
   },
   {
@@ -2162,7 +2162,7 @@ CHIRP_PRO_END,
     if (PROGRAM) return `<div class="sh"><span class="tile t-lav" aria-hidden="true">⚙️</span><div><h2>Default settings</h2><p>For every client who shares with you.</p></div></div>${upgradeNote("Default settings come with a paid plan.")}`;
     const cur = (st.me.prefs && st.me.prefs.talk) || "";
     const opts = [
-      ["", "Let each client choose", "Chirp asks when they start chatting."],
+      ["", "Let each client choose", "Chirp asks them once, right after they sign up."],
       ["everyday", "Everyday words", "Plain, friendly talk, no therapy terms."],
       ["dbt", "DBT terms", "Skill names like TIPP and DEAR MAN, so clients learn them."],
     ];

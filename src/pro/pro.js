@@ -318,7 +318,7 @@
     daily_limit: "You’ve reached today’s consult limit for the Clinician Program. It resets tomorrow, or a paid plan on the Start page removes the limit. Your message is still in the box.",
     slow: "That was a lot of messages in a minute. Please wait a moment, then press Send again.",
     offline: "Chirp Pro can’t reach the AI right now. Your message is still in the box. Please try again in a few minutes.",
-    auth: "Chirp Pro’s connection to Claude needs attention, so replies are paused. Your message is still in the box. The site owner can fix this on the admin page.",
+    auth: "Chirp Pro’s replies are paused for a short while. Your message is still in the box. Please try again later, or email support@playchirp.com if it keeps happening.",
     slow_ai: "Chirp took too long to answer. Your message is still in the box, so you can press Send again, or ask for a shorter answer.",
   };
   async function send() {

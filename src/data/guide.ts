@@ -148,8 +148,8 @@ export const GUIDE: GuideArticle[] = [
     group: "start",
     icon: "🗣️",
     title: "Plain talk or DBT terms",
-    summary: "Choose whether Chirp uses everyday words or DBT skill names.",
-    intro: "Chirp uses plain talk unless you choose otherwise: simple, friendly words with no therapy terms. DBT terms uses skill names like TIPP and DEAR MAN, which helps if you're learning DBT or your counselor uses those names.",
+    summary: "Choose whether Chirp uses plain talk or DBT skill names.",
+    intro: "Chirp uses plain talk unless you choose otherwise: simple, friendly words with no therapy terms. DBT terms means Chirp uses skill names like TIPP and DEAR MAN, which helps if you're learning DBT or your counselor uses those names.",
     steps: [
       "Right after you sign up, Chirp asks once: Plain talk or DBT terms. Tap the i next to each to see an example, then Save. Not now keeps plain talk.",
       "Change it any time with the Plain | DBT switch at the top of the chat.",
@@ -362,7 +362,7 @@ export const GUIDE: GuideArticle[] = [
     group: "practice",
     icon: "🖨️",
     title: "Print skill cue cards",
-    summary: "Pocket-sized cards to keep in a bag, wallet or on the fridge.",
+    summary: "Pocket-sized cards to keep in a bag or wallet, or on the fridge.",
     intro: "Cue cards put a skill's steps on paper, four cards to a page with dashed lines to cut along.",
     steps: [
       "Open Skills and tap Print cue cards, or Print this cue card on any skill.",
@@ -409,7 +409,7 @@ export const GUIDE: GuideArticle[] = [
       "Tap Help at the top of any page.",
       "Call 911 if you or someone else is in danger right now.",
       "Call or text 988 any time, free and confidential. Or text HOME to 741741.",
-      "Scroll for lines for specific needs, and a right now finder with quick steps for what you're feeling.",
+      "Scroll down for lines for specific needs, and a finder with quick steps for what you're feeling.",
     ],
     more: [
       { lead: "Quick exit:", text: "the button next to Help clears this visit's chat and takes you straight to another website." },
