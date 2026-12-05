@@ -84,7 +84,7 @@ export default function Redeem() {
             {found ? (found.kind === "gift" ? `${found.name ? `${found.name}, ` : ""}${found.from} gave you Chirp` : `Chirp, provided by ${found.from}`) : "Open your Chirp code"}
           </h1>
           <p className="mt-1 text-soft">
-            {found ? "It's already paid for, so there's nothing to pay. Make your account and you're in." : "Enter the code from your gift card, email or program. It looks like CHIRP-AB12-CD34."}
+            {found ? "It's already paid for, so there's nothing to pay or download. Make your account and you're in." : "Enter the code from your gift card, email or program. It looks like CHIRP-AB12-CD34."}
           </p>
         </div>
 

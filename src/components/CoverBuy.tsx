@@ -18,7 +18,7 @@ const COPY = {
     steps: [
       { n: "1", tint: "bg-p-yellow", title: "Pick a plan and save your card", text: "Choose monthly or yearly. Nothing is charged today, and you can add a personal note." },
       { n: "2", tint: "bg-p-lilac", title: "Send it or print it", text: "We can email the gift with your note, or you can hand over a printed gift card." },
-      { n: "3", tint: "bg-p-mint", title: "They open it and start practicing", text: "Chirp is ready the moment they open it, with calming tools and skills for any time of day." },
+      { n: "3", tint: "bg-p-mint", title: "They open it and start practicing", text: "Chirp opens right in their browser, with no download needed, and has calming tools and skills for any time of day." },
     ],
     faq: [
       { q: "What do they get?", a: "All of Chirp: a friendly chat guide for hard moments, 100+ quick calming tools, skill cards and short guides, ready any time of day." },
@@ -32,7 +32,7 @@ const COPY = {
     steps: [
       { n: "1", tint: "bg-p-yellow", title: "Save your card and get your codes", text: "Nothing is charged today. You get one code for each person you invite." },
       { n: "2", tint: "bg-p-lilac", title: "Hand one code to each person", text: "Give codes to clients or group members as they sign up. Print them or copy an invite." },
-      { n: "3", tint: "bg-p-mint", title: "They join and practice skills", text: "They practice skills between sessions, any time of day, in a space that's all their own." },
+      { n: "3", tint: "bg-p-mint", title: "They join and practice skills", text: "No download needed. They practice skills between sessions, any time of day, in a space that's all their own." },
     ],
     faq: [
       { q: "Who is this for?", a: "Counselors, therapists, DBT programs, clinics, schools and community groups that want to cover Chirp for the people they serve, so those people can practice skills between sessions." },

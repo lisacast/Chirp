@@ -63,7 +63,7 @@ export default function Join() {
         <div className="text-center">
           <Mascot size={84} className="mx-auto" />
           <h1 className="mt-2 text-[2rem] leading-tight">Start your <span className="whitespace-nowrap">14-day</span> free trial</h1>
-          <p className="mt-1 text-soft">Pick a plan, make your account, and you&apos;re in. Cancel anytime.</p>
+          <p className="mt-1 text-soft">Pick a plan, make your account, and you&apos;re in. No download needed, and you can cancel anytime.</p>
         </div>
 
         {canceled && (

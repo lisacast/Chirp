@@ -55,7 +55,7 @@ export default function Welcome() {
         </div>
         <p className="mt-3 text-sm text-soft">Free for 14 days, then $4.99 a month. Cancel anytime in Settings.</p>
         <ul className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Highlights">
-          {["Ages 13+", "No ads", "Chats are never saved", "Works on any phone or computer"].map((t) => (
+          {["Ages 13+", "No ads", "Chats are never saved", "No download needed"].map((t) => (
             <li key={t} className="chip h-9 border border-hair bg-white px-4 text-sm">
               {t}
             </li>
@@ -107,7 +107,7 @@ export default function Welcome() {
       {/* Joining */}
       <section className="pb-14">
         <h2 className="text-center text-[2rem] leading-tight sm:text-[2.6rem]">Joining takes about a minute</h2>
-        <p className="mx-auto mb-8 mt-2 max-w-lg text-center text-soft">Three quick steps and you&apos;re in. You won&apos;t be charged during your 14-day trial.</p>
+        <p className="mx-auto mb-8 mt-2 max-w-lg text-center text-soft">Three quick steps on any phone or computer, and you&apos;re in. You won&apos;t be charged during your 14-day trial.</p>
         <JoinDemo />
       </section>
 

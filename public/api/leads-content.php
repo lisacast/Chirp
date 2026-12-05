@@ -74,7 +74,7 @@ Thank you for all you’ve given this field.
 
 I’m Lisa, the creator of Chirp, a DBT-based skills practice app for ages 13 and up. {hook}
 
-Chirp gives each person a private place to practice skills for cravings, big feelings and hard conversations, at any hour, including after discharge. Your staff can apply for a free year of Chirp Pro to plan skills practice, and clients who choose to can share their practice minutes and the skills they used with your team, never their chats.
+Chirp gives each person a private place to practice skills for cravings, big feelings and hard conversations, at any hour, including after discharge. It runs in any phone or computer browser, so there’s nothing to download. Your staff can apply for a free year of Chirp Pro to plan skills practice, and clients who choose to can share their practice minutes and the skills they used with your team, never their chats.
 
 For a whole program, I set everything up with you by hand, and nothing is billed until you approve it. You can see how it works here:
 playchirp.com/plus
@@ -86,7 +86,7 @@ Would a 15-minute call be useful? If it isn’t a fit, just say so and I won’t
 
 I’m Lisa, the creator of Chirp, a DBT-based skills practice app for ages 13 and up. {hook}
 
-Health plans can offer Chirp as a member benefit, the way many offer meditation or coaching apps. Chirp is more specific: it teaches the skills for intense emotions, urges and conflict, at any hour.
+Health plans can offer Chirp as a member benefit, the way many offer meditation or coaching apps. Chirp is more specific: it teaches the skills for intense emotions, urges and conflict, at any hour, with no download needed.
 
 A short overview with sources:
 https://playchirp.com/health-plans/
@@ -111,7 +111,7 @@ If it isn’t a fit, just let me know and I won’t follow up.
 
 I’m Lisa, the creator of Chirp. {hook}
 
-Chirp for Families gives each person 13 and up their own place to practice simple skills for big feelings, and gives the whole family the same words for hard moments. It respects every kind of family.
+Chirp for Families gives each person 13 and up their own place to practice simple skills for big feelings, and gives the whole family the same words for hard moments. It respects every kind of family, and there’s nothing to download.
 
 If you work with families, I’d love to set up codes for the people you serve. It takes a short call, and nothing is due until you’re ready.
 
@@ -143,7 +143,7 @@ playchirp.com/frontline
 
 I’m Lisa, the creator of Chirp. {hook}
 
-Chirp Campus gives students a skills app they can open at 2 a.m., in plain words, for loneliness, stress, roommates and big feelings. Counselors, advisors and residence life staff can apply for a free year of Chirp Pro to plan hard conversations and make simple handouts.
+Chirp Campus gives students a skills app they can open at 2 a.m., in plain words, for loneliness, stress, roommates and big feelings, with nothing to download. Counselors, advisors and residence life staff can apply for a free year of Chirp Pro to plan hard conversations and make simple handouts.
 
 Many campuses start with one residence hall, team or first-year program. Students choose whether to share their practice, and nobody at the school ever sees their chats.
 

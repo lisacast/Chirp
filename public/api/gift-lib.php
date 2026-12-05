@@ -275,7 +275,7 @@ function giftMailRecipient(array $s, string $to, string $code): void
     $body = $name . "{$s['name']} gave you Chirp, a friendly guide for practicing DBT skills for stress, big feelings and relationships.\n\n"
         . ($msg !== '' ? "A note from {$s['name']}:\n\"{$msg}\"\n\n" : '')
         . "Your gift code: {$code}\nOpen your gift: " . giftRedeemUrl($code) . "\n\n"
-        . "It's all taken care of, so there's nothing to pay. Chirp is for people 13 and older, and your chats are never saved. It's a space that's all your own.\n\n"
+        . "It's all taken care of, so there's nothing to pay or download. Chirp is for people 13 and older, and your chats are never saved. It's a space that's all your own.\n\n"
         . "Chirp\nhttps://playchirp.com";
     giftMail($to, "{$s['name']} gave you Chirp 🎁", $body);
 }

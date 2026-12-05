@@ -132,7 +132,7 @@ export default function Sponsor() {
 
   const inviteText = (code: string) =>
     d?.kind === "gift"
-      ? `I got you Chirp, a friendly guide for practicing DBT skills. It's all paid for. Open it here: ${redeemUrl(code)} (code ${code}). It's a space that's all your own.`
+      ? `I got you Chirp, a friendly guide for practicing DBT skills. It's all paid for. Open it here: ${redeemUrl(code)} (code ${code}). There's nothing to download, and it's a space that's all your own.`
       : `${d?.groupName || d?.name} is covering Chirp for you, a friendly guide for practicing DBT skills between sessions. There's nothing to pay. Open it here: ${redeemUrl(code)} (code ${code}). Your chats are private and never saved.`;
 
   // ----- No link, or a bad link -----
