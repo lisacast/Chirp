@@ -268,7 +268,7 @@ function apHub(): never
     echo '</div></div></section>';
     echo '<section class="lp-sec lp-who"><div class="lp-wrap"><h2>Also from Chirp</h2><div class="lp-grid3">'
         . '<a class="lp-card t-sky ap-link" href="/pro"><h3>Chirp Pro</h3><p>For therapists, counselors and anyone who supports a group: plan skills, rehearse and see practice between sessions.</p></a>'
-        . '<a class="lp-card t-mint ap-link" href="/clinicians"><h3>Clinician Program</h3><p>A free year of Chirp Pro for people who help groups practice skills, with one survey at two months.</p></a>'
+        . '<a class="lp-card t-sand ap-link" href="/clinicians"><h3>Clinician Program</h3><p>A free year of Chirp Pro for people who help groups practice skills, with one survey at two months.</p></a>'
         . '<a class="lp-card t-sand ap-link" href="/plus"><h3>Partner with Chirp</h3><p>For programs and agencies: your own Chirp, a staff dashboard and one simple monthly price.</p></a>'
         . '</div><p class="lp-note">Chirp is a skills practice app for ages 13 and up. It isn’t therapy or a medical service. In a crisis, call or text 988.</p></div></section>';
     echo '</main>' . apFoot() . '</body></html>';

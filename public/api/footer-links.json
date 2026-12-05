@@ -8,52 +8,69 @@
       "links": [
         [
           "/start/",
-          "How Chirp works"
-        ],
-        [
-          "/learn/",
-          "Articles"
+          "How it works"
         ],
         [
           "/practice/",
           "Tips and practices"
         ],
         [
-          "/gift/",
-          "Gift Chirp"
+          "/learn/",
+          "Articles"
         ],
         [
-          "/families",
-          "Chirp for Families"
+          "/gift/",
+          "Gifts"
         ],
         [
           "/join/",
-          "Start free trial"
+          "Free trial"
         ]
       ]
     },
     {
-      "title": "Programs and partners",
+      "title": "Programs",
+      "links": [
+        [
+          "/families",
+          "Families"
+        ],
+        [
+          "/education",
+          "Education"
+        ],
+        [
+          "/frontline",
+          "Frontline"
+        ],
+        [
+          "/work",
+          "Work"
+        ],
+        [
+          "/campus",
+          "Campus"
+        ]
+      ]
+    },
+    {
+      "title": "Professionals",
       "links": [
         [
           "/pro",
-          "Chirp Pro for clinicians"
+          "Chirp Pro"
         ],
         [
-          "/programs",
-          "Schools, work and more"
+          "/clinicians",
+          "Clinician Program"
         ],
         [
           "/plus",
-          "Partner with Chirp"
+          "Partners"
         ],
         [
           "/groups/",
           "Group codes"
-        ],
-        [
-          "/newsroom/",
-          "Newsroom"
         ]
       ]
     },
@@ -70,7 +87,7 @@
         ],
         [
           "/contact/",
-          "Contact us"
+          "Contact"
         ],
         [
           "/login/",
@@ -83,15 +100,19 @@
       "links": [
         [
           "/about/",
-          "About Chirp"
+          "About"
+        ],
+        [
+          "/newsroom/",
+          "Newsroom"
         ],
         [
           "/terms/",
-          "Terms of Use"
+          "Terms"
         ],
         [
           "/privacy/",
-          "Privacy Policy"
+          "Privacy"
         ]
       ]
     }

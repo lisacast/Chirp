@@ -29,12 +29,14 @@
 .cf-crisis p a{text-decoration:underline;text-underline-offset:3px}
 @media (min-width:820px){
   .cf-in{padding:36px 24px 20px}
-  .cf-top{grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:24px}
-  .cf-brand{grid-column:auto}
+  .cf-top{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+  .cf-brand{grid-column:1/-1}
 }
+@media (min-width:1100px){.cf-top{grid-template-columns:1.3fr repeat(5,minmax(0,1fr))}.cf-brand{grid-column:auto}}
+@media (min-width:480px) and (max-width:819px){.cf-top{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Inside the signed-in app column: same footer, rounded like the cards. */
 .cf.cf-app{margin:16px 16px 0;border-radius:26px}
 .cf.cf-app .cf-in{padding:24px 18px 16px}
-@media (min-width:820px){.cf.cf-app{margin:16px 0 0}.cf.cf-app .cf-top{grid-template-columns:repeat(4,minmax(0,1fr))}.cf.cf-app .cf-brand{grid-column:1/-1}}
-@media (min-width:1150px){.cf.cf-app .cf-top{grid-template-columns:1.4fr repeat(4,minmax(0,1fr))}.cf.cf-app .cf-brand{grid-column:auto}}
+@media (min-width:820px){.cf.cf-app{margin:16px 0 0}.cf.cf-app .cf-top{grid-template-columns:repeat(5,minmax(0,1fr))}.cf.cf-app .cf-brand{grid-column:1/-1}}
+@media (min-width:1150px){.cf.cf-app .cf-top{grid-template-columns:repeat(5,minmax(0,1fr))}.cf.cf-app .cf-brand{grid-column:1/-1}}
 @media print{.cf{display:none}}

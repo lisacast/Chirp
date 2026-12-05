@@ -226,7 +226,7 @@ export default function Welcome() {
               ["/campus", "Campus"],
               ["/programs", "All programs"],
             ].map(([href, label]) => (
-              <a key={href} href={href} className="font-bold text-[#0b7a75] underline underline-offset-4">
+              <a key={href} href={href} className="font-bold text-ink underline decoration-2 underline-offset-4">
                 {label}
               </a>
             ))}

@@ -2406,12 +2406,14 @@ body.lp { line-height: 1.35; }
 .lp-nolic { margin-top: 0.9rem; background: var(--p-sand); border-left: 4px solid var(--accent); border-radius: 12px; padding: 0.6rem 0.85rem; line-height: 1.35; color: #2b2f36; }
 
 /* Chirp programs (/programs, /families, /education, /frontline, /work, /campus). One color per program. */
-.ap { --ap: var(--accent); --ap-bg: var(--p-mint); }
-.ap-fam { --ap: #b4541a; --ap-bg: #fdeee0; }
-.ap-edu { --ap: #2563eb; --ap-bg: #e8f0ff; }
-.ap-front { --ap: #0e6e8c; --ap-bg: #e2f3f8; }
-.ap-work { --ap: #8a5a00; --ap-bg: #fbf1de; }
-.ap-campus { --ap: #0f7a47; --ap-bg: #e6f7ee; }
+.ap { --ap: #2563eb; --ap-bg: #eaf1ff; --ap-deep: #1d4ed8; }
+.ap-fam { --ap: #c2571a; --ap-bg: #fff1e6; --ap-deep: #9a4313; }
+.ap-edu { --ap: #2563eb; --ap-bg: #eaf1ff; --ap-deep: #1d4ed8; }
+.ap-front { --ap: #c8414f; --ap-bg: #fdecee; --ap-deep: #a3303d; }
+.ap-work { --ap: #b45309; --ap-bg: #fdf3e3; --ap-deep: #92400e; }
+.ap-campus { --ap: #15803d; --ap-bg: #eaf7ee; --ap-deep: #166534; }
+/* Program pages use their own color instead of Chirp Pro's teal (owner 2026-12-05: go easy on the teal). */
+body.ap { --accent: var(--ap); --accent-deep: var(--ap-deep); --p-mint: var(--ap-bg); --bubble-me: var(--ap-bg); --bubble-ai: #f3f4f6; }
 .ap .ap-hero { background: linear-gradient(180deg, #fff 0%, var(--ap-bg) 100%); }
 .ap .ap-hero .kicker { color: var(--ap); }
 .ap .ap-hero .lp-mock-h .dot { background: var(--ap); }
