@@ -19,3 +19,16 @@ foreach ($list as $e) {
 }
 chirpCount($events);
 http_response_code(204);
+
+// Backup for the daily email and alerts: after answering, run the checks if 10+ minutes have passed.
+// (The site watcher in Google normally does this; visits keep it going if the watcher stops.)
+$alertsState = chirpDataDir() . '/alerts-state.json';
+if (is_file(__DIR__ . '/alerts-lib.php') && (!is_file($alertsState) || filemtime($alertsState) < time() - 600)) {
+    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+    try {
+        require_once __DIR__ . '/alerts-lib.php';
+        alertsTick('visit');
+    } catch (Throwable $e) {
+        error_log('Chirp alerts from visit: ' . $e->getMessage());
+    }
+}

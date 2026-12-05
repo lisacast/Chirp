@@ -17,6 +17,7 @@ const HUB_VIEWS = [
     'sheet'    => ['📗', 'Business spreadsheet', 'Your auto-updating sheet'],
     'inbox'    => ['📥', 'Support inbox', 'Requests to answer'],
     'support'  => ['🛟', 'Support answers', 'Replies and fixes'],
+    'alerts'   => ['🔔', 'Daily email and alerts', 'Morning summary, urgent alerts'],
     'press'    => ['🗞️', 'Press kit', 'For journalists and clinicians'],
     'social'   => ['💬', 'Social posts', 'Ready-to-post captions'],
     'giftcampaign' => ['🎁', 'Gift Chirp campaign', 'December posts and images'],
@@ -144,6 +145,7 @@ function hubView(string $view): string {
     $c = hubContent();
     if (function_exists('opsView') && in_array($view, ['home', 'members', 'money', 'partners', 'pro', 'sheet', 'settings', 'links', 'manual'], true)) return opsView($view);
     if ($view === 'inbox') { require_once __DIR__ . '/support-lib.php'; return supportAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
+    if ($view === 'alerts') { require_once __DIR__ . '/alerts-lib.php'; return alertsAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     if ($view === 'welcome') { require_once __DIR__ . '/welcome-lib.php'; return welcomeAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     switch ($view) {
         case 'social':
@@ -214,6 +216,8 @@ function hubView(string $view): string {
             return outreachAmbassadorView();
 
         case 'support':
+            require_once __DIR__ . '/support-lib.php';
+            $c['support'] = supportGroups();
             $o = hubIntro('Support answers', 'Replies you can send from support@playchirp.com, plus the checks to do first. Search for a word like “cancel” or “password”.', hubSearch('Search answers'));
             $o .= '<div class="chips">';
             foreach ($c['support'] ?? [] as $g) $o .= '<a class="chip" href="#' . hubH(strtolower(preg_replace('/\W+/', '-', $g['group']))) . '">' . hubH($g['group']) . '</a>';
@@ -221,7 +225,7 @@ function hubView(string $view): string {
             foreach ($c['support'] ?? [] as $g) {
                 $o .= '<h2 id="' . hubH(strtolower(preg_replace('/\W+/', '-', $g['group']))) . '">' . hubH($g['group']) . '</h2><div class="cards">';
                 foreach ($g['items'] as $it) {
-                    $o .= '<article class="card item' . (str_contains($g['group'], 'Crisis') ? ' urgent' : '') . '"><h3>' . hubH($it['q']) . '</h3>' . hubCopy($it['reply'], 'Copy reply');
+                    $o .= '<article class="card item' . (str_contains($g['group'], 'Crisis') ? ' urgent' : '') . '"><h3>' . hubH($it['q']) . (!empty($it['edited']) ? ' <span class="pill">Your wording</span>' : '') . '</h3>' . hubCopy($it['reply'], 'Copy reply');
                     if ($it['steps']) {
                         $o .= '<div class="steps"><b>Before you reply</b><ul>';
                         foreach ($it['steps'] as $s) $o .= '<li>' . hubH($s) . '</li>';

@@ -22,6 +22,8 @@ header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; 
 
 // Business spreadsheet feed: Google Sheets reads these with IMPORTDATA and a secret key (no sign-in).
 if (isset($_GET['sheet'])) opsServeSheet((string) $_GET['sheet'], (string) ($_GET['k'] ?? ''));
+// Site watcher check-in (a free Google Apps Script calls this every 10 minutes with its own key).
+if (isset($_GET['tick'])) { require_once __DIR__ . '/alerts-lib.php'; alertsServeTick((string) ($_GET['k'] ?? '')); }
 
 session_name('chirp_admin');
 session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https', 'httponly' => true, 'samesite' => 'Strict']);
@@ -151,6 +153,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['do'] ?? '') === 'manual_up
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'support_')) {
     $GLOBALS['hubNotice'] = $csrfOk() ? supportAdminPost() : 'Your session expired. Please try again.';
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'alerts_')) {
+    require_once __DIR__ . '/alerts-lib.php';
+    $GLOBALS['hubNotice'] = $csrfOk() ? alertsAdminPost() : 'Your session expired. Please try again.';
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['do'] ?? '') === 'welcome_test') {
     require_once __DIR__ . '/welcome-lib.php';
