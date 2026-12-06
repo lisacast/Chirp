@@ -24,7 +24,7 @@ function chirpPageLd(string $url, string $title, string $desc, string $img): str
     $path = (string) parse_url($url, PHP_URL_PATH);
     if ($path === '/press' || str_starts_with($path, '/press/')) return ''; // private press kit page (noindex)
     $names = ['pro' => 'Chirp Pro', 'plus' => 'Partner with Chirp', 'newsroom' => 'Press room', 'programs' => 'Programs', 'clinicians' => 'Clinicians',
-        'families' => 'Chirp for Families', 'education' => 'Chirp for Education', 'frontline' => 'Chirp Frontline', 'work' => 'Chirp for Work', 'campus' => 'Chirp Campus'];
+        'families' => 'Chirp for Families', 'education' => 'Chirp for Education', 'frontline' => 'Chirp Frontline', 'work' => 'Chirp for Work', 'campus' => 'Chirp Campus', 'printables' => 'Printable Partners'];
     $crumbs = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Chirp', 'item' => $site . '/']];
     $first = explode('/', trim($path, '/'))[0] ?? '';
     if ($first !== '' && isset($names[$first])) {

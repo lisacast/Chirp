@@ -155,6 +155,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['do'] ?? '') === 'manual_up
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'support_')) {
     $GLOBALS['hubNotice'] = $csrfOk() ? supportAdminPost() : 'Your session expired. Please try again.';
 }
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'printables_')) {
+    // Printable partners: approve, decline, edit and order (redirects back so a refresh never repeats it).
+    require_once __DIR__ . '/printables-lib.php';
+    $_SESSION['printables_notice'] = $csrfOk() ? printablesAdminPost() : 'Your session expired. Please try again.';
+    header('Location: /admin?view=printables&tab=' . rawurlencode((string) ($_GET['tab'] ?? 'waiting')), true, 303);
+    exit;
+}
+if (($_GET['view'] ?? '') === 'printables' && isset($_SESSION['printables_notice'])) { $GLOBALS['hubNotice'] = (string) $_SESSION['printables_notice']; unset($_SESSION['printables_notice']); }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'alerts_')) {
     require_once __DIR__ . '/alerts-lib.php';
     $GLOBALS['hubNotice'] = $csrfOk() ? alertsAdminPost() : 'Your session expired. Please try again.';

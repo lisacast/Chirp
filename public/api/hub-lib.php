@@ -27,6 +27,7 @@ const HUB_VIEWS = [
     'articles' => ['📰', 'Articles', 'Facebook and LinkedIn'],
     'snippets' => ['🎙️', 'Snippets and audio', 'Quick replies and podcast clips'],
     'ambassadors' => ['🤝', 'Ambassador kit', 'For community sharers'],
+    'printables' => ['🖨️', 'Printable partners', 'Shops to approve for the page'],
     'facebook' => ['📣', 'Facebook Page', 'Set it up and post weekly'],
     'leads'    => ['🔎', 'Leads', 'People asking for a DBT app'],
     'settings' => ['🔑', 'Settings and keys', 'Claude, Stripe, testers'],
@@ -149,6 +150,7 @@ function hubView(string $view): string {
     if (function_exists('opsView') && in_array($view, ['home', 'members', 'money', 'partners', 'pro', 'sheet', 'settings', 'links', 'manual'], true)) return opsView($view);
     if ($view === 'inbox') { require_once __DIR__ . '/support-lib.php'; return supportAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     if ($view === 'alerts') { require_once __DIR__ . '/alerts-lib.php'; return alertsAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
+    if ($view === 'printables') { require_once __DIR__ . '/printables-lib.php'; return printablesAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     if ($view === 'welcome') { require_once __DIR__ . '/welcome-lib.php'; return welcomeAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     switch ($view) {
         case 'social':
