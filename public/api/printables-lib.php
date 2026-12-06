@@ -249,7 +249,7 @@ function printablesPage(): never
         . '<header class="bar"><div class="in"><a class="brand" href="/"><img src="/mascot-128.png" width="32" height="32" alt="">Chirp</a><a class="barlink" href="#join">Join as a partner</a></div></header>'
         . '<main>'
         . '<section class="hero"><p class="eyebrow">Printable Partners</p><h1>Printables that make everyday life a little easier</h1>'
-        . '<p class="lead">Chirp doesn’t make printables, but lots of talented people do. These shops make planners, journals, calm-down cards and worksheets that help with the same things Chirp does: calmer days, kinder self-talk and steadier routines.</p></section>'
+        . '<p class="lead">Some of the best support comes on paper. These talented shops make planners, journals, calm-down cards and worksheets that help with the same things Chirp does: calmer days, kinder self-talk and steadier routines.</p></section>'
         . '<section class="list" aria-label="Printable partner shops">' . $gridBlock . '<p class="note">Printable Partners are independent shops. Chirp isn’t paid to list them and doesn’t sell their products.</p></section>'
         . '<section class="join" id="join"><div class="joinhead"><h2>Make printables? Join us.</h2>'
         . '<p>Get a free spot on this page with your icon, one sentence and a link to your shop. There are ' . PRINTABLES_MAX . ' spots, and Lisa at Chirp reads every request before it goes up.</p>'
@@ -396,7 +396,7 @@ function printablesIconData(string $id): string
 }
 
 /** The Facebook invitation, ready to copy (owner posts it on the Chirp Page). */
-const PRINTABLES_FB_POST = "Do you make printables? We’d love to meet you. 💛\n\nChirp doesn’t make printables, but so many of you do: planners, mood journals, calm-down cards, worksheets and gentle reminders that help people get through their days.\n\nSo we’re making a Printable Partners page on playchirp.com, with room for 100 printable shops and sites. Each partner gets a spot with their square icon, one sentence about what they make, and a link to their shop. It’s free, with no fees and no catch.\n\nIf that sounds like you, send us your shop here:\n👉 playchirp.com/printables\n\nEvery request is read by a real person before it goes up. And if you know a printable maker who would love this, please tag them or share this post. 🐦\n\n#printables #printableplanner #etsyshop #smallbusiness #mentalwellness #selfcare";
+const PRINTABLES_FB_POST = "Do you make printables? We’d love to meet you. 💛\n\nSo many of you make printables that help: planners, mood journals, calm-down cards, worksheets and gentle reminders that get people through their days.\n\nSo we’re making a Printable Partners page on playchirp.com, with room for 100 printable shops and sites. Each partner gets a spot with their square icon, one sentence about what they make, and a link to their shop. It’s free, with no fees and no catch.\n\nIf that sounds like you, send us your shop here:\n👉 playchirp.com/printables\n\nEvery request is read by a real person before it goes up. And if you know a printable maker who would love this, please tag them or share this post. 🐦\n\n#printables #printableplanner #etsyshop #smallbusiness #mentalwellness #selfcare";
 
 function printablesAdminView(string $notice): string
 {
