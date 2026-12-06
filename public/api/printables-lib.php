@@ -28,8 +28,25 @@ function printablesValidId(string $id): bool { return (bool) preg_match('/^\d{8}
 function printablesAll(): array
 {
     $f = printablesDir() . '/list.json';
+    if (!is_file($f) && is_file(__DIR__ . '/printables-seed.php')) printablesImportSeed();
     $v = is_file($f) ? json_decode((string) file_get_contents($f), true) : null;
     return is_array($v) ? $v : [];
+}
+/** First run only: puts the shops the owner chose (printables-seed.php) on the page. No emails are sent. */
+function printablesImportSeed(): void
+{
+    $seed = (array) (include __DIR__ . '/printables-seed.php');
+    $all = [];
+    foreach (array_values($seed) as $i => $s) {
+        $png = base64_decode((string) ($s['png'] ?? ''), true);
+        if (!$png || empty($s['shop']) || empty($s['url'])) continue;
+        $id = date('Ymd') . '-' . bin2hex(random_bytes(4));
+        file_put_contents(printablesIconPath($id), $png, LOCK_EX);
+        $all[] = ['id' => $id, 'created' => time(), 'updated' => time(), 'status' => 'live', 'pos' => $i + 1,
+            'shop' => (string) $s['shop'], 'name' => '', 'email' => '', 'url' => (string) $s['url'], 'sentence' => (string) $s['sentence'],
+            'comments' => 'Added by Chirp when the page opened (chosen by Lisa).', 'log' => [['t' => time(), 'text' => 'Added by Chirp when the page opened']]];
+    }
+    printablesSaveAll($all);
 }
 function printablesSaveAll(array $all): void
 {
@@ -426,7 +443,7 @@ function printablesAdminView(string $notice): string
             . '<img src="' . printablesIconData($p['id']) . '" width="72" height="72" alt="Icon for ' . $h($p['shop']) . '" style="border-radius:12px;border:1px solid var(--hair);flex:0 0 72px">'
             . '<div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">' . $h($p['shop']) . '</h3><div>' . $h($p['sentence']) . '</div>'
             . '<div class="sub" style="margin-top:6px"><a href="' . $h($p['url']) . '" target="_blank" rel="noopener noreferrer">' . $h($p['url']) . ' ↗</a></div>'
-            . '<div class="sub">' . $h(trim($p['name'] . ' ' . '<' . $p['email'] . '>')) . ' · sent ' . $h($when) . '</div></div></div>';
+            . '<div class="sub">' . ($p['email'] !== '' ? $h(trim($p['name'] . ' <' . $p['email'] . '>')) . ' · sent ' . $h($when) : 'Added by Chirp · ' . $h($when)) . '</div></div></div>';
         if ($p['comments'] !== '') $o .= '<blockquote style="margin:10px 0 0;padding:10px 12px;background:var(--page);border-left:4px solid var(--ink);border-radius:10px;white-space:pre-wrap">' . $h($p['comments']) . '</blockquote>';
         if ($tab !== 'declined') {
             $o .= '<details style="margin-top:10px"><summary class="sub" style="cursor:pointer">Change the name, sentence or link</summary><form method="post" style="margin-top:8px">' . $csrf . $id . '<input type="hidden" name="do" value="printables_save">'
