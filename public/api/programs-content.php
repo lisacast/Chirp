@@ -98,7 +98,7 @@ const AP_PROGRAMS = [
             ['Can I see what students say to Chirp?', 'No. Students can choose to share their minutes and which skills they practiced. Their conversations always stay private.'],
             ['Can our whole counseling team join?', 'Yes. Each person applies for their own place. For a school or district plan, use the form below and we’ll set it up with you.'],
         ],
-        'apply' => ['education', 'Apply for a free year', 'For school counselors, teachers and youth staff. It takes about three minutes, and we read every application ourselves.', ['counselor', 'teacher', 'staff', 'licensed', 'psychologist', 'associate', 'leader', 'other'], ['k12', 'school', 'family', 'agency', 'community'], 'For example: 6th to 8th graders in my advisory class, about 25 students', 'For example: planning what to say when a student melts down, and practicing calls with parents'],
+        'apply' => ['education', 'Apply for a free year', 'For school counselors, teachers and youth staff. It takes about three minutes, and there’s nothing to pay.', ['counselor', 'teacher', 'staff', 'licensed', 'psychologist', 'associate', 'leader', 'other'], ['k12', 'school', 'family', 'agency', 'community'], 'For example: 6th to 8th graders in my advisory class, about 25 students', 'For example: planning what to say when a student melts down, and practicing calls with parents'],
         'request' => ['Bring Chirp to your school or district', 'For principals, counseling leads, district wellness teams and youth programs who want Chirp for staff and students.', ['k12' => 'School or district', 'program' => 'Youth program or agency', 'other' => 'Something else'], 'unsure', 'Students you’d like to offer Chirp to'],
     ],
 

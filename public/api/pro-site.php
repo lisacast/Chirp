@@ -166,7 +166,7 @@ function proPublicPage(string $error = '', array $form = []): never
 <section class="lp-sec lp-req" id="request"><div class="lp-wrap lp-req-in">
   <div>
     <h2>Request setup</h2>
-    <p>Lisa from Chirp Support will be in touch within one business day to book your setup call. Your free trial starts after that call, and nobody pays or links clients before it.</p>
+    <p>Chirp Support will be in touch within one business day to book your setup call. Your free trial starts after that call, and nobody pays or links clients before it.</p>
     <ul class="lp-checks"><li>You choose your login now</li><li>Personal setup for you or your whole team</li><li>No payment details needed today</li></ul>
     <p class="xs soft">Already requested? <a href="/pro?page=signin">Sign in</a> to see where things stand.</p>
   </div>
@@ -228,7 +228,7 @@ function proStatusPage(array $v): never
 <div class="card lp-stat-card">
   <span class="tile t-mint" aria-hidden="true">🗓️</span>
   <h1>Thanks, {$first}. We’ll set you up personally</h1>
-  <p class="lead">We got your request on {$when}. Lisa from Chirp Support will email you within one business day to book a short setup call. Your 14-day free trial starts after that call.</p>
+  <p class="lead">We got your request on {$when}. Chirp Support will email you within one business day to book a short setup call. Your 14-day free trial starts after that call.</p>
   <ol class="lp-steps tight">
     <li class="done"><span class="n">✓</span><div><h3>Request sent</h3><p>Your login is ready. Keep it handy for after setup.</p></div></li>
     <li><span class="n">2</span><div><h3>Setup call, about 20 minutes</h3><p>We walk through Chirp Pro together and plan how your clients will join.</p></div></li>
@@ -240,7 +240,7 @@ HTML;
     } elseif ($state === 'survey') {
         progSurveyPage($v, '', [], true);
     } elseif ($state === 'declined') {
-        echo '<div class="card lp-stat-card"><span class="tile t-sand" aria-hidden="true">💛</span><h1>Thank you for applying</h1><p class="lead">We weren’t able to offer you a Clinician Program place this time. You’re still welcome to try Chirp Pro with a regular 14-day free trial. Email <a href="mailto:support@playchirp.com?subject=Chirp%20Pro%20trial">support@playchirp.com</a> and Lisa will set it up with you.</p></div>';
+        echo '<div class="card lp-stat-card"><span class="tile t-sand" aria-hidden="true">💛</span><h1>Thank you for applying</h1><p class="lead">We weren’t able to offer you a Clinician Program place this time. You’re still welcome to try Chirp Pro with a regular 14-day free trial. Email <a href="mailto:support@playchirp.com?subject=Chirp%20Pro%20trial">support@playchirp.com</a> and we’ll set it up with you.</p></div>';
     } elseif ($state === 'paused') {
         echo '<div class="card lp-stat-card"><span class="tile t-sand" aria-hidden="true">⏸️</span><h1>Your Chirp Pro account is paused</h1><p class="lead">Chirp Support paused this account. Your linked clients are safe and will be here when it’s back on. Please email <a href="mailto:support@playchirp.com">support@playchirp.com</a> and we’ll sort it out with you.</p></div>';
     } else { // ended: trial over, no plan yet

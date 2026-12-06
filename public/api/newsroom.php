@@ -92,7 +92,7 @@ $o .= '<section id="images" class="sec"><div class="sechead"><h2>Images and logo
 
 $o .= '<section id="facts" class="card"><h2>Quick facts</h2><div class="facts">' . $facts . '</div></section>';
 
-$o .= '<section id="contact" class="card tint"><h2>Press contact</h2><p>For interviews, an exclusive article, a free review account or anything else, email <a href="mailto:support@playchirp.com">support@playchirp.com</a>. A real person reads every message.</p>'
+$o .= '<section id="contact" class="card tint"><h2>Press contact</h2><p>For interviews, an exclusive article, a free review account or anything else, email <a href="mailto:support@playchirp.com">support@playchirp.com</a>.</p>'
     . '<div class="nr-contact"><span>Partnerships: <a href="mailto:partners@playchirp.com">partners@playchirp.com</a></span><span>For clinicians and programs: <a href="/plus">playchirp.com/plus</a></span><span>Journalists with a press password: <a href="/press">press kit</a></span></div></section>';
 
 echo $o . '</main>' . pressFoot() . pressScript() . '<script src="/pro?asset=tidy&amp;v=3"></script></body></html>';

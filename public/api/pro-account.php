@@ -140,7 +140,7 @@ function proAcctNotify(array $v): void
     $thanks = [
         'Hi ' . ($first ?: 'there') . ',',
         '',
-        'Thanks for asking to set up Chirp Pro. I set up every practice personally, so I’ll be in touch within one business day to find a time that suits you.',
+        'Thanks for asking to set up Chirp Pro. We’ll be in touch within one business day to find a time that suits you.',
         '',
         'What happens next:',
         '1. A short setup call (about 20 minutes): we walk through Chirp Pro together and set it up for how you work.',

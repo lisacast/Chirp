@@ -136,7 +136,7 @@ function pressPage(callable $h, array $v, array $errors, bool $done): string {
 
     $o .= '<section id="facts" class="card"><h2>Quick facts</h2><div class="facts">' . $facts . '</div></section>';
 
-    $o .= '<section class="card form" id="request"><h2>Request something from Chirp</h2><p class="sub">It takes about two minutes. A real person reads every request before anything is sent to you.</p>';
+    $o .= '<section class="card form" id="request"><h2>Request something from Chirp</h2><p class="sub">It takes about two minutes, and we’ll reply by email.</p>';
     if ($errors) $o .= '<div class="err" role="alert">' . implode('<br>', array_map($h, $errors)) . '</div>';
     $o .= '<form method="post" action="/press#request" novalidate>'
         . '<input type="hidden" name="t" value="' . time() . '"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>'

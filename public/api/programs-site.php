@@ -83,7 +83,7 @@ function apPage(string $key, string $error = '', array $form = [], string $mode 
     $p = AP_PROGRAMS[$key];
     if ($mode === 'thanks') apStatus($key, '', 'Thank you', '<p class="lead">We’ll be in touch.</p>');
     if ($mode === 'sent') {
-        apStatus($key, '💌', 'Thank you, we’ve got it', '<p class="lead">Lisa from Chirp Support will reply within one business day to set up a short call. Nothing to pay, and no commitment.</p>'
+        apStatus($key, '💌', 'Thank you, we’ve got it', '<p class="lead">We’ll reply within one business day to set up a short call. Nothing to pay, and no commitment.</p>'
             . '<p class="lead">In the meantime, you’re welcome to <a href="/start/">see how Chirp works</a> or write to <a href="mailto:support@playchirp.com">support@playchirp.com</a>.</p>');
     }
     if ($mode === 'ineligible') {
@@ -216,7 +216,7 @@ function apRequestForm(string $key, array $p, string $error, array $form): strin
   <div>
     <h2>{$h}</h2>
     <p>{$sub}</p>
-    <ul class="lp-checks"><li>A short call with Lisa from Chirp Support</li><li>We set everything up with you first</li><li>Nothing to pay until you’re ready to launch</li><li>Start with one group, grow when it works</li></ul>
+    <ul class="lp-checks"><li>A short call with Chirp Support</li><li>We set everything up with you first</li><li>Nothing to pay until you’re ready to launch</li><li>Start with one group, grow when it works</li></ul>
     <p class="xs soft">Prefer email? Write to <a href="mailto:partners@playchirp.com">partners@playchirp.com</a>.</p>
   </div>
   <form class="card lp-form" method="post" action="/pro#{$id}">

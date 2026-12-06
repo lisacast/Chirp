@@ -211,7 +211,7 @@ function printablesPage(): never
                     printablesMail('support@playchirp.com', 'New Printable Partner request: ' . $p['shop'],
                         "{$p['shop']} would like to be a Printable Partner.\n\nSentence: {$p['sentence']}\nShop: {$p['url']}\nFrom: " . ($p['name'] !== '' ? $p['name'] . ' ' : '') . "<{$p['email']}>\n" . ($p['comments'] !== '' ? "Comments: {$p['comments']}\n" : '') . "\nSee the icon and approve or decline it in Chirp Internal: {$base}/admin?view=printables");
                     printablesMail($p['email'], 'We got your Printable Partner request',
-                        'Hi ' . printablesFirst($p['name']) . ",\n\nThanks for sending {$p['shop']} to be a Printable Partner on Chirp. A real person looks at every request, usually within a few days, and we’ll email you as soon as your shop is on the page.\n\nIf you need to change anything in the meantime, just reply to this email.\n\nLisa, Chirp Support\nhttps://playchirp.com/printables/");
+                        'Hi ' . printablesFirst($p['name']) . ",\n\nThanks for sending {$p['shop']} to be a Printable Partner on Chirp. We’ll email you as soon as your shop is on the page.\n\nIf you need to change anything in the meantime, just reply to this email.\n\nLisa, Chirp Support\nhttps://playchirp.com/printables/");
                     $done = true;
                 }
             }
@@ -235,7 +235,7 @@ function printablesPage(): never
     if ($blocked) {
         $form = '<div class="ok"><h3>This request wasn’t sent</h3><p>' . $h(pitchBlockedMessage()) . '</p></div>';
     } elseif ($done) {
-        $form = '<div class="ok" role="status"><h3>Thank you! Your request is in.</h3><p>A real person looks at every shop, usually within a few days. We’ll email you as soon as you’re on the page. Check your spam folder if you don’t see it.</p><p><a class="btn" href="/printables/">Back to Printable Partners</a></p></div>';
+        $form = '<div class="ok" role="status"><h3>Thank you! Your request is in.</h3><p>We’ll email you as soon as your shop is on the page. If you don’t see our email, check your spam folder.</p><p><a class="btn" href="/printables/">Back to Printable Partners</a></p></div>';
     } elseif ($full) {
         $form = '<div class="ok"><h3>All 100 spots are filled for now</h3><p>Thank you for your interest. When a spot opens up, we’ll share it here. You can also email support@playchirp.com to be told first.</p></div>';
     } else {
@@ -257,7 +257,7 @@ function printablesPage(): never
             . '<p class="small">' . $h(pitchNote()) . '</p></form>';
     }
 
-    $desc = 'Printable shops we love: planners, journals, calm-down cards and worksheets for everyday life. Makers can join free, up to 100 shops.';
+    $desc = 'Printable shops we love: planners, journals, calm-down cards and worksheets for everyday life. We’re seeking 100 DBT printables partners to feature, free.';
     $og = function_exists('chirpOgTags') ? chirpOgTags(PRINTABLES_URL, 'Printable Partners · Chirp', $desc, is_file(dirname(__DIR__) . '/og/chirp-og-printables.png') ? 'chirp-og-printables.png' : 'chirp-og.png', 'Chirp Printable Partners') : '';
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<title>Printable Partners · Chirp</title><meta name="description" content="' . $h($desc) . '"><link rel="canonical" href="' . PRINTABLES_URL . '">'
@@ -266,10 +266,11 @@ function printablesPage(): never
         . '<header class="bar"><div class="in"><a class="brand" href="/"><img src="/mascot-128.png" width="32" height="32" alt="">Chirp</a><a class="barlink" href="#join">Join as a partner</a></div></header>'
         . '<main>'
         . '<section class="hero"><p class="eyebrow">Printable Partners</p><h1>Printables that make everyday life a little easier</h1>'
-        . '<p class="lead">Some of the best support comes on paper. These talented shops make planners, journals, calm-down cards and worksheets that help with the same things Chirp does: calmer days, kinder self-talk and steadier routines.</p></section>'
+        . '<p class="lead">Some of the best support comes on paper. These talented shops make planners, journals, calm-down cards and worksheets that help with the same things Chirp does: calmer days, kinder self-talk and steadier routines.</p>'
+        . '<div class="seek"><p><b>We’re seeking ' . PRINTABLES_MAX . ' DBT printables partners to feature on our website.</b> If you make DBT worksheets, skill cards, diary cards or planners, we’d love to add your shop to this page, free of charge.</p><a class="btn sm" href="#join">Join as a partner</a></div></section>'
         . '<section class="list" aria-label="Printable partner shops">' . $gridBlock . '<p class="note">Printable Partners are independent shops. Chirp isn’t paid to list them and doesn’t sell their products.</p></section>'
-        . '<section class="join" id="join"><div class="joinhead"><h2>Make printables? Join us.</h2>'
-        . '<p>Get a free spot on this page with your icon, one sentence and a link to your shop. There are ' . PRINTABLES_MAX . ' spots, and Lisa at Chirp reads every request before it goes up.</p>'
+        . '<section class="join" id="join"><div class="joinhead"><h2>Make DBT printables? Join us.</h2>'
+        . '<p>Get a free spot on this page with your icon, one sentence and a link to your shop. We have room for ' . PRINTABLES_MAX . ' DBT printables shops in all.</p>'
         . '<ul class="looks"><li><b>Your own work,</b> kind and useful in daily life</li><li><b>Right for ages 13 and up,</b> with no medical or therapy claims</li><li><b>Free, always.</b> No fees and no catch</li></ul></div>'
         . '<div class="card">' . $form . '</div></section>'
         . '</main>' . chirpSiteFooter('inline')
@@ -287,6 +288,7 @@ function printablesCss(): string
         . 'main{max-width:1040px;margin:0 auto;padding:0 16px 48px}'
         . '.hero{padding:28px 0 8px;max-width:760px}.eyebrow{display:inline-block;margin:0 0 10px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8A4B08;background:#FFE9A8;border-radius:8px;padding:4px 10px}'
         . 'h1{font-size:clamp(28px,5vw,42px);margin-bottom:12px}.lead{font-size:18px;color:#3D3A48;margin:0}'
+        . '.seek{display:flex;gap:16px;align-items:center;margin-top:18px;padding:14px 18px;background:#FFF6D6;border:2px solid #F2C94C;border-radius:14px}.seek p{margin:0;font-size:16px;color:#3D3A48}.seek b{color:#14121F}.seek .btn{flex:none}@media (max-width:640px){.seek{flex-direction:column;align-items:flex-start}}'
         . '.list{margin-top:22px}.count{margin:0 0 12px;color:#3D3A48;font-size:15px}.count b{color:#14121F}'
         . '.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}'
         . '.pp a{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #EFE6D4;border-radius:16px;padding:14px;text-decoration:none;height:100%;transition:border-color .15s,transform .15s}'
@@ -368,7 +370,7 @@ function printablesAdminPost(): string
         $note = trim((string) ($_POST['note'] ?? ''));
         if (!empty($_POST['tell']) && filter_var($p['email'], FILTER_VALIDATE_EMAIL)) {
             printablesMail($p['email'], 'About your Printable Partner request',
-                'Hi ' . printablesFirst($p['name']) . ",\n\nThank you for sending {$p['shop']} to be a Printable Partner. We read every request, and we aren’t able to add your shop to the page right now." . ($note !== '' ? "\n\n" . mb_substr($note, 0, 1500) : '') . "\n\nWe really appreciate you thinking of Chirp, and we wish you all the best with your shop.\n\nLisa, Chirp Support");
+                'Hi ' . printablesFirst($p['name']) . ",\n\nThank you for sending {$p['shop']} to be a Printable Partner. We aren’t able to add your shop to the page right now." . ($note !== '' ? "\n\n" . mb_substr($note, 0, 1500) : '') . "\n\nWe really appreciate you thinking of Chirp, and we wish you all the best with your shop.\n\nLisa, Chirp Support");
             return 'Declined, and we emailed ' . $p['email'] . '.';
         }
         return 'Declined. No email was sent.';
@@ -413,7 +415,7 @@ function printablesIconData(string $id): string
 }
 
 /** The Facebook invitation, ready to copy (owner posts it on the Chirp Page). */
-const PRINTABLES_FB_POST = "Do you make printables? We’d love to meet you. 💛\n\nSo many of you make printables that help: planners, mood journals, calm-down cards, worksheets and gentle reminders that get people through their days.\n\nSo we’re making a Printable Partners page on playchirp.com, with room for 100 printable shops and sites. Each partner gets a spot with their square icon, one sentence about what they make, and a link to their shop. It’s free, with no fees and no catch.\n\nIf that sounds like you, send us your shop here:\n👉 playchirp.com/printables\n\nEvery request is read by a real person before it goes up. And if you know a printable maker who would love this, please tag them or share this post. 🐦\n\n#printables #printableplanner #etsyshop #smallbusiness #mentalwellness #selfcare";
+const PRINTABLES_FB_POST = "Do you make printables? We’d love to meet you. 💛\n\nSo many of you make printables that help: planners, mood journals, calm-down cards, worksheets and gentle reminders that get people through their days.\n\nSo we’re making a Printable Partners page on playchirp.com, with room for 100 printable shops and sites. Each partner gets a spot with their square icon, one sentence about what they make, and a link to their shop. It’s free, with no fees and no catch.\n\nIf that sounds like you, send us your shop here:\n👉 playchirp.com/printables\n\nAnd if you know a printable maker who would love this, please tag them or share this post. 🐦\n\n#printables #printableplanner #etsyshop #smallbusiness #mentalwellness #selfcare";
 
 function printablesAdminView(string $notice): string
 {

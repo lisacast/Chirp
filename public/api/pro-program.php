@@ -281,7 +281,7 @@ function progNotifyNew(array $v, array $a, int $score, array $flags, string $fit
     progMail((string) $v['email'], 'We got your ' . progTrackName($a) . ' application', [
         'Hi ' . progFirst($v) . ',',
         '',
-        'Thank you for applying for a free year of Chirp Pro through ' . progTrackThe($a) . '. I read every application myself, and I’ll get back to you within three business days.',
+        'Thank you for applying for a free year of Chirp Pro through ' . progTrackThe($a) . '. We’ll get back to you within three business days.',
         '',
         'While you wait, you can sign in at https://playchirp.com/pro with the email and password you just chose, and read the Chirp Pro guide.',
         '',

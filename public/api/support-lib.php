@@ -402,7 +402,7 @@ function supportContactPage(): never
     $body = $blocked
         ? '<div class="ok"><h2>This message wasn’t sent</h2><p>' . $h(pitchBlockedMessage()) . '</p><p><a class="btn" href="/">Back to Chirp</a></p></div>'
         : ($done
-        ? ($urgent ? $crisis : '') . '<div class="ok"><h2>Thanks, we got your message.</h2><p>A real person at Chirp reads every message and will reply by email from support@playchirp.com. If you don’t see it, check your spam folder.</p><p><a class="btn" href="/">Back to Chirp</a></p></div>'
+        ? ($urgent ? $crisis : '') . '<div class="ok"><h2>Thanks, we got your message.</h2><p>We’ll reply by email from support@playchirp.com. If you don’t see it, check your spam folder.</p><p><a class="btn" href="/">Back to Chirp</a></p></div>'
         : $crisis . ($err ? '<p class="bad" role="alert">' . $h($err) . '</p>' : '')
             . '<form method="post" novalidate><label>Your name <span class="opt">(optional)</span><input name="name" maxlength="80" value="' . $h($v['name']) . '" autocomplete="name"></label>'
             . '<label>Your email<input type="email" name="email" required maxlength="200" value="' . $h($v['email']) . '" autocomplete="email"></label>'

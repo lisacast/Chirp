@@ -56,7 +56,7 @@ function progPublicPage(string $error = '', array $form = [], string $mode = '')
     <p class="lead">Use Chirp Pro with your group for a year, at no cost. In return, we ask for one thing: a short, honest survey after two months, so we build what you actually need.</p>
     <p class="lp-nolic"><b>No professional license needed.</b> Chirp Pro is for anyone connected with a group they feel will benefit from Chirp: therapists, counselors, group leaders, coaches and program staff.</p>
     <div class="lp-cta"><a class="btn btn-primary" href="#apply">Apply in about 3 minutes</a><a class="btn btn-secondary" href="/pro">What Chirp Pro does</a></div>
-    <p class="xs soft">Places are limited, and Lisa from Chirp Support reads every application herself. No card, no codes, nothing to pay.</p>
+    <p class="xs soft">Places are limited. No card, no codes and nothing to pay, just honest feedback at two months.</p>
   </div>
   <div class="lp-shot" aria-hidden="true">
     <div class="lp-mock">
@@ -186,7 +186,7 @@ function progWaitingCard(array $v, string $first): string
 <div class="card lp-stat-card">
   <span class="tile t-mint" aria-hidden="true">📬</span>
   <h1>Thanks, {$first}. Your application is in</h1>
-  <p class="lead">We got your Clinician Program application on {$when}. Lisa from Chirp Support reads every one herself and will email you within three business days.</p>
+  <p class="lead">We got your Clinician Program application on {$when}. We’ll email you within three business days.</p>
   <ol class="lp-steps tight">
     <li class="done"><span class="n">✓</span><div><h3>Application sent</h3><p>Your login is ready. Keep it handy for when you’re approved.</p></div></li>
     <li><span class="n">2</span><div><h3>We check your group or organization</h3><p>It’s how we keep every place for someone real.</p></div></li>

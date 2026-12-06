@@ -279,7 +279,7 @@ function proAppPlanBox(array $v): string
     if (!$v) return '';
     $state = proAcctState($v);
     $msg = ['ok' => 'Thank you! Your plan is set up.', 'canceled' => 'No plan was chosen. You can pick one any time before your trial ends.', 'check' => 'We couldn’t confirm the payment yet. If you were charged, email support@playchirp.com.', 'error' => 'Billing isn’t available right now. Please try again, or email support@playchirp.com.'][(string) ($_GET['plan'] ?? '')] ?? '';
-    if (($_GET['survey'] ?? '') === 'thanks') $msg = 'Thank you for the survey! Your answers went straight to Lisa at Chirp Support.';
+    if (($_GET['survey'] ?? '') === 'thanks') $msg = 'Thank you for the survey! We got your answers, and they help make Chirp Pro better.';
     $flash = $msg !== '' ? '<p class="note t-sand" role="status">' . htmlspecialchars($msg) . '</p>' : '';
     if ($state === 'program') return '<div class="card plan-box">' . $flash . progAppBox($v) . '</div>';
     if ($state === 'trial') {
