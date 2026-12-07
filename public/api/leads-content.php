@@ -76,7 +76,7 @@ I’m Lisa, the creator of Chirp, a DBT-based skills practice app for ages 13 an
 
 Chirp gives each person a private place to practice skills for cravings, big feelings and hard conversations, at any hour, including after discharge. It runs in any phone or computer browser, so there’s nothing to download. Your staff can apply for a free year of Chirp Pro to plan skills practice, and clients who choose to can share their practice minutes and the skills they used with your team, never their chats.
 
-For a whole program, I set everything up with you by hand, and nothing is billed until you approve it. You can see how it works here:
+For a whole program, we set everything up together, and nothing is billed until you approve it. You can see how it works here:
 playchirp.com/plus
 
 Would a 15-minute call be useful? If it isn’t a fit, just say so and I won’t follow up.

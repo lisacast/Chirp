@@ -9,6 +9,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
       for (const el of els) {
         if (el.children.length) continue;
         if (el.tagName === 'H1' && lastN(el) > 3) continue;
+        if (/^H[1-4]$/.test(el.tagName) && el.textContent.split(' ').length <= 7) { el.style.textWrap = 'balance'; continue; }
         const words = el.textContent.split(' ');
         if (words.length < 5) continue;
         for (let glue = 4; glue <= 6; glue++) {
@@ -29,7 +30,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
         s.querySelectorAll('[data-k]').forEach(el => {
           const r = el.getBoundingClientRect(); const cs = getComputedStyle(el);
           const it = { k: el.dataset.k, x: r.left - so.left, y: r.top - so.top, w: r.width, h: r.height, bg: cs.backgroundColor, radius: parseFloat(cs.borderTopLeftRadius) || 0, border: cs.borderTopWidth !== '0px' ? cs.borderTopColor : null, color: cs.color, size: parseFloat(cs.fontSize), weight: cs.fontWeight, fam: cs.fontFamily, lh: parseFloat(cs.lineHeight) / parseFloat(cs.fontSize), align: cs.textAlign };
-          if (el.dataset.k === 'text') { it.text = el.innerText; const n = lastLine(el); if (n > 0 && n <= 3 && el.innerText.split(/\s+/).length > 4) it.short = n; }
+          if (el.dataset.k === 'text') { it.text = el.innerText; const n = lastLine(el); if (n > 0 && n <= 3 && el.innerText.split(/\s+/).length > 7) it.short = n; }
           if (el.dataset.k === 'list') { it.items = [...el.querySelectorAll('li')].map(li => li.innerText); el.querySelectorAll('li').forEach(li => { const n = lastLine(li); if (n > 0 && n <= 3) it.short = (it.short || '') + ' li:' + n; }); }
           if (el.dataset.k === 'img') it.src = el.getAttribute('src');
           items.push(it);
