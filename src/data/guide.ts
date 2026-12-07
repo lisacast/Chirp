@@ -42,7 +42,7 @@ export const GUIDE_GROUPS: { id: GuideGroupId; title: string; icon: string; tint
   { id: "pros", title: "Counselors and programs", icon: "🤝", tint: "#FDF1E7", blurb: "Chirp for people who support others." },
 ];
 
-const C = "2026-12-05";
+const C = "2026-12-07";
 
 export const GUIDE: GuideArticle[] = [
   // ---------- Getting started ----------
@@ -560,7 +560,7 @@ export const GUIDE: GuideArticle[] = [
     icon: "✉️",
     title: "Contact Chirp Support",
     summary: "Questions, billing or something not working? We're here.",
-    intro: "Real people at Chirp Support read every message. Write in any time and we'll get back to you.",
+    intro: "Write in any time with a question, a billing issue or something that isn't working, and we'll get back to you.",
     steps: [
       "Use the contact form at playchirp.com/contact, or email support@playchirp.com.",
       "Tell us the email you joined with and what happened. A screenshot helps.",

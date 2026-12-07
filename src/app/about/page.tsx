@@ -91,7 +91,7 @@ export default function AboutPage() {
             </div>
           </header>
 
-          <div className="mt-6 space-y-4 text-[1.08rem] leading-relaxed">
+          <div className="mt-6 space-y-4 text-[1.08rem] leading-snug">
             {LETTER.map((t, i) => (
               <p key={i}>{t}</p>
             ))}

@@ -320,7 +320,7 @@ export default function Sponsor() {
               </div>
             </div>
             <p className="mt-1 text-sm text-soft">
-              Give one code to each person. Add a label only you see, like a first name or group day. You never see their email or chats. If they choose to share, you see their minutes and completed skills.
+              Give one code to each person. Add a label only you see, like a first name or group day. Each person&apos;s Chirp is a space that&apos;s all their own. If they choose to share, you&apos;ll see their minutes and completed skills.
             </p>
             <ul className="mt-3 grid gap-2">
               {d.seats.map((s) => (

@@ -364,7 +364,7 @@ legend { padding: 0; }
 /* ---------- Guide view */
 .guide-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
 .guide-nav a { text-decoration: none; color: var(--ink); }
-.prose p, .prose li { font-size: 1.02rem; line-height: 1.7; }
+.prose p, .prose li { font-size: 1.02rem; line-height: 1.4; }
 .prose p + p { margin-top: 0.9rem; }
 .prose h2 { font-size: 1.4rem; margin: 2rem 0 0.6rem; scroll-margin-top: 5rem; }
 .prose h3 { font-family: var(--display); font-size: 1.1rem; font-weight: 800; margin: 1.25rem 0 0.4rem; }
