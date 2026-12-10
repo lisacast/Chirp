@@ -51,7 +51,7 @@ if (isset($_GET['a']) && isset($docs[(string) $_GET['a']])) {
         . '<title>' . $h($d['title']) . ' · Chirp</title><meta name="description" content="' . $h($d['dek']) . '">'
         . '<link rel="icon" href="/chirp-icon-v3.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><link rel="canonical" href="' . $h($url) . '">'
         . chirpOgTags($url, $d['title'], $d['dek'], 'chirp-og-news.png', 'Chirp press room')
-        . '<style>' . pressCss() . '.one{max-width:720px;margin:0 auto;padding:18px 0 8px}.one h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:6px 0 10px}.one .dek{font-size:18px;line-height:1.35}.one .body{font-size:17px;line-height:1.5}.one .body h4{font-size:18px}.srch{font-size:18px;margin:22px 0 8px}.share{margin:14px 0 18px}.back{font-weight:700;font-size:15px}</style></head><body>'
+        . '<style>' . pressCss() . '.one{max-width:720px;margin:0 auto;padding:18px 0 8px}.one h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:6px 0 10px}.one .dek{font-size:18px;line-height:1.35}.one .body{font-size:17px;line-height:1.4}.one .body h4{font-size:18px}.srch{font-size:18px;margin:22px 0 8px}.share{margin:14px 0 18px}.back{font-weight:700;font-size:15px}</style></head><body>'
         . '<header class="bar"><a class="brand" href="/"><img src="/mascot-128.png" alt="" width="36" height="36"><b>Chirp</b></a><a class="btn ghost sm" href="/learn/">Read free DBT articles</a></header><main><article class="one">'
         . '<a class="back" href="/newsroom/#' . ($isRelease ? 'releases' : 'articles') . '">← All news and articles</a>'
         . '<div class="kind" style="margin-top:14px">' . ($isRelease ? 'News release' : 'Article') . (!empty($d['date']) ? ' · ' . $h($d['date']) : '') . '</div>'

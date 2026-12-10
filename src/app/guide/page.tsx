@@ -76,7 +76,7 @@ export default function GuidePage() {
       <div className="mt-8 grid gap-3 sm:grid-cols-2">
         <div className="card p-5">
           <p className="font-extrabold">Still have a question?</p>
-          <p className="mt-1 text-sm">See the <Link href="/faq/" className="font-bold text-purple underline">FAQ</Link>, or write to Chirp Support at support@playchirp.com. Real people read every message.</p>
+          <p className="mt-1 text-sm">See the <Link href="/faq/" className="font-bold text-purple underline">FAQ</Link>, or write to Chirp Support at support@playchirp.com. We&apos;re glad to help with anything.</p>
         </div>
         <div className="card p-5">
           <p className="font-extrabold">Prefer paper?</p>

@@ -76,7 +76,7 @@ images = [
     ("chirp-fb-post-mindful-timers.png", "Mindful timers (Dec 3 post)",
      "Love the idea of mindfulness, but secretly worried you'll be sitting there forever? 😅\n\nChirp's mindful exercises come with a timer: 2 minutes to distract, 3 minutes to ground yourself, or 5 minutes to find your Wise Mind. Simple steps on screen and a finish line you can see.\n\nTry every part of Chirp free for 14 days at playchirp.com"),
     ("chirp-fb-post-gift-socks.png", "Gift Chirp vs socks (Dec 3 post)",
-     "Socks: worn twice, lost in the dryer by February. 🧦\nChirp: skills for big feelings they can use all year. 🐦\n\nWith Gift Chirp, you pay and they simply use it: core DBT skills, 100+ quick tools and a Joy finder for the blah days. Nothing is charged until they open it, every bill comes to you, and you never see their chats.\n\nFor anyone 13 and up: playchirp.com/gift"),
+     "Socks: worn twice, lost in the dryer by February. 🧦\nChirp: skills for big feelings they can use all year. 🐦\n\nGift Chirp is a warm guide for hard days: core DBT skills, 100+ quick tools and a Joy finder for the blah days, in a space that's all their own. Their Chirp starts the day they open it.\n\nFor anyone 13 and up: playchirp.com/gift"),
     ("chirp-square-01-how-it-works.png", "How it works in 3 steps",
      "Big feeling? Here's how Chirp helps you through it: check in, practice a skill that fits, and keep growing one small win at a time. 🐦\n\nTry it free for 14 days at playchirp.com"),
     ("chirp-square-02-left-on-read.png", "Left on read",

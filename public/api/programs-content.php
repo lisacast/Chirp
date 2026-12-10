@@ -21,7 +21,7 @@ const AP_PROGRAMS = [
         'cta' => ['/gift/', 'Give Chirp to someone you love'],
         'cta2' => ['#moments', 'See how it helps at home'],
         'mock' => ['Family moment', 'My son slammed his door again after we argued about his phone. I want to fix it without starting round two.', 'Give it 20 minutes first. Then knock and try: <b>“I got loud, and I’m sorry. Can we try again?”</b> Owning your part makes it easier for him to own his.', ['Show you understand', 'Ask for what you need']],
-        'moments_h' => 'The moments families tell us about',
+        'moments_h' => 'Moments every family knows',
         'moments_sub' => 'Real life at home, with a skill for each one. Chirp walks you through it in plain words, at any hour.',
         'moments' => [
             ['🌋', 'The argument that keeps repeating', 'Spot what sets it off, take a pause before it boils over, and try a new first sentence next time.'],

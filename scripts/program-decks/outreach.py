@@ -23,7 +23,7 @@ P = [
    'There’s no license needed and no card. The one thing I ask in return is a short survey after two months.',
    'You can apply in about three minutes here: playchirp.com/education'],
   'Educators handle hard moments every day, usually without a minute to prepare.\n\nChirp for Education gives school counselors, teachers and youth staff a free year of Chirp Pro to plan what to say in the moments that matter: a meltdown in class, a student who won’t talk, an upset parent on the phone. Practice the conversation first, then hand students simple skills they can use on their own.\n\nNo license needed. One short survey after two months.\n\nplaychirp.com/education',
-  'Chirp for Education offers school counselors, teachers and youth staff a free year of Chirp Pro to plan and practice hard moments with students, plus a skills app for students 13 and up. Places are approved by hand, with one short survey after two months. Apply at playchirp.com/education.'),
+  'Chirp for Education offers school counselors, teachers and youth staff a free year of Chirp Pro to plan and practice hard moments with students, plus a skills app for students 13 and up. Places are limited, and we ask for one short survey after two months. Apply at playchirp.com/education.'),
  ('Chirp Frontline', 'playchirp.com/frontline', '#C8414F',
   'Police and sheriff’s peer support teams, fire and EMS wellness coordinators, dispatch center supervisors, chaplains, street outreach teams, shelter and housing program managers.',
   'For the people who show up first',
@@ -85,7 +85,7 @@ for name, url, col, who, subj, email, post, blurb in P:
 
 doc.add_page_break()
 doc.add_heading('Questions about any program?', 1)
-doc.add_paragraph('Write any time. Every program is set up by hand, so the people you reach always talk to a real person.')
+doc.add_paragraph('Write any time, and we’ll set up each program with you, step by step.')
 for line in SIGN: doc.add_paragraph(line).paragraph_format.space_after = Pt(0)
 doc.save('/mnt/project-files/chirp-programs/Chirp-Programs-Outreach.docx')
 print('ok')

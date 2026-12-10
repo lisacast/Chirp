@@ -1,0 +1,382 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{background:#000}
+.v{width:1080px;height:1920px;position:relative;overflow:hidden;display:none}
+.v.on{display:block}
+.scene{position:absolute;inset:0;padding:210px 72px 290px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.brand{position:absolute;top:110px;left:0;right:0;display:flex;justify-content:center}
+.brand .logo{font-size:52px}.brand .logo img{width:74px;height:74px}
+.hook{font-family:var(--disp);font-weight:800;font-size:86px;line-height:1;text-align:center;letter-spacing:-.015em}
+.hook .l{display:block;white-space:nowrap}
+.hook .p{color:var(--purple)}
+.cap{font-size:40px;line-height:1.3;color:var(--soft);font-weight:600;text-align:center;margin-top:26px;text-wrap:balance}
+.phone{width:860px;background:#fff;border:3px solid var(--hair);border-radius:56px;box-shadow:0 30px 80px rgba(20,18,31,.12);padding:36px;display:flex;flex-direction:column;gap:20px}
+.phone .hd{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:2px solid var(--hair);font-family:var(--disp);font-weight:800;font-size:40px}
+.phone .hd img{width:66px}
+.phone .hd small{font-family:var(--body);font-size:24px;color:var(--green-ink);font-weight:700;display:block;line-height:1}
+.v .bubble{font-size:38px;max-width:80%;position:relative;text-wrap:balance}
+.brow{display:flex;gap:14px;align-items:flex-end;position:relative}
+.brow img{width:62px}
+.typing{position:absolute;left:76px;bottom:0;background:#f2f0ec;border-radius:28px;border-bottom-left-radius:8px;padding:22px 26px;display:flex;gap:10px}
+.typing i{width:14px;height:14px;border-radius:50%;background:#a7a3b0;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.v .step{font-size:26px;padding:8px 20px}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-8px);opacity:1}}
+@keyframes grow2{from{max-height:0;opacity:0;margin-top:0}to{max-height:600px;opacity:1;margin-top:22px}}
+.msgs{-webkit-mask-image:linear-gradient(transparent,#000 90px);mask-image:linear-gradient(transparent,#000 90px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}.msgs>*{flex:none;margin-top:22px}.msgs>.me{align-self:flex-end}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes popin{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes out{from{opacity:1}to{opacity:0;transform:translateY(-30px)}}
+@keyframes gone{from{opacity:1}to{opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+/* end card */
+.end{position:absolute;inset:0;background:var(--p-lilac);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:150px 72px 300px;text-align:center}
+.end .bird{width:520px}
+.end .btn{font-size:46px;padding:30px 64px;margin-top:50px}
+.end .prices{display:flex;gap:18px;margin-top:40px}
+.end .prices .pill{font-size:38px;padding:18px 34px}
+.end .fine{text-wrap:balance;margin-top:70px;font-size:26px;color:var(--soft);font-weight:600}
+</style></head><body>
+
+<!-- V1: Left on read -->
+<section class="v" id="v1" style="background:var(--p-sky)">
+  <div class="scene" id="v1a">
+    <div class="hook" style="font-size:118px"><span class="l">Left on read</span><span class="l p">and spiraling?</span></div>
+  </div>
+  <div class="scene" id="v1b">
+    <div class="phone" id="v1chat">
+      <div class="hd"><img src="mascot.png"><div>Chirp<small>● here for you</small></div></div>
+    </div>
+    <div id="v1meter" class="row" style="justify-content:space-between;width:860px;background:#fff;border:3px solid var(--hair);border-radius:40px;padding:26px 40px;margin-top:28px">
+      <span style="font-size:38px;font-weight:700">Worry level</span>
+      <span class="disp" style="font-size:72px;line-height:1"><span style="color:var(--coral-ink)">7</span> <span style="color:var(--soft)">→</span> <span id="v1three" style="color:var(--green-ink)">3</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- V2: Calm down -->
+<section class="v" id="v2" style="background:var(--p-blush)">
+  <div class="scene" id="v2a">
+    <div class="hook"><span class="l">Heart racing?</span><span class="l p">Breathe with Chirp.</span></div>
+    <div class="cap" id="v2cap">Follow the circle. In, hold, and out.</div>
+    <div style="position:relative;width:860px;height:860px;margin-top:60px">
+      <div id="v2ring" style="position:absolute;inset:0;border-radius:50%;background:rgba(255,82,123,.13)"></div>
+      <div id="v2ball" style="position:absolute;inset:110px;border-radius:50%;background:var(--coral);box-shadow:0 30px 80px rgba(200,30,74,.3);display:flex;align-items:center;justify-content:center">
+      <div style="display:contents">
+        <div id="v2l1" class="disp" style="position:absolute;color:#fff;font-size:84px">Breathe in</div>
+        <div id="v2l2" class="disp" style="position:absolute;color:#fff;font-size:84px">Hold</div>
+        <div id="v2l3" class="disp" style="position:absolute;color:#fff;font-size:84px">Breathe out</div>
+      </div>
+</div>
+    </div>
+  </div>
+  <div class="scene" id="v2b">
+    <div class="hook"><span class="l">Feel a little calmer?</span><span class="l p">That took one minute.</span></div>
+    <div class="col" style="gap:22px;margin-top:80px;align-items:center" id="v2tools">
+      <span class="pill" style="font-size:40px;padding:20px 38px"><span class="emoji">🌬️</span>Box breathing</span>
+      <span class="pill" style="font-size:40px;padding:20px 38px"><span class="emoji">✋</span>5-4-3-2-1 grounding</span>
+      <span class="pill" style="font-size:40px;padding:20px 38px"><span class="emoji">🧊</span>Cold reset</span>
+      <span class="pill" style="font-size:40px;padding:20px 38px"><span class="emoji">🌊</span>Urge surfing</span>
+    </div>
+    <div class="cap" id="v2more" style="margin-top:50px">Plus 100 more quick tools, ready whenever a hard moment hits.</div>
+  </div>
+</section>
+
+<!-- V3: Chain analysis -->
+<section class="v" id="v3" style="background:var(--page)">
+  <div class="scene" id="v3a">
+    <div class="hook"><span class="l">How did one photo</span><span class="l p">wreck my whole night?</span></div>
+    <div class="col" style="gap:0;margin-top:60px;width:936px" id="v3links">
+      <style>.lk{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border-radius:38px;padding:30px 40px;font-size:44px;font-weight:600;line-height:1.2}.lk b{font-family:var(--disp);font-weight:800;font-size:32px;letter-spacing:.08em;text-transform:uppercase}.ch{width:8px;height:40px;background:#d9d6cf;margin-left:60px;border-radius:4px}</style>
+      <div class="lk" style="background:var(--p-sky)"><b style="color:var(--blue)">Trigger</b>Saw a group photo I wasn't in</div>
+      <div class="ch"></div>
+      <div class="lk" style="background:var(--p-lilac)"><b style="color:var(--purple)">Thought</b>"Nobody wants me around"</div>
+      <div class="ch"></div>
+      <div class="lk" style="background:var(--p-blush)"><b style="color:var(--coral-ink)">Feeling</b>Hurt and angry, about an 8</div>
+      <div class="ch"></div>
+      <div class="lk" style="background:#ebe8e2"><b style="color:var(--soft)">Action</b>Sent a text I wish I could unsend</div>
+      <div class="ch"></div>
+      <div class="lk" style="background:var(--yellow)"><b>Next time</b>Pause, then Check the Facts</div>
+    </div>
+    <div class="cap" id="v3cap" style="margin-top:46px">Chirp helps you trace each link, then find the spot where a skill could change the ending.</div>
+  </div>
+</section>
+
+<!-- V4: Practice a talk -->
+<section class="v" id="v4" style="background:var(--p-lilac)">
+  <div class="scene" id="v4a">
+    <div class="hook"><span class="l">Dreading a hard talk?</span><span class="l p">Practice it first.</span></div>
+    <div class="row" style="gap:22px;margin-top:50px;width:936px" id="v4roles">
+      <style>.rl{flex:1;border-radius:36px;padding:22px 10px 20px;text-align:center;font-weight:700;font-size:30px;line-height:1.2;background:#fff;border:3px solid #e2d6fb}.rl .bw{position:relative;width:120px;height:120px;margin:0 auto 8px}.rl .bw img{width:120px}.rl .bw span{position:absolute;left:34%;top:-22px;font-size:58px;transform:rotate(-8deg)}</style>
+      <div class="rl" id="v4sel"><div class="bw"><img src="mascot.png"></div>Teacher</div>
+      <div class="rl"><div class="bw"><img src="mascot.png"></div>Friend</div>
+      <div class="rl"><div class="bw"><img src="mascot.png"></div>Parent</div>
+    </div>
+    <div class="phone" id="v4chat" style="margin-top:40px;width:936px"></div>
+  </div>
+</section>
+
+<!-- V5: How it works -->
+<section class="v" id="v5" style="background:var(--page)">
+  <div class="scene" id="v5a">
+    <div class="hook" style="font-size:94px"><span class="l">Big feelings?</span><span class="l p">There's a skill for that.</span></div>
+    <img src="mascot.png" id="v5bird" style="width:520px;margin-top:90px">
+  </div>
+  <div class="scene" id="v5b" style="background:var(--p-yellow)">
+    <div class="step" style="font-size:34px;padding:12px 30px" id="v5b0">Step 1</div>
+    <div class="hook" style="margin-top:30px"><span class="l">Tell Chirp how</span><span class="l p">you're feeling today.</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:80px;width:880px" id="v5moods">
+      <style>.md{background:#fff;border:3px solid var(--hair);border-radius:40px;padding:44px 34px;display:flex;align-items:center;gap:22px;font-size:48px;font-weight:700}.md .emoji{font-size:80px}</style>
+      <div class="md"><span class="emoji">😟</span>Stressed</div>
+      <div class="md"><span class="emoji">😢</span>Sad</div>
+      <div class="md" id="v5angry"><span class="emoji">😤</span>Angry</div>
+      <div class="md"><span class="emoji">😐</span>Numb</div>
+    </div>
+  </div>
+  <div class="scene" id="v5c" style="background:var(--p-lilac)">
+    <div class="step" style="font-size:34px;padding:12px 30px">Step 2</div>
+    <div class="hook" style="margin-top:30px"><span class="l">Try a skill that fits,</span><span class="l p">one small step at a time.</span></div>
+    <div id="v5card" style="margin-top:80px;width:760px;border-radius:48px;padding:50px;background:var(--purple);color:#fff;box-shadow:0 30px 70px rgba(106,47,224,.35)">
+      <div style="font-weight:800;font-size:28px;letter-spacing:.08em;text-transform:uppercase;opacity:.9">Emotion regulation</div>
+      <div class="disp" style="font-size:88px;line-height:1;margin-top:14px">Opposite Action</div>
+      <div class="emoji" style="font-size:110px;margin-top:24px">🔄</div>
+      <div style="font-size:40px;line-height:1.3;font-weight:600;margin-top:24px;text-wrap:balance">When anger says yell, try a slow, calm voice instead.</div>
+    </div>
+  </div>
+  <div class="scene" id="v5d" style="background:var(--p-mint)">
+    <div class="step" style="font-size:34px;padding:12px 30px">Step 3</div>
+    <div class="hook" style="margin-top:30px"><span class="l">Watch the small wins</span><span class="l p">add up, day by day.</span></div>
+    <div class="phone" style="margin-top:80px;padding:44px">
+      <div><span class="disp" style="font-size:120px;line-height:1">7 days</span><span style="font-size:40px;color:var(--soft);font-weight:600"> in a row</span></div>
+      <div class="row" style="gap:12px" id="v5fires">
+        <style>.d{flex:1;height:100px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:46px;background:var(--p-blush)}</style>
+        <div class="d emoji">🔥</div><div class="d emoji">🔥</div><div class="d emoji">🔥</div><div class="d emoji">🔥</div><div class="d emoji">🔥</div><div class="d emoji">🔥</div><div class="d emoji">🔥</div>
+      </div>
+      <div class="row" id="v5badge" style="gap:20px;background:var(--p-yellow);border-radius:30px;padding:26px 30px"><span class="emoji" style="font-size:70px">🏅</span><div><div style="font-weight:800;font-size:38px">New badge unlocked</div><div style="font-size:32px;color:var(--soft)">Skill explorer</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="v" id="rx">
+  <div class="scene" id="rxa"><div class="hook" id="rxhook"></div><img src="mascot.png" id="rxbird" style="width:400px;margin-top:80px"></div>
+  <div class="scene" id="rxb">
+    <div class="phone" id="rxchat"><div class="hd"><img src="mascot.png"><div>Chirp<small>● here for you</small></div></div></div>
+    <div id="rxmeter" class="row" style="justify-content:space-between;width:860px;background:#fff;border:3px solid var(--hair);border-radius:40px;padding:26px 40px;margin-top:28px">
+      <span style="font-size:38px;font-weight:700" id="rxlabel"></span>
+      <span class="disp" style="font-size:72px;line-height:1"><span id="rxfrom" style="color:var(--coral-ink)"></span> <span style="color:var(--soft)">→</span> <span id="rxto" style="color:var(--green-ink)"></span></span>
+    </div>
+  </div>
+</section>
+<template id="endtpl">
+  <div class="end">
+    <img class="bird" src="mascot.png">
+    <div class="hook" style="margin-top:30px"><span class="l">Try every part of Chirp</span><span class="l p">free for 14 days.</span></div>
+    <div class="prices"><span class="pill">$4.99 a month</span><span class="pill">or $49.99 a year</span></div>
+    <span class="btn">playchirp.com</span>
+    <div class="fine">Ages 13+. Cancel anytime. Chirp is an educational skills app, not a medical service.</div>
+  </div>
+</template>
+
+<script src="lever.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const anim = (el, ...a) => { el.style.animation = a.join(', '); };
+const IN = (t, d = .5, k = 'pop') => `${k} ${d}s cubic-bezier(.2,.8,.3,1) ${t}s both`;
+const OUT = (t, d = .4, k = 'out') => `${k} ${d}s ease-in ${t}s forwards`;
+function brand(v) { const b = document.createElement('div'); b.className = 'brand'; b.innerHTML = '<div class="logo"><img src="mascot.png">Chirp</div>'; v.prepend(b); }
+function end(v, t) {
+  const e = $('#endtpl').content.firstElementChild.cloneNode(true); v.appendChild(e);
+  anim(e, IN(t, .6, 'slideup'));
+  anim(e.querySelector('.bird'), IN(t + .4, .6, 'popin'), `bob 1.8s ease-in-out ${t + 1}s infinite`);
+  const kids = [...e.children].slice(1);
+  kids.forEach((k, i) => anim(k, IN(t + .6 + i * .25)));
+  anim(e.querySelector('.btn'), IN(t + 1.1), `pulse 1.2s ease-in-out ${t + 1.8}s infinite`);
+}
+function scene(el, tin, tout) { anim(el, IN(tin, .5, 'fade') + (tout ? ', ' + OUT(tout, .4, 'gone') : '')); }
+function chat(box, msgs, t0, h) {
+  const list = document.createElement('div'); list.className = 'msgs'; list.style.height = h + 'px'; box.appendChild(list);
+  let t = t0;
+  for (const m of msgs) {
+    if (m.who === 'you') {
+      const b = document.createElement('div'); b.className = 'bubble me'; b.innerHTML = m.text; list.appendChild(b);
+      anim(b, IN(t, .45, 'grow2')); t += m.wait ?? 1.1;
+    } else {
+      const r = document.createElement('div'); r.className = 'brow';
+      r.innerHTML = `<img src="mascot.png"><div class="bubble bot">${m.step ? `<div style="margin-bottom:10px"><span class="step">${m.step}</span></div>` : ''}${m.text}</div><div class="typing"><i></i><i></i><i></i></div>`;
+      list.appendChild(r);
+      anim(r, IN(t, .4, 'grow2'));
+      anim(r.querySelector('.typing'), IN(t, .2, 'fade'), OUT(t + .8, .15, 'gone'));
+      anim(r.querySelector('.bubble'), IN(t + .85, .35, 'fade'));
+      t += .85 + (m.wait ?? 1.4);
+    }
+  }
+  return t;
+}
+const V = location.hash.slice(1) || 'v1';
+const v = document.getElementById(V.startsWith('r') ? 'rx' : V); v.classList.add('on'); brand(v);
+window.DURATION = 16;
+
+if (V === 'v1') {
+  const a = $('#v1a'); scene(a, 0, 2.2);
+  a.querySelectorAll('.l').forEach((l, i) => anim(l, IN(.2 + i * .5)));
+  const b = $('#v1b'); scene(b, 2.4);
+  anim($('#v1chat'), IN(2.4));
+  const t = chat($('#v1chat'), [
+    { who: 'you', text: 'my best friend left me on read all day 😩', wait: .7 },
+    { who: 'chirp', text: "Oof, that stings. Let's try <b>Check the Facts</b> together.", wait: 1.0 },
+    { who: 'chirp', step: '1 · Name it', text: 'What are you feeling, from 0 to 10?', wait: .5 },
+    { who: 'you', text: 'worried. like a 7', wait: .6 },
+    { who: 'chirp', step: '2 · Just the facts', text: 'What happened? No guesses.', wait: .5 },
+    { who: 'you', text: 'no reply yet. she had a game today', wait: .6 },
+    { who: 'chirp', step: '3 · Does it fit?', text: "Any other reason she's quiet?", wait: .5 },
+    { who: 'you', text: "she's probably just tired 😅", wait: .5 },
+  ], 3.0, 1000);
+  anim($('#v1meter'), IN(t));
+  anim($('#v1three'), IN(t + .5, .6, 'popin'));
+  end(v, t + 2.2); window.DURATION = t + 5.6;
+}
+if (V === 'v2') {
+  const a = $('#v2a'); scene(a, 0, 11.6);
+  a.querySelectorAll('.l').forEach((l, i) => anim(l, IN(.2 + i * .5)));
+  anim($('#v2cap'), IN(1.2));
+  const s = 2;   // breathing cycle: in 4s, hold 2s, out 4s
+  anim($('#v2ball'), IN(s - .6, .6, 'fade'), `grow 4s ease-in-out ${s}s forwards`, `shrink 4s ease-in-out ${s + 6}s forwards`);
+  anim($('#v2ring'), IN(s - .6, .6, 'fade'));
+  anim($('#v2l1'), IN(s, .4, 'fade'), OUT(s + 3.8, .3, 'gone'));
+  anim($('#v2l2'), IN(s + 4.1, .3, 'fade'), OUT(s + 5.8, .3, 'gone'));
+  anim($('#v2l3'), IN(s + 6.1, .3, 'fade'), OUT(s + 9.6, .3, 'gone'));
+  const st = document.createElement('style');
+  st.textContent = '@keyframes grow{from{transform:scale(.55)}to{transform:scale(1.12)}}@keyframes shrink{from{transform:scale(1.12)}to{transform:scale(.55)}}#v2ball{transform:scale(.55)}';
+  document.head.appendChild(st);
+  const b = $('#v2b'); scene(b, 12);
+  b.querySelectorAll('.l').forEach((l, i) => anim(l, IN(12.1 + i * .3)));
+  [...$('#v2tools').children].forEach((c, i) => anim(c, IN(12.8 + i * .18)));
+  anim($('#v2more'), IN(13.7));
+  end(v, 15.6); window.DURATION = 19.5;
+}
+if (V === 'v3') {
+  const a = $('#v3a'); scene(a, 0);
+  a.querySelectorAll('.hook .l').forEach((l, i) => anim(l, IN(.2 + i * .5)));
+  const kids = [...$('#v3links').children].filter(c => c.tagName !== 'STYLE');
+  let t = 1.8;
+  kids.forEach(k => { if (k.classList.contains('ch')) { anim(k, IN(t, .3, 'fade')); t += .3; } else { anim(k, IN(t)); t += 1.15; } });
+  const last = kids[kids.length - 1];
+  anim(last, IN(t - 1.15), `pulse 1s ease-in-out ${t}s 2`);
+  anim($('#v3cap'), IN(t + .3));
+  end(v, t + 3.4); window.DURATION = t + 6.8;
+}
+if (V === 'v4') {
+  const a = $('#v4a'); scene(a, 0);
+  a.querySelectorAll('.hook .l').forEach((l, i) => anim(l, IN(.2 + i * .5)));
+  [...$('#v4roles').children].filter(c => c.tagName !== 'STYLE').forEach((c, i) => anim(c, IN(1.4 + i * .2)));
+  const st = document.createElement('style');
+  st.textContent = '@keyframes sel{to{border-color:var(--purple);border-width:6px;transform:scale(1.04)}}';
+  document.head.appendChild(st);
+  $('#v4sel').style.animation += ', sel .3s ease-out 2.6s forwards';
+  anim($('#v4chat'), IN(3));
+  const t = chat($('#v4chat'), [
+    { who: 'chirp', text: "I'm playing your teacher. Go ahead whenever you're ready.", wait: .9 },
+    { who: 'you', text: 'Could I have until Monday for the essay? I had three tests this week.', wait: .6 },
+    { who: 'chirp', text: "Hmm, why didn't you ask sooner?", wait: .9 },
+    { who: 'you', text: "That's fair. I should have. I'll send a full draft by Monday at 9.", wait: .6 },
+    { who: 'chirp', step: 'Coach tip', text: 'Nice! You asked clearly, stayed calm and offered a plan. ✨', wait: 1.6 },
+  ], 3.6, 720);
+  end(v, t + .6); window.DURATION = t + 4;
+}
+if (V === 'v5') {
+  const a = $('#v5a'); scene(a, 0, 2.8);
+  a.querySelectorAll('.hook .l').forEach((l, i) => anim(l, IN(.2 + i * .5)));
+  anim($('#v5bird'), IN(1, .6, 'popin'), 'bob 1.6s ease-in-out 1.6s infinite');
+  const b = $('#v5b'); anim(b, IN(2.8, .5, 'slideup'), OUT(6.2, .4, 'gone'));
+  [...$('#v5moods').children].filter(c => c.tagName !== 'STYLE').forEach((c, i) => anim(c, IN(3.4 + i * .15)));
+  const st = document.createElement('style');
+  st.textContent = '@keyframes pick{to{border-color:var(--purple);border-width:6px;background:var(--p-lilac);transform:scale(1.05)}}';
+  document.head.appendChild(st);
+  $('#v5angry').style.animation += ', pick .3s ease-out 4.8s forwards';
+  const c = $('#v5c'); anim(c, IN(6.4, .5, 'slideup'), OUT(10, .4, 'gone'));
+  anim($('#v5card'), IN(7.1, .7, 'popin'));
+  const d = $('#v5d'); anim(d, IN(10.2, .5, 'slideup'));
+  [...$('#v5fires').children].filter(c => c.tagName !== 'STYLE').forEach((f, i) => anim(f, IN(11 + i * .15, .4, 'popin')));
+  anim($('#v5badge'), IN(12.3));
+  const tl = chirpLever(v, 14.4, { bg: 'var(--p-yellow)', hook: ["Don't know DBT?", 'You don\'t need to.'],
+    pairs: [["Let's try TIPP, a distress tolerance skill, right now."], [0, "Let's cool your body down fast, starting with cold water."]],
+    flips: [2.3], len: 5.4, cap: 'Chirp talks in everyday words, or DBT terms if you like. Same skills either way.' });
+  end(v, tl); window.DURATION = tl + 3.6;
+}
+
+const REELS = {
+  r1: { bg: 'var(--p-yellow)', hook: ['Big test tomorrow?', 'Make a plan for the panic.'], label: 'Panic level', from: 8, to: 4, msgs: [
+    { who: 'you', text: "big test tomorrow and I'm freaking out. can't focus at all", wait: .7 },
+    { who: 'chirp', text: "That pre-test panic is so real. Let's try <b>Cope Ahead</b> together.", wait: 1.0 },
+    { who: 'chirp', step: '1 · Picture it', text: "Which moment scares you most?", wait: .5 },
+    { who: 'you', text: 'opening the test and my mind going blank', wait: .6 },
+    { who: 'chirp', step: '2 · Plan your move', text: 'If that happens, what could you do first?', wait: .5 },
+    { who: 'you', text: 'skip ahead and breathe slow', wait: .6 },
+    { who: 'chirp', step: '3 · Rehearse it', text: 'Picture yourself doing just that. How is the panic now?', wait: .5 },
+    { who: 'you', text: 'better. maybe a 4 now 🙂', wait: .5 },
+  ]},
+  r2: { bg: 'var(--p-lilac)', hook: ["Everyone's out", "and you're home scrolling?"], label: 'Lonely level', from: 7, to: 4, msgs: [
+    { who: 'you', text: "everyone's at a party and I'm in bed watching their stories 😞", wait: .7 },
+    { who: 'chirp', text: "Ouch, watching from the outside is lonely. Want to try <b>Opposite Action</b>?", wait: 1.0 },
+    { who: 'chirp', step: '1 · Name it', text: "What are you feeling, and what's it urging you to do?", wait: .5 },
+    { who: 'you', text: 'lonely. it wants me to keep scrolling and hide', wait: .6 },
+    { who: 'chirp', step: '2 · Does it help?', text: 'Is more scrolling making you feel less lonely?', wait: .5 },
+    { who: 'you', text: "honestly no, it's making it worse", wait: .6 },
+    { who: 'chirp', step: '3 · Do the opposite', text: 'Then do the opposite. Who could you reach out to right now?', wait: .5 },
+    { who: 'you', text: "texting Maya to call. phone down after 📵", wait: .5 },
+  ]},
+  r3: { bg: 'var(--p-blush)', hook: ['Blew up at your mom?', "Here's how to repair it."], label: 'Guilt level', from: 8, to: 4, msgs: [
+    { who: 'you', text: 'I yelled at my mom and slammed my door. now I feel awful', wait: .7 },
+    { who: 'chirp', text: 'That guilt shows you care. Want to plan a repair with <b>GIVE</b>?', wait: 1.0 },
+    { who: 'chirp', step: 'G · Be gentle', text: "Start soft, with no blaming and no “but you…”", wait: .5 },
+    { who: 'you', text: "“Mom, I'm sorry I yelled at you”", wait: .6 },
+    { who: 'chirp', step: 'I · Be interested', text: 'Then ask about her side, and really listen.', wait: .5 },
+    { who: 'chirp', step: 'V · Validate', text: "Show you get it: “I can see why that was so frustrating.”", wait: .5 },
+    { who: 'chirp', step: 'E · Easy manner', text: 'Keep it relaxed. A small smile goes a long way.', wait: .5 },
+    { who: 'you', text: 'ok, going to talk to her now 🙏', wait: .5 },
+  ]},
+  r4: { bg: 'var(--p-sky)', hook: ['Just got dumped?', "Let's get through today."], label: 'Hurt level', from: 9, to: 6, msgs: [
+    { who: 'you', text: 'they broke up with me over text 💔 I keep rereading it', wait: .7 },
+    { who: 'chirp', text: "I'm so sorry. That really hurts. Want to try <b>Radical Acceptance</b>?", wait: 1.0 },
+    { who: 'chirp', step: "1 · Name what's real", text: "Say it plainly. No “should haves.”", wait: .5 },
+    { who: 'you', text: "it's over. they ended it.", wait: .6 },
+    { who: 'chirp', step: '2 · Soften your body', text: 'Unclench your jaw, drop your shoulders and take one slow breath.', wait: .5 },
+    { who: 'chirp', step: '3 · Say it kindly', text: "Try: “This happened. It hurts, and I can get through today.”", wait: .5 },
+    { who: 'you', text: 'saying that out loud actually helps a little', wait: .6 },
+    { who: 'chirp', text: "You don't have to like it to get through it. Proud of you. 💜", wait: .5 },
+  ]},
+  r5: { bg: 'var(--p-mint)', hook: ['2am and your brain', "won't stop talking?"], label: 'Wired level', from: 8, to: 3, msgs: [
+    { who: 'you', text: "it's 2am and my brain keeps replaying everything I said today", wait: .7 },
+    { who: 'chirp', text: "Late-night thoughts get loud. Let's calm your senses with <b>Self-Soothe</b>.", wait: 1.0 },
+    { who: 'chirp', step: '1 · Touch', text: 'Grab something soft, like a blanket or a hoodie.', wait: .5 },
+    { who: 'you', text: 'got my blanket', wait: .6 },
+    { who: 'chirp', step: '2 · Hear', text: 'Put on a quiet sound, like rain or a slow song.', wait: .5 },
+    { who: 'you', text: 'rain sounds are on', wait: .6 },
+    { who: 'chirp', step: '3 · Breathe', text: 'Now breathe out longer than you breathe in, five times.', wait: .5 },
+    { who: 'you', text: 'ok… feeling way less wired 😌', wait: .5 },
+  ]},
+};
+if (V.startsWith('r')) {
+  const R = REELS[V]; v.style.background = R.bg;
+  const h = $('#rxhook'); h.innerHTML = `<span class="l">${R.hook[0]}</span><span class="l p">${R.hook[1]}</span>`;
+  // fit the hook: biggest size up to 118px where both lines fit 936px
+  let fs = 118; h.style.fontSize = fs + 'px';
+  [...h.children].forEach(l => l.style.display = 'inline-block');
+  while ([...h.children].some(l => l.getBoundingClientRect().width > 936) && fs > 60) { fs -= 2; h.style.fontSize = fs + 'px'; }
+  [...h.children].forEach(l => l.style.display = '');
+  $('#rxlabel').textContent = R.label; $('#rxfrom').textContent = R.from; $('#rxto').textContent = R.to;
+  const a = $('#rxa'); scene(a, 0, 2.2);
+  h.querySelectorAll('.l').forEach((l, i) => anim(l, IN(.2 + i * .5)));
+  anim($('#rxbird'), IN(.9, .6, 'popin'), 'bob 1.6s ease-in-out 1.5s infinite');
+  scene($('#rxb'), 2.4);
+  anim($('#rxchat'), IN(2.4));
+  const t = chat($('#rxchat'), R.msgs, 3.0, 1000);
+  anim($('#rxmeter'), IN(t));
+  anim($('#rxto'), IN(t + .5, .6, 'popin'));
+  end(v, t + 2.2); window.DURATION = t + 5.6;
+}
+</script>
+</body></html>

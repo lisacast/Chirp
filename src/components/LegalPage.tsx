@@ -49,7 +49,7 @@ export default function LegalPage({
             ))}
           </ol>
         </nav>
-        <div className="mx-auto w-full max-w-2xl space-y-6 card p-5 text-[0.95rem] leading-relaxed sm:p-8 lg:mx-0">
+        <div className="mx-auto w-full max-w-2xl space-y-6 card p-5 text-[0.95rem] leading-snug sm:p-8 lg:mx-0">
           <div className="space-y-3 text-base">{intro}</div>
           {sections.map((s, i) => (
             <section

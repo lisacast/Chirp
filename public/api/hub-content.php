@@ -173,7 +173,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
   {
    "file": "chirp-fb-post-gift-socks.png",
    "title": "Gift Chirp vs socks (Dec 3 post)",
-   "caption": "Socks: worn twice, lost in the dryer by February. 🧦\nChirp: skills for big feelings they can use all year. 🐦\n\nWith Gift Chirp, you pay and they simply use it: core DBT skills, 100+ quick tools and a Joy finder for the blah days. Nothing is charged until they open it, every bill comes to you, and you never see their chats.\n\nFor anyone 13 and up: playchirp.com/gift"
+   "caption": "Socks: worn twice, lost in the dryer by February. 🧦\nChirp: skills for big feelings they can use all year. 🐦\n\nGift Chirp is a warm guide for hard days: core DBT skills, 100+ quick tools and a Joy finder for the blah days, in a space that's all their own. Their Chirp starts the day they open it.\n\nFor anyone 13 and up: playchirp.com/gift"
   },
   {
    "file": "chirp-square-01-how-it-works.png",
