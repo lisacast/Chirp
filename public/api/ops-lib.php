@@ -17,6 +17,7 @@ const OPS_SHEET_TABS = [
     'gifts' => 'Gifts and group codes',
     'partners' => 'Partners',
     'pro' => 'Chirp Pro clinicians',
+    'printables' => 'Printable partners',
 ];
 
 function opsTz(): DateTimeZone { return new DateTimeZone('America/Los_Angeles'); }
@@ -462,6 +463,9 @@ function opsSheetRows(string $tab): array
             $rows = [['Started', 'Type', 'Billing contact', 'Email', 'For', 'Plan', 'Codes', 'Joined', 'Billing status']];
             foreach (opsSponsors() as $s) $rows[] = [$d((int) $s['created_at']), ['gift' => 'Gift', 'group' => 'Group (card)', 'invoice' => 'Partner (invoice)'][$s['kind']] ?? $s['kind'], $s['name'], $s['email'], $s['kind'] === 'gift' ? ($s['recipient_name'] ?: 'one person') : $s['group_name'], $s['kind'] === 'invoice' ? 'Invoice' : ($s['plan'] === 'yearly' ? 'Yearly' : 'Monthly'), (int) $s['codes'], (int) $s['joined'], $s['kind'] === 'invoice' ? 'Invoice' : ($s['sub_status'] ?: 'Not started')];
             return $rows;
+        case 'printables':
+            require_once __DIR__ . '/printables-lib.php';
+            return printablesSheetRows();
         case 'partners':
             $rows = [['Partner app', 'Organization', 'Place', 'Preview only', 'Participants added', 'Joined', 'Active last 7 days', 'Minutes practiced (120 days)']];
             foreach (opsPartners() as $p) $rows[] = [$p['name'], $p['parent'], $p['place'], $p['demo'] ? 'Yes' : 'No', $p['added'], $p['joined'], $p['active7'], $p['minutes']];

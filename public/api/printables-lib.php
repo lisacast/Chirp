@@ -10,6 +10,7 @@ require_once __DIR__ . '/site-footer.php';
 require_once __DIR__ . '/pitch-lib.php';
 if (is_file(__DIR__ . '/og-lib.php')) require_once __DIR__ . '/og-lib.php';
 
+const PRINTABLES_PRICING = ['free' => 'Free', 'paid' => 'Paid', 'both' => 'Free and paid'];
 const PRINTABLES_MAX = 100;           // spots on the page
 const PRINTABLES_SENTENCE = 120;      // characters
 const PRINTABLES_ICON_PX = 144;       // stored size (shown at 72x72)
@@ -157,7 +158,7 @@ function printablesPage(): never
     $nonce = base64_encode(random_bytes(12));
     header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; script-src 'nonce-$nonce'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
     $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-    $v = ['shop' => '', 'name' => '', 'email' => '', 'url' => '', 'sentence' => '', 'comments' => ''];
+    $v = ['shop' => '', 'name' => '', 'email' => '', 'url' => '', 'sentence' => '', 'comments' => '', 'pricing' => ''];
     $err = ''; $done = false; $blocked = false;
     $live = printablesLive();
     $full = count($live) >= PRINTABLES_MAX;
@@ -175,6 +176,7 @@ function printablesPage(): never
         elseif ($url === '') $err = 'Please add the full link to your shop, like https://yourshop.com.';
         elseif (mb_strlen($v['sentence']) < 10) $err = 'Please add one short sentence about your printables.';
         elseif (mb_strlen($v['sentence']) > PRINTABLES_SENTENCE) $err = 'Please keep your sentence to ' . PRINTABLES_SENTENCE . ' characters or fewer.';
+        elseif (!isset(PRINTABLES_PRICING[$v['pricing']])) $err = 'Please tell us whether your printables are free, paid or both.';
         elseif (empty($_POST['agree'])) $err = 'Please tick the box to confirm the shop and icon are yours to share.';
         else {
             $host = printablesHost($url);
@@ -200,6 +202,7 @@ function printablesPage(): never
                         'url' => $url,
                         'sentence' => mb_substr(strip_tags($v['sentence']), 0, PRINTABLES_SENTENCE),
                         'comments' => mb_substr(strip_tags($v['comments']), 0, 2000),
+                        'pricing' => $v['pricing'],
                         'log' => [],
                     ];
                     file_put_contents(printablesIconPath($p['id']), $png, LOCK_EX);
@@ -209,7 +212,7 @@ function printablesPage(): never
                     if (function_exists('chirpCount')) chirpCount(['printables_request' => 1]);
                     $base = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'playchirp.com');
                     printablesMail('support@playchirp.com', 'New Printable Partner request: ' . $p['shop'],
-                        "{$p['shop']} would like to be a Printable Partner.\n\nSentence: {$p['sentence']}\nShop: {$p['url']}\nFrom: " . ($p['name'] !== '' ? $p['name'] . ' ' : '') . "<{$p['email']}>\n" . ($p['comments'] !== '' ? "Comments: {$p['comments']}\n" : '') . "\nSee the icon and approve or decline it in Chirp Internal: {$base}/admin?view=printables");
+                        "{$p['shop']} would like to be a Printable Partner.\n\nSentence: {$p['sentence']}\nShop: {$p['url']}\nPrintables: " . PRINTABLES_PRICING[$p['pricing']] . "\nFrom: " . ($p['name'] !== '' ? $p['name'] . ' ' : '') . "<{$p['email']}>\n" . ($p['comments'] !== '' ? "Comments: {$p['comments']}\n" : '') . "\nSee the icon and approve or decline it in Chirp Internal: {$base}/admin?view=printables");
                     printablesMail($p['email'], 'We got your Printable Partner request',
                         'Hi ' . printablesFirst($p['name']) . ",\n\nThanks for sending {$p['shop']} to be a Printable Partner on Chirp. We’ll email you as soon as your shop is on the page.\n\nIf you need to change anything in the meantime, just reply to this email.\n\nLisa, Chirp Support\nhttps://playchirp.com/printables/");
                     $done = true;
@@ -246,6 +249,7 @@ function printablesPage(): never
             . '<label>Link to your shop<input name="url" type="url" required maxlength="300" placeholder="https://" value="' . $h($v['url']) . '" inputmode="url"></label></div>'
             . '<label>One short sentence about your printables<input name="sentence" id="pps" required maxlength="' . PRINTABLES_SENTENCE . '" value="' . $h($v['sentence']) . '" placeholder="Calm-down cards, mood journals and planners for busy weeks.">'
             . '<span class="hint"><span id="ppn">' . (PRINTABLES_SENTENCE - mb_strlen($v['sentence'])) . '</span> characters left</span></label>'
+            . '<fieldset class="price"><legend>Are your printables free, paid or both?</legend><div class="opts">' . implode('', array_map(fn($k, $l) => '<label><input type="radio" name="pricing" value="' . $k . '"' . ($v['pricing'] === $k ? ' checked' : '') . ' required> ' . $l . '</label>', array_keys(PRINTABLES_PRICING), ['Free', 'Paid', 'Both'])) . '</div></fieldset>'
             . '<div class="iconrow"><div class="prev" aria-hidden="true"><img id="ppimg" alt="" width="72" height="72" hidden><span id="ppph">72 × 72</span></div>'
             . '<label class="file">Square icon or logo<input type="file" name="icon" id="ppfile" accept="image/png,image/jpeg,image/webp" required><span class="hint">PNG, JPG or WebP, square, at least 72 × 72 pixels (144 × 144 or larger looks sharpest), up to 3 MB.</span></label></div>'
             . '<div class="two"><label>Your name <span class="opt">(optional)</span><input name="name" maxlength="80" value="' . $h($v['name']) . '" autocomplete="name"></label>'
@@ -304,7 +308,7 @@ function printablesCss(): string
         . 'input,textarea{display:block;width:100%;margin-top:6px;font:inherit;padding:11px 13px;border:2px solid #14121F;border-radius:12px;background:#fff}textarea{resize:vertical}'
         . 'input[type=file]{padding:9px;border-style:dashed}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}'
         . '.iconrow{display:flex;gap:14px;align-items:flex-start}.iconrow .file{flex:1}.prev{flex:0 0 72px;width:72px;height:72px;margin-top:26px;border-radius:12px;background:#F4EEE2;border:2px dashed #E2D6BE;display:grid;place-items:center;font-size:11px;color:#625F6E;overflow:hidden}.prev img{width:72px;height:72px;object-fit:cover}'
-        . '.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px}.check input{width:20px;height:20px;margin:1px 0 0;flex:0 0 20px}'
+        . '.price{border:0;padding:0;margin:0 0 14px}.price legend{font-weight:700;padding:0;margin:0 0 6px}.price .opts{display:flex;gap:10px;flex-wrap:wrap}.price label{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;border:2px solid #14121F;border-radius:12px;padding:9px 16px;cursor:pointer}.price label:has(input:checked){background:#FFF4D6}.price input{width:18px;height:18px;margin:0}.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px}.check input{width:20px;height:20px;margin:1px 0 0;flex:0 0 20px}'
         . '.btn{display:inline-block;background:#FFCD05;color:#14121F;font-weight:800;border:0;border-radius:999px;padding:13px 26px;font-size:16px;text-decoration:none;cursor:pointer}.btn.sm{padding:9px 16px;font-size:15px}'
         . '.bad{color:#B3230C;font-weight:700;margin:0 0 12px}.small{font-size:13px;color:#625F6E;margin:12px 0 0}.hp{position:absolute;left:-9999px}.ok h3{font-size:22px;margin-bottom:8px}.ok p{margin:0 0 10px}'
         . '@media (max-width:760px){.join{grid-template-columns:1fr}.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.lead{font-size:17px}.hero{padding-top:20px}}';
@@ -344,6 +348,7 @@ function printablesAdminPost(): string
         $p['shop'] = mb_substr(strip_tags($shop), 0, 60);
         $p['sentence'] = mb_substr(strip_tags($sentence), 0, PRINTABLES_SENTENCE);
         $p['url'] = $url;
+        if (isset($_POST['pricing'])) $p['pricing'] = isset(PRINTABLES_PRICING[$_POST['pricing']]) ? (string) $_POST['pricing'] : '';
         $p['updated'] = $now;
     }
     if ($do === 'printables_save') { printablesSaveAll($all); return 'Saved.'; }
@@ -414,6 +419,21 @@ function printablesIconData(string $id): string
     return is_file($f) ? 'data:image/png;base64,' . base64_encode((string) file_get_contents($f)) : '';
 }
 
+/** Every submission as spreadsheet rows (Google Sheet tab + CSV download). */
+function printablesSheetRows(): array
+{
+    $status = ['waiting' => 'Waiting', 'live' => 'On the page', 'declined' => 'Declined'];
+    $rows = [['Status', 'Shop', 'Link', 'Sentence', 'Free or paid', 'Name', 'Email', 'Comments', 'Sent', 'Last updated']];
+    $all = printablesAll();
+    usort($all, fn($a, $b) => strcmp((string) ($b['created'] ?? ''), (string) ($a['created'] ?? '')));
+    $d = fn($t) => $t ? date('Y-m-d H:i', is_numeric($t) ? (int) $t : strtotime((string) $t)) : '';
+    foreach ($all as $p) {
+        $rows[] = [$status[$p['status'] ?? ''] ?? ($p['status'] ?? ''), $p['shop'] ?? '', $p['url'] ?? '', $p['sentence'] ?? '',
+            PRINTABLES_PRICING[$p['pricing'] ?? ''] ?? '', $p['name'] ?? '', $p['email'] ?? '', $p['comments'] ?? '', $d($p['created'] ?? ''), $d($p['updated'] ?? '')];
+    }
+    return $rows;
+}
+
 /** The Facebook invitation, ready to copy (owner posts it on the Chirp Page). */
 const PRINTABLES_FB_POST = "Do you make printables? We’d love to meet you. 💛\n\nSo many of you make printables that help: planners, mood journals, calm-down cards, worksheets and gentle reminders that get people through their days.\n\nSo we’re making a Printable Partners page on playchirp.com, with room for 100 printable shops and sites. Each partner gets a spot with their square icon, one sentence about what they make, and a link to their shop. It’s free, with no fees and no catch.\n\nIf that sounds like you, send us your shop here:\n👉 playchirp.com/printables\n\nAnd if you know a printable maker who would love this, please tag them or share this post. 🐦\n\n#printables #printableplanner #etsyshop #smallbusiness #mentalwellness #selfcare";
 
@@ -434,6 +454,7 @@ function printablesAdminView(string $notice): string
     foreach (['waiting' => 'Waiting (' . $c['waiting'] . ')', 'live' => 'On the page (' . $c['live'] . ')', 'declined' => 'Declined (' . $c['declined'] . ')'] as $k => $l) {
         $o .= '<a class="chip" href="/admin?view=printables&amp;tab=' . $k . '"' . ($k === $tab ? ' style="background:#14121f;color:#fff"' : '') . '>' . $h($l) . '</a>';
     }
+    if (function_exists('opsSheetUrl') && isset(OPS_SHEET_TABS['printables'])) $o .= '<a class="chip" href="' . $h(opsSheetUrl('printables', opsSheetToken(true))) . '" download="chirp-printable-partners.csv">Download spreadsheet (CSV)</a>';
     $o .= '<a class="chip" href="#fbpost">Facebook invitation</a><a class="chip" href="/printables/" target="_blank" rel="noopener">Open the page ↗</a></div>';
 
     $list = $tab === 'live' ? printablesLive() : array_values(array_filter(printablesAll(), fn($p) => $p['status'] === $tab));
@@ -444,14 +465,16 @@ function printablesAdminView(string $notice): string
         $o .= '<article class="card" style="margin-top:12px"><div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">'
             . '<img src="' . printablesIconData($p['id']) . '" width="72" height="72" alt="Icon for ' . $h($p['shop']) . '" style="border-radius:12px;border:1px solid var(--hair);flex:0 0 72px">'
             . '<div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">' . $h($p['shop']) . '</h3><div>' . $h($p['sentence']) . '</div>'
-            . '<div class="sub" style="margin-top:6px"><a href="' . $h($p['url']) . '" target="_blank" rel="noopener noreferrer">' . $h($p['url']) . ' ↗</a></div>'
+            . '<div class="sub" style="margin-top:6px"><b>Printables:</b> ' . $h(PRINTABLES_PRICING[$p['pricing'] ?? ''] ?? 'Not asked yet') . '</div>'
+            . '<div class="sub"><a href="' . $h($p['url']) . '" target="_blank" rel="noopener noreferrer">' . $h($p['url']) . ' ↗</a></div>'
             . '<div class="sub">' . ($p['email'] !== '' ? $h(trim($p['name'] . ' <' . $p['email'] . '>')) . ' · sent ' . $h($when) : 'Added by Chirp · ' . $h($when)) . '</div></div></div>';
         if ($p['comments'] !== '') $o .= '<blockquote style="margin:10px 0 0;padding:10px 12px;background:var(--page);border-left:4px solid var(--ink);border-radius:10px;white-space:pre-wrap">' . $h($p['comments']) . '</blockquote>';
         if ($tab !== 'declined') {
-            $o .= '<details style="margin-top:10px"><summary class="sub" style="cursor:pointer">Change the name, sentence or link</summary><form method="post" style="margin-top:8px">' . $csrf . $id . '<input type="hidden" name="do" value="printables_save">'
+            $o .= '<details style="margin-top:10px"><summary class="sub" style="cursor:pointer">Change the name, sentence, link or free/paid</summary><form method="post" style="margin-top:8px">' . $csrf . $id . '<input type="hidden" name="do" value="printables_save">'
                 . '<label>Shop name<input class="field" name="shop" maxlength="60" value="' . $h($p['shop']) . '"></label>'
                 . '<label>Sentence (up to ' . PRINTABLES_SENTENCE . ' characters)<input class="field" name="sentence" maxlength="' . PRINTABLES_SENTENCE . '" value="' . $h($p['sentence']) . '"></label>'
-                . '<label>Shop link<input class="field" name="url" value="' . $h($p['url']) . '"></label><button class="btn ghost sm">Save changes</button></form></details>';
+                . '<label>Shop link<input class="field" name="url" value="' . $h($p['url']) . '"></label>'
+                . '<label>Free or paid<select class="field" name="pricing"><option value="">Not sure</option>' . implode('', array_map(fn($k, $l) => '<option value="' . $k . '"' . (($p['pricing'] ?? '') === $k ? ' selected' : '') . '>' . $l . '</option>', array_keys(PRINTABLES_PRICING), PRINTABLES_PRICING)) . '</select></label><button class="btn ghost sm">Save changes</button></form></details>';
         }
         $o .= '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">';
         if ($tab === 'waiting') {
