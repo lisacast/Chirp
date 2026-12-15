@@ -6,7 +6,7 @@ const OUT = process.argv[2];
 const names = ['', 'chirp-review-program-square', 'chirp-review-program-linkedin'];
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1300, height: 1200 }, deviceScaleFactor: 1 });
+  const p = await b.newPage({ viewport: { width: 1300, height: 1200 }, deviceScaleFactor: 2 });
   await p.goto('file://' + path.join(__dirname, 'posts.html'));
   await p.addScriptTag({ path: A + '/check.js' });
   await p.evaluate(() => document.fonts.ready);

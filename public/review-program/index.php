@@ -13,10 +13,10 @@ header('X-Frame-Options: DENY');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 $title = 'Mental Health Professional Review Program · Chirp';
-$desc = 'Mental health professionals: use Chirp, a DBT skills app, free for three months and share your honest feedback. Places are limited: apply today.';
+$desc = 'Mental health professionals: use Chirp, a DBT skills app, free for three months and share your honest feedback. Places are limited. Apply today.';
 echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . $title . '</title>'
     . '<meta name="description" content="' . $desc . '"><link rel="canonical" href="https://playchirp.com/review-program/"><link rel="icon" href="/chirp-icon-v3.ico">'
-    . '<meta property="og:title" content="Join the Mental Health Professional Review Program"><meta property="og:description" content="' . $desc . '"><meta property="og:image" content="https://playchirp.com/og/chirp-og-review-program.png"><meta property="og:url" content="https://playchirp.com/review-program/"><meta name="twitter:card" content="summary_large_image">'
+    . '<meta property="og:title" content="Join the Mental Health Professional Review Program"><meta property="og:description" content="' . $desc . '"><meta property="og:image" content="https://playchirp.com/og/chirp-og-review-program-2.png"><meta property="og:url" content="https://playchirp.com/review-program/"><meta name="twitter:card" content="summary_large_image">'
     . '<style>*{box-sizing:border-box}body{margin:0;background:#FBF6EC;color:#14121F;font:16px/1.4 Figtree,"Segoe UI",system-ui,sans-serif}'
     . 'header{background:#FBF6EC;border-bottom:1px solid #EFE6D4}header a{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:#14121F;text-decoration:none;max-width:760px;margin:0 auto;padding:12px 16px}'
     . 'main{max-width:760px;margin:0 auto;padding:26px 16px 48px}.k{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0B5E37;margin:0 0 8px}'
