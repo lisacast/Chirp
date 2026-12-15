@@ -126,6 +126,8 @@ function alertsTick(string $source, bool $force = false): array
         alertsSaveState($state); // claim this run before the slower checks
         try { alertsCheck($state); $out['checked'] = true; } catch (Throwable $e) { error_log('Chirp alerts: ' . $e->getMessage()); }
         try { $out['digest'] = digestMaybe($state); } catch (Throwable $e) { error_log('Chirp digest: ' . $e->getMessage()); }
+        // Review program: scheduled emails (review-lib.php).
+        try { if (is_file(__DIR__ . '/review-lib.php')) { require_once __DIR__ . '/review-lib.php'; $out['review_emails'] = reviewTick(); } } catch (Throwable $e) { error_log('Chirp review: ' . $e->getMessage()); }
     }
     alertsSaveState($state);
     if ($lock) { flock($lock, LOCK_UN); fclose($lock); }

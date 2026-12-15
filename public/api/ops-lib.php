@@ -18,6 +18,7 @@ const OPS_SHEET_TABS = [
     'partners' => 'Partners',
     'pro' => 'Chirp Pro clinicians',
     'printables' => 'Printable partners',
+    'review' => 'Review program',
 ];
 
 function opsTz(): DateTimeZone { return new DateTimeZone('America/Los_Angeles'); }
@@ -173,6 +174,7 @@ function opsMembers(array $stripe): array
         if ($label === 'Free trial') $note = 'Trial ends ' . opsDate((int) ($sub['trial_end'] ?? $u['trial_end']), 'M j');
         if ($sub && $sub['cancel_at_end'] && in_array($st, ['trialing', 'active'], true)) $note = 'Cancelled, access ends ' . opsDate($sub['period_end'], 'M j');
         if ($label === 'Paying' && $sub && !$sub['cancel_at_end']) $note = 'Renews ' . opsDate($sub['period_end'], 'M j');
+        if ($comp && function_exists('reviewHasAccess') && reviewHasAccess((string) $u['email'])) $note = 'Review program until ' . reviewShortDate(reviewDates((string) (reviewFindByEmail((string) $u['email'])['start'] ?? ''))['end']);
         if ($covered) $note = trim($note . ' ' . ($u['sp_kind'] === 'gift' ? 'Paid by ' . $u['sp_email'] : 'Code from ' . ($u['sp_group'] ?: $u['sp_name'])));
         $out[] = [
             'id' => (int) $u['id'],
@@ -463,6 +465,9 @@ function opsSheetRows(string $tab): array
             $rows = [['Started', 'Type', 'Billing contact', 'Email', 'For', 'Plan', 'Codes', 'Joined', 'Billing status']];
             foreach (opsSponsors() as $s) $rows[] = [$d((int) $s['created_at']), ['gift' => 'Gift', 'group' => 'Group (card)', 'invoice' => 'Partner (invoice)'][$s['kind']] ?? $s['kind'], $s['name'], $s['email'], $s['kind'] === 'gift' ? ($s['recipient_name'] ?: 'one person') : $s['group_name'], $s['kind'] === 'invoice' ? 'Invoice' : ($s['plan'] === 'yearly' ? 'Yearly' : 'Monthly'), (int) $s['codes'], (int) $s['joined'], $s['kind'] === 'invoice' ? 'Invoice' : ($s['sub_status'] ?: 'Not started')];
             return $rows;
+        case 'review':
+            require_once __DIR__ . '/review-lib.php';
+            return reviewSheetRows();
         case 'printables':
             require_once __DIR__ . '/printables-lib.php';
             return printablesSheetRows();

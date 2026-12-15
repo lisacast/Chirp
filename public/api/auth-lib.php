@@ -96,7 +96,10 @@ function chirpNormEmail(string $e): string
 function chirpIsComp(string $email): bool
 {
     $list = array_map('chirpNormEmail', (array) (chirpSettings()['comp_emails'] ?? []));
-    return in_array(chirpNormEmail($email), $list, true);
+    if (in_array(chirpNormEmail($email), $list, true)) return true;
+    // Mental Health Professional Review Program: free for their three months (review-lib.php).
+    if (is_file(__DIR__ . '/review-lib.php')) { require_once __DIR__ . '/review-lib.php'; return reviewHasAccess($email); }
+    return false;
 }
 
 function chirpHasAccess(array $u): bool
@@ -219,6 +222,8 @@ function chirpCheckoutUrl(array $u, string $plan): string
         $params['customer'] = $u['customer'];
         unset($params['subscription_data']['trial_period_days']);
     } else {
+        // After the review program's free three months, the first plan starts without another trial.
+        if (is_file(__DIR__ . '/review-lib.php')) { require_once __DIR__ . '/review-lib.php'; if (reviewWasReviewer((string) $u['email'])) unset($params['subscription_data']['trial_period_days']); }
         $params['customer_email'] = $u['email'];
     }
     $s = chirpStripe('POST', 'checkout/sessions', $params);

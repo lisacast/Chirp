@@ -14,6 +14,7 @@ const HUB_VIEWS = [
     'payers'   => ['🏥', 'Health plan outreach', 'Leads, drafts and conversations'],
     'partners' => ['🏛️', 'Partners', 'Chirp+ and Pro+ apps'],
     'pro'      => ['🩺', 'Chirp Pro clinicians', 'Therapist accounts'],
+    'review'   => ['📝', 'Review program', 'Professionals reviewing Chirp'],
     'numbers'  => ['📊', 'Numbers', 'Visits, sign-ups and use'],
     'sheet'    => ['📗', 'Business spreadsheet', 'Your auto-updating sheet'],
     'inbox'    => ['📥', 'Support inbox', 'Requests to answer'],
@@ -151,6 +152,7 @@ function hubView(string $view): string {
     if ($view === 'inbox') { require_once __DIR__ . '/support-lib.php'; return supportAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     if ($view === 'alerts') { require_once __DIR__ . '/alerts-lib.php'; return alertsAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     if ($view === 'printables') { require_once __DIR__ . '/printables-lib.php'; return printablesAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
+    if ($view === 'review') { require_once __DIR__ . '/review-lib.php'; return reviewAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     if ($view === 'welcome') { require_once __DIR__ . '/welcome-lib.php'; return welcomeAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     switch ($view) {
         case 'social':

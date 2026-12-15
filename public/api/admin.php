@@ -191,6 +191,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['d
 }
 if (!empty($_SESSION['lead_notice'])) { $GLOBALS['hubNotice'] = $_SESSION['lead_notice']; unset($_SESSION['lead_notice']); }
 if (($_GET['view'] ?? '') === 'payers' && ($_GET['csv'] ?? '') === '1') payersCsv();
+// Review program: list download, then actions (each redirects back so a refresh never repeats it).
+if (($_GET['view'] ?? '') === 'review' && ($_GET['csv'] ?? '') === '1') { require_once __DIR__ . '/review-lib.php'; reviewCsv(); }
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'review_')) {
+    require_once __DIR__ . '/review-lib.php';
+    $_SESSION['review_notice'] = $csrfOk() ? reviewAdminPost() : 'Your session expired. Please try again.';
+    header('Location: /admin?view=review', true, 303);
+    exit;
+}
+if (($_GET['view'] ?? '') === 'review' && isset($_SESSION['review_notice'])) { $GLOBALS['hubNotice'] = (string) $_SESSION['review_notice']; unset($_SESSION['review_notice']); }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'payer_')) {
     if (!$csrfOk()) $GLOBALS['hubNotice'] = 'Your session expired. Please try again.';
     elseif ($_POST['do'] === 'payer_export') $GLOBALS['hubNotice'] = payersExport(array_map('strval', (array) ($_POST['ids'] ?? [])));
