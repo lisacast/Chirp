@@ -365,12 +365,12 @@ function reviewAdminView(string $notice): string
     $order = array_keys(REVIEW_STAGES);
     uasort($people, fn($a, $b) => [array_search($a['stage'], $order, true), -(int) $a['created']] <=> [array_search($b['stage'], $order, true), -(int) $b['created']]);
     $o .= '<h2>People</h2>';
-    if (!$people) $o .= '<p class="sub">Nobody yet. When someone writes to support@ about the program, add them above.</p>';
+    if (!$people) $o .= '<p class="sub">Nobody yet. Requests from the form at playchirp.com/review-program show up here on their own. If someone emails support@ instead, add them above.</p>';
     $o .= '<div class="cards" style="grid-template-columns:minmax(0,1fr)">';
     foreach ($people as $id => $p) {
         [$sl, $sc] = REVIEW_STAGES[$p['stage']] ?? [$p['stage'], '#eee'];
         $o .= '<article class="card person"><div class="acts" style="justify-content:space-between"><div><h3>' . hubH($p['name'] ?: $p['email']) . '</h3>'
-            . '<div class="meta">' . hubH($p['email']) . ($p['role'] ? ' · ' . hubH($p['role']) : '') . ($p['where'] ? ' · heard via ' . hubH($p['where']) : '') . '</div></div>'
+            . '<div class="meta">' . hubH($p['email']) . ($p['role'] ? ' · ' . hubH($p['role']) : '') . (!empty($p['org']) ? ' · ' . hubH($p['org']) : '') . (!empty($p['size']) ? ' · supports ' . hubH($p['size']) . ' a week' : '') . ($p['where'] ? ' · heard via ' . hubH($p['where']) : '') . (($p['source'] ?? '') === 'form' ? ' · asked on the website' : '') . '</div></div>'
             . '<span class="stage" style="background:' . $sc . '">' . hubH($sl) . '</span></div>';
         if (!empty($p['start'])) {
             $d = reviewDates($p['start']);
@@ -431,12 +431,12 @@ function reviewAdminView(string $notice): string
 /** Rows for the CSV download and the Google Sheet tab. The private next-step flag is left out of both. */
 function reviewSheetRows(): array
 {
-    $rows = [['Name', 'Email', 'Their work', 'Heard via', 'Stage', 'Added', 'Agreed to terms', 'Start', 'Month 1 ends', 'Month 2 ends', 'Final form email', 'Free access ends', 'Emails sent', 'Forms answered', 'Days used', 'Chats', 'Minutes', 'Notes']];
+    $rows = [['Name', 'Email', 'Their work', 'Heard via', 'Works at', 'People they support a week', 'Stage', 'Added', 'Agreed to terms', 'Start', 'Month 1 ends', 'Month 2 ends', 'Final form email', 'Free access ends', 'Emails sent', 'Forms answered', 'Days used', 'Chats', 'Minutes', 'Notes']];
     foreach (reviewLoad() as $p) {
         $d = !empty($p['start']) ? reviewDates($p['start']) : array_fill_keys(['start', 'm1', 'm2', 'week', 'end'], '');
         $u = !empty($p['start']) ? reviewUsage($p['email']) : null;
         $sent = array_filter(array_keys($p['sent'] ?? []), fn($k) => $k !== 'terms');
-        $rows[] = [$p['name'], $p['email'], $p['role'], $p['where'], REVIEW_STAGES[$p['stage']][0] ?? $p['stage'], date('Y-m-d', (int) $p['created']), $p['agreed'] ?? '',
+        $rows[] = [$p['name'], $p['email'], $p['role'], $p['where'], $p['org'] ?? '', $p['size'] ?? '', REVIEW_STAGES[$p['stage']][0] ?? $p['stage'], date('Y-m-d', (int) $p['created']), $p['agreed'] ?? '',
             $d['start'], $d['m1'], $d['m2'], $d['week'], $d['end'], count($sent) . ' of 5', count($p['answers'] ?? []) . ' of 3', $u['days'] ?? '', $u['chats'] ?? '', $u['mins'] ?? '', $p['note']];
     }
     return $rows;
@@ -568,4 +568,77 @@ function reviewFormPage(): never
     }
     $o .= '<p class="small">Please don’t include anything that could identify a client or another person.</p><button class="btn">Send my feedback</button></form>';
     $page($meta['title'], $o);
+}
+
+// ------------------------------------------------------------------ public request form (playchirp.com/review-program)
+
+const REVIEW_ROLES = ['Therapist or counselor', 'Social worker', 'Psychologist', 'Psychiatrist or psychiatric nurse', 'School counselor', 'Peer support specialist', 'Case manager', 'Student or intern', 'Other helping role'];
+const REVIEW_SIZES = ['1 to 10', '11 to 25', '26 to 50', 'More than 50', 'I don’t work directly with people right now'];
+
+/**
+ * Handles a request to join from the public page. Returns ['state' => 'form'|'sent'|'error', 'msg' => ..., 'v' => values].
+ * A request only adds the person as "Interested" in Chirp Internal and tells support@; nobody gets access from it.
+ */
+function reviewApplyHandle(): array
+{
+    $v = ['name' => '', 'email' => '', 'org' => '', 'role' => '', 'size' => ''];
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') return ['state' => 'form', 'msg' => '', 'v' => $v];
+    $clean = fn($k, $max = 120) => trim(mb_substr(preg_replace('/\s+/u', ' ', strip_tags((string) ($_POST[$k] ?? ''))) ?? '', 0, $max));
+    foreach (array_keys($v) as $k) $v[$k] = $clean($k);
+    $v['email'] = strtolower($v['email']);
+    if (trim((string) ($_POST['website'] ?? '')) !== '') return ['state' => 'sent', 'msg' => '', 'v' => $v]; // bots fill the hidden field
+    require_once __DIR__ . '/metrics-lib.php';
+    if (function_exists('chirpThrottle') && chirpThrottle('reviewapply', 4)) return ['state' => 'error', 'msg' => 'Too many tries. Please wait a minute and try again.', 'v' => $v];
+    if ($v['name'] === '' || $v['org'] === '') return ['state' => 'error', 'msg' => 'Please fill in your name and where you work.', 'v' => $v];
+    if (!filter_var($v['email'], FILTER_VALIDATE_EMAIL)) return ['state' => 'error', 'msg' => 'Please check your email address.', 'v' => $v];
+    if (!in_array($v['role'], REVIEW_ROLES, true)) return ['state' => 'error', 'msg' => 'Please choose your role.', 'v' => $v];
+    if (!in_array($v['size'], REVIEW_SIZES, true)) return ['state' => 'error', 'msg' => 'Please choose how many people you support.', 'v' => $v];
+    if (is_file(__DIR__ . '/pitch-lib.php')) {
+        require_once __DIR__ . '/pitch-lib.php';
+        if (($why = pitchCheck($v['name'] . "\n" . $v['org'], $v['email'], false, true)) !== '') {
+            pitchLog('Review program form', $v['name'], $v['email'], $why, $v['org'], ['role' => $v['role']]);
+            return ['state' => 'sent', 'msg' => '', 'v' => $v];
+        }
+    }
+    $people = reviewLoad();
+    $dupe = false;
+    foreach ($people as $p) if ($p['email'] === $v['email']) { $dupe = true; break; }
+    if (!$dupe) {
+        $id = bin2hex(random_bytes(5));
+        $people[$id] = ['id' => $id, 'name' => $v['name'], 'email' => $v['email'], 'role' => $v['role'], 'where' => '', 'org' => $v['org'], 'size' => $v['size'], 'source' => 'form',
+            'note' => '', 'stage' => 'interested', 'created' => time(), 'token' => bin2hex(random_bytes(16)), 'sent' => [], 'answers' => [], 'log' => [[time(), 'Asked to join on the website']]];
+        reviewSave($people);
+    }
+    require_once __DIR__ . '/alerts-lib.php';
+    alertsMail('support@playchirp.com', 'Review program request: ' . $v['name'] . ($dupe ? ' (asked again)' : ''),
+        $v['name'] . ' asked to join the Mental Health Professional Review Program' . ($dupe ? ' again (they were already on your list)' : '') . ".\n\n"
+        . "Email: {$v['email']}\nWorks at: {$v['org']}\nRole: {$v['role']}\nPeople they support in a typical week: {$v['size']}\n\n"
+        . 'Nobody gets in until you say so. To send the terms, open Chirp Internal > Review program: ' . reviewBase() . '/admin?view=review');
+    return ['state' => 'sent', 'msg' => '', 'v' => $v];
+}
+
+/** The request form (or thank-you) for the public page. */
+function reviewApplyHtml(array $r): string
+{
+    $x = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
+    if ($r['state'] === 'sent') {
+        $first = reviewFirst(['name' => $r['v']['name']]);
+        return '<section class="card ask" id="join" role="status"><h2>Thank you' . ($first !== 'there' ? ', ' . $x($first) : '') . '</h2><p>We’ve got your request. If there’s a place for you in the program, we’ll email you the terms and all the details you need.</p><p class="small" style="margin:0">Have a question in the meantime? Email us anytime at support@playchirp.com and we’ll help.</p></section>';
+    }
+    $v = $r['v'];
+    $opts = function (array $list, string $cur, string $ph) use ($x): string {
+        $o = '<option value="">' . $x($ph) . '</option>';
+        foreach ($list as $l) $o .= '<option' . ($l === $cur ? ' selected' : '') . '>' . $x($l) . '</option>';
+        return $o;
+    };
+    return '<section class="card ask" id="join"><h2>Ask to join</h2><p class="small">Just five quick questions about you and the work you do. It takes about a minute.</p>'
+        . ($r['state'] === 'error' ? '<p class="err" role="alert">' . $x($r['msg']) . '</p>' : '')
+        . '<form method="post" action="/review-program/#join" class="f">'
+        . '<label>Your name<input type="text" name="name" required maxlength="80" autocomplete="name" value="' . $x($v['name']) . '"></label>'
+        . '<label>Email<input type="email" name="email" required maxlength="120" autocomplete="email" value="' . $x($v['email']) . '"></label>'
+        . '<label>Where you work<input type="text" name="org" required maxlength="120" autocomplete="organization" placeholder="Clinic, practice, school or agency" value="' . $x($v['org']) . '"></label>'
+        . '<label>Your role<select name="role" required>' . $opts(REVIEW_ROLES, $v['role'], 'Choose one') . '</select></label>'
+        . '<label>How many people do you support each week?<select name="size" required>' . $opts(REVIEW_SIZES, $v['size'], 'Choose one') . '</select></label>'
+        . '<label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
+        . '<button class="btn" type="submit">Send my request</button></form></section>';
 }
