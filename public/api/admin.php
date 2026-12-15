@@ -200,6 +200,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['d
     exit;
 }
 if (($_GET['view'] ?? '') === 'review' && isset($_SESSION['review_notice'])) { $GLOBALS['hubNotice'] = (string) $_SESSION['review_notice']; unset($_SESSION['review_notice']); }
+// Free-month codes: list download, then actions.
+if (($_GET['view'] ?? '') === 'freemonth' && ($_GET['csv'] ?? '') === '1') { require_once __DIR__ . '/freemonth-lib.php'; fmCsv(); }
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'fm_')) {
+    require_once __DIR__ . '/freemonth-lib.php';
+    $_SESSION['fm_notice'] = $csrfOk() ? fmAdminPost() : 'Your session expired. Please try again.';
+    header('Location: /admin?view=freemonth', true, 303);
+    exit;
+}
+if (($_GET['view'] ?? '') === 'freemonth' && isset($_SESSION['fm_notice'])) { $GLOBALS['hubNotice'] = (string) $_SESSION['fm_notice']; unset($_SESSION['fm_notice']); }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'payer_')) {
     if (!$csrfOk()) $GLOBALS['hubNotice'] = 'Your session expired. Please try again.';
     elseif ($_POST['do'] === 'payer_export') $GLOBALS['hubNotice'] = payersExport(array_map('strval', (array) ($_POST['ids'] ?? [])));

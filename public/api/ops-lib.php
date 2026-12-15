@@ -19,6 +19,7 @@ const OPS_SHEET_TABS = [
     'pro' => 'Chirp Pro clinicians',
     'printables' => 'Printable partners',
     'review' => 'Review program',
+    'freemonth' => 'Free-month codes',
 ];
 
 function opsTz(): DateTimeZone { return new DateTimeZone('America/Los_Angeles'); }
@@ -175,6 +176,7 @@ function opsMembers(array $stripe): array
         if ($sub && $sub['cancel_at_end'] && in_array($st, ['trialing', 'active'], true)) $note = 'Cancelled, access ends ' . opsDate($sub['period_end'], 'M j');
         if ($label === 'Paying' && $sub && !$sub['cancel_at_end']) $note = 'Renews ' . opsDate($sub['period_end'], 'M j');
         if ($comp && function_exists('reviewHasAccess') && reviewHasAccess((string) $u['email'])) $note = 'Review program until ' . reviewShortDate(reviewDates((string) (reviewFindByEmail((string) $u['email'])['start'] ?? ''))['end']);
+        if ($comp && is_file(__DIR__ . '/freemonth-lib.php')) { require_once __DIR__ . '/freemonth-lib.php'; if (fmHasAccess((string) $u['email'])) $note = 'Free-month code until ' . fmShort(fmEnd((string) (fmByEmail((string) $u['email'])['start'] ?? ''))); }
         if ($covered) $note = trim($note . ' ' . ($u['sp_kind'] === 'gift' ? 'Paid by ' . $u['sp_email'] : 'Code from ' . ($u['sp_group'] ?: $u['sp_name'])));
         $out[] = [
             'id' => (int) $u['id'],
@@ -468,6 +470,9 @@ function opsSheetRows(string $tab): array
         case 'review':
             require_once __DIR__ . '/review-lib.php';
             return reviewSheetRows();
+        case 'freemonth':
+            require_once __DIR__ . '/freemonth-lib.php';
+            return fmRows();
         case 'printables':
             require_once __DIR__ . '/printables-lib.php';
             return printablesSheetRows();

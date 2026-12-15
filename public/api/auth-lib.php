@@ -98,7 +98,9 @@ function chirpIsComp(string $email): bool
     $list = array_map('chirpNormEmail', (array) (chirpSettings()['comp_emails'] ?? []));
     if (in_array(chirpNormEmail($email), $list, true)) return true;
     // Mental Health Professional Review Program: free for their three months (review-lib.php).
-    if (is_file(__DIR__ . '/review-lib.php')) { require_once __DIR__ . '/review-lib.php'; return reviewHasAccess($email); }
+    if (is_file(__DIR__ . '/review-lib.php')) { require_once __DIR__ . '/review-lib.php'; if (reviewHasAccess($email)) return true; }
+    // Free-month codes: free for their one month (freemonth-lib.php).
+    if (is_file(__DIR__ . '/freemonth-lib.php')) { require_once __DIR__ . '/freemonth-lib.php'; if (fmHasAccess($email)) return true; }
     return false;
 }
 
@@ -224,6 +226,8 @@ function chirpCheckoutUrl(array $u, string $plan): string
     } else {
         // After the review program's free three months, the first plan starts without another trial.
         if (is_file(__DIR__ . '/review-lib.php')) { require_once __DIR__ . '/review-lib.php'; if (reviewWasReviewer((string) $u['email'])) unset($params['subscription_data']['trial_period_days']); }
+        // Same after a free-month code.
+        if (is_file(__DIR__ . '/freemonth-lib.php')) { require_once __DIR__ . '/freemonth-lib.php'; if (fmWasUsed((string) $u['email']) && !fmHasAccess((string) $u['email'])) unset($params['subscription_data']['trial_period_days']); }
         $params['customer_email'] = $u['email'];
     }
     $s = chirpStripe('POST', 'checkout/sessions', $params);
