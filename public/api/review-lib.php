@@ -365,12 +365,12 @@ function reviewAdminView(string $notice): string
     $order = array_keys(REVIEW_STAGES);
     uasort($people, fn($a, $b) => [array_search($a['stage'], $order, true), -(int) $a['created']] <=> [array_search($b['stage'], $order, true), -(int) $b['created']]);
     $o .= '<h2>People</h2>';
-    if (!$people) $o .= '<p class="sub">Nobody yet. Requests from the form at playchirp.com/review-program show up here on their own. If someone emails support@ instead, add them above.</p>';
+    if (!$people) $o .= '<p class="sub">Nobody yet. Applications from playchirp.com/review-program show up here on their own. If someone emails support@ instead, add them above.</p>';
     $o .= '<div class="cards" style="grid-template-columns:minmax(0,1fr)">';
     foreach ($people as $id => $p) {
         [$sl, $sc] = REVIEW_STAGES[$p['stage']] ?? [$p['stage'], '#eee'];
         $o .= '<article class="card person"><div class="acts" style="justify-content:space-between"><div><h3>' . hubH($p['name'] ?: $p['email']) . '</h3>'
-            . '<div class="meta">' . hubH($p['email']) . ($p['role'] ? ' · ' . hubH($p['role']) : '') . (!empty($p['org']) ? ' · ' . hubH($p['org']) : '') . (!empty($p['size']) ? ' · supports ' . hubH($p['size']) . ' a week' : '') . ($p['where'] ? ' · heard via ' . hubH($p['where']) : '') . (($p['source'] ?? '') === 'form' ? ' · asked on the website' : '') . '</div></div>'
+            . '<div class="meta">' . hubH($p['email']) . ($p['role'] ? ' · ' . hubH($p['role']) : '') . (!empty($p['org']) ? ' · ' . hubH($p['org']) : '') . (!empty($p['size']) ? ' · supports ' . hubH($p['size']) . ' a week' : '') . ($p['where'] ? ' · heard via ' . hubH($p['where']) : '') . (($p['source'] ?? '') === 'form' ? ' · applied on the website' : '') . '</div></div>'
             . '<span class="stage" style="background:' . $sc . '">' . hubH($sl) . '</span></div>';
         if (!empty($p['start'])) {
             $d = reviewDates($p['start']);
@@ -606,12 +606,12 @@ function reviewApplyHandle(): array
     if (!$dupe) {
         $id = bin2hex(random_bytes(5));
         $people[$id] = ['id' => $id, 'name' => $v['name'], 'email' => $v['email'], 'role' => $v['role'], 'where' => '', 'org' => $v['org'], 'size' => $v['size'], 'source' => 'form',
-            'note' => '', 'stage' => 'interested', 'created' => time(), 'token' => bin2hex(random_bytes(16)), 'sent' => [], 'answers' => [], 'log' => [[time(), 'Asked to join on the website']]];
+            'note' => '', 'stage' => 'interested', 'created' => time(), 'token' => bin2hex(random_bytes(16)), 'sent' => [], 'answers' => [], 'log' => [[time(), 'Applied on the website']]];
         reviewSave($people);
     }
     require_once __DIR__ . '/alerts-lib.php';
-    alertsMail('support@playchirp.com', 'Review program request: ' . $v['name'] . ($dupe ? ' (asked again)' : ''),
-        $v['name'] . ' asked to join the Mental Health Professional Review Program' . ($dupe ? ' again (they were already on your list)' : '') . ".\n\n"
+    alertsMail('support@playchirp.com', 'Review program application: ' . $v['name'] . ($dupe ? ' (applied again)' : ''),
+        $v['name'] . ' applied to join the Mental Health Professional Review Program' . ($dupe ? ' again (they were already on your list)' : '') . ".\n\n"
         . "Email: {$v['email']}\nWorks at: {$v['org']}\nRole: {$v['role']}\nPeople they support in a typical week: {$v['size']}\n\n"
         . 'Nobody gets in until you say so. To send the terms, open Chirp Internal > Review program: ' . reviewBase() . '/admin?view=review');
     return ['state' => 'sent', 'msg' => '', 'v' => $v];
@@ -623,7 +623,7 @@ function reviewApplyHtml(array $r): string
     $x = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
     if ($r['state'] === 'sent') {
         $first = reviewFirst(['name' => $r['v']['name']]);
-        return '<section class="card ask" id="join" role="status"><h2>Thank you' . ($first !== 'there' ? ', ' . $x($first) : '') . '</h2><p>We’ve got your request. If there’s a place for you in the program, we’ll email you the terms and all the details you need.</p><p class="small" style="margin:0">Have a question in the meantime? Email us anytime at support@playchirp.com and we’ll help.</p></section>';
+        return '<section class="card ask" id="join" role="status"><h2>Thank you' . ($first !== 'there' ? ', ' . $x($first) : '') . '</h2><p>We’ve got your application. We’ll review it and be in touch by email with the next steps.</p><p class="small" style="margin:0">Have a question in the meantime? Email us anytime at support@playchirp.com and we’ll help.</p></section>';
     }
     $v = $r['v'];
     $opts = function (array $list, string $cur, string $ph) use ($x): string {
@@ -631,7 +631,7 @@ function reviewApplyHtml(array $r): string
         foreach ($list as $l) $o .= '<option' . ($l === $cur ? ' selected' : '') . '>' . $x($l) . '</option>';
         return $o;
     };
-    return '<section class="card ask" id="join"><h2>Ask to join</h2><p class="small">Just five quick questions about you and the work you do. It takes about a minute.</p>'
+    return '<section class="card ask" id="join"><h2>Apply to join</h2><p class="small">Just five quick questions about you and the work you do. It takes about a minute.</p>'
         . ($r['state'] === 'error' ? '<p class="err" role="alert">' . $x($r['msg']) . '</p>' : '')
         . '<form method="post" action="/review-program/#join" class="f">'
         . '<label>Your name<input type="text" name="name" required maxlength="80" autocomplete="name" value="' . $x($v['name']) . '"></label>'
@@ -640,5 +640,5 @@ function reviewApplyHtml(array $r): string
         . '<label>Your role<select name="role" required>' . $opts(REVIEW_ROLES, $v['role'], 'Choose one') . '</select></label>'
         . '<label>How many people do you support each week?<select name="size" required>' . $opts(REVIEW_SIZES, $v['size'], 'Choose one') . '</select></label>'
         . '<label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
-        . '<button class="btn" type="submit">Send my request</button></form></section>';
+        . '<button class="btn" type="submit">Send my application</button></form></section>';
 }
