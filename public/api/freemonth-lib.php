@@ -211,6 +211,43 @@ function fmRedeem(string $code, string $email, string $pass): array
     }
 }
 
+// ------------------------------------------------------------------ requests (people ask for a code on /free-month)
+
+function fmReqFile(): string { return chirpDataDir() . '/free-month-requests.json'; }
+function fmReqLoad(): array
+{
+    $f = fmReqFile();
+    if (!is_file($f)) return [];
+    $d = json_decode((string) file_get_contents($f), true);
+    return is_array($d['requests'] ?? null) ? $d['requests'] : [];
+}
+function fmReqSave(array $r): void
+{
+    $f = fmReqFile();
+    file_put_contents($f . '.tmp', json_encode(['requests' => $r], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+    @chmod($f . '.tmp', 0600);
+    rename($f . '.tmp', $f);
+}
+
+const FM_GIFT_PS = 'P.S. You can also gift Chirp to someone for $4.99 a month at playchirp.com/gift.';
+
+function fmMail(string $to, string $subject, string $text): bool
+{
+    require_once __DIR__ . '/alerts-lib.php';
+    require_once __DIR__ . '/review-lib.php'; // shared warm HTML email layout
+    $html = str_replace('because you joined the ' . htmlspecialchars(reviewContent()['name'], ENT_QUOTES, 'UTF-8'), 'because you asked about a free month of Chirp', reviewEmailHtml($subject, $text));
+    return alertsMail($to, $subject, $text, $html);
+}
+
+/** Email someone their code. */
+function fmCodeEmail(string $to, string $name, string $code): bool
+{
+    $first = (preg_split('/\s+/', trim($name)) ?: [''])[0] ?: 'there';
+    $text = "Hi {$first},\n\nHere’s your free month of Chirp. Your code is:\n\n{$code}\n\nTo start, open this link, make your account with your own password, and you’re in:\n" . fmBase() . '/free-month/?code=' . rawurlencode($code)
+        . "\n\nThe code works once, so it’s all yours. There’s no card and nothing to cancel. Your month starts the day you use it.\n\nIf Chirp helps, we’d love for you to tell people about it.\n\nLisa, Chirp Support\n\n" . FM_GIFT_PS;
+    return fmMail($to, 'Your free month of Chirp', $text);
+}
+
 function fmPage(): never
 {
     header('Cache-Control: no-store');
@@ -222,20 +259,48 @@ function fmPage(): never
     $x = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
     $page = function (string $title, string $inner) use ($x): never {
         echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' . $x($title) . ' · Chirp</title><link rel="icon" href="/chirp-icon-v3.ico"><style>'
-            . '*{box-sizing:border-box}body{margin:0;background:#EEF4FF;color:#14121F;font:16px/1.35 Figtree,"Segoe UI",system-ui,sans-serif}main{max-width:480px;margin:0 auto;padding:16px 16px 40px}'
-            . '.top{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:#14121F;text-decoration:none;margin-bottom:12px}h1{font-size:28px;line-height:1.2;margin:0 0 6px}.lead{margin:0 0 14px;color:#3D3A48}'
-            . '.card{background:#fff;border:1px solid #DCE6F7;border-radius:20px;padding:18px}label{display:block;font-weight:700;margin:0 0 12px}'
+            . '*{box-sizing:border-box}body{margin:0;background:#EEF4FF;color:#14121F;font:16px/1.35 Figtree,"Segoe UI",system-ui,sans-serif}main{max-width:480px;margin:0 auto;padding:16px 16px 36px}'
+            . '.top{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:#14121F;text-decoration:none;margin-bottom:10px}h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:20px;line-height:1.2;margin:0 0 10px}.lead{margin:0 0 12px;color:#3D3A48}'
+            . '.card{background:#fff;border:1px solid #DCE6F7;border-radius:20px;padding:18px;margin-bottom:12px}label{display:block;font-weight:700;margin:0 0 12px}.opt{font-weight:500;color:#5E5B6A}'
             . 'input[type=text],input[type=email],input[type=password]{display:block;width:100%;font:inherit;padding:11px 13px;border:2px solid #14121F;border-radius:12px;background:#fff;margin-top:5px}#code{text-transform:uppercase;letter-spacing:.06em;font-weight:800}'
             . '.tick{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.3}.tick input{margin-top:2px;width:18px;height:18px;flex:none}a{color:#14121F}'
-            . '.btn{display:block;width:100%;background:#FFCD05;color:#14121F;font-weight:800;border:0;border-radius:12px;padding:13px 20px;font-size:17px;cursor:pointer;margin-top:6px}.small{font-size:14px;color:#5E5B6A}.err{background:#FFEDE8;border-radius:14px;padding:11px 14px;margin-bottom:12px;font-weight:700}'
-            . '.facts{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:4px}.facts li:before{content:"✓ ";color:#2563EB;font-weight:800}</style></head><body><main>'
-            . '<a class="top" href="/"><img src="/mascot-128.png" width="34" height="34" alt="">Chirp</a>' . $inner . '</main></body></html>';
+            . '.btn{display:block;width:100%;background:#FFCD05;color:#14121F;font-weight:800;border:0;border-radius:12px;padding:13px 20px;font-size:17px;cursor:pointer;margin-top:6px}.small{font-size:14px;color:#5E5B6A}.err{background:#FFEDE8;border-radius:14px;padding:11px 14px;margin-bottom:12px;font-weight:700}.ok{background:#E3F6EC;border-radius:14px;padding:12px 14px;margin-bottom:12px}'
+            . '.facts{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:4px}.facts li:before{content:"✓ ";color:#2563EB;font-weight:800}details.card summary{cursor:pointer;font-weight:800;font-size:18px}details[open] summary{margin-bottom:12px}'
+            . '.gift{background:#FFF6DC;border-radius:16px;padding:14px 16px;margin-top:14px}.gift b{display:block;margin-bottom:2px}</style></head><body><main>'
+            . '<a class="top" href="/"><img src="/mascot-128.png" width="34" height="34" alt="">Chirp</a>' . $inner
+            . '<div class="gift"><b>Oh, and you can also gift Chirp 🎁</b>Give someone you care about a space that’s all their own, for $4.99 a month. It’s quick to set up at <a href="/gift/">playchirp.com/gift</a>.</div>'
+            . '<p class="small">Chirp is a skills practice app, not therapy or a medical service. In crisis, call or text 988 (US).</p></main></body></html>';
         exit;
     };
-    $in = ['code' => (string) ($_GET['code'] ?? ''), 'email' => ''];
-    $err = '';
-    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-        $in = ['code' => (string) ($_POST['code'] ?? ''), 'email' => trim((string) ($_POST['email'] ?? ''))];
+    $in = ['code' => (string) ($_GET['code'] ?? ''), 'email' => '', 'name' => '', 'links' => '', 'remail' => ''];
+    $err = ''; $rerr = ''; $done = '';
+    $form = (string) ($_POST['form'] ?? '');
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $form === 'request') {
+        $in['name'] = trim(mb_substr(strip_tags((string) ($_POST['name'] ?? '')), 0, 80));
+        $in['remail'] = trim((string) ($_POST['remail'] ?? ''));
+        $in['links'] = trim(mb_substr(strip_tags((string) ($_POST['links'] ?? '')), 0, 600));
+        $em = chirpNormEmail($in['remail']);
+        if ((string) ($_POST['website'] ?? '') !== '') $done = 'thanks'; // bot trap
+        elseif (chirpThrottle('freemonthreq', 5)) $rerr = 'Too many tries. Please wait a minute and try again.';
+        elseif ($in['name'] === '') $rerr = 'Please tell us your name.';
+        elseif (!filter_var($em, FILTER_VALIDATE_EMAIL) || strlen($em) > 200) $rerr = 'Please enter a valid email address.';
+        elseif (empty($_POST['age13'])) $rerr = 'Chirp is for people 13 and older.';
+        else {
+            $reqs = fmReqLoad();
+            $dupe = false;
+            foreach ($reqs as $r) if ($r['email'] === $em) $dupe = true;
+            if (!$dupe) {
+                $id = bin2hex(random_bytes(5));
+                $reqs[$id] = ['id' => $id, 'name' => $in['name'], 'email' => $em, 'links' => $in['links'], 'at' => time(), 'state' => 'new', 'fit' => '', 'note' => ''];
+                fmReqSave($reqs);
+                $first = (preg_split('/\s+/', $in['name']) ?: [''])[0] ?: 'there';
+                fmMail($em, 'We got your request for a free month of Chirp', "Hi {$first},\n\nThanks for asking about a free month of Chirp. We got your request.\n\nCodes are limited, and we send them out as they’re available. If one is set aside for you, it will come to this email address from Chirp Support.\n\nLisa, Chirp Support\n\n" . FM_GIFT_PS);
+            }
+            $done = 'thanks';
+        }
+    }
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $form === 'redeem') {
+        $in['code'] = (string) ($_POST['code'] ?? ''); $in['email'] = trim((string) ($_POST['email'] ?? ''));
         $pass = (string) ($_POST['password'] ?? '');
         if (chirpThrottle('freemonth', 8)) $err = 'Too many tries. Please wait a minute and try again.';
         elseif (fmNorm($in['code']) === '') $err = 'Please type your code.';
@@ -246,24 +311,33 @@ function fmPage(): never
         else {
             $r = fmRedeem($in['code'], $in['email'], $pass);
             if (isset($r['error'])) $err = $r['error'];
-            else {
-                chirpStartSession((int) $r['user']['id']);
-                header('Location: /lobby/?welcome=1', true, 303);
-                exit;
-            }
+            else { chirpStartSession((int) $r['user']['id']); header('Location: /lobby/?welcome=1', true, 303); exit; }
         }
     }
-    $o = '<h1>Your free month of Chirp</h1><p class="lead">Type the code you were given and make your account. That’s it.</p>'
-        . '<ul class="facts"><li>One full month, every part of Chirp</li><li>No card needed, nothing to cancel</li><li>When it ends, pick a plan or let it go</li></ul>';
+    $hasCode = $in['code'] !== '' || $form === 'redeem';
+    $o = '<h1>A free month of Chirp</h1><ul class="facts"><li>Every part of Chirp for a whole month</li><li>No card needed, nothing to cancel</li><li>Codes are limited, one per person</li></ul>';
+    // Request a code
+    if ($done === 'thanks') {
+        $o .= '<div class="card"><h2>Thank you, request received</h2><p style="margin:0">We’ve sent a note to your email. Codes are limited, and if one is set aside for you, it will come from Chirp Support.</p></div>';
+    } elseif (!$hasCode) {
+        $o .= '<form method="post" action="/free-month/" class="card"><input type="hidden" name="form" value="request"><h2>Request your code</h2>';
+        if ($rerr !== '') $o .= '<p class="err" role="alert">' . $x($rerr) . '</p>';
+        $o .= '<label for="name">Your name<input type="text" id="name" name="name" required maxlength="80" autocomplete="name" value="' . $x($in['name']) . '"></label>'
+            . '<label for="remail">Email<input type="email" id="remail" name="remail" required maxlength="200" autocomplete="email" value="' . $x($in['remail']) . '"></label>'
+            . '<label for="links">Where do you share online? <span class="opt">(optional: links or handles)</span><input type="text" id="links" name="links" maxlength="600" placeholder="e.g. @yourname or your blog" value="' . $x($in['links']) . '"></label>'
+            . '<div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>'
+            . '<label class="tick"><input type="checkbox" name="age13" value="1" required> I am 13 or older.</label><button class="btn">Request my free month</button></form>';
+    }
+    // Use a code
+    $o .= '<details class="card"' . ($hasCode ? ' open' : '') . '><summary>Already have a code?</summary>';
     if ($err !== '') $o .= '<p class="err" role="alert">' . $x($err) . '</p>';
-    $o .= '<form method="post" action="/free-month/" class="card" autocomplete="on">'
+    $o .= '<form method="post" action="/free-month/" autocomplete="on"><input type="hidden" name="form" value="redeem">'
         . '<label for="code">Your code<input type="text" id="code" name="code" required maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="CHIRP-XXXXXXX" value="' . $x($in['code']) . '"></label>'
         . '<label for="email">Email<input type="email" id="email" name="email" required maxlength="200" autocomplete="email" value="' . $x($in['email']) . '"></label>'
         . '<label for="password">Choose a password<input type="password" id="password" name="password" required minlength="8" maxlength="200" autocomplete="new-password"></label>'
         . '<label class="tick"><input type="checkbox" name="age13" value="1" required> I am 13 or older.</label>'
         . '<label class="tick"><input type="checkbox" name="terms" value="1" required> <span>I agree to the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>'
-        . '<button class="btn">Start my free month</button></form>'
-        . '<p class="small">Each code works once, for one person. Already have a Chirp account? Use the same email and password. Chirp is a skills practice app, not therapy or a medical service. In crisis, call or text 988 (US).</p>';
+        . '<button class="btn">Start my free month</button></form><p class="small" style="margin:10px 0 0">Each code works once. Already have a Chirp account? Use the same email and password. When the month ends, Chirp only continues if you choose a plan.</p></details>';
     $page('Your free month', $o);
 }
 
@@ -306,6 +380,27 @@ function fmAdminPost(): string
             $codes[$c]['void'] = $do === 'fm_void';
             fmSave($codes);
             return $do === 'fm_void' ? "{$c} is switched off." . (!empty($codes[$c]['start']) ? ' Their free month has stopped.' : ' Nobody can use it now.') : "{$c} is back on.";
+        case 'fm_send':
+        case 'fm_notnow':
+        case 'fm_reopen':
+        case 'fm_fit':
+            $reqs = fmReqLoad();
+            $id = (string) ($_POST['id'] ?? '');
+            if (!isset($reqs[$id])) return 'That request isn’t on the list any more.';
+            $r = &$reqs[$id];
+            $who = $r['name'] ?: $r['email'];
+            if ($do === 'fm_fit') { $r['fit'] = in_array($_POST['fit'] ?? '', ['yes', 'no', ''], true) ? (string) $_POST['fit'] : ''; $r['note'] = $clean('note', 500); fmReqSave($reqs); return "Saved your notes on {$who}."; }
+            if ($do === 'fm_notnow') { $r['state'] = 'notnow'; fmReqSave($reqs); return "{$who} is set aside. No email was sent."; }
+            if ($do === 'fm_reopen') { $r['state'] = 'new'; fmReqSave($reqs); return "{$who} is back in the waiting list."; }
+            $free = array_filter($codes, fn($c) => empty($c['start']) && empty($c['void']) && empty($c['given_to']));
+            if (!$free) return 'There are no unused codes left. Make more below first.';
+            $c = array_key_first($free);
+            if (!fmCodeEmail((string) $r['email'], (string) $r['name'], $c)) return 'The server didn’t accept the email. Try again in a minute.';
+            $codes[$c]['given_to'] = $r['email']; $codes[$c]['given_at'] = time();
+            if (($codes[$c]['note'] ?? '') === '') $codes[$c]['note'] = 'Requested: ' . $who;
+            $r['state'] = 'sent'; $r['code'] = $c; $r['sent_at'] = time();
+            fmSave($codes); fmReqSave($reqs);
+            return "Sent {$c} to {$who}.";
         case 'fm_test':
             $to = $clean('to');
             $n = (int) ($_POST['n'] ?? 0);
@@ -316,11 +411,43 @@ function fmAdminPost(): string
     return 'Unknown action.';
 }
 
+/** Requests from /free-month: waiting ones first, with a private fit check and one-tap send. */
+function fmRequestsView(callable $hid): string
+{
+    $reqs = fmReqLoad();
+    $wait = array_filter($reqs, fn($r) => $r['state'] === 'new');
+    uasort($reqs, fn($a, $b) => [$a['state'] === 'new' ? 0 : ($a['state'] === 'sent' ? 1 : 2), -(int) $a['at']] <=> [$b['state'] === 'new' ? 0 : ($b['state'] === 'sent' ? 1 : 2), -(int) $b['at']]);
+    $o = '<h2>Requests (' . count($wait) . ' waiting)</h2>'
+        . '<details class="card" style="background:#FFF8DC;border:1px dashed #C9A400"><summary><b>Private: who to say yes to</b> (only you see this)</summary><ul style="margin:8px 0 0;padding-left:20px;line-height:1.4">'
+        . '<li><b>Yes:</b> people who talk openly online about DBT and coping skills, share what helped them, answer questions freely and cheer others on.</li>'
+        . '<li><b>Hold back:</b> people or groups who keep skills or answers behind a paywall or a members-only page, gatekeep who may take part, or shut others out of the conversation.</li>'
+        . '<li>Open their links before sending. Nothing here is ever shown to them, and “Not now” sends no email.</li></ul></details>';
+    if (!$reqs) return $o . '<p class="sub">No requests yet. They show up here when someone asks at playchirp.com/free-month.</p>';
+    $o .= '<div class="cards" style="grid-template-columns:minmax(0,1fr)">';
+    foreach ($reqs as $id => $r) {
+        $links = '';
+        foreach (preg_split('/[\s,]+/', (string) $r['links']) ?: [] as $l) {
+            if ($l === '') continue;
+            $u = preg_match('~^https?://~i', $l) ? $l : (str_starts_with($l, '@') ? '' : 'https://' . $l);
+            $links .= $u !== '' && filter_var($u, FILTER_VALIDATE_URL) ? '<a href="' . hubH($u) . '" target="_blank" rel="noopener noreferrer">' . hubH($l) . ' ↗</a> ' : hubH($l) . ' ';
+        }
+        $st = ['new' => ['Waiting', '#E6F0FF'], 'sent' => ['Code sent', '#E3F6EC'], 'notnow' => ['Not now', '#EFEDE8']][$r['state']] ?? ['', '#eee'];
+        $o .= '<article class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0">' . hubH($r['name']) . '</h3><div class="sub">' . hubH($r['email']) . ' · asked ' . hubH(opsDate((int) $r['at'], 'M j')) . '</div></div>'
+            . '<span style="background:' . $st[1] . ';padding:3px 10px;border-radius:8px;font-size:12px;font-weight:800;height:fit-content">' . hubH($st[0]) . (!empty($r['code']) ? ' · ' . hubH($r['code']) : '') . '</span></div>'
+            . '<p style="margin:6px 0">' . ($links !== '' ? 'Shares at: ' . $links : '<span class="sub">No links given. Search their name if you’d like to check.</span>') . '</p>'
+            . '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">';
+        if ($r['state'] === 'new') $o .= '<form method="post" class="in">' . $hid('fm_send') . '<input type="hidden" name="id" value="' . hubH($id) . '"><button class="btn sm">Send a code</button></form><form method="post" class="in">' . $hid('fm_notnow') . '<input type="hidden" name="id" value="' . hubH($id) . '"><button class="btn sm ghost">Not now</button></form>';
+        if ($r['state'] === 'notnow') $o .= '<form method="post" class="in">' . $hid('fm_reopen') . '<input type="hidden" name="id" value="' . hubH($id) . '"><button class="btn sm ghost">Put back</button></form>';
+        $o .= '<form method="post" class="in">' . $hid('fm_fit') . '<input type="hidden" name="id" value="' . hubH($id) . '"><select class="field" name="fit" style="width:auto"><option value="">Fit: not checked</option><option value="yes"' . ($r['fit'] === 'yes' ? ' selected' : '') . '>Good fit</option><option value="no"' . ($r['fit'] === 'no' ? ' selected' : '') . '>Not a fit</option></select><input class="field" name="note" maxlength="500" value="' . hubH($r['note']) . '" placeholder="Private note" style="min-width:160px"><button class="btn sm ghost">Save</button></form></div></article>';
+    }
+    return $o . '</div>';
+}
+
 /** Status label for one code. */
 function fmStatus(array $c): string
 {
     if (!empty($c['void'])) return 'Switched off';
-    if (empty($c['start'])) return 'Not used yet';
+    if (empty($c['start'])) return !empty($c['given_to']) ? 'Sent, not used yet' : 'Not used yet';
     if (fmChosePlan((string) $c['email'])) return 'Chose a plan';
     return fmToday() <= fmEnd((string) $c['start']) ? 'Free month on' : 'Month ended';
 }
@@ -365,17 +492,18 @@ function fmAdminView(string $notice): string
     if ($notice !== '') $o .= '<div class="okmsg" role="status">' . hubH($notice) . '</div>';
     $o .= '<div class="tiles"><div class="tile"><b>' . $n('Not used yet') . '</b><span>Codes left</span></div><div class="tile"><b>' . $n('Free month on') . '</b><span>Free month on now</span></div>'
         . '<div class="tile"><b>' . $n('Month ended') . '</b><span>Month ended, no plan</span></div><div class="tile"><b>' . $n('Chose a plan') . '</b><span>Chose a plan</span></div><div class="tile"><b>' . count($codes) . '</b><span>All codes</span></div></div>';
+    $o .= fmRequestsView($hid);
 
     // Add or make codes
+    $o .= '<h2>Codes</h2>';
     $o .= '<div class="grid2"><form method="post" class="card">' . $hid('fm_add') . '<h3>Add codes from a list</h3><p class="sub">Paste codes, one per line.</p><textarea class="field" name="codes" rows="4" placeholder="CHIRP-K7M29QX"></textarea>'
         . '<label style="display:block;margin-top:8px">Batch name<input class="field" name="batch" maxlength="60" placeholder="e.g. December launch"></label><button class="btn sm" style="margin-top:8px">Add codes</button></form>'
         . '<form method="post" class="card">' . $hid('fm_make') . '<h3>Make more codes</h3><p class="sub">Chirp makes new random codes for you.</p><label>How many<input class="field" type="number" name="n" min="1" max="500" value="25"></label>'
         . '<label style="display:block;margin-top:8px">Batch name<input class="field" name="batch" maxlength="60" placeholder="e.g. January"></label><button class="btn sm" style="margin-top:8px">Make codes</button></form></div>';
 
     // List
-    $order = ['Free month on' => 0, 'Chose a plan' => 1, 'Month ended' => 2, 'Not used yet' => 3, 'Switched off' => 4];
+    $order = ['Free month on' => 0, 'Chose a plan' => 1, 'Month ended' => 2, 'Sent, not used yet' => 3, 'Not used yet' => 4, 'Switched off' => 5];
     uasort($codes, fn($a, $b) => [$order[fmStatus($a)] ?? 9, -(int) ($a['used_at'] ?? 0), $a['code']] <=> [$order[fmStatus($b)] ?? 9, -(int) ($b['used_at'] ?? 0), $b['code']]);
-    $o .= '<h2>Codes</h2>';
     if (!$codes) $o .= '<p class="sub">No codes yet. Add your list or make some above.</p>';
     else {
         $o .= '<div class="card scroll"><table><tr><th>Code</th><th>Status</th><th>Used by</th><th>Month</th><th>Note (where it went)</th><th></th></tr>';
