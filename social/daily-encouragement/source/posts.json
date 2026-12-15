@@ -1,0 +1,226 @@
+[
+ {
+  "id": "01",
+  "when": "Wed Dec 16, 9:00 AM",
+  "date": "12/16/2026",
+  "time": "9:00 AM",
+  "bg": "#fff6dc",
+  "accent": "var(--orange)",
+  "eyebrow": "Wednesday reminder",
+  "h1": [
+   "You don't have to",
+   "feel ready to start."
+  ],
+  "sub": "Ready usually shows up after you begin, not before. Start with the smallest version of the thing.",
+  "try": "Set a timer for 5 minutes and do just the first step.",
+  "caption": "Waiting to feel ready? 🙋\n\nHere's the secret nobody tells you: ready usually shows up after you start, not before.\n\nPick the smallest possible first step. Open the document. Put on your shoes. Send the first line of the text. Five minutes counts.\n\nWhat's one thing you've been waiting to feel ready for? Tell us below 👇\n\n#smallsteps #motivation #mentalhealth"
+ },
+ {
+  "id": "02",
+  "when": "Thu Dec 17, 10:00 AM",
+  "date": "12/17/2026",
+  "time": "10:00 AM",
+  "bg": "#e6f7ee",
+  "accent": "var(--green-ink)",
+  "eyebrow": "Thursday reminder",
+  "h1": [
+   "Rest isn't a reward",
+   "you have to earn."
+  ],
+  "sub": "You're allowed to rest before everything is done. Tired people make harder days harder.",
+  "try": "Take 10 quiet minutes today with no phone and no guilt.",
+  "caption": "Read that again: rest isn't a reward you have to earn. 💚\n\nSo many of us only let ourselves rest after the list is done. But the list is never done, and running on empty makes every feeling louder.\n\nTen quiet minutes today. No phone, no guilt. That's it.\n\nHow do you rest when you only have 10 minutes? Share your favorite 👇\n\n#selfcare #rest #mentalhealthmatters"
+ },
+ {
+  "id": "03",
+  "when": "Fri Dec 18, 4:00 PM",
+  "date": "12/18/2026",
+  "time": "4:00 PM",
+  "bg": "#e8f1ff",
+  "accent": "var(--blue)",
+  "eyebrow": "Friday reminder",
+  "h1": [
+   "You made it through",
+   "the week. That counts."
+  ],
+  "sub": "Even if it was messy. Even if you didn't finish everything. You showed up, and that matters.",
+  "try": "Name one thing you handled this week, even a small one.",
+  "caption": "You made it to Friday. 🎉 That counts, even if the week was messy.\n\nWe're so quick to list what we didn't get done. Try the opposite tonight: name one thing you handled this week. A hard conversation. Getting out of bed on a rough day. Asking for help.\n\nDrop your one thing in the comments. We'll cheer you on 👇\n\nChirp helps you practice small everyday skills like this one. Try it free for 14 days at playchirp.com\n\n#fridayfeeling #youdidit #mentalhealth"
+ },
+ {
+  "id": "04",
+  "when": "Sat Dec 19, 6:30 AM",
+  "date": "12/19/2026",
+  "time": "6:30 AM",
+  "bg": "#ffeedd",
+  "accent": "var(--orange)",
+  "eyebrow": "Saturday morning",
+  "h1": [
+   "Slow mornings",
+   "are allowed."
+  ],
+  "sub": "Not every day has to be productive. Some days are just for breathing a little easier.",
+  "try": "Before you check your phone, take three slow breaths.",
+  "caption": "Good morning ☀️ Slow mornings are allowed.\n\nBefore you check your phone, try this: breathe in for 4, out for 6. Three times. Notice one thing you can hear and one thing you can feel.\n\nThat's the whole assignment today.\n\nHow are you starting your Saturday? ☕🛏️🚶\n\n#slowmorning #weekendvibes #mindfulness"
+ },
+ {
+  "id": "05",
+  "when": "Sun Dec 20, 3:00 PM",
+  "date": "12/20/2026",
+  "time": "3:00 PM",
+  "bg": "#ffeaf1",
+  "accent": "var(--coral-ink)",
+  "eyebrow": "Sunday afternoon",
+  "h1": [
+   "Sunday worries about",
+   "Monday? Shrink them."
+  ],
+  "sub": "Pick one small thing you'll do first tomorrow. Write it down. Let the rest wait until it's time.",
+  "try": "Write tomorrow's first step on a sticky note.",
+  "caption": "That Sunday afternoon feeling when Monday starts creeping in. 😮‍💨 You're not the only one.\n\nTry this: pick ONE small thing you'll do first tomorrow. Write it on a sticky note. Now your brain doesn't have to hold the whole week at once.\n\nThe rest can wait until it's actually time.\n\nWhat's your Sunday reset? 👇\n\n#sundayscaries #sundayreset #anxietyrelief"
+ },
+ {
+  "id": "06",
+  "when": "Mon Dec 21, 7:00 AM",
+  "date": "12/21/2026",
+  "time": "7:00 AM",
+  "bg": "#fff8dc",
+  "accent": "var(--orange)",
+  "eyebrow": "Monday reminder",
+  "h1": [
+   "New week. Same you,",
+   "with more practice."
+  ],
+  "sub": "You don't start from zero. Everything you got through last week came with you.",
+  "try": "Pick one word for how you want this week to feel.",
+  "caption": "New week. Same you, with one more week of practice. 🌱\n\nYou don't start over every Monday. Everything you got through last week came with you.\n\nPick one word for how you want this week to feel. Calm? Brave? Steady? Kind?\n\nComment your word and let's hold each other to it 👇\n\nChirp helps you practice small everyday skills like this one. Try it free for 14 days at playchirp.com\n\n#mondaymotivation #newweek #growth"
+ },
+ {
+  "id": "07",
+  "when": "Tue Dec 22, 8:00 AM",
+  "date": "12/22/2026",
+  "time": "8:00 AM",
+  "bg": "#e8f1ff",
+  "accent": "var(--blue)",
+  "eyebrow": "Tuesday reminder",
+  "h1": [
+   "Feelings are like",
+   "weather. They pass."
+  ],
+  "sub": "Even the loud ones. You don't have to act on a feeling to let it move through.",
+  "try": "Name the feeling out loud: \"I'm feeling frustrated right now.\"",
+  "caption": "Feelings are like weather. ⛅ Even the stormy ones pass.\n\nWhen a big feeling hits, try naming it out loud: \"I'm feeling frustrated right now.\" It sounds simple, but naming a feeling turns the volume down a little.\n\nYou don't have to act on it. You just have to let it move through.\n\nWhat's the weather like for you today? ☀️🌧️⛈️🌈\n\n#emotions #feelings #mentalhealthawareness"
+ },
+ {
+  "id": "08",
+  "when": "Wed Dec 23, 9:00 AM",
+  "date": "12/23/2026",
+  "time": "9:00 AM",
+  "bg": "#e6f7ee",
+  "accent": "var(--green-ink)",
+  "eyebrow": "Wednesday reminder",
+  "h1": [
+   "It's okay to step away",
+   "when it gets to be a lot."
+  ],
+  "sub": "Leaving early, taking a walk, or saying \"I need a minute\" isn't rude. It's how you stay kind.",
+  "try": "Plan your \"I need a minute\" spot before a busy day.",
+  "caption": "Busy weeks can be a lot. 🫶 It's okay to step away.\n\nTaking a walk. Leaving a little early. Saying \"I need a minute\" and stepping outside. None of that is rude. It's how you stay kind to the people around you, and to yourself.\n\nTip: pick your \"I need a minute\" spot before things get busy.\n\nWhere's your go-to spot to reset? 👇\n\n#boundaries #selfcare #overwhelmed"
+ },
+ {
+  "id": "09",
+  "when": "Thu Dec 24, 10:00 AM",
+  "date": "12/24/2026",
+  "time": "10:00 AM",
+  "bg": "#ffeedd",
+  "accent": "var(--orange)",
+  "eyebrow": "Thursday reminder",
+  "h1": [
+   "Heavy day? You're",
+   "not doing it wrong."
+  ],
+  "sub": "Some days are just harder. Breathe out a little slower than you breathe in, and go gently.",
+  "try": "Breathe in for 4, out for 6. Repeat three times.",
+  "caption": "If today feels heavy, you're not doing it wrong. 💛\n\nSome days are just harder than others, and that's allowed. Here's a tiny thing that helps: breathe in for 4, out for 6. The longer exhale tells your body it's okay to settle.\n\nThree rounds. Then go gently with yourself.\n\nSend this to someone who might need it today 💌\n\nChirp helps you practice small everyday skills like this one. Try it free for 14 days at playchirp.com\n\n#youarenotalone #breathe #mentalhealth"
+ },
+ {
+  "id": "10",
+  "when": "Fri Dec 25, 4:00 PM",
+  "date": "12/25/2026",
+  "time": "4:00 PM",
+  "bg": "#f1eaff",
+  "accent": "var(--purple-deep)",
+  "eyebrow": "Friday reminder",
+  "h1": [
+   "Whatever today brings,",
+   "you can go gently."
+  ],
+  "sub": "Loud or quiet, full or empty, there's no right way for a day to feel. Be easy on yourself.",
+  "try": "Do one small thing just because it feels nice.",
+  "caption": "Whatever today looks like for you, you're allowed to make it gentle. 🕊️\n\nLoud or quiet. Full or empty. Happy, hard, or a little of both. There's no right way for a day to feel.\n\nDo one small thing just because it feels nice. A warm drink. A favorite song. A few minutes outside.\n\nWhat's your small nice thing today? 👇\n\n#begentle #selfkindness #mentalhealth"
+ },
+ {
+  "id": "11",
+  "when": "Sat Dec 26, 6:30 AM",
+  "date": "12/26/2026",
+  "time": "6:30 AM",
+  "bg": "#fff6dc",
+  "accent": "var(--coral-ink)",
+  "eyebrow": "Saturday morning",
+  "h1": [
+   "Progress isn't a",
+   "straight line."
+  ],
+  "sub": "Slipping back doesn't erase what you've learned. It's part of how moving forward really works.",
+  "try": "Look back a year. Name one thing that's easier now.",
+  "caption": "Progress isn't a straight line. 📈📉📈\n\nIt's more like a squiggle that slowly heads in the right direction. Slipping back doesn't erase what you've learned. It's part of how real change works.\n\nTry this: think back a year. What's one thing that's a little easier for you now?\n\nShare it below. Your squiggle might help someone else keep going 👇\n\n#progressnotperfection #growth #healing"
+ },
+ {
+  "id": "12",
+  "when": "Sun Dec 27, 3:00 PM",
+  "date": "12/27/2026",
+  "time": "3:00 PM",
+  "bg": "#e6f7ee",
+  "accent": "var(--green-ink)",
+  "eyebrow": "Sunday afternoon",
+  "h1": [
+   "Would you say that",
+   "to a friend?"
+  ],
+  "sub": "If not, try talking to yourself the way you'd talk to someone you love. You deserve that too.",
+  "try": "Catch one harsh thought and rewrite it kindly.",
+  "caption": "Quick check: would you say that to a friend? 🤔\n\n\"I'm so behind.\" \"I always mess this up.\" \"Why can't I just get it together?\"\n\nWe'd never talk to someone we love like that. Try catching one harsh thought today and rewriting it the way you'd say it to a friend.\n\n\"I'm so behind\" becomes \"I've had a lot going on, and I'm catching up.\"\n\nWhat's a thought you'd like to rewrite? 👇\n\nChirp helps you practice small everyday skills like this one. Try it free for 14 days at playchirp.com\n\n#selftalk #selfcompassion #bekindtoyourself"
+ },
+ {
+  "id": "13",
+  "when": "Mon Dec 28, 7:00 AM",
+  "date": "12/28/2026",
+  "time": "7:00 AM",
+  "bg": "#e8f1ff",
+  "accent": "var(--blue)",
+  "eyebrow": "Monday reminder",
+  "h1": [
+   "You don't have to fix",
+   "everything today."
+  ],
+  "sub": "Just the next small thing. Then the one after that. Big changes are mostly small ones in a row.",
+  "try": "Write down only the next step, not the whole plan.",
+  "caption": "You don't have to fix everything today. ✨ Just the next small thing.\n\nWhen it all feels like too much, shrink the plan. Not \"get my life together.\" Just \"answer one email\" or \"wash five dishes.\"\n\nBig changes are mostly small ones in a row.\n\nWhat's your next small thing? Say it in the comments and make it real 👇\n\n#onestepatatime #mondaymotivation #overwhelm"
+ },
+ {
+  "id": "14",
+  "when": "Tue Dec 29, 8:00 AM",
+  "date": "12/29/2026",
+  "time": "8:00 AM",
+  "bg": "#ffeaf1",
+  "accent": "var(--coral-ink)",
+  "eyebrow": "Tuesday reminder",
+  "h1": [
+   "A hard day doesn't",
+   "erase your progress."
+  ],
+  "sub": "One rough day is just one day. Everything you've practiced is still there when you're ready.",
+  "try": "Tonight, write down one thing that went okay.",
+  "caption": "A hard day doesn't erase your progress. 💪\n\nOne rough day is just one day. It doesn't undo the weeks you've been showing up and trying. Everything you've practiced is still there when you're ready.\n\nTonight, write down one thing that went okay. Even if it's tiny.\n\nTag someone who needs this reminder today 💛\n\n#keepgoing #mentalhealthmatters #progress"
+ }
+]
