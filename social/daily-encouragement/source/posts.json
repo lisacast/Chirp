@@ -222,5 +222,117 @@
   "sub": "One rough day is just one day. Everything you've practiced is still there when you're ready.",
   "try": "Tonight, write down one thing that went okay.",
   "caption": "A hard day doesn't erase your progress. 💪\n\nOne rough day is just one day. It doesn't undo the weeks you've been showing up and trying. Everything you've practiced is still there when you're ready.\n\nTonight, write down one thing that went okay. Even if it's tiny.\n\nTag someone who needs this reminder today 💛\n\n#keepgoing #mentalhealthmatters #progress"
+ },
+ {
+  "id": "15",
+  "when": "Wed Dec 30, 9:00 AM",
+  "date": "12/30/2026",
+  "time": "9:00 AM",
+  "bg": "#fff6dc",
+  "accent": "var(--orange)",
+  "eyebrow": "Wednesday reminder",
+  "h1": [
+   "You can feel two things",
+   "at the same time."
+  ],
+  "sub": "Tired and hopeful. Proud and nervous. Mixed feelings aren't a mistake. They just mean you care about a lot.",
+  "try": "Finish this line: \"I feel ___ and also ___.\"",
+  "caption": "You can feel two things at the same time. 🌤️\n\nTired and hopeful. Proud and nervous. Sad and grateful. Mixed feelings aren't a sign something's wrong with you. They usually mean you care about more than one thing.\n\nTry finishing this line today: \"I feel ___ and also ___.\"\n\nDrop yours in the comments if you're up for it 👇\n\n#feelings #mentalhealthmatters #selfawareness"
+ },
+ {
+  "id": "16",
+  "when": "Thu Dec 31, 10:00 AM",
+  "date": "12/31/2026",
+  "time": "10:00 AM",
+  "bg": "#e6f7ee",
+  "accent": "var(--green-ink)",
+  "eyebrow": "Thursday reminder",
+  "h1": [
+   "Notice what went right,",
+   "even the small stuff."
+  ],
+  "sub": "Our brains are quick to list what went wrong. It takes a little practice to see the good things too.",
+  "try": "Name three small things that went okay this week.",
+  "caption": "Notice what went right, even the small stuff. 🌱\n\nOur brains are great at keeping a list of everything that went wrong. The good stuff slips by unless we look for it on purpose.\n\nTry it: name three small things that went okay this week. A good cup of coffee counts. So does a kind text.\n\nChirp helps you practice small everyday skills like this one. Try it free for 14 days at playchirp.com\n\n#gratitude #smallwins #everydaywellbeing"
+ },
+ {
+  "id": "17",
+  "when": "Fri Jan 1, 4:00 PM",
+  "date": "01/01/2027",
+  "time": "4:00 PM",
+  "bg": "#e8f1ff",
+  "accent": "var(--blue)",
+  "eyebrow": "Friday reminder",
+  "h1": [
+   "You don't need a whole",
+   "new you. Just a kind one."
+  ],
+  "sub": "Change sticks better when you're on your own side. Start from where you are today, and take it one kind step at a time.",
+  "try": "Pick one small habit and do it for just two minutes today.",
+  "caption": "You don't need a whole new you. Just a kind one. 💛\n\nBig makeovers are hard to keep up. Small, kind steps are easier to keep doing. Start from where you are, not from where you think you should be.\n\nPick one tiny habit and give it two minutes today. That's it.\n\nShare this with someone who's being too hard on themselves 💬\n\n#selfkindness #smallsteps #fridayfeels"
+ },
+ {
+  "id": "18",
+  "when": "Sat Jan 2, 6:30 AM",
+  "date": "01/02/2027",
+  "time": "6:30 AM",
+  "bg": "#ffeedd",
+  "accent": "var(--orange)",
+  "eyebrow": "Saturday reminder",
+  "h1": [
+   "Take one slow breath",
+   "before you start the day."
+  ],
+  "sub": "Before the phone, before the list, give yourself one calm minute. It sets a softer tone for everything after.",
+  "try": "Breathe in for 4, out for 6. Repeat three times.",
+  "caption": "Take one slow breath before you start the day. ☀️\n\nBefore the phone, before the to-do list, give yourself one calm minute. A longer breath out tells your body it's safe to slow down.\n\nTry it now: breathe in for 4, out for 6. Do it three times.\n\nHow did that feel? Tell us below 👇\n\n#breathe #slowmorning #weekendvibes"
+ },
+ {
+  "id": "19",
+  "when": "Sun Jan 3, 3:00 PM",
+  "date": "01/03/2027",
+  "time": "3:00 PM",
+  "bg": "#ffeaf1",
+  "accent": "var(--coral-ink)",
+  "eyebrow": "Sunday reminder",
+  "h1": [
+   "Saying no can be",
+   "a way of taking care."
+  ],
+  "sub": "Of your time, your energy and the things that matter most. A kind no is better than a tired yes.",
+  "try": "Think of one thing you can say no to this week.",
+  "caption": "Saying no can be a way of taking care. 🌷\n\nOf your time, your energy and the people and things that matter most to you. A kind no is often better than a tired, resentful yes.\n\nThis week, think of one thing you can say no to. You don't owe a long explanation.\n\nChirp helps you practice small everyday skills like this one. Try it free for 14 days at playchirp.com\n\n#boundaries #selfcare #sundayreset"
+ },
+ {
+  "id": "20",
+  "when": "Mon Jan 4, 7:00 AM",
+  "date": "01/04/2027",
+  "time": "7:00 AM",
+  "bg": "#fff8dc",
+  "accent": "var(--orange)",
+  "eyebrow": "Monday reminder",
+  "h1": [
+   "Start small. Small",
+   "still moves you forward."
+  ],
+  "sub": "You don't need a perfect start to the week. One small step today is still a step in the right direction.",
+  "try": "Choose one task and work on it for ten minutes.",
+  "caption": "Start small. Small still moves you forward. 🚶\n\nYou don't need a perfect Monday or a big burst of energy. One small step today is still a step in the right direction.\n\nChoose one task and give it ten minutes. If you want to keep going after that, great. If not, you still started.\n\nWhat's your ten-minute task today? 👇\n\n#mondaymotivation #onestepatatime #progressnotperfection"
+ },
+ {
+  "id": "21",
+  "when": "Tue Jan 5, 8:00 AM",
+  "date": "01/05/2027",
+  "time": "8:00 AM",
+  "bg": "#e6f7ee",
+  "accent": "var(--green-ink)",
+  "eyebrow": "Tuesday reminder",
+  "h1": [
+   "It's okay to ask",
+   "for help. Really."
+  ],
+  "sub": "Asking isn't a weakness. It's a skill, and like any skill it gets easier the more you practice it.",
+  "try": "Ask one person for one small thing today.",
+  "caption": "It's okay to ask for help. Really. 🤝\n\nA lot of us were taught to handle everything on our own. But asking isn't a weakness. It's a skill, and like any skill it gets easier with practice.\n\nStart small: ask one person for one small thing today.\n\nTag someone who's always there for you 💛\n\n#askforhelp #mentalhealthmatters #youarenotalone"
  }
 ]
