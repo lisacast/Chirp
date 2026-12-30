@@ -59,6 +59,37 @@ function chirpMail(string $to, string $subject, string $body): bool
     return $ok;
 }
 
+/**
+ * Someone asked for a reset, but there's no account under that email: tell them, with a link to join.
+ * At most one per address a day and 100 a day in all. Only a scrambled form of the address is kept, for a day.
+ */
+function chirpNoAccountEmail(string $email): bool
+{
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 200) return false;
+    $h = @fopen(chirpDataDir() . '/reset-notes.json', 'c+');
+    if (!$h) return false;
+    flock($h, LOCK_EX);
+    $sent = json_decode((string) stream_get_contents($h), true);
+    $sent = array_filter(is_array($sent) ? $sent : [], fn($t) => is_int($t) && time() - $t < 86400);
+    $key = hash('sha256', $email);
+    $go = !isset($sent[$key]) && count($sent) < 100;
+    if ($go) {
+        $sent[$key] = time();
+        ftruncate($h, 0);
+        rewind($h);
+        fwrite($h, (string) json_encode($sent));
+    }
+    fclose($h);
+    if (!$go) return false;
+
+    $site = 'https://playchirp.com';
+    $join = chirpIsComp($email)
+        ? "Good news: this email already has free access to Chirp. Choose a password here and you'll go straight in, with no card needed:"
+        : "If you're new to Chirp, you can start a free trial here:";
+    return chirpMail($email, 'About your Chirp password request',
+        "Hi,\n\nWe got a request to reset a Chirp password for this email address, but there isn't a Chirp account under it yet.\n\n{$join}\n\n{$site}/join/\n\nAlready a member? You may have joined with a different email, so try that one on the login page:\n\n{$site}/login/\n\nDidn't ask for this? You can ignore this email, and nothing will change.\n\nNeed a hand? Just reply to this email.\n\nChirp\nhttps://playchirp.com");
+}
+
 /** Welcome + membership confirmation after checkout: plan, price, trial end date and how to cancel. */
 function chirpWelcomeEmail(array $u): bool
 {
@@ -201,7 +232,10 @@ switch ($action) {
             $link = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'playchirp.com') . '/login/?reset=' . $token;
             $body = "Hi,\n\nWe got a request to reset the password for your Chirp account. To choose a new one, open this link within the next hour:\n\n{$link}\n\nDidn't ask for this? You can ignore this email, and your password stays the same.\n\nNeed a hand? Just reply to this email.\n\nChirp\nhttps://playchirp.com";
             chirpMail($u['email'], 'Reset your Chirp password', $body);
+        } else {
+            chirpNoAccountEmail(chirpNormEmail((string) ($in['email'] ?? '')));
         }
+        // Same answer either way, so the page never shows who has an account.
         chirpJson(['ok' => true]);
 
     case 'reset':
