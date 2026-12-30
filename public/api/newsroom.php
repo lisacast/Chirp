@@ -9,7 +9,8 @@ require_once __DIR__ . '/press-view.php';
 require_once __DIR__ . '/og-lib.php';
 if (is_file(__DIR__ . '/offer-lib.php')) require_once __DIR__ . '/offer-lib.php';
 
-header('Cache-Control: public, max-age=' . pressCacheSeconds(time()));
+// Never cached by SiteGround: scheduled releases must show up at their exact minute.
+header('Cache-Control: private, no-cache, max-age=0');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: strict-origin-when-cross-origin');
