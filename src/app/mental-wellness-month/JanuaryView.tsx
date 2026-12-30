@@ -27,11 +27,25 @@ export default function JanuaryView() {
   const on = phase === "january";
   return (
     <Shell gated={false} hideNav width="wide">
-      <section className="pb-12 pt-6 text-center leading-[1.35] sm:pt-10">
-        <Mascot size={130} className="mx-auto" />
-        <p className="mt-3 font-extrabold text-soft">January is Mental Wellness Month</p>
-        <h1 className="mx-auto mt-1 max-w-3xl text-[2.5rem] leading-[1.05] sm:text-[4rem]">Tools for 2027.</h1>
+      <section aria-labelledby="give" className="mt-3 rounded-[32px] bg-p-sky px-5 pb-7 pt-5 text-center leading-[1.35] sm:mt-5 sm:px-10 sm:pb-9">
+        <Mascot size={110} className="mx-auto" />
+        <p className="mt-2 font-extrabold text-soft">January is Mental Wellness Month</p>
+        <h1 id="give" className="mx-auto mt-1 max-w-3xl text-balance text-[2.4rem] leading-[1.05] sm:text-[3.6rem]">Give someone tools for 2027.</h1>
         <p className="mx-auto mt-4 max-w-xl text-lg text-soft">
+          {on
+            ? "Know someone who’s had a hard year? Send them this page. If they join in January, their first 30 days are free."
+            : "Know someone who’s had a hard year? Send them this page, with four small tools they can start using today."}
+        </p>
+        <ShareBar title="Tools for 2027, from Chirp" path="/mental-wellness-month/" className="mt-5 justify-center" />
+        <p className="mx-auto mt-5 max-w-xl text-soft">
+          Want to give them the whole year? <Link href="/gift/" className="font-extrabold text-ink underline decoration-2 underline-offset-4">Gift Chirp</Link> is a membership from you to them, a space that’s all their own.
+          {phase !== "after" && " The 30 free days are for people who join on their own."}
+        </p>
+      </section>
+
+      <section aria-labelledby="you" className="pb-12 pt-10 text-center leading-[1.35]">
+        <h2 id="you" className="text-[2rem] leading-tight sm:text-[2.6rem]">Keep some tools for yourself, too</h2>
+        <p className="mx-auto mt-3 max-w-xl text-lg text-soft">
           Nobody gets a year without hard moments. You can have a few good tools ready for them, and so can the people you care about.
         </p>
         {phase !== "after" && (
@@ -84,20 +98,6 @@ export default function JanuaryView() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="give" className="mb-14 rounded-[32px] bg-p-sky p-6 text-center leading-[1.35] sm:p-10">
-        <h2 id="give" className="text-[2rem] leading-tight sm:text-[2.6rem]">Give someone tools for 2027</h2>
-        <p className="mx-auto mt-3 max-w-xl text-soft">
-          {on
-            ? "Know someone who’s had a hard year? Send them this page. If they join in January, their first 30 days are free too."
-            : "Know someone who’s had a hard year? Send them this page, with four small tools they can start using today."}
-        </p>
-        <ShareBar title="Tools for 2027, from Chirp" path="/mental-wellness-month/" className="mt-5 justify-center" />
-        <p className="mx-auto mt-5 max-w-xl text-soft">
-          Want to give them the whole year? <Link href="/gift/" className="font-extrabold text-ink underline decoration-2 underline-offset-4">Gift Chirp</Link> is a membership from you to them, a space that’s all their own.
-          {phase !== "after" && " The 30 free days are for people who join on their own."}
-        </p>
       </section>
 
       <DailySignup source="january" className="mb-10" />
