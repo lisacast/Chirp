@@ -145,3 +145,53 @@
   // PHP pages: count this page now. Next pages call chirpVisit themselves after checking membership.
   if (document.currentScript && document.currentScript.getAttribute("data-auto") === "1") visit(location.pathname, false);
 })();
+
+/* Keep the guide disclosure consistent across Chirp's shared footer and chat. */
+(function () {
+  var disclosures = [
+    [
+      "Chirp is an educational skills app for ages 13 and up. It is not therapy or a medical service.",
+      "Chirp is a guide, not therapy or a medical service. For ages 13 and up."
+    ],
+    [
+      "Chirp is an AI guide, not a therapist.",
+      "Chirp is a guide, not therapy."
+    ]
+  ];
+
+  function updateDisclosures() {
+    var selector = /^\/chat(?:\/|$)/.test(location.pathname)
+      ? "footer p, main p.text-soft, section p.text-soft"
+      : "footer p";
+
+    document.querySelectorAll(selector).forEach(function (paragraph) {
+      var first = paragraph.firstChild;
+      if (!first || first.nodeType !== Node.TEXT_NODE) return;
+
+      disclosures.forEach(function (copy) {
+        if (first.nodeValue.startsWith(copy[0])) {
+          first.nodeValue = first.nodeValue.replace(copy[0], copy[1]);
+        }
+      });
+    });
+  }
+
+  function observeDisclosures() {
+    var pending = false;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () {
+        pending = false;
+        updateDisclosures();
+      });
+    }).observe(document.body, { childList: true, characterData: true, subtree: true });
+    updateDisclosures();
+  }
+
+  if (document.readyState === "complete") {
+    observeDisclosures();
+  } else {
+    window.addEventListener("load", observeDisclosures, { once: true });
+  }
+})();
