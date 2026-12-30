@@ -193,7 +193,7 @@ export const GUIDE: GuideArticle[] = [
     related: ["practice-a-conversation", "skill-cards", "plain-talk-or-dbt-terms"],
     keywords: "chat ask talk message ai coach reply conversation",
     sources: ["src/app/chat/page.tsx", "src/lib/prompt.ts", "public/api/chat.php"],
-    checked: C,
+    checked: "2026-12-30",
   },
   {
     slug: "practice-a-conversation",
@@ -213,7 +213,7 @@ export const GUIDE: GuideArticle[] = [
     related: ["talk-it-through", "skill-cards"],
     keywords: "role play roleplay rehearse practice talk boundary say no apologize dear man",
     sources: ["src/components/RolePlayPicker.tsx", "src/app/chat/page.tsx"],
-    checked: C,
+    checked: "2026-12-30",
   },
 
   // ---------- Practicing skills ----------
@@ -494,7 +494,7 @@ export const GUIDE: GuideArticle[] = [
     related: ["start-your-free-trial", "contact-support"],
     keywords: "cancel refund billing plan upgrade yearly monthly card payment receipt stripe subscription",
     sources: ["src/app/settings/page.tsx", "public/api/account.php"],
-    checked: C,
+    checked: "2026-12-30",
   },
   {
     slug: "give-chirp-as-a-gift",
