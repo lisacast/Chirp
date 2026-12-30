@@ -5,6 +5,7 @@
 // Never show a promo code or free code here: places are approved by hand.
 declare(strict_types=1);
 defined('CHIRP_PRO') || exit;
+require_once __DIR__ . '/offer-lib.php';
 
 /** Signed timestamp so the form must be open a few seconds before it is sent (stops simple bots). */
 function progFormToken(): string
@@ -33,7 +34,7 @@ function progPublicPage(string $error = '', array $form = [], string $mode = '')
     if ($mode === 'ineligible') {
         echo '<section class="lp-sec"><div class="lp-wrap lp-status"><div class="card lp-stat-card"><span class="tile t-sand" aria-hidden="true">💛</span><h1>Thank you for your interest</h1>'
             . '<p class="lead">Chirp Pro is for people who support a group, because we ask each one to judge it against real work with that group. Your application wasn’t sent, and nothing was saved.</p>'
-            . '<p class="lead">You’re very welcome to try <a href="/">Chirp for yourself</a> with a 14-day free trial. And if you start working with a group later, we’d love to hear from you.</p></div></div></section></main>'
+            . '<p class="lead">You’re very welcome to try <a href="/">Chirp for yourself</a> with a ' . chirpTrialDays() . '-day free trial. And if you start working with a group later, we’d love to hear from you.</p></div></div></section></main>'
             . proSiteFoot() . proTidyScript() . '</body></html>';
         exit;
     }
@@ -154,7 +155,7 @@ function progPublicPage(string $error = '', array $form = [], string $mode = '')
   <details><summary>What happens if I don’t fill in the survey?</summary><p>We send a reminder when it’s due and another a week later. If it still isn’t done two weeks after the due date, Chirp Pro opens to the survey first. Send it, and everything picks up right where you left it.</p></details>
   <details><summary>Can my whole team join?</summary><p>Yes, and DBT teams are our favorite applicants. Each person applies for their own place, because every login belongs to one person. If you’d rather set up the whole team on a paid plan, <a href="/pro#request">request setup</a> and we’ll talk it through.</p></details>
   <details><summary>How do you decide who gets a place?</summary><p>Places are limited, so we look at the group you work with, your organization and its website before approving. DBT clinics and therapists are the ideal fit, and every kind of group is welcome to apply.</p></details>
-  <details><summary>Do my clients need to pay for Chirp?</summary><p>Clients practice in Chirp, the member app, which has its own 14-day free trial. They decide whether to share their minutes and skills with you, and they can stop sharing at any time. Their chats are never shared.</p></details>
+  <details><summary>Do my clients need to pay for Chirp?</summary><p>Clients practice in Chirp, the member app, which has its own free trial. They decide whether to share their minutes and skills with you, and they can stop sharing at any time. Their chats are never shared.</p></details>
   <details><summary>Is Chirp Pro therapy or a medical tool?</summary><p>No. Chirp Pro is a planning aid that suggests standard DBT skills, out of more than 60, in its own words. You make every decision about your group, alongside your training and your organization’s guidelines.</p></details>
 </div></section>
 

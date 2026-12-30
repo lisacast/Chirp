@@ -1,3 +1,4 @@
+import { CopyrightYear } from "@/components/Offer";
 import FOOTER from "../../public/api/footer-links.json";
 
 /**
@@ -10,7 +11,6 @@ import FOOTER from "../../public/api/footer-links.json";
  */
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-img-element -- plain links on purpose, see above */
 export default function SiteFooter({ app = false }: { app?: boolean }) {
-  const year = new Date().getFullYear();
   return (
     <footer className={`cf${app ? " cf-app" : ""}`}>
       <div className="cf-in">
@@ -57,7 +57,7 @@ export default function SiteFooter({ app = false }: { app?: boolean }) {
         </div>
         <div className="cf-bottom">
           <p>
-            © {year} {FOOTER.owner}. All rights reserved.
+            © <CopyrightYear /> {FOOTER.owner}. All rights reserved.
           </p>
           <p>{FOOTER.legal}</p>
         </div>

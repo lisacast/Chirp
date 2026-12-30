@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Shell from "@/components/Shell";
 import DailySignup from "@/components/DailySignup";
 import Mascot from "@/components/Mascot";
+import { TrialDays, TrialText } from "@/components/Offer";
 import { CheckIcon } from "@/components/Icons";
 import { useMember } from "@/lib/useMember";
 import { track } from "@/lib/track";
@@ -84,7 +85,7 @@ const STEPS: Step[] = [
     body: (
       <div className="flex flex-col gap-2">
         <Link href="/join/" className="btn btn-primary" onClick={() => track("start", "join")}>
-          Start your 14-day free trial
+          Start your <TrialDays />-day free trial
         </Link>
         <p className="text-center text-sm leading-[1.35] text-soft">Joining takes about a minute. You add a card, and nothing is charged today.</p>
       </div>
@@ -137,9 +138,9 @@ export default function StartView() {
             Step {i + 1} of {STEPS.length}
           </p>
           <h2 id="step-title" className="mt-1 text-[1.45rem] leading-[1.2] sm:text-[1.7rem]">
-            {s.title}
+            <TrialText>{s.title}</TrialText>
           </h2>
-          <p className="mt-1.5 leading-[1.35] text-soft">{s.lead}</p>
+          <p className="mt-1.5 leading-[1.35] text-soft"><TrialText>{s.lead}</TrialText></p>
           <div className="mt-3">{s.body}</div>
         </section>
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Mascot from "./Mascot";
+import { TrialText } from "./Offer";
 
 // "Joining takes a minute": three steps that light up in turn, with small
 // drawings (not the real screens).
@@ -72,7 +73,7 @@ export default function JoinDemo() {
               </span>
               <span className="font-display text-lg font-extrabold">{s.title}</span>
             </span>
-            <p className="mt-1 text-sm text-soft">{s.text}</p>
+            <p className="mt-1 text-sm text-soft"><TrialText>{s.text}</TrialText></p>
             <div className="mt-4 flex h-24 items-center justify-center rounded-[18px] bg-page px-4" aria-hidden>
               {i === 0 && (
                 <div className="flex w-full gap-2">

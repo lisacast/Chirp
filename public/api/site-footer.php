@@ -3,6 +3,7 @@
 // /health-plans, /ambassadors). Same links and look as the Next pages:
 // links come from footer-links.json, styles from /site-footer.css.
 declare(strict_types=1);
+require_once __DIR__ . '/offer-lib.php';
 
 /**
  * $css: 'inline' puts the stylesheet in a <style> tag (pages whose CSP allows
@@ -34,7 +35,7 @@ function chirpSiteFooter(string $css = 'inline', bool $badge = false): string
         . '<p class="cf-tag">' . $h($f['tagline']) . '</p><a class="cf-mail" href="mailto:' . $h($f['email']) . '">' . $h($f['email']) . '</a>' . $ph . '</div>'
         . $cols . '</div>'
         . '<div class="cf-crisis"><p>' . $crisis . '</p><a class="cf-help" href="/help/">Get help now</a></div>'
-        . '<div class="cf-bottom"><p>© ' . date('Y') . ' ' . $h($f['owner']) . '. All rights reserved.</p><p>' . $h($f['legal']) . '</p></div>'
+        . '<div class="cf-bottom"><p>© ' . chirpYear() . ' ' . $h($f['owner']) . '. All rights reserved.</p><p>' . $h($f['legal']) . '</p></div>'
         . '</div></footer>'
         // Anonymous visit-journey counts (same script as the Next pages; see /chirp-t.js).
         . '<script src="/chirp-t.js?v=1" data-auto="1" defer></script>';

@@ -12,7 +12,7 @@ Key facts:
 - Top uses: emotion regulation (Check the Facts, Opposite Action, naming emotions, PLEASE), distress tolerance (TIPP, paced breathing, Self-Soothe, Radical Acceptance), and behavior chain analysis (a guided, link-by-link worksheet that suggests a skill for each weak spot).
 - Also includes: flashcards for core skills from all four DBT modules, 100+ short interactive tools, role-play practice for hard conversations (DEAR MAN, GIVE, FAST), guided meditations, daily steps, a skills bingo card, printable cue cards, and free plain-language guides to every skill.
 - Who it is for: anyone 13 or older who wants practical ways to handle stress, big emotions and tricky relationships, on their own or alongside therapy.
-- Price: 14-day free trial, then $4.99 per month or $49.99 per year. Cancel anytime.
+- Price: 14-day free trial (30 days for new members who join in January 2027), then $4.99 per month or $49.99 per year. Cancel anytime.
 - Privacy: no ads and no third-party trackers. Chats start fresh each time and are not saved. Progress stays on the member's own device. The account holds only an email address and membership status.
 - Safety: crisis lines are on every page (call or text 988, text HOME to 741741, or call 911 in an emergency). If someone mentions being unsafe, Chirp shows these contacts right away.
 - What it is not: Chirp is not a medical device, therapy, diagnosis or an emergency service, and it does not replace a therapist. It is independent and not affiliated with or endorsed by Dr. Marsha Linehan or any DBT training organization.
@@ -29,6 +29,7 @@ Key facts:
 - [Articles](${SITE_URL}/learn/): free plain-language articles for everyday hard moments (calming down fast, panic, overthinking, 2 a.m. worry, being left on read, breakups, loneliness, burnout, self-criticism) and guides to every DBT skill, each with sources
 - [How Chirp works](${SITE_URL}/start/): a four-step walkthrough of what members do in Chirp
 - [Tips and practices](${SITE_URL}/practice/): free everyday practices to try
+- [Mental Wellness Month](${SITE_URL}/mental-wellness-month/): four small skills to practice in January and dates worth a check-in
 - [Daily inspiration email](${SITE_URL}/daily/): a free morning email with one kind thought and one small practice, no account needed
 - [Help guide](${SITE_URL}/guide/): how to use every Chirp feature, with screenshots
 - [Gift Chirp](${SITE_URL}/gift/): give someone a membership

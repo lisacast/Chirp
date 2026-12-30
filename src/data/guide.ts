@@ -69,8 +69,8 @@ export const GUIDE: GuideArticle[] = [
     links: [{ href: "/join/", label: "Start your free trial" }],
     related: ["log-in-and-passwords", "change-or-cancel", "find-your-way-around"],
     keywords: "sign up join register trial price cost subscribe account create",
-    sources: ["src/app/join/page.tsx", "src/components/PlanPicker.tsx", "public/api/account.php"],
-    checked: C,
+    sources: ["src/app/join/page.tsx", "src/components/PlanPicker.tsx", "src/lib/offer.ts", "public/api/account.php"],
+    checked: "2026-12-30",
   },
   {
     slug: "log-in-and-passwords",
@@ -641,8 +641,10 @@ export const POLICY_CHECKS: { name: string; page: string; checked: string; watch
   {
     name: "Terms of Use",
     page: "src/app/terms/page.tsx",
-    checked: C,
+    checked: "2026-12-30",
     watch: [
+      "src/lib/offer.ts",
+      "public/api/offer-lib.php",
       "src/app/join/page.tsx",
       "src/components/PlanPicker.tsx",
       "src/components/CoverBuy.tsx",

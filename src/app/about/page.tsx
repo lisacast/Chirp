@@ -2,6 +2,7 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import DailySignup from "@/components/DailySignup";
 import Mascot from "@/components/Mascot";
+import { TrialDays } from "@/components/Offer";
 import { ldJson, pageMeta, PERSON } from "@/lib/seo";
 import ProductHuntBadge from "@/components/ProductHuntBadge";
 
@@ -139,7 +140,7 @@ export default function AboutPage() {
       {/* Fine print + CTA */}
       <section className="rounded-[32px] bg-p-lilac p-6 text-center sm:p-12">
         <Mascot size={100} className="mx-auto" />
-        <h2 className="mt-3 text-[2rem] leading-tight sm:text-[2.4rem]">Try Chirp free for 14 days.</h2>
+        <h2 className="mt-3 text-[2rem] leading-tight sm:text-[2.4rem]">Try Chirp free for <TrialDays /> days.</h2>
         <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <Link href="/join" className="btn btn-primary sm:!w-auto sm:px-8">
             Start your free trial

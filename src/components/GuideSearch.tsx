@@ -1,5 +1,6 @@
 "use client";
 
+import { TrialText } from "./Offer";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -46,7 +47,7 @@ export default function GuideSearch({ items }: { items: GuideSearchItem[] }) {
                     </span>
                     <span>
                       <span className="block font-extrabold">{a.title}</span>
-                      <span className="block text-sm text-soft">{a.summary}</span>
+                      <span className="block text-sm text-soft"><TrialText>{a.summary}</TrialText></span>
                     </span>
                   </Link>
                 </li>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Shell from "@/components/Shell";
+import { TrialText } from "@/components/Offer";
 import PageHeader from "@/components/PageHeader";
 import GuideMedia from "@/components/GuideMedia";
 import { GUIDE, GUIDE_GROUPS, guideBySlug } from "@/data/guide";
@@ -69,11 +70,11 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
         </Link>{" "}
         / {group.title}
       </nav>
-      <PageHeader art="learn" icon={a.icon} title={a.title} kicker={a.summary} />
+      <PageHeader art="learn" icon={a.icon} title={a.title} kicker={<TrialText>{a.summary}</TrialText>} />
 
       <div className={hasMedia ? "grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]" : "max-w-2xl"}>
         <article className="min-w-0 max-w-2xl">
-          <p className="text-[1.0625rem] leading-[1.45]">{a.intro}</p>
+          <p className="text-[1.0625rem] leading-[1.45]"><TrialText>{a.intro}</TrialText></p>
 
           {a.steps && (
             <ol className="mt-4 space-y-2">
@@ -146,7 +147,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                   </span>
                   <span className="flex-1">
                     <span className="block font-bold">{r.title}</span>
-                    <span className="block text-sm text-soft">{r.summary}</span>
+                    <span className="block text-sm text-soft"><TrialText>{r.summary}</TrialText></span>
                   </span>
                 </Link>
               </li>

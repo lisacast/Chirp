@@ -9,6 +9,9 @@ import { PLANS } from "@/components/PlanPicker";
 import { CheckIcon } from "@/components/Icons";
 import { useEffect, useState } from "react";
 import { giftCampaignOn } from "@/lib/gift";
+import { usePhase } from "@/lib/offer";
+import { TrialDays, TrialText } from "@/components/Offer";
+import TalkDemo from "@/components/TalkDemo";
 import ProductHuntBadge from "@/components/ProductHuntBadge";
 import DailySignup from "@/components/DailySignup";
 
@@ -20,8 +23,9 @@ export default function Welcome() {
     { tint: "#E6F7EE", art: "🌱", title: "Grow a little every day", text: "Short daily steps and small wins that add up over time." },
   ];
 
+  const phase = usePhase();
   const [gift, setGift] = useState(false);
-  useEffect(() => setGift(giftCampaignOn()), []);
+  useEffect(() => setGift(giftCampaignOn()), [phase]);
 
   return (
     <Shell gated={false} hideNav width="wide">
@@ -39,6 +43,20 @@ export default function Welcome() {
           <span className="chip hidden shrink-0 bg-white sm:inline-flex">Give Chirp</span>
         </Link>
       )}
+      {phase === "january" && (
+        <Link
+          href="/mental-wellness-month/"
+          className="mt-3 flex items-center gap-3 rounded-[20px] bg-p-sky px-4 py-3 text-left leading-[1.35] hover:brightness-[0.98] sm:justify-center"
+        >
+          <span className="text-3xl" aria-hidden>
+            🧰
+          </span>
+          <span className="text-sm sm:text-base">
+            <b>Tools for 2027.</b> January is Mental Wellness Month. Join this month and your first 30 days are free.
+          </span>
+          <span className="chip hidden shrink-0 bg-white sm:inline-flex">See the tools</span>
+        </Link>
+      )}
       {/* Hero */}
       <section className="pb-12 pt-6 text-center sm:pt-10">
         <Mascot size={150} className="mx-auto" />
@@ -48,13 +66,13 @@ export default function Welcome() {
         </p>
         <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <Link href="/join" className="btn btn-primary sm:!w-auto sm:px-8">
-            Start your 14-day free trial
+            Start your <TrialDays />-day free trial
           </Link>
           <a href="#demo" className="btn btn-secondary sm:!w-auto sm:px-8">
             See a conversation
           </a>
         </div>
-        <p className="mt-3 text-sm text-soft">Free for 14 days, then $4.99 a month. Cancel anytime in Settings.</p>
+        <p className="mt-3 text-sm text-soft">Free for <TrialDays /> days, then $4.99 a month. Cancel anytime in Settings.</p>
         <ul className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Highlights">
           {["Ages 13+", "No ads", "Chats are never saved", "No download needed"].map((t) => (
             <li key={t} className="chip h-9 border border-hair bg-white px-4 text-sm">
@@ -88,6 +106,8 @@ export default function Welcome() {
         </div>
       </section>
 
+      <TalkDemo className="mb-14" />
+
       {/* What you get */}
       <section className="pb-14">
         <h2 className="text-center text-[2rem] leading-tight sm:text-[2.6rem]">Real skills for everyday moments</h2>
@@ -108,14 +128,14 @@ export default function Welcome() {
       {/* Joining */}
       <section className="pb-14">
         <h2 className="text-center text-[2rem] leading-tight sm:text-[2.6rem]">Joining takes about a minute</h2>
-        <p className="mx-auto mb-8 mt-2 max-w-lg text-center text-soft">Three quick steps on any phone or computer, and you&apos;re in. You won&apos;t be charged during your 14-day trial.</p>
+        <p className="mx-auto mb-8 mt-2 max-w-lg text-center text-soft">Three quick steps on any phone or computer, and you&apos;re in. You won&apos;t be charged during your <TrialDays />-day trial.</p>
         <JoinDemo />
       </section>
 
       {/* Pricing */}
       <section id="pricing" className="scroll-mt-6 pb-14">
         <h2 className="text-center text-[2rem] leading-tight sm:text-[2.6rem]">Simple pricing</h2>
-        <p className="mx-auto mt-2 max-w-lg text-center text-soft">Try everything free for 14 days. Cancel anytime before the trial ends and you won&apos;t pay a thing.</p>
+        <p className="mx-auto mt-2 max-w-lg text-center text-soft">Try everything free for <TrialDays /> days. Cancel anytime before the trial ends and you won&apos;t pay a thing.</p>
         <div className="mx-auto mt-8 grid max-w-3xl gap-4 md:grid-cols-2">
           {PLANS.map((p) => (
             <div key={p.id} className={`relative flex flex-col rounded-[28px] p-6 sm:p-8 ${p.badge ? "bg-ink text-white" : "card"}`}>
@@ -129,7 +149,7 @@ export default function Welcome() {
               <ul className="mt-5 space-y-2 text-sm">
                 {["14 days free to start", "Everything in Chirp, unlimited", "Cancel anytime in a couple of taps"].map((t) => (
                   <li key={t} className="flex items-center gap-2">
-                    <CheckIcon className={`h-4 w-4 ${p.badge ? "text-yellow" : "text-purple"}`} /> {t}
+                    <CheckIcon className={`h-4 w-4 ${p.badge ? "text-yellow" : "text-purple"}`} /> <TrialText>{t}</TrialText>
                   </li>
                 ))}
               </ul>
@@ -194,7 +214,7 @@ export default function Welcome() {
                   <span className="hidden group-open:inline">−</span>
                 </span>
               </summary>
-              <p className="px-4 pb-4 text-soft">{a}</p>
+              <p className="px-4 pb-4 text-soft"><TrialText>{a}</TrialText></p>
             </details>
           ))}
         </div>
@@ -253,7 +273,7 @@ export default function Welcome() {
       <section className="rounded-[32px] bg-p-lilac p-6 text-center sm:p-12">
         <Mascot size={110} className="mx-auto" />
         <h2 className="mt-3 text-[2rem] leading-tight sm:text-[2.6rem]">Feel more in control, starting today.</h2>
-        <p className="mx-auto mt-2 max-w-md text-soft">Try every skill, tool and chat free for 14 days. Cancel in Settings before your trial ends and you won&apos;t pay a thing.</p>
+        <p className="mx-auto mt-2 max-w-md text-soft">Try every skill, tool and chat free for <TrialDays /> days. Cancel in Settings before your trial ends and you won&apos;t pay a thing.</p>
         <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <Link href="/join" className="btn btn-primary sm:!w-auto sm:px-8">
             Start your free trial

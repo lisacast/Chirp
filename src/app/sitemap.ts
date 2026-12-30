@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/start/", 0.8),
     page("/practice/", 0.7),
     page("/daily/", 0.6),
+    page("/mental-wellness-month/", 0.7),
     page("/pro", 0.8),
     page("/plus", 0.7),
     page("/clinicians/", 0.7),

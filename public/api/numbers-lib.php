@@ -216,8 +216,8 @@ function numbersView(): string
     $o .= '<h2>At a glance</h2><p class="sub">Two different groups of people: <b>visitors</b> are anyone on playchirp.com who isn’t signed in. <b>Members</b> are signed in and using the app.</p>';
     $o .= '<div class="tiles">';
     $o .= nxTile('web', 'Website visits', $journeyFrom ? nxN($visits) : '–', 'Visits to playchirp.com by people who weren’t signed in. One visit = one browser tab, until it closes or sits idle 30 minutes.' . ($journeyFrom && $journeyFrom > $from ? ' Counted since ' . date('M j', strtotime($journeyFrom)) . '.' : ''));
-    $o .= nxTile('trial', 'Free trials started', nxN($trials), 'People who made an account and entered a card, which starts the 14-day free trial.' . ($tr['ok'] ? '' : ' (Stripe not reachable, so this is the site’s own count.)'));
-    $o .= nxTile('pay', 'Trials that paid', $tr['ok'] ? nxN($paid) : '–', 'Of those trials, how many have been charged at least once. ' . (!$tr['ok'] ? 'Shows once Stripe is connected in Settings and keys.' : ($running ? nxN($running) . ' trial' . ($running === 1 ? ' is' : 's are') . ' still in the free 14 days, so this can still grow.' : 'None are still in the free 14 days.')));
+    $o .= nxTile('trial', 'Free trials started', nxN($trials), 'People who made an account and entered a card, which starts the free trial (14 days, or 30 if they joined in January 2027).' . ($tr['ok'] ? '' : ' (Stripe not reachable, so this is the site’s own count.)'));
+    $o .= nxTile('pay', 'Trials that paid', $tr['ok'] ? nxN($paid) : '–', 'Of those trials, how many have been charged at least once. ' . (!$tr['ok'] ? 'Shows once Stripe is connected in Settings and keys.' : ($running ? nxN($running) . ' trial' . ($running === 1 ? ' is' : 's are') . ' still in the free trial, so this can still grow.' : 'None are still in the free trial.')));
     $o .= nxTile('mem', 'Members using Chirp today', nxN((int) ($today['m_day'] ?? 0)), 'Signed-in members who opened the app today (each phone or computer counts once).');
     $o .= '</div>';
 
@@ -231,7 +231,7 @@ function numbersView(): string
         ['Looked at more than one page', $two, 'Didn’t leave after the first page.', '#4b8bff'],
         ['Opened the sign-up page', $reach, 'Reached playchirp.com/join, where you pick a plan.', '#7b3ff2'],
         ['Made an account', $accounts, 'Filled in the form and went on to the card step (new accounts only).', '#7b3ff2'],
-        ['Started a free trial', $trials, 'Entered a card at Stripe. No charge for 14 days.', '#e0b000'],
+        ['Started a free trial', $trials, 'Entered a card at Stripe. No charge until the trial ends.', '#e0b000'],
         ['Paid', $tr['ok'] ? $paid : null, 'Charged at least once after the trial (or chose to pay early).', '#1fb26b'],
     ];
     $top = max(1, $visits, $trials);
@@ -245,7 +245,7 @@ function numbersView(): string
         $f .= '<div class="step" style="--c:' . $c . '"><b>' . ($i + 1) . '. ' . nxH($label) . '</b><span class="n">' . ($n === null ? '–' : nxN($n)) . '</span><div class="track"><div class="fill" style="width:' . ($n ? max(1, round(100 * $n / $top)) : 0) . '%"></div></div><div class="def">' . $def . '</div></div>';
         $prev = [$label, $n];
     }
-    if ($tr['ok'] && $trials) $f .= '<p class="sub" style="font-size:13.5px;margin-top:6px">Of the ' . nxN($trials) . ' trials: ' . nxN($paid) . ' paid, ' . nxN($running) . ' still in their free 14 days, ' . nxN(max(0, $ended - $paid)) . ' ended without paying. Free testers, gifts and group codes are not counted here.</p>';
+    if ($tr['ok'] && $trials) $f .= '<p class="sub" style="font-size:13.5px;margin-top:6px">Of the ' . nxN($trials) . ' trials: ' . nxN($paid) . ' paid, ' . nxN($running) . ' still in their free trial, ' . nxN(max(0, $ended - $paid)) . ' ended without paying. Free testers, gifts and group codes are not counted here.</p>';
     if (!$tr['ok'] && $tr['error']) $f .= '<p class="sub" style="font-size:13.5px">' . nxH($tr['error']) . '</p>';
     $o .= $f . '</div>';
 
@@ -407,7 +407,7 @@ function numbersView(): string
         . '<dt>Member</dt><dd>Someone signed in with a free trial, a paid plan, a gift, a group code or free tester access.</dd>'
         . '<dt>Browser or device</dt><dd>One web browser on one phone or computer. The same person on two devices counts twice; private windows and cleared browsers count again.</dd>'
         . '<dt>Sign-up page</dt><dd>playchirp.com/join, where people choose monthly or yearly and make an account.</dd>'
-        . '<dt>Free trial</dt><dd>14 days free after entering a card at Stripe. Stripe charges when it ends unless they cancel.</dd>'
+        . '<dt>Free trial</dt><dd>14 days free (30 for people who joined in January 2027) after entering a card at Stripe. Stripe charges when it ends unless they cancel.</dd>'
         . '<dt>Paid</dt><dd>Charged at least once, and not fully refunded.</dd>'
         . '<dt>Not counted</dt><dd>Browsers with Global Privacy Control turned on, and visitors who block scripts. Real numbers can be a little higher.</dd>'
         . '</dl></div>';
@@ -444,7 +444,7 @@ function nxInsights(array $t, int $visits, int $two, int $reach, int $accounts, 
     if ($stripeOk && $ended >= 3) {
         $r = $paid / $ended;
         if ($r >= 0.5) $good[] = '<b>' . round(100 * $r) . '% of finished trials became paying members.</b> People who try Chirp tend to stay.';
-        elseif ($r < 0.3) $bad[] = '<b>Only ' . nxN($paid) . ' of ' . nxN($ended) . ' finished trials paid.</b> People try Chirp but leave before day 14. Welcome emails that show one useful thing to try on day 3 and day 10 may help.';
+        elseif ($r < 0.3) $bad[] = '<b>Only ' . nxN($paid) . ' of ' . nxN($ended) . ' finished trials paid.</b> People try Chirp but leave before it ends. Welcome emails that show one useful thing to try on day 3 and day 10 may help.';
     }
     // Pages, first pages and sources compared with the average.
     if ($avg) {

@@ -164,7 +164,7 @@ const SECTIONS: LegalSection[] = [
       <>
         <P>
           Chirp is a paid subscription: $4.99 per month or $49.99 per year (plus
-          any applicable tax), after a 14-day free trial. A payment method is
+          any applicable tax), after a 14-day free trial (30 days for new members who join from January 1 to January 31, 2027, Pacific time). A payment method is
           required to start the trial. You will not be charged until the trial
           ends, and if you cancel before then you will not be charged at all. By subscribing you authorize us, or our payment
           provider, to charge the payment method you give us.
@@ -173,7 +173,7 @@ const SECTIONS: LegalSection[] = [
           items={[
             "Automatic renewal: subscriptions renew automatically at the end of each billing period at the then-current price until you cancel. We will tell you in advance about any price change, and you may cancel before it takes effect.",
             "Cancellation: you can cancel at any time from Settings, under Membership. Cancellation takes effect at the end of the current billing period, and you keep access until then.",
-            "Free trial: the 14-day free trial is for new members, one per person. Unless you cancel before the trial ends, the paid subscription starts automatically.",
+            "Free trial: the free trial is for new members, one per person. It lasts 14 days, or 30 days if you join from January 1 to January 31, 2027, Pacific time. Unless you cancel before the trial ends, the paid subscription starts automatically.",
             "Refunds: except where required by law, payments are non-refundable and we do not give refunds or credits for partial billing periods. If you believe you were charged in error, contact us at " +
               SUPPORT_EMAIL +
               " within 30 days.",

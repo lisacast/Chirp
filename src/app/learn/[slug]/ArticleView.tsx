@@ -1,5 +1,6 @@
 "use client";
 
+import { TrialText } from "@/components/Offer";
 import Link from "next/link";
 import { useEffect } from "react";
 import Shell from "@/components/Shell";
@@ -81,7 +82,7 @@ export default function ArticleView({ slug }: { slug: string }) {
                     {f.q}
                     <span className="float-right ml-2 text-muted group-open:rotate-45" aria-hidden>+</span>
                   </summary>
-                  <p className="mt-2 leading-[1.4] text-soft [text-wrap:pretty]">{f.a}</p>
+                  <p className="mt-2 leading-[1.4] text-soft [text-wrap:pretty]">{f.a.includes("14-day free trial") ? <TrialText>{f.a}</TrialText> : f.a}</p>
                 </details>
               ))}
             </div>

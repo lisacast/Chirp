@@ -1,18 +1,18 @@
 <?php
-// Chirp accounts: email + password, a Stripe subscription with a 14-day trial.
+// Chirp accounts: email + password, a Stripe subscription with a free trial (length: offer-lib.php).
 // Accounts live in chirp-data/accounts.sqlite ABOVE public_html. We store only
 // the email, a password hash, the Stripe customer and subscription ids and the
 // subscription status. Never chats, moods or anything else personal.
 
 declare(strict_types=1);
 require_once __DIR__ . '/metrics-lib.php';
+require_once __DIR__ . '/offer-lib.php';
 
 const CHIRP_PRODUCT = 'prod_Vj8r2ZqPdFkn1e';
 const CHIRP_PLANS = [
     'monthly' => ['amount' => 499, 'interval' => 'month'],
     'yearly' => ['amount' => 4999, 'interval' => 'year'],
 ];
-const CHIRP_TRIAL_DAYS = 14;
 const CHIRP_COOKIE = 'chirp_s';
 const CHIRP_SESSION_DAYS = 60;
 const CHIRP_RECHECK_SECONDS = 6 * 3600; // re-read the subscription from Stripe at most every 6 hours
@@ -210,7 +210,7 @@ function chirpCheckoutUrl(array $u, string $plan): string
                 'recurring' => ['interval' => $p['interval']],
             ],
         ]],
-        'subscription_data' => ['trial_period_days' => CHIRP_TRIAL_DAYS, 'metadata' => ['app' => 'chirp', 'plan' => $plan]],
+        'subscription_data' => ['trial_period_days' => chirpTrialDays(), 'metadata' => ['app' => 'chirp', 'plan' => $plan]],
         'payment_method_collection' => 'always',
         'allow_promotion_codes' => 'true',
         'success_url' => $base . '/api/account.php?action=return&session_id={CHECKOUT_SESSION_ID}',

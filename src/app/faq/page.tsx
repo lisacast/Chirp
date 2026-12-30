@@ -2,6 +2,7 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import DailySignup from "@/components/DailySignup";
 import MemberLink from "@/components/MemberLink";
+import { TrialText } from "@/components/Offer";
 import PageHeader from "@/components/PageHeader";
 import { ART } from "@/data/art";
 import { faqGraph, ldJson, pageMeta } from "@/lib/seo";
@@ -115,7 +116,7 @@ export default function FaqPage() {
             className="card px-4 py-3"
           >
             <summary className="cursor-pointer font-semibold">{f.q}</summary>
-            <p className="mt-2 text-ink">{f.a}</p>
+            <p className="mt-2 text-ink"><TrialText>{f.a}</TrialText></p>
           </details>
         ))}
       </div>

@@ -28,6 +28,7 @@ export const KEYWORDS = [
 /** Share images (1200x630) for sections that have their own; made by scripts/og/render.js. */
 const OG_BY_SECTION: Record<string, { url: string; alt: string }> = {
   "/gift": { url: "/og/chirp-og-gift.png", alt: "Gift Chirp: give someone DBT skills practice" },
+  "/mental-wellness-month": { url: "/og/chirp-og-january.png", alt: "Give someone tools for 2027: small skills for hard moments, from Chirp" },
   "/groups": { url: "/og/chirp-og-groups.png", alt: "Chirp for groups: cover DBT skills practice for the people you serve" },
   "/learn": { url: "/og/chirp-og-learn.png", alt: "Free, plain-language guides to DBT skills from Chirp" },
 };
@@ -97,8 +98,8 @@ const APP = {
     "No ads, chats never saved",
   ],
   offers: [
-    { "@type": "Offer", name: "Monthly", price: "4.99", priceCurrency: "USD", category: "subscription", description: "14-day free trial, then $4.99 a month. Cancel anytime." },
-    { "@type": "Offer", name: "Yearly", price: "49.99", priceCurrency: "USD", category: "subscription", description: "14-day free trial, then $49.99 a year. Cancel anytime." },
+    { "@type": "Offer", name: "Monthly", price: "4.99", priceCurrency: "USD", category: "subscription", description: "14-day free trial (30 days for new members who join in January 2027), then $4.99 a month. Cancel anytime." },
+    { "@type": "Offer", name: "Yearly", price: "49.99", priceCurrency: "USD", category: "subscription", description: "14-day free trial (30 days for new members who join in January 2027), then $49.99 a year. Cancel anytime." },
   ],
 };
 

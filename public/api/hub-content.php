@@ -359,9 +359,9 @@ return json_decode(<<<'CHIRP_HUB_JSON'
    "items": [
     {
      "q": "How does the free trial work?",
-     "reply": "Hi there,\n\nThanks for trying Chirp! Your free trial lasts 14 days and includes every part of the app. We ask for a payment method when you sign up, but you won't be charged until the trial ends.\n\nWhen the 14 days are up, your plan starts automatically: $4.99 a month or $49.99 a year, whichever you picked. If you'd like to cancel before then, open Chirp, go to Settings, and tap \"Manage plan, payment or cancel.\" You won't be charged.\n\nHappy practicing,\nLisa, Chirp Support\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nThanks for trying Chirp! Your free trial lasts 14 days (30 days if you joined in January 2027) and includes every part of the app. We ask for a payment method when you sign up, but you won't be charged until the trial ends.\n\nWhen your trial is up, your plan starts automatically: $4.99 a month or $49.99 a year, whichever you picked. If you'd like to cancel before then, open Chirp, go to Settings, and tap \"Manage plan, payment or cancel.\" You won't be charged.\n\nHappy practicing,\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
-      "Trial is 14 days, set in Stripe Checkout. Card is collected up front.",
+      "Trial is 14 days, or 30 for people who joined January 1 to 31, 2027. It is set at checkout. Card is collected up front.",
       "People who had a trial before don't get a second one.",
       "Check their status in Stripe: Customers, search by email."
      ]
@@ -405,7 +405,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
     },
     {
      "q": "I was charged and didn't expect it",
-     "reply": "Hi there,\n\nThanks for reaching out, and sorry for the surprise. Chirp starts with a 14-day free trial, and the plan begins automatically when the trial ends unless it's cancelled first.\n\nCould you reply with the email on your account and the date and amount of the charge? We'll look into it right away and make it right if something went wrong.\n\nLisa, Chirp Support\nsupport@playchirp.com",
+     "reply": "Hi there,\n\nThanks for reaching out, and sorry for the surprise. Chirp starts with a free trial (14 days, or 30 days if you joined in January 2027), and the plan begins automatically when the trial ends unless it's cancelled first.\n\nCould you reply with the email on your account and the date and amount of the charge? We'll look into it right away and make it right if something went wrong.\n\nLisa, Chirp Support\nsupport@playchirp.com",
      "steps": [
       "Find the payment in Stripe: Payments, search by email.",
       "Our terms say payments are non-refundable except where the law requires, but you can choose to refund in Stripe (Payments > the charge > Refund) when it's fair, for example a forgotten trial charged within a day or two.",

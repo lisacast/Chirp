@@ -11,6 +11,7 @@ declare(strict_types=1);
 defined('CHIRP_PRO') || exit;
 require_once __DIR__ . '/programs-content.php';
 require_once __DIR__ . '/og-lib.php';
+require_once __DIR__ . '/offer-lib.php';
 
 function apH(?string $s): string { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); }
 
@@ -18,6 +19,9 @@ function apUrl(string $key): string { return 'https://playchirp.com/' . ($key ==
 
 function apHead(string $title, string $desc, string $key): string
 {
+    // These pages only mention Chirp's own free trial, so show the length on offer today.
+    // Started here, never at the top of the file: pro.php loads this file on Chirp Pro pages too, and Pro's trial stays 14 days.
+    ob_start(fn(string $html): string => chirpTrialText($html));
     $v = PRO_VERSION;
     header("Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
     header_remove('X-Robots-Tag');

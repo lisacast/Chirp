@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Shell from "@/components/Shell";
 import Mascot from "@/components/Mascot";
+import { TrialDays } from "@/components/Offer";
 import PlanPicker, { PLANS, type Plan } from "@/components/PlanPicker";
 import { accountPost, forgetAccount } from "@/lib/account";
 import { updateProfile } from "@/lib/profile";
@@ -62,7 +63,7 @@ export default function Join() {
       <div className="mx-auto w-full max-w-lg">
         <div className="text-center">
           <Mascot size={84} className="mx-auto" />
-          <h1 className="mt-2 text-[2rem] leading-tight">Start your <span className="whitespace-nowrap">14-day</span> free trial</h1>
+          <h1 className="mt-2 text-[2rem] leading-tight">Start your <span className="whitespace-nowrap"><TrialDays />-day</span> free trial</h1>
           <p className="mt-1 text-soft">Pick a plan, make your account, and you&apos;re in. No download needed, and you can cancel anytime.</p>
         </div>
 
@@ -124,7 +125,7 @@ export default function Join() {
             {busy ? "One moment…" : "Continue to secure checkout"}
           </button>
           <p className="text-center text-xs text-soft">
-            Free for 14 days, then {p.price}
+            Free for <TrialDays /> days, then {p.price}
             {p.per} until you cancel. You won&apos;t be charged today, and you can cancel anytime before the trial ends. Payments are handled securely by Stripe.
           </p>
         </form>
