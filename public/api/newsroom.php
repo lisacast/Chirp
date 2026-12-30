@@ -7,8 +7,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/press-lib.php';
 require_once __DIR__ . '/press-view.php';
 require_once __DIR__ . '/og-lib.php';
+if (is_file(__DIR__ . '/offer-lib.php')) require_once __DIR__ . '/offer-lib.php';
 
-header('Cache-Control: public, max-age=300');
+header('Cache-Control: public, max-age=' . pressCacheSeconds(time()));
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: strict-origin-when-cross-origin');
@@ -47,6 +48,10 @@ if (isset($_GET['a']) && isset($docs[(string) $_GET['a']])) {
         . '<a class="btn sm ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=' . $e($url) . '" target="_blank" rel="noopener">LinkedIn</a>'
         . '<a class="btn sm ghost" href="mailto:?subject=' . $e($d['title']) . '&amp;body=' . $e($d['title'] . "\n" . $url) . '">Email</a>'
         . '<button class="btn sm ghost" type="button" data-copy="' . $h($d['slug']) . '">Copy text</button></div>';
+    // A release can end with its own next step ('cta': heading, text, link, button).
+    $cta = '<section class="card tint" style="margin-top:22px"><h2>' . (!empty($d['cta'])
+        ? $h($d['cta'][0]) . '</h2><p>' . $h($d['cta'][1]) . '</p><div class="row"><a class="btn sm" href="' . $h($d['cta'][2]) . '">' . $h($d['cta'][3]) . '</a><a class="btn sm ghost" href="/start/">See how Chirp works</a></div>'
+        : 'Want to try the skills?</h2><p>Chirp is a friendly DBT skills coach for ages 13 and up. Tell it what\'s going on and it walks you through a skill that fits.</p><div class="row"><a class="btn sm" href="/start/">See how Chirp works</a><a class="btn sm ghost" href="/join/">Start a ' . (function_exists('chirpTrialDays') ? chirpTrialDays() : 14) . '-day free trial</a></div>') . '</section>';
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<title>' . $h($d['title']) . ' · Chirp</title><meta name="description" content="' . $h($d['dek']) . '">'
         . '<link rel="icon" href="/chirp-icon-v3.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><link rel="canonical" href="' . $h($url) . '">'
@@ -59,7 +64,7 @@ if (isset($_GET['a']) && isset($docs[(string) $_GET['a']])) {
         . '<div class="body">' . pressFormat($h, $d['body']) . $src . '</div>' . $share
         . '<p class="note">' . $h($usage) . '</p>'
         . '<textarea hidden id="t-' . $h($d['slug']) . '">' . $h($d['full']) . '</textarea>'
-        . '<section class="card tint" style="margin-top:22px"><h2>Want to try the skills?</h2><p>Chirp is a friendly DBT skills coach for ages 13 and up. Tell it what\'s going on and it walks you through a skill that fits.</p><div class="row"><a class="btn sm" href="/start/">See how Chirp works</a><a class="btn sm ghost" href="/join/">Start a 14-day free trial</a></div></section>'
+        . $cta
         . '</article></main>' . pressFoot() . pressScript() . '<script src="/pro?asset=tidy&amp;v=3"></script></body></html>';
     exit;
 }
