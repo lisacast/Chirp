@@ -95,13 +95,6 @@ function pressDueReleases(int $now): array {
     }, $due);
 }
 
-/** How long browsers may keep the newsroom: 5 minutes, or less when a release is about to publish. */
-function pressCacheSeconds(int $now): int {
-    $s = 300;
-    foreach (pressScheduleFile()['releases'] ?? [] as $r) { $t = pressPublishAt($r); if ($t > $now) $s = min($s, $t - $now); }
-    return $s;
-}
-
 /**
  * Asks Claude for an exclusive article that follows the same rules as the press kit pieces.
  * Returns ['title','dek','body'] or throws.
