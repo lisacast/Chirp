@@ -95,6 +95,9 @@ function progDb(): PDO
         $db->exec('ALTER TABLE share_viewers ADD COLUMN signins INTEGER NOT NULL DEFAULT 0');
         $db->exec('ALTER TABLE share_viewers ADD COLUMN last_signin INTEGER');
     }
+    if (!in_array('review_ask_at', $cols, true)) { // honest-review invitation when the free year ends (owner, 2026-12-30)
+        $db->exec('ALTER TABLE share_viewers ADD COLUMN review_ask_at INTEGER');
+    }
     $ok = true;
     return $db;
 }
@@ -532,6 +535,30 @@ function progReminders(bool $force = false): int
             'Lisa, Chirp Support',
         ]);
         $db->prepare('UPDATE share_viewers SET end_notice_at = ? WHERE id = ?')->execute([$now, $v['id']]);
+        $sent++;
+    }
+    // When the year is over: thank everyone who was in the program and invite an honest review (owner, 2026-12-30).
+    // Sent to every member whose year ended in the last 30 days, whether or not they kept going, so nobody is
+    // picked for a likely good review (Trustpilot asks businesses to invite consistently). Nothing is offered for a
+    // review, and they're asked to mention the free year so readers have the full picture.
+    $st = $db->prepare("SELECT * FROM share_viewers WHERE kind = 'pro' AND program = 1 AND status = 'approved' AND review_ask_at IS NULL AND program_end BETWEEN ? AND ?");
+    $st->execute([$now - 30 * 86400, $now]);
+    foreach ($st->fetchAll() as $v) {
+        progMail((string) $v['email'], 'Thank you for your year with Chirp Pro', [
+            'Hi ' . progFirst($v) . ',',
+            '',
+            'Your free year in the Chirp Pro Clinician Program has come to an end. Thank you for being part of it and for helping us make Chirp better.',
+            '',
+            'If you have a few minutes, an honest review would mean a lot, whatever your experience was. Good, mixed or critical, it helps other people who teach DBT skills decide whether Chirp fits their work.',
+            '',
+            'Trustpilot: https://www.trustpilot.com/evaluate/playchirp.com',
+            'Product Hunt: https://www.producthunt.com/products/chirp-7',
+            '',
+            'Please mention that you used Chirp Pro free for a year through the Clinician Program, so readers have the full picture. A review is completely optional, and nothing changes for your account either way.',
+            '',
+            'Lisa, Chirp Support',
+        ]);
+        $db->prepare('UPDATE share_viewers SET review_ask_at = ? WHERE id = ?')->execute([$now, $v['id']]);
         $sent++;
     }
     return $sent;
