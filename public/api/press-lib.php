@@ -62,10 +62,44 @@ function pressPrivateSettings(): array {
     return [];
 }
 
-function pressContent(): array {
+function pressContent(?int $now = null): array {
     static $c = null;
-    if ($c === null) $c = ((@include __DIR__ . '/hub-content.php') ?: [])['press'] ?? [];
+    if ($c === null) {
+        $c = ((@include __DIR__ . '/hub-content.php') ?: [])['press'] ?? [];
+        $c['releases'] = array_merge(pressDueReleases($now ?? time()), $c['releases'] ?? []);
+    }
     return $c;
+}
+
+function pressScheduleFile(): array {
+    static $s = null;
+    if ($s === null) { $s = is_file(__DIR__ . '/press-scheduled.php') ? @include __DIR__ . '/press-scheduled.php' : []; if (!is_array($s)) $s = []; }
+    return $s;
+}
+
+/** When a scheduled release goes public, as a timestamp. Times in the file are Pacific. */
+function pressPublishAt(array $r): int {
+    return (new DateTimeImmutable($r['publish'], new DateTimeZone('America/Los_Angeles')))->getTimestamp();
+}
+
+/** Scheduled releases whose time has come, newest first, in the same shape as the others. */
+function pressDueReleases(int $now): array {
+    $s = pressScheduleFile();
+    $due = array_filter($s['releases'] ?? [], fn($r) => pressPublishAt($r) <= $now);
+    usort($due, fn($a, $b) => pressPublishAt($b) <=> pressPublishAt($a));
+    return array_map(function ($r) use ($s) {
+        $r['date'] = (new DateTimeImmutable($r['publish']))->format('F j, Y');
+        $r['full'] = "FOR IMMEDIATE RELEASE\n\n" . $r['title'] . "\n\n" . $r['dek'] . "\n\n" . str_replace('**', '', $r['body'])
+            . "\n\n" . ($s['boilerplate'] ?? '') . "\n\nMedia contact: " . ($s['contact'] ?? 'support@playchirp.com') . "\n\n###";
+        return $r;
+    }, $due);
+}
+
+/** How long browsers may keep the newsroom: 5 minutes, or less when a release is about to publish. */
+function pressCacheSeconds(int $now): int {
+    $s = 300;
+    foreach (pressScheduleFile()['releases'] ?? [] as $r) { $t = pressPublishAt($r); if ($t > $now) $s = min($s, $t - $now); }
+    return $s;
 }
 
 /**
