@@ -242,7 +242,7 @@ export default function ChatPage() {
       </section>
       <section className="rounded-[20px] border border-[#ffc2d1] bg-p-blush p-5">
         <p className="font-extrabold">Need a real person?</p>
-        <p className="mt-1 text-sm text-soft">Chirp is an AI guide, not a therapist. Free help is open any time.</p>
+        <p className="mt-1 text-sm text-soft">Chirp is a guide, not therapy. Free help is open any time.</p>
         <a href="tel:988" className="btn btn-dark mt-3 !min-h-10 text-sm">
           Call or text 988
         </a>
@@ -425,7 +425,7 @@ export default function ChatPage() {
           <SendIcon className="h-5 w-5" />
         </button>
       </form>
-      <p className="pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 text-center text-xs text-soft">Chirp is an AI guide, not a therapist. In crisis, call or text 988.</p>
+      <p className="pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 text-center text-xs text-soft">Chirp is a guide, not therapy. In crisis, call or text 988.</p>
 
       {picker && (
         <RolePlayPicker
