@@ -94,7 +94,7 @@ export function trackPage(path: string) {
 // The journey logic lives in /chirp-t.js so the PHP pages (/pro, /plus, /newsroom...) share it.
 type VisitInfo = { land: string; src: string; dev: string; seen: string[] } | null;
 type ChirpWin = Window & { chirpVisit?: (path: string, member: boolean) => void; chirpVisitInfo?: () => VisitInfo };
-const T_SRC = "/chirp-t.js?v=1";
+const T_SRC = "/chirp-t.js?v=2";
 let queued: [string, boolean][] = [];
 
 /** Count this page in the visitor journey. member = a signed-in member is using the app. */
