@@ -7,7 +7,8 @@
 // Nothing here costs extra: emails go out through the server's own mail, and the checks run
 //   1) when a free Google Apps Script "site watcher" in the owner's Google account calls
 //      /admin?tick=1&k=<key> every 10 minutes (it also emails if the site doesn't answer), and
-//   2) as a backup, quietly after visits to the site (track.php), at most every 10 minutes.
+//   2) every 10 minutes from the hosting plan's own scheduled job (daily-cron.php), and
+//   3) as a backup, quietly after visits to the site (track.php), at most every 10 minutes.
 // State (what was sent and when) is in chirp-data/alerts-state.json, above public_html.
 declare(strict_types=1);
 require_once __DIR__ . '/metrics-lib.php';
@@ -15,7 +16,7 @@ require_once __DIR__ . '/auth-lib.php';
 
 const ALERTS_TO_DEFAULT = 'support@playchirp.com';
 const ALERTS_DIGEST_HOUR = 7;       // Pacific time
-const ALERTS_TICK_EVERY = 600;      // seconds between checks
+const ALERTS_TICK_EVERY = 540;      // seconds between checks (a little under 10 minutes, so a 10-minute job never misses its turn)
 const ALERTS_FAILED_SPIKE = 3;      // failed charges within 24 hours that count as a spike
 const ALERTS_CHAT_ERRORS = 5;       // chat errors in a day (and at least a third of messages) that mean chat is down
 const ALERTS_WATCHER_QUIET = 7200;  // seconds without a check-in before the daily email mentions the watcher
@@ -111,7 +112,7 @@ function alertsSafety(array $r): void
 // ------------------------------------------------------------------ checks
 
 /**
- * Run the checks and the daily email if they're due. $source is 'watcher', 'visit' or 'admin'.
+ * Run the checks and the daily email if they're due. $source is 'watcher', 'cron', 'visit' or 'admin'.
  * Returns a short summary for the watcher.
  */
 function alertsTick(string $source, bool $force = false): array
@@ -128,6 +129,8 @@ function alertsTick(string $source, bool $force = false): array
         try { $out['digest'] = digestMaybe($state); } catch (Throwable $e) { error_log('Chirp digest: ' . $e->getMessage()); }
         // Review program: scheduled emails (review-lib.php).
         try { if (is_file(__DIR__ . '/review-lib.php')) { require_once __DIR__ . '/review-lib.php'; $out['review_emails'] = reviewTick(); } } catch (Throwable $e) { error_log('Chirp review: ' . $e->getMessage()); }
+        // Daily inspiration email: the next batch (daily-lib.php).
+        try { if (is_file(__DIR__ . '/daily-lib.php')) { require_once __DIR__ . '/daily-lib.php'; $out['daily_emails'] = dailyTick(); } } catch (Throwable $e) { error_log('Chirp daily: ' . $e->getMessage()); }
     }
     alertsSaveState($state);
     if ($lock) { flock($lock, LOCK_UN); fclose($lock); }

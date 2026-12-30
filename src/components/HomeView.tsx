@@ -10,6 +10,7 @@ import { CheckIcon } from "@/components/Icons";
 import { useEffect, useState } from "react";
 import { giftCampaignOn } from "@/lib/gift";
 import ProductHuntBadge from "@/components/ProductHuntBadge";
+import DailySignup from "@/components/DailySignup";
 
 export default function Welcome() {
   const perks = [
@@ -168,6 +169,8 @@ export default function Welcome() {
           </Link>
         </p>
       </section>
+
+      <DailySignup source="home" className="mb-14" />
 
       {/* Questions */}
       <section className="mx-auto w-full max-w-2xl pb-14">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
+import DailySignup from "@/components/DailySignup";
 import MemberLink from "@/components/MemberLink";
 import PageHeader from "@/components/PageHeader";
 import { ART } from "@/data/art";
@@ -85,6 +86,10 @@ const FAQ = [
     a: "Your Progress page has a 5 by 5 bingo card of DBT skills. Each time you mark a skill as practiced (on the back of its flashcard, or by finishing a matching meditation), its square fills in. Get five in a row, in any direction, for a bingo.",
   },
   {
+    q: "Can I get daily inspiration by email?",
+    a: "Yes, and it's free. Sign up at playchirp.com/daily and confirm your email address. Each morning you'll get one short email with a kind thought and a small thing to practice. You don't need a Chirp account, and every email has a link to stop.",
+  },
+  {
     q: "What is my coping kit?",
     a: "Tap the heart on any skill card to save it to your coping kit. Your saved skills show up on your Progress page so your go-to skills are always one tap away.",
   },
@@ -135,6 +140,7 @@ export default function FaqPage() {
       <MemberLink href="/lobby/" className="btn btn-coral mt-6">
         I&apos;m ready now
       </MemberLink>
+      <DailySignup source="faq" className="mt-10" />
     </Shell>
   );
 }

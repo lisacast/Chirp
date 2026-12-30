@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Shell from "@/components/Shell";
+import DailySignup from "@/components/DailySignup";
 import Mascot from "@/components/Mascot";
 import { CheckIcon } from "@/components/Icons";
 import { useMember } from "@/lib/useMember";
@@ -175,6 +176,8 @@ export default function StartView() {
             </Link>
           </p>
         )}
+
+        <DailySignup source="how-it-works" className="mt-10" />
 
         <section className="mt-10">
           <h2 className="text-xl leading-[1.2]">Free for everyone, no account needed</h2>

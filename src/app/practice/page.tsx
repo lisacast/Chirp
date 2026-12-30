@@ -4,6 +4,7 @@ import { useState } from "react";
 import Shell from "@/components/Shell";
 import MemberLink, { MembersChip } from "@/components/MemberLink";
 import JoinNudge from "@/components/JoinNudge";
+import DailySignup from "@/components/DailySignup";
 import BreathScene from "@/components/BreathScene";
 import PageHeader from "@/components/PageHeader";
 import { ART } from "@/data/art";
@@ -70,6 +71,7 @@ export default function PracticePage() {
           </ul>
         </section>
       ))}
+      <DailySignup source="tips" className="mt-12" />
       <JoinNudge title="Want help picking the right skill in the moment?" text="Tell Chirp what's going on and it suggests a skill that fits, then walks you through it step by step. Free for 14 days." />
     </Shell>
   );

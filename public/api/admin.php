@@ -200,6 +200,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['d
     exit;
 }
 if (($_GET['view'] ?? '') === 'review' && isset($_SESSION['review_notice'])) { $GLOBALS['hubNotice'] = (string) $_SESSION['review_notice']; unset($_SESSION['review_notice']); }
+// Daily inspiration email: list download, then actions (each redirects back so a refresh never repeats it).
+if (($_GET['view'] ?? '') === 'daily' && ($_GET['csv'] ?? '') === '1') { require_once __DIR__ . '/daily-lib.php'; dailyCsv(); }
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'daily_')) {
+    require_once __DIR__ . '/daily-lib.php';
+    $_SESSION['daily_notice'] = $csrfOk() ? dailyAdminPost() : 'Your session expired. Please try again.';
+    header('Location: /admin?view=daily', true, 303);
+    exit;
+}
+if (($_GET['view'] ?? '') === 'daily' && isset($_SESSION['daily_notice'])) { $GLOBALS['hubNotice'] = (string) $_SESSION['daily_notice']; unset($_SESSION['daily_notice']); }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && str_starts_with((string) ($_POST['do'] ?? ''), 'payer_')) {
     if (!$csrfOk()) $GLOBALS['hubNotice'] = 'Your session expired. Please try again.';
     elseif ($_POST['do'] === 'payer_export') $GLOBALS['hubNotice'] = payersExport(array_map('strval', (array) ($_POST['ids'] ?? [])));

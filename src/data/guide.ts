@@ -382,7 +382,7 @@ export const GUIDE: GuideArticle[] = [
     icon: "📚",
     title: "Read articles and tips",
     summary: "Free plain-language articles for hard moments and guides to DBT skills, open to everyone.",
-    intro: "Articles cover everyday moments, like calming down fast, overthinking at night or being left on read, plus guides to every DBT skill. Each starts with a short answer and lists its sources. Tips and practices has small habits that make hard days easier. Both are free to read and share, even without an account.",
+    intro: "Articles cover everyday moments, like calming down fast, overthinking at night or being left on read, plus guides to every DBT skill. Each starts with a short answer and lists its sources. Tips and practices has small habits that make hard days easier. Both are free to read and share, even without an account, and both pages have a sign-up for the free daily inspiration email.",
     steps: ["Open Menu, then Learn, or Articles at the top of the website.", "Tap an article to read it. The short answer at the top gives you the main idea in a few lines.", "Use the share buttons to send it to someone."],
     media: [
       { kind: "shot", src: "learn", alt: "The Articles page", caption: "Articles" },
@@ -395,7 +395,32 @@ export const GUIDE: GuideArticle[] = [
     related: ["skill-cards", "meditations"],
     keywords: "learn read articles what is dbt guides tips share",
     sources: ["src/app/learn/page.tsx", "src/app/practice/page.tsx"],
-    checked: C,
+    checked: "2026-12-30",
+  },
+
+  {
+    slug: "daily-inspiration-email",
+    group: "practice",
+    icon: "🌤️",
+    title: "Get daily inspiration by email",
+    summary: "A free morning email with a kind thought and one small practice. No account needed.",
+    intro: "Chirp can send you one short email each morning with a kind thought, a small thing to practice that day and a link to a free article. Anyone 13 or older can sign up, with or without a Chirp account.",
+    steps: [
+      "Go to playchirp.com/daily, or use the sign-up box on the home page, Articles or Tips.",
+      "Enter your email, tick the box to confirm that you're 13 or older, and tap the button to sign up.",
+      "Open the email we send you and tap Confirm. Your first daily email follows right away.",
+    ],
+    more: [
+      { lead: "To stop:", text: "tap Stop these emails at the bottom of any daily email. We delete your address from the list right away." },
+      { lead: "Easy to read:", text: "the emails are plain text with clear headings, no pictures and no attachments, so they work well with screen readers and larger text." },
+    ],
+    tips: ["Can't find the confirmation email? Look in your spam folder and mark it Not spam, so the daily ones reach your inbox."],
+    media: [],
+    links: [{ href: "/daily/", label: "Sign up for the daily email" }],
+    related: ["articles-and-tips", "whats-private"],
+    keywords: "daily email inspiration reminder newsletter subscribe unsubscribe stop sign up morning",
+    sources: ["public/daily/index.php", "public/api/daily-lib.php", "src/components/DailySignup.tsx"],
+    checked: "2026-12-30",
   },
 
   // ---------- Help and privacy ----------
@@ -435,6 +460,7 @@ export const GUIDE: GuideArticle[] = [
       "Your moods, progress, nickname and settings are saved only in this browser, on your device.",
       "Your account holds your email, your plan and your membership status. Payments go through Stripe.",
       "There are no ads and no outside trackers. Chirp counts visits with its own simple totals.",
+      "If you sign up for the daily inspiration email, we keep your address only to send it, and delete it when you stop.",
       "Nothing is shared with a counselor or program unless you choose to share your progress, and even then, never your chats.",
     ],
     tips: ["Please don't type your full name, address, phone number or school into a chat. Chirp doesn't need them.", "On a shared device, use a private window, or clear your browser data when you're done."],
@@ -443,7 +469,7 @@ export const GUIDE: GuideArticle[] = [
     related: ["share-your-progress", "get-help-fast"],
     keywords: "privacy private data saved delete safe secure who can see",
     sources: ["src/app/privacy/page.tsx", "src/app/chat/page.tsx"],
-    checked: C,
+    checked: "2026-12-30",
   },
 
   // ---------- Your membership ----------
@@ -632,7 +658,7 @@ export const POLICY_CHECKS: { name: string; page: string; checked: string; watch
   {
     name: "Privacy Policy",
     page: "src/app/privacy/page.tsx",
-    checked: C,
+    checked: "2026-12-30",
     watch: [
       "src/lib/track.ts",
       "public/chirp-t.js",
@@ -646,6 +672,7 @@ export const POLICY_CHECKS: { name: string; page: string; checked: string; watch
       "public/api/support-lib.php",
       "public/api/pro-program.php",
       "public/api/welcome-lib.php",
+      "public/api/daily-lib.php",
       "src/lib/profile.ts",
       "src/components/ShareProgress.tsx",
     ],

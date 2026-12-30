@@ -3,6 +3,7 @@ import Shell from "@/components/Shell";
 import { artEmoji } from "@/components/Art";
 import Mascot from "@/components/Mascot";
 import JoinNudge from "@/components/JoinNudge";
+import DailySignup from "@/components/DailySignup";
 import PageHeader, { SectionHeader } from "@/components/PageHeader";
 import { ART, articleTheme, sectionTheme, THEMES } from "@/data/art";
 import { ARTICLES, getArticle, readMinutes, SECTIONS } from "@/data/articles";
@@ -48,6 +49,8 @@ export default function LearnPage() {
           ))}
         </ul>
       </div>
+
+      <DailySignup source="articles" className="mt-8" />
 
       {SECTIONS.map((s) => {
         const t = sectionTheme(s.name);

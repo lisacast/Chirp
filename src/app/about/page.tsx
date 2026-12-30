@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
+import DailySignup from "@/components/DailySignup";
 import Mascot from "@/components/Mascot";
 import { ldJson, pageMeta, PERSON } from "@/lib/seo";
 import ProductHuntBadge from "@/components/ProductHuntBadge";
@@ -132,6 +133,8 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+
+      <DailySignup source="about" className="mb-14" />
 
       {/* Fine print + CTA */}
       <section className="rounded-[32px] bg-p-lilac p-6 text-center sm:p-12">

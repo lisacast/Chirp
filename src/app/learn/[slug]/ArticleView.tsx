@@ -11,6 +11,7 @@ import { getSkill, MODULES } from "@/data/skills";
 import { markRead } from "@/lib/profile";
 import { track } from "@/lib/track";
 import JoinNudge from "@/components/JoinNudge";
+import DailySignup from "@/components/DailySignup";
 import MemberLink, { MembersChip } from "@/components/MemberLink";
 import ShareBar from "@/components/ShareBar";
 
@@ -128,6 +129,7 @@ export default function ArticleView({ slug }: { slug: string }) {
         )}
 
         <JoinNudge />
+        <DailySignup source="article" className="mt-6" />
 
         <p className="mt-10 rounded-2xl border border-[#ffc2d1] bg-p-blush p-4 text-sm text-ink">
           Chirp articles are for learning and practice. They are not medical advice, therapy or a diagnosis. In a crisis, call or text{" "}

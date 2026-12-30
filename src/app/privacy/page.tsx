@@ -51,7 +51,7 @@ const SECTIONS: LegalSection[] = [
         </P>
         <UL
           items={[
-            "Everyone confirms they are 13 or older when they create an account or open a gift or group code, and anyone who buys a gift or group codes confirms that each person they give one to is 13 or older.",
+            "Everyone confirms they are 13 or older when they create an account, open a gift or group code, or sign up for the daily inspiration email, and anyone who buys a gift or group codes confirms that each person they give one to is 13 or older.",
             "If we learn that we have received personal information from a child under 13, we will delete it promptly.",
             "Parents or guardians who believe their child under 13 has used Chirp can contact us at " +
               SUPPORT_EMAIL +
@@ -250,7 +250,21 @@ const SECTIONS: LegalSection[] = [
         We send emails from Chirp Support (support@playchirp.com) only about your account and the
         things you asked for: a welcome email when you join or open a code, password reset links,
         membership and billing notices, replies to your messages, and, for program members, survey
-        reminders. We do not send advertising emails without your permission.
+        reminders. If you sign up for the free daily inspiration email, we send that too (see below). We
+        do not send advertising emails without your permission.
+      </P>
+    ),
+  },
+  {
+    heading: "Daily inspiration email",
+    body: (
+      <P>
+        Anyone 13 or older can sign up for a free daily email, with or without a Chirp account. We ask
+        you to confirm by email first. We keep your email address, the dates you signed up and
+        confirmed, the page you signed up on and how many of these emails we have sent you, and we use
+        them only to send this email. The emails contain no tracking, so we can&apos;t see whether you
+        open them. Every email has a link to stop, and when you use it we delete your address from the
+        list right away. Sign-ups that are never confirmed are deleted after 7 days.
       </P>
     ),
   },

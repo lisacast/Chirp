@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
+import DailySignup from "@/components/DailySignup";
 import PageHeader from "@/components/PageHeader";
 import GuideSearch from "@/components/GuideSearch";
 import { GUIDE, GUIDE_GROUPS } from "@/data/guide";
@@ -86,6 +87,7 @@ export default function GuidePage() {
           </a>
         </div>
       </div>
+      <DailySignup source="guide" className="mt-10" />
     </Shell>
   );
 }

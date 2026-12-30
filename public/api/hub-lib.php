@@ -25,6 +25,7 @@ const HUB_VIEWS = [
     'giftcampaign' => ['🎁', 'Gift Chirp campaign', 'December posts and images'],
     'media'    => ['🖼️', 'Images and videos', 'Squares and Reels to download'],
     'email'    => ['✉️', 'Newsletters', 'Emails for members'],
+    'daily'    => ['🌤️', 'Daily inspiration', 'The morning email people sign up for'],
     'articles' => ['📰', 'Articles', 'Facebook and LinkedIn'],
     'snippets' => ['🎙️', 'Snippets and audio', 'Quick replies and podcast clips'],
     'ambassadors' => ['🤝', 'Ambassador kit', 'For community sharers'],
@@ -153,6 +154,7 @@ function hubView(string $view): string {
     if ($view === 'alerts') { require_once __DIR__ . '/alerts-lib.php'; return alertsAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     if ($view === 'printables') { require_once __DIR__ . '/printables-lib.php'; return printablesAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     if ($view === 'review') { require_once __DIR__ . '/review-lib.php'; return reviewAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
+    if ($view === 'daily') { require_once __DIR__ . '/daily-lib.php'; return dailyAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     if ($view === 'welcome') { require_once __DIR__ . '/welcome-lib.php'; return welcomeAdminView((string) ($GLOBALS['hubNotice'] ?? '')); }
     switch ($view) {
         case 'social':

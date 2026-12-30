@@ -29,6 +29,7 @@ Key facts:
 - [Articles](${SITE_URL}/learn/): free plain-language articles for everyday hard moments (calming down fast, panic, overthinking, 2 a.m. worry, being left on read, breakups, loneliness, burnout, self-criticism) and guides to every DBT skill, each with sources
 - [How Chirp works](${SITE_URL}/start/): a four-step walkthrough of what members do in Chirp
 - [Tips and practices](${SITE_URL}/practice/): free everyday practices to try
+- [Daily inspiration email](${SITE_URL}/daily/): a free morning email with one kind thought and one small practice, no account needed
 - [Help guide](${SITE_URL}/guide/): how to use every Chirp feature, with screenshots
 - [Gift Chirp](${SITE_URL}/gift/): give someone a membership
 - [Chirp for groups](${SITE_URL}/groups/): codes so a counselor, program or partner can cover Chirp for the people they serve

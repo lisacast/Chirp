@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 // Program pages end in "/" because the server redirects /campus to /campus/ (list the final address).
 // Updated by hand when public pages change, so Google sees honest dates.
-const UPDATED = new Date("2026-12-05");
+const UPDATED = new Date("2026-12-30");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "monthly") => ({
@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/guide/", 0.7),
     page("/start/", 0.8),
     page("/practice/", 0.7),
+    page("/daily/", 0.6),
     page("/pro", 0.8),
     page("/plus", 0.7),
     page("/clinicians/", 0.7),
