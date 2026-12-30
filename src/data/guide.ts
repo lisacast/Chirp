@@ -86,6 +86,7 @@ export const GUIDE: GuideArticle[] = [
       "Open the email from Chirp Support within one hour and choose a new password. Check your spam folder if it doesn't show up.",
     ],
     more: [
+      { text: "If there's no Chirp account under the email you typed, we'll email you to say so, with a link to join." },
       { text: "If your membership has ended, the login page offers Restart your membership, which takes you to secure checkout and then straight back in." },
     ],
     media: [
@@ -96,7 +97,7 @@ export const GUIDE: GuideArticle[] = [
     related: ["home-screen-shortcut", "start-your-free-trial", "contact-support"],
     keywords: "sign in login password forgot reset locked out email",
     sources: ["src/app/login/page.tsx", "public/api/account.php"],
-    checked: C,
+    checked: "2026-12-30",
   },
   {
     slug: "home-screen-shortcut",
