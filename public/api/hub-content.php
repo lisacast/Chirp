@@ -647,7 +647,7 @@ return json_decode(<<<'CHIRP_HUB_JSON'
    },
    {
     "k": "Free trial",
-    "v": "14 days, cancel anytime from the account page"
+    "v": "14 days, cancel anytime from the account page (30 days for new members who join in January 2027)"
    },
    {
     "k": "Privacy",

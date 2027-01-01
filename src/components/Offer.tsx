@@ -15,7 +15,7 @@ export function TrialText({ children }: { children: string }) {
 
 /** The copyright year in Pacific time, so it changes at midnight on January 1. */
 export function CopyrightYear() {
-  const [year, setYear] = useState("2026");
+  const [year, setYear] = useState("2027");
   useEffect(() => {
     const set = () => setYear(new Intl.DateTimeFormat("en-US", { year: "numeric", timeZone: "America/Los_Angeles" }).format(new Date()));
     set();

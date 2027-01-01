@@ -29,7 +29,7 @@ FACTS = [
     ("Core skill areas", "Emotion regulation, distress tolerance, mindfulness, interpersonal effectiveness, plus guided chain analysis"),
     ("Inside the app", "Chat-guided skill coaching, skill cards for core skills in all four DBT modules, 100+ quick tools, guided chain analysis, a daily plan shaped by mood check-ins, guided meditations, streaks and small rewards"),
     ("Price", "$4.99 a month or $49.99 a year; every feature included"),
-    ("Free trial", "14 days, cancel anytime from the account page"),
+    ("Free trial", "14 days, cancel anytime from the account page (30 days for new members who join in January 2027)"),
     ("Privacy", "Every chat starts fresh and is never saved; no ads; anonymous usage counts only"),
     ("Safety", "A Get help now button on every page with 988 (call or text) and Crisis Text Line (text HOME to 741741), plus built-in checks that point people to crisis support"),
     ("What it isn't", "Chirp is an educational skills app, not a medical service, therapy or an emergency service"),
